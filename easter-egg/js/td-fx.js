@@ -113,15 +113,19 @@ function drawShot(ctx, f, p) {
     }
     case "sniper":
     case "desperado":
+    case "destroyer":
+    case "heli":
+    case "plane":
     case "gatling": {
       // Balle traçante : un court trait lumineux qui file vers la cible, flamme à la sortie du canon
-      const speed = f.style === "gatling" ? 1.3 : 1.6;
+      const quick = f.style === "gatling" || f.style === "destroyer" || f.style === "heli" || f.style === "plane";
+      const speed = quick ? 1.3 : 1.6;
       const t1 = Math.min(1, p * speed), t0 = Math.max(0, t1 - (f.style === "sniper" ? 0.5 : 0.22));
       const [ax, ay] = at(t0), [bx, by] = at(t1);
       const col = f.style === "sniper" ? "#fff3a0" : f.style === "desperado" ? "#ffc27a" : "#ffe08a";
       ctx.lineCap = "round";
-      if (t1 < 1) line(ctx, ax, ay, bx, by, col, f.style === "gatling" ? 1.8 : 2.4, 6);
-      if (p < 0.35) flash(ctx, f.x1 + Math.cos(ang) * 12, f.y1 + Math.sin(ang) * 12, f.style === "gatling" ? 4 : 6, "#ffd166", 1 - p / 0.35);
+      if (t1 < 1) line(ctx, ax, ay, bx, by, col, quick ? 1.8 : 2.4, 6);
+      if (p < 0.35) flash(ctx, f.x1 + Math.cos(ang) * (f.style === "heli" || f.style === "plane" ? 4 : 12), f.y1 + Math.sin(ang) * (f.style === "heli" || f.style === "plane" ? 4 : 12), quick ? 4 : 6, "#ffd166", 1 - p / 0.35);
       if (t1 >= 1) flash(ctx, f.x2, f.y2, 4, "#ffffff", fade);
       break;
     }
@@ -352,6 +356,95 @@ function drawShot(ctx, f, p) {
       }
       break;
     }
+    case "ninja": {
+      // Shuriken qui tourne sur lui-même en filant vers la cible
+      const [x, y] = at(p);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(p * 25);
+      ctx.fillStyle = "#e3e7ef";
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) { const r = i % 2 ? 1.4 : 4.6; const a = (i * Math.PI) / 4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(0, 0, 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case "arbalete": {
+      // Carreau : tige claire et pointe, petite traînée
+      const [x, y] = at(p);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      ctx.globalAlpha = 0.35; line(ctx, -16, 0, -4, 0, "#ffffff", 1.5); ctx.globalAlpha = 1;
+      line(ctx, -9, 0, 5, 0, "#c9a36b", 2);
+      ctx.fillStyle = "#e3e7ef"; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(4, -2.4); ctx.lineTo(4, 2.4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ff6b6b"; ctx.fillRect(-10, -2, 2.5, 4);
+      ctx.restore();
+      break;
+    }
+    case "druide":
+    case "vine":
+      lightning(ctx, f, p, "#5fd068", "#eaffd8");
+      if (p < 0.5) flash(ctx, f.x2, f.y2, 5, "#d4ff3a", 1 - p * 2);
+      break;
+    case "roquette": {
+      // Roquette avec flamme et panache de fumée
+      for (let k = 6; k >= 1; k--) {
+        const [tx, ty] = at(Math.max(0, p - k * 0.05));
+        ctx.globalAlpha = 0.18 * (1 - k / 7);
+        ctx.fillStyle = "#9aa0ad";
+        ctx.beginPath(); ctx.arc(tx, ty, 2 + k * 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const [x, y] = at(p);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      ctx.shadowColor = "#ffb347"; ctx.shadowBlur = 10;
+      ctx.fillStyle = "#ffb347"; ctx.beginPath(); ctx.ellipse(-6, 0, 4, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#e6e6f0"; ctx.fillRect(-4, -1.6, 7, 3.2);
+      ctx.fillStyle = f.color; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(3, -1.6); ctx.lineTo(3, 1.6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case "sub": {
+      // Torpille : bulles qui remontent derrière elle
+      const r = rand(f.seed || 3);
+      for (let k = 1; k <= 6; k++) {
+        const [tx, ty] = at(Math.max(0, p - k * 0.06));
+        ctx.globalAlpha = 0.5 * (1 - k / 7);
+        ctx.strokeStyle = "#9fd8ff"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(tx + (r() - 0.5) * 5, ty + (r() - 0.5) * 5, 1 + r() * 1.6, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const [x, y] = at(p);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      ctx.fillStyle = "#3d6a8f"; ctx.strokeStyle = INK; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(0, 0, 6, 1.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(5, 0, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case "galion": {
+      // Boulet de canon noir, fumée à la sortie du canon
+      if (p < 0.4) {
+        ctx.globalAlpha = 0.4 * (1 - p / 0.4);
+        ctx.fillStyle = "#c9ced8";
+        ctx.beginPath(); ctx.arc(f.x1 + Math.cos(ang) * 10, f.y1 + Math.sin(ang) * 10, 4 + p * 14, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      const [x, y] = at(p);
+      ctx.fillStyle = "#1a1a22"; ctx.strokeStyle = "#5d6880"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, y - Math.sin(Math.PI * p) * 6, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (f.fire) flash(ctx, x, y - Math.sin(Math.PI * p) * 6, 3.5, "#ffb347", 0.8);
+      break;
+    }
     case "drone": {
       // Rafale de mitrailleuse du drone
       const t1 = Math.min(1, p * 1.5), t0 = Math.max(0, t1 - 0.35);
@@ -396,7 +489,8 @@ function drawTack(ctx, f, p) {
   ctx.globalAlpha = 1;
 }
 
-const BOOM_COLORS = { glue: ["#f6ffd0", "#b8e62a"], alchemist: ["#e8ffd6", "#7be04a"], canon: ["#fff1c1", "#ff8a3d"], mortier: ["#fff1c1", "#ff6a1f"], wizard: ["#ffe2a8", "#ff5a1f"], cryo: ["#ffffff", "#7fd8ff"], super: ["#ffffff", "#6bd0ff"] };
+const BOOM_COLORS = { roquette: ["#fff1c1", "#ff4f6d"], sub: ["#e8f8ff", "#3fb6ff"], galion: ["#fff1c1", "#d9a066"], mine: ["#fff6c1", "#ffd23f"], ninja: ["#ffffff", "#c0c8d8"], arbalete: ["#fff1c1", "#ff8a3d"],
+  glue: ["#f6ffd0", "#b8e62a"], alchemist: ["#e8ffd6", "#7be04a"], canon: ["#fff1c1", "#ff8a3d"], mortier: ["#fff1c1", "#ff6a1f"], wizard: ["#ffe2a8", "#ff5a1f"], cryo: ["#ffffff", "#7fd8ff"], super: ["#ffffff", "#6bd0ff"] };
 
 function drawBoom(ctx, f, p) {
   const fade = 1 - p;
@@ -460,7 +554,7 @@ function drawBoom(ctx, f, p) {
     ctx.lineTo(f.x + Math.cos(a) * d1, f.y + Math.sin(a) * d1);
     ctx.stroke();
   }
-  if (f.style === "canon" || f.style === "mortier") {
+  if (f.style === "canon" || f.style === "mortier" || f.style === "roquette" || f.style === "galion" || f.style === "mine") {
     ctx.globalAlpha = 0.25 * Math.sin(Math.PI * p);
     ctx.fillStyle = "#8a8f9c";
     for (let i = 0; i < 4; i++) {

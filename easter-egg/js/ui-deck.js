@@ -4,8 +4,6 @@
 
 import * as D from "./deck.js";
 import { drawEnemy } from "./deck-art.js";
-import { drawMini } from "./avatar-art.js";
-import { wearable } from "./avatar.js";
 import { h, fmt, scrollToPlay, prefersReducedMotion } from "./ui.js";
 
 const SHARD = "❖";
@@ -56,7 +54,6 @@ export function createDeckUI(root, wallet) {
   let lastMapScroll = null;
   let showMenu = false;      // menu ouvert pendant une partie
   let holdCombat = false;    // garde l'écran de combat affiché un instant après le dernier coup
-  let portrait = null;
 
   const wrap = h("div", { class: "dk" });
   const top = h("div", { class: "dk-top" });
@@ -118,17 +115,11 @@ export function createDeckUI(root, wallet) {
     return h("button", { class: cls, type: "button", onclick, ...extra }, text);
   }
 
-  // Portrait de l'avatar de l'onglet Personnage (dessiné une fois par combat)
-  function heroPortrait(size = 96) {
-    const key = `${run()?.floor}-${run()?.act}`;
-    if (portrait?.key === key) return portrait.cv;
-    const cv = h("canvas", { class: "dk-hero-pic", width: size * 2, height: size * 2, "aria-hidden": "true" });
-    try {
-      const av = wallet.data.avatar;
-      drawMini(cv, wearable(av, wallet.data, av.look), 0.5);
-    } catch { /* portrait facultatif */ }
-    portrait = { key, cv };
-    return cv;
+  // Emblème du héros (à gauche de sa barre de vie)
+  const HERO_EMBLEM = { blade: "⚔", techno: "✶", shadow: "☾" };
+  function heroPortrait() {
+    const hero = D.heroById(run().hero);
+    return h("span", { class: "dk-hero-pic", style: `--hc:${hero.color}`, "aria-hidden": "true" }, HERO_EMBLEM[hero.id] || "✦");
   }
 
   /* =====================================================================
@@ -211,7 +202,7 @@ export function createDeckUI(root, wallet) {
     const r = run();
     const parts = [];
     parts.push(h("div", { class: "dk-intro" },
-      h("p", {}, "Gravis les trois actes du Réseau divin : combats au tour par tour avec ton deck de cartes, reliques, stims, marchands et événements. Chaque partie rapporte des éclats ", h("b", { class: "dk-shard" }, SHARD), " qui débloquent des améliorations permanentes (et servent aussi dans l'onglet Personnage)."),
+      h("p", {}, "Gravis les trois actes du Réseau divin : combats au tour par tour avec ton deck de cartes, reliques, stims, marchands et événements. Chaque partie rapporte des éclats ", h("b", { class: "dk-shard" }, SHARD), " qui débloquent des améliorations permanentes."),
       h("p", { class: "dk-balance" }, h("b", { class: "dk-shard" }, `${SHARD} ${fmt(s.shards)}`), " éclats")));
     if (endInfo) {
       parts.push(h("div", { class: `dk-end chamfer ${endInfo.won ? "is-win" : "is-lose"}` },

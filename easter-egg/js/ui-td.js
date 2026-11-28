@@ -9,7 +9,7 @@ import {
   update, towerAt, towerStats, beaconBuff, describeFx, ownedUpgrades, invested, SELL_RATIO, START_LIVES, waveBonusGold, isBoss,
   paragonInfo, makeParagon, addTotem, PARAGON_MAX_DEGREE, TOTEM_POWER, POWER_CAPS, PARAGONS, SPIKE_SPOT, LINE_WIDTH,
   towerRadius, snapPlacement, degreeFromPower as degreeOf, powerForDegree as powerFor, POWERS, usePower, powerCost, dronePos,
-  HERO_DEFS, HERO_IDS, FREE_HERO, HERO_ABILITY_LEVELS, HERO_MAX_LEVEL, xpForLevel, heroTower, useHeroAbility, pointAt,
+  UPGRADES, HERO_DEFS, HERO_IDS, FREE_HERO, HERO_ABILITY_LEVELS, HERO_MAX_LEVEL, xpForLevel, heroTower, useHeroAbility, pointAt,
   CHALLENGES, CHALLENGE_IDS, challengeReward, wavePreview, sellValue, sellRatio, snapshot, restoreState, TD_ACHIEVEMENTS, newAchievements
 } from "./td.js";
 import { drawTower, towerIcon, drawDrone, drawEnemy } from "./td-art.js";
@@ -27,7 +27,9 @@ const REASONS = {
   gold: "Pas assez d'énergie.",
   bounds: "Trop près du bord du plateau.",
   path: "Trop près du chemin : les tours se posent à côté, pas dessus.",
-  obstacle: "Un obstacle (arbre, étang) bloque cet endroit.",
+  obstacle: "Un obstacle (arbre, rocher) bloque cet endroit.",
+  water: "C'est de l'eau : seules les tours marines s'y posent.",
+  land: "Tour marine : elle se pose uniquement sur l'eau.",
   tower: "Trop près d'une autre tour.",
   locked: "Cette tour n'est pas encore débloquée.",
   max: "Ce chemin est déjà au palier maximum.",
@@ -37,9 +39,9 @@ const REASONS = {
   cd: "Capacité en recharge.",
   none: "Cette tour n'a pas de capacité (palier 4 du chemin 3).",
   have: "Ce type de tour a déjà un paragon.",
-  notmax: "Il faut un chemin au palier 4 pour fusionner en paragon.",
+  notmax: "Il faut un chemin au palier 5 pour fusionner en paragon.",
   maxdeg: "Ce paragon est déjà au degré 100.",
-  need: "Il faut une tour de ce type au palier 4 sur chacun des 3 chemins.",
+  need: "Il faut une tour de ce type au palier 5 sur chacun des 3 chemins.",
   nosell: "Défi « Sans vente » : impossible de revendre.",
   hero: "Ton héros est déjà sur le plateau (un seul héros par partie).",
   heroUp: "Un héros ne s'améliore pas : il gagne des niveaux en combattant.",
@@ -49,7 +51,11 @@ const REASONS = {
 // Chiffres clés d'une tour, affichés à côté de son nom dans la palette.
 const num = (n, d = 1) => Number(n).toFixed(d).replace(".", ",").replace(/,0$/, "");
 function towerBrief(def) {
+  return (def.water ? "Marine · " : "") + towerBriefRaw(def);
+}
+function towerBriefRaw(def) {
   const st = towerStats(def, [0, 0, 0]);
+  if (def.mine) return `Dég ${Math.round(st.damage)} · Port ${num(st.range / CELL)} · ${num(st.rate)} mines/s`;
   if (def.support) return `Aura ${num(st.range / CELL)} · +${Math.round(st.boostDamage * 100)} % dég. · +${Math.round(st.boostRate * 100)} % cad.`;
   if (def.income) return `+${st.income} énergie / vague`;
   if (def.line) return `Dég ${Math.round(st.damage)} · Portée ∞ · ${num(st.rate)}/s`;
@@ -280,7 +286,7 @@ export function createTowerDefenseUI(root, wallet) {
 
   root.replaceChildren(
     rulesBox(
-      `Des ennemis suivent un ou plusieurs chemins : arrête-les avant la sortie (${START_LIVES} vies en Normal). Pose des tours où tu veux (ni sur le chemin, ni sur un obstacle) avec l'énergie gagnée en jeu, puis améliore-les : 3 chemins par tour, 2 au maximum, un seul au-delà du palier 2. Le palier 4 du 3e chemin donne une capacité active (son temps de recharge ne tourne que pendant les vagues). Avec une tour d'un même type au palier 4 sur chacun des 3 chemins, tu peux créer son paragon : il sacrifie toutes les tours de ce type et son degré (1 à 100) dépend de leur puissance. Un boss arrive toutes les 10 vagues (5 boss différents). Attention aux Furtifs : seules les tours qui détectent peuvent les viser. Choisis un héros avant de jouer (un seul par partie) : il gagne de l'expérience, monte jusqu'au niveau 20 et débloque deux capacités. Pendant une vague, tu peux aussi acheter des pouvoirs (frappe orbitale, gel…) avec ton énergie. Débloque de nouvelles tours et cartes avec tes crédits.`),
+      `Des ennemis suivent un ou plusieurs chemins : arrête-les avant la sortie (${START_LIVES} vies en Normal). Pose des tours où tu veux (ni sur le chemin, ni sur un obstacle) avec l'énergie gagnée en jeu, puis améliore-les : 3 chemins de 5 paliers par tour, 2 chemins au maximum, un seul au-delà du palier 2 (comme dans BTD6). Le palier 4 du 3e chemin donne une capacité active (son temps de recharge ne tourne que pendant les vagues), le palier 5 est l'amélioration ultime. Sur les cartes avec de l'eau, les tours marines (sous-marin, galion…) se posent uniquement sur l'eau et les autres uniquement sur la terre. Avec une tour d'un même type au palier 5 sur chacun des 3 chemins, tu peux créer son paragon : il sacrifie toutes les tours de ce type et son degré (1 à 100) dépend de leur puissance. Un boss arrive toutes les 10 vagues (5 boss différents). Attention aux Furtifs : seules les tours qui détectent peuvent les viser. Choisis un héros avant de jouer (un seul par partie) : il gagne de l'expérience, monte jusqu'au niveau 20 et débloque deux capacités. Pendant une vague, tu peux aussi acheter des pouvoirs (frappe orbitale, gel…) avec ton énergie. Débloque de nouvelles tours et cartes avec tes crédits.`),
     layout
   );
 
@@ -373,6 +379,56 @@ export function createTowerDefenseUI(root, wallet) {
     });
   }
 
+  function shapePath(sh) {
+    ctx.beginPath();
+    if (sh.k === "e") ctx.ellipse(sh.x, sh.y, sh.rx, sh.ry, 0, 0, Math.PI * 2);
+    else ctx.rect(sh.x1, sh.y1, sh.x2 - sh.x1, sh.y2 - sh.y1);
+  }
+  function drawWater() {
+    const m = state.map;
+    const deep = !!m.deep;
+    ctx.save();
+    // Rive : un liseré clair, puis l'eau (dégradé), puis des vaguelettes qui bougent
+    for (const sh of m.water) { shapePath(sh); ctx.strokeStyle = "rgba(127, 216, 255, 0.35)"; ctx.lineWidth = 6; ctx.stroke(); }
+    for (const sh of m.water) {
+      shapePath(sh);
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, deep ? "#071a33" : "#0b2c4a");
+      g.addColorStop(1, deep ? "#04101f" : "#0a3b5c");
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+    ctx.beginPath();
+    for (const sh of m.water) {
+      if (sh.k === "e") ctx.ellipse(sh.x, sh.y, sh.rx, sh.ry, 0, 0, Math.PI * 2);
+      else ctx.rect(sh.x1, sh.y1, sh.x2 - sh.x1, sh.y2 - sh.y1);
+    }
+    ctx.clip();
+    ctx.strokeStyle = "rgba(160, 220, 255, 0.18)";
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 26; i++) {
+      const x = ((i * 89.7 + state.time * 9) % (W + 40)) - 20;
+      const y = (i * 47.3) % H;
+      ctx.beginPath();
+      ctx.moveTo(x - 7, y);
+      ctx.quadraticCurveTo(x - 3.5, y - 3, x, y);
+      ctx.quadraticCurveTo(x + 3.5, y + 3, x + 7, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // Îles : sable puis herbe
+    for (const sh of m.islands) {
+      shapePath(sh); ctx.fillStyle = "#6b5a3a"; ctx.fill();
+      ctx.save();
+      ctx.translate(sh.k === "e" ? sh.x : (sh.x1 + sh.x2) / 2, sh.k === "e" ? sh.y : (sh.y1 + sh.y2) / 2);
+      ctx.scale(0.88, 0.85);
+      ctx.translate(-(sh.k === "e" ? sh.x : (sh.x1 + sh.x2) / 2), -(sh.k === "e" ? sh.y : (sh.y1 + sh.y2) / 2));
+      shapePath(sh); ctx.fillStyle = "#17301d"; ctx.fill();
+      ctx.restore();
+      shapePath(sh); ctx.strokeStyle = "rgba(255, 230, 170, 0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+
   function draw() {
     ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
@@ -397,9 +453,25 @@ export function createTowerDefenseUI(root, wallet) {
     for (let r = 1; r < ROWS; r++) { ctx.moveTo(0, r * CELL + 0.5); ctx.lineTo(W, r * CELL + 0.5); }
     ctx.stroke();
 
+    // Eau : zones d'eau (tours marines), îles par-dessus ; le chemin qui traverse l'eau devient un pont.
+    if (state.map.hasWater) drawWater();
+
     // Chemins (un ou plusieurs)
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    if (state.map.hasWater) {
+      // Pont / chaussée : une base opaque sous le chemin, avec des planches
+      for (const lane of state.map.lanes) {
+        ctx.beginPath();
+        lane.points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.strokeStyle = "#3a2f26";
+        ctx.lineWidth = PATH_HALF * 2 + 4;
+        ctx.stroke();
+        ctx.strokeStyle = "#1c1814";
+        ctx.lineWidth = PATH_HALF * 2;
+        ctx.stroke();
+      }
+    }
     for (const lane of state.map.lanes) {
       ctx.beginPath();
       lane.points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -460,6 +532,22 @@ export function createTowerDefenseUI(root, wallet) {
 
     // Pointes de la Spike Factory : l'aspect suit les améliorations du chemin « Pointes », la taille l'empilement
     for (const sp of state.spikes) {
+      if (sp.mine) {
+        // Mine marine : boule sombre hérissée, voyant qui clignote
+        const r = 4.2 + Math.min(sp.stack, 4) * 0.5;
+        ctx.fillStyle = "#2b2f3a";
+        ctx.strokeStyle = "#ffd23f";
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3 + 0.3;
+          ctx.beginPath(); ctx.moveTo(sp.x + Math.cos(a) * r, sp.y + Math.sin(a) * r); ctx.lineTo(sp.x + Math.cos(a) * (r + 2.6), sp.y + Math.sin(a) * (r + 2.6)); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = Math.sin(state.time * 6 + sp.dist) > 0 ? "#ff3b5c" : "#5a1a26";
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.6, 0, Math.PI * 2); ctx.fill();
+        if (sp.stack > 1) { ctx.fillStyle = "#ffd23f"; ctx.font = "bold 8px monospace"; ctx.fillText(`×${sp.stack}`, sp.x + r, sp.y - r); }
+        continue;
+      }
       const n = 3 + Math.min(sp.look, 4);
       const r = 3.5 + sp.stack * 0.9 + Math.min(sp.look, 4) * 0.4;
       ctx.fillStyle = SPIKE_COLORS[sp.look] || SPIKE_COLORS[0];
@@ -778,7 +866,8 @@ export function createTowerDefenseUI(root, wallet) {
         }
         for (let k = 0; k < n; k++) {
           const p = dronePos(t, k, state.time);
-          drawDrone(ctx, p.x, p.y, { angle: p.a + Math.PI / 2, time: state.time, color: t.paragon ? "#fcee0a" : tdef.color, big: !!t.paragon, armed: t.tiers[0] });
+          drawDrone(ctx, p.x, p.y, { angle: p.a + Math.PI / 2, time: state.time, color: t.paragon ? "#fcee0a" : tdef.color, big: !!t.paragon,
+            armed: tdef.plane ? t.tiers[1] : t.tiers[0], kind: tdef.heli ? "heli" : tdef.plane ? "plane" : "drone" });
         }
       }
       if (t.brew && t.brew.until > state.time) {
@@ -1052,7 +1141,7 @@ export function createTowerDefenseUI(root, wallet) {
     const lines = [
       h("strong", { class: "sel-paragon-title" }, `★ Paragon : ${spec.name}`),
       h("p", {}, `${spec.desc} Une tour à part, pas la somme des chemins.`),
-      h("p", { class: "pg-req" }, "Une tour au palier 4 sur chaque chemin : ", ...marks),
+      h("p", { class: "pg-req" }, `Une tour au palier ${MAX_TIER} sur chaque chemin : `, ...marks),
       h("p", {}, info.sacrifice.length
         ? `La fusion sacrifie toutes les autres tours « ${def.name} » (${info.sacrifice.length}). Leur puissance donne le degré :`
         : `Aucune autre tour « ${def.name} » à sacrifier. Puissance :`),
@@ -1112,8 +1201,9 @@ export function createTowerDefenseUI(root, wallet) {
 
     for (const { m, button } of mapButtons) {
       const owned = wallet.data.maps.includes(m.id);
-      setText(button, owned ? `${m.name}${m.reward > 1 ? ` (×${m.reward} ¤)` : ""}` : `${m.name} · débloquer ${fmt(m.unlock)} ¤`);
-      button.title = m.desc;
+      const wet = m.water && m.water.length ? "≈ " : "";
+      setText(button, owned ? `${wet}${m.name}${m.reward > 1 ? ` (×${m.reward} ¤)` : ""}` : `${wet}${m.name} · débloquer ${fmt(m.unlock)} ¤`);
+      button.title = m.water && m.water.length ? `${m.desc} (carte avec de l'eau : tours marines)` : m.desc;
       button.classList.toggle("is-active", owned && mapId === m.id);
       button.classList.toggle("is-locked", !owned);
       button.setAttribute("aria-pressed", String(owned && mapId === m.id));
@@ -1156,6 +1246,8 @@ export function createTowerDefenseUI(root, wallet) {
       button.classList.toggle("is-locked", !unlocked);
       button.classList.toggle("is-active", placing === id);
       button.setAttribute("aria-pressed", placing === id ? "true" : "false");
+      button.classList.toggle("is-water", !!def.water);
+      button.classList.toggle("is-dry", !!def.water && !state.map.hasWater);
       if (unlocked) {
         setText(cost, `${fmt(def.cost)} ⚡`);
         button.disabled = false;
@@ -1514,8 +1606,9 @@ export function createTowerDefenseUI(root, wallet) {
     const result = upgradeTower(state, selectedId, path);
     if (!result.ok) say(REASONS[result.reason] || "Impossible.");
     else {
-      const ab = result.tower.st.ability;
-      if (ab && result.tower.tiers[path] === MAX_TIER) say(`Capacité débloquée : ${ABILITIES[ab].name} — ${ABILITIES[ab].desc}`);
+      const got = UPGRADES[result.tower.type][path][result.tower.tiers[path] - 1];
+      if (got.fx.ability) say(`Capacité débloquée : ${ABILITIES[got.fx.ability].name} — ${ABILITIES[got.fx.ability].desc}`);
+      else if (result.tower.tiers[path] === MAX_TIER) say(`Palier ${MAX_TIER} : ${got.name} !`);
       else if (TOWER_DEFS[result.tower.type].spikes && path === 2 && result.tower.tiers[2] === 1) {
         aimPicking = true;
         say("Lance-pointes : clique sur le plateau (dans la portée) pour choisir où tombent les pointes.");

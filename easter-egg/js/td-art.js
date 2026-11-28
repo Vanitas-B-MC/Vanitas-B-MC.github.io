@@ -647,7 +647,9 @@ DRAW.sable = function sable(ctx, o, c) {
 };
 
 // Un drone en vol : quadricoptère vu de dessus, hélices qui tournent, petite ombre au sol.
-export function drawDrone(ctx, x, y, { angle = 0, time = 0, color = "#8fa8ff", big = false, armed = 0 } = {}) {
+export function drawDrone(ctx, x, y, { angle = 0, time = 0, color = "#8fa8ff", big = false, armed = 0, kind = "drone" } = {}) {
+  if (kind === "heli") return drawHeli(ctx, x, y, { angle, time, color, big, armed });
+  if (kind === "plane") return drawPlane(ctx, x, y, { angle, color, big, armed });
   const s = big ? 1.35 : 1;
   ctx.save();
   ctx.globalAlpha = 0.35;
@@ -967,3 +969,256 @@ export function drawEnemy(ctx, type, x, y, r, { angle = 0, time = 0, color = "#f
   }
   ctx.restore();
 }
+
+
+/* ---------- Appareils en vol : hélicoptère et avion (vus de dessus, le nez vers -y) ---------- */
+function shadowOf(ctx, x, y, w, h) {
+  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.ellipse(x + 6, y + 10, w, h, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+function drawHeli(ctx, x, y, { angle, time, color, big, armed }) {
+  const s = big ? 1.35 : 1;
+  ctx.save();
+  shadowOf(ctx, x, y, 8 * s, 5 * s);
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.rotate(angle);
+  rrect(ctx, -1.2, 3, 2.4, 11, 1, "#3a4256", INK, 1.2);               // queue
+  rrect(ctx, -3.5, 12.5, 7, 2, 1, "#3a4256", INK, 1);                 // stabilisateur
+  ctx.beginPath(); ctx.ellipse(0, 0, 5, 7, 0, 0, Math.PI * 2);
+  ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -3.5, 3, 2.6, 0, 0, Math.PI * 2); ctx.fillStyle = "#bfe8ff"; ctx.fill();
+  if (armed >= 2) for (const sx of [-1, 1]) rrect(ctx, sx * 6 - 1.2, -2, 2.4, 6, 1, "#ff8a3d", INK, 1);
+  ctx.save();
+  ctx.rotate(time * 30);
+  ctx.globalAlpha = 0.75;
+  ctx.strokeStyle = "#e6ecf5"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(12, 0); ctx.moveTo(0, -12); ctx.lineTo(0, 12); ctx.stroke();
+  ctx.globalAlpha = 0.12;
+  ctx.fillStyle = "#e6ecf5"; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  circle(ctx, 0, 0, 1.6, "#2b2f3a", null);
+  ctx.restore();
+}
+function drawPlane(ctx, x, y, { angle, color, big, armed }) {
+  const s = big ? 1.35 : 1;
+  ctx.save();
+  shadowOf(ctx, x, y, 8 * s, 4 * s);
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.rotate(angle);
+  poly(ctx, [[0, -2], [10, 4], [10, 6], [0, 3], [-10, 6], [-10, 4]], "#8a93a6", INK, 1.3);   // ailes
+  poly(ctx, [[0, 7], [4, 11], [-4, 11]], "#8a93a6", INK, 1.2);                               // empennage
+  ctx.beginPath(); ctx.ellipse(0, 1, 2.6, 9, 0, 0, Math.PI * 2);
+  ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -4, 1.4, 2.6, 0, 0, Math.PI * 2); ctx.fillStyle = "#bfe8ff"; ctx.fill();
+  if (armed >= 2) for (const sx of [-1, 1]) circle(ctx, sx * 6, 4.5, 1.5, "#ff8a3d", INK, 0.8);
+  glow(ctx, 0, 10.5, 1.6, "#ffb347", 0.9);
+  ctx.restore();
+}
+
+// Coque de bateau vue de dessus (la proue vers +x, la tourelle tourne au-dessus). Les tours marines flottent : vagues autour.
+function hull(ctx, len, w, fill, o) {
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.strokeStyle = "#9fd8ff";
+  ctx.lineWidth = 1;
+  const t = (o.time * 0.8) % 1;
+  ctx.beginPath(); ctx.ellipse(0, 0, len * (0.75 + 0.35 * t), w * (0.9 + 0.5 * t), 0, 0, Math.PI * 2);
+  ctx.globalAlpha = 0.45 * (1 - t);
+  ctx.stroke();
+  ctx.restore();
+  ctx.beginPath();
+  ctx.moveTo(len, 0);
+  ctx.quadraticCurveTo(len * 0.6, -w, -len * 0.2, -w);
+  ctx.lineTo(-len * 0.85, -w * 0.85);
+  ctx.quadraticCurveTo(-len, 0, -len * 0.85, w * 0.85);
+  ctx.lineTo(-len * 0.2, w);
+  ctx.quadraticCurveTo(len * 0.6, w, len, 0);
+  ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+}
+
+/* ---------- Nouvelles tours terrestres ---------- */
+
+// Ninja : bandeau rouge, deux sabres croisés dans le dos, shuriken en main.
+DRAW.ninja = function ninja(ctx, o, c) {
+  base(ctx, c);
+  ctx.rotate(o.angle);
+  for (const a of [-0.6, 0.6]) { ctx.save(); ctx.rotate(Math.PI + a); rrect(ctx, 2, -0.9, 12, 1.8, 0.8, "#cfd6e2", INK, 1); ctx.restore(); }
+  shoulders(ctx, "#20222c", 9.5, 6);
+  circle(ctx, 0, 0, 5, "#2b2f3a");
+  rrect(ctx, -1, -5.2, 2.2, 10.4, 1, c, null);                       // bandeau
+  ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(-10, -2.5); ctx.lineTo(-9, 1.5); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.translate(9, 4); ctx.rotate(o.time * 6);
+  ctx.fillStyle = "#e3e7ef"; ctx.strokeStyle = INK; ctx.lineWidth = 0.9;
+  ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 1.2 : 3.6; const a = (i * Math.PI) / 4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  if (o.tiers[2] >= 3) glow(ctx, 2.5, 0, 1.2, "#ff3b5c", 1);
+};
+
+// Arbalétrière : grande arbalète en bois, corde tendue, carreau prêt.
+DRAW.arbalete = function arbalete(ctx, o, c) {
+  base(ctx, c, { shape: "hex" });
+  ctx.rotate(o.angle);
+  rrect(ctx, -6, -2, 20, 4, 1.5, "#7a5530", INK, 1.4);                  // fût
+  ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.arc(4, 0, 9, -1.15, 1.15); ctx.stroke();         // arc
+  ctx.strokeStyle = o.tiers[0] >= 3 ? "#ff8a3d" : "#c9a36b"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(4, 0, 9, -1.15, 1.15); ctx.stroke();
+  ctx.strokeStyle = "#e6e6f0"; ctx.lineWidth = 0.8;
+  const ex = 4 + Math.cos(1.15) * 9, ey = Math.sin(1.15) * 9;
+  ctx.beginPath(); ctx.moveTo(ex, -ey); ctx.lineTo(-1, 0); ctx.lineTo(ex, ey); ctx.stroke();
+  rrect(ctx, -1, -0.8, 17, 1.6, 0.6, "#dfe6f5", null);
+  poly(ctx, [[18, 0], [15, -2], [15, 2]], "#e3e7ef", INK, 1);
+  circle(ctx, -7, 0, 3.5, "#3a2f36");
+  if (o.tiers[2] >= 2) rrect(ctx, -1, 2.4, 15, 1.4, 0.6, "#dfe6f5", null);
+};
+
+// Druide : capuche verte, bâton noueux surmonté d'une gemme, feuilles qui tournent.
+DRAW.druide = function druide(ctx, o, c) {
+  base(ctx, c);
+  ctx.save();
+  ctx.rotate(o.time * 0.7);
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI / 2);
+    ctx.beginPath(); ctx.ellipse(11, 0, 2.6, 1.2, 0.6, 0, Math.PI * 2);
+    ctx.fillStyle = i % 2 ? "#5fd068" : "#3a9a46"; ctx.fill();
+  }
+  ctx.restore();
+  ctx.rotate(o.angle);
+  rrect(ctx, 0, 3.5, 14, 2, 1, "#6b4a2a", INK, 1.1);
+  glow(ctx, 14.5, 4.5, 2.2, o.tiers[0] >= 2 ? "#b58cff" : "#9dffb0", 1);
+  shoulders(ctx, "#2f6b3a", 9.5, 6.5);
+  ctx.beginPath(); ctx.arc(0, 0, 5.6, 0, Math.PI * 2); ctx.fillStyle = "#3a8a48"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(1.5, 0, 3, 0, Math.PI * 2); ctx.fillStyle = "#1e3a22"; ctx.fill();
+  glow(ctx, 2.6, -1, 0.7, "#d4ff3a", 1); glow(ctx, 2.6, 1, 0.7, "#d4ff3a", 1);
+};
+
+// Lance-roquettes : caisson à tubes, roquettes rouges qui dépassent.
+DRAW.roquette = function roquette(ctx, o, c) {
+  base(ctx, c, { shape: "square" });
+  ctx.rotate(o.angle);
+  const n = 2 + Math.min(2, o.tiers[2]);
+  rrect(ctx, -8, -(n * 3.2) / 2 - 1.5, 18, n * 3.2 + 3, 2, "#4b5468");
+  for (let k = 0; k < n; k++) {
+    const y = (k - (n - 1) / 2) * 3.2;
+    circle(ctx, 10, y, 1.4, "#1a1a22", null);
+    rrect(ctx, 9, y - 1, 5, 2, 1, c, INK, 0.8);
+  }
+  rrect(ctx, -10, -3, 4, 6, 1.5, "#2b2f3a");
+  if (o.tiers[1] >= 2) { circle(ctx, -3, -7, 2.4, "#3a4256", INK, 1.2); ctx.strokeStyle = "#3ddc84"; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(-3, -7, 1.4, o.time * 4, o.time * 4 + 2); ctx.stroke(); }
+  shine(ctx, -2, -2, 7, 0.25);
+};
+
+// Hélicoptère : héliport (piste carrée avec un H) ; l'appareil, lui, vole autour (drawHeli).
+DRAW.helico = function helico(ctx, o, c) {
+  base(ctx, c, { shape: "square" });
+  circle(ctx, 0, 0, 9.5, "#2e3242");
+  ctx.strokeStyle = "#fcee0a";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-3.5, -4.5); ctx.lineTo(-3.5, 4.5); ctx.moveTo(3.5, -4.5); ctx.lineTo(3.5, 4.5); ctx.moveTo(-3.5, 0); ctx.lineTo(3.5, 0); ctx.stroke();
+  ctx.setLineDash([2, 2.5]); circle(ctx, 0, 0, 8, null, c, 1.2); ctx.setLineDash([]);
+  for (const [x, y] of [[-10, -10], [10, -10], [10, 10], [-10, 10]]) circle(ctx, x, y, 1.3, Math.sin(o.time * 4 + x) > 0 ? "#3ddc84" : "#1a3a2a", null);
+};
+
+// Totem : mât sculpté, visages superposés, ailes en haut, aura qui pulse.
+DRAW.totem = function totem(ctx, o, c) {
+  base(ctx, c, { rim: "#ffb86b" });
+  const pulse = 0.5 + 0.5 * Math.sin(o.time * 2.5);
+  ctx.globalAlpha = 0.25 + 0.25 * pulse;
+  circle(ctx, 0, 0, 11.5, null, c, 1.5);
+  ctx.globalAlpha = 1;
+  for (const sx of [-1, 1]) poly(ctx, [[sx * 3, -5], [sx * 12, -9], [sx * 10, -4], [sx * 3, -1]], "#d97a2b", INK, 1.2);
+  rrect(ctx, -4.5, -8, 9, 16, 2, "#8a5a2b");
+  for (const [y, col] of [[-5, "#ff6b6b"], [0, "#4dffd2"], [5, "#fcee0a"]]) {
+    rrect(ctx, -3.5, y - 1.9, 7, 3.8, 1, "#6b4220", INK, 0.8);
+    circle(ctx, -1.6, y - 0.5, 0.8, col, null); circle(ctx, 1.6, y - 0.5, 0.8, col, null);
+    rrect(ctx, -1.5, y + 0.6, 3, 0.8, 0.4, "#1a1a22", null);
+  }
+  if (o.tiers[2] >= 3) glow(ctx, 0, -10, 2, "#ffe14d", 0.9);
+};
+
+/* ---------- Tours marines ---------- */
+
+// Sous-marin : coque sombre allongée, kiosque, périscope ; le sonar pulse quand il détecte.
+DRAW.sub = function sub(ctx, o, c) {
+  ctx.rotate(o.angle);
+  hull(ctx, 15, 5.5, "#2b4a66", o);
+  rrect(ctx, -10, -1, 22, 2, 1, "#3d6a8f", null);
+  rrect(ctx, -4, -3.5, 8, 7, 3, "#1e3550", INK, 1.4);                 // kiosque
+  circle(ctx, 2, 0, 1.3, "#e6ecf5", INK, 0.8);                         // périscope
+  for (let k = 0; k < 1 + Math.min(2, o.tiers[2] >= 2 ? 1 : 0); k++) circle(ctx, 13, (k - (o.tiers[2] >= 2 ? 0.5 : 0)) * 3, 1, c, null);
+  poly(ctx, [[-14, 0], [-17, -4], [-17, 4]], "#1e3550", INK, 1.2);
+  if (o.tiers[1] >= 1) {
+    const t = (o.time * 0.6) % 1;
+    ctx.globalAlpha = 1 - t; ctx.strokeStyle = "#3ddc84"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, 6 + t * 10, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+};
+
+// Galion : coque en bois, deux mâts avec voiles, canons sur les flancs.
+DRAW.galion = function galion(ctx, o, c) {
+  ctx.rotate(o.angle);
+  hull(ctx, 17, 7, "#7a5530", o);
+  ctx.strokeStyle = "#5a3d20"; ctx.lineWidth = 0.8;
+  for (const y of [-3.5, 0, 3.5]) { ctx.beginPath(); ctx.moveTo(-12, y); ctx.lineTo(10, y); ctx.stroke(); }
+  for (const sx of [-1, 1]) for (const x of [-7, -1, 5]) rrect(ctx, x - 1.3, sx * 7 - (sx > 0 ? 0 : 3), 2.6, 3, 0.8, "#2b2f3a", INK, 0.8);
+  for (const x of [-5, 5]) {
+    ctx.beginPath(); ctx.moveTo(x, -8); ctx.quadraticCurveTo(x + 4, 0, x, 8); ctx.lineTo(x - 1.5, 8); ctx.quadraticCurveTo(x + 2, 0, x - 1.5, -8); ctx.closePath();
+    ctx.fillStyle = o.tiers[1] >= 3 ? "#2b2f3a" : "#f2ead8"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.1; ctx.stroke();
+    circle(ctx, x - 0.5, 0, 1.3, "#5a3d20", INK, 0.8);
+  }
+  if (o.tiers[1] >= 3) { ctx.fillStyle = "#f2ead8"; ctx.font = "bold 5px monospace"; ctx.fillText("☠", 2, 2); }
+  if (o.tiers[2] >= 2) glow(ctx, -13, 0, 1.6, "#ffcf3a", 1);
+};
+
+// Destroyer : coque grise effilée, tourelles avant et arrière, radar qui tourne.
+DRAW.destroyer = function destroyer(ctx, o, c) {
+  ctx.rotate(o.angle);
+  hull(ctx, 16, 5.5, "#5d6880", o);
+  rrect(ctx, -6, -3.5, 9, 7, 1.5, "#7a8496", INK, 1.2);                  // superstructure
+  const n = 1 + (o.tiers[2] >= 2 ? 1 : 0);
+  for (let k = 0; k < n; k++) {
+    const x = k === 0 ? 8 : -11;
+    circle(ctx, x, 0, 2.8, "#3a4256", INK, 1.1);
+    rrect(ctx, x, -1.6, 6, 1.1, 0.5, "#2b2f3a", null); rrect(ctx, x, 0.5, 6, 1.1, 0.5, "#2b2f3a", null);
+  }
+  ctx.save(); ctx.translate(-1.5, 0); ctx.rotate(o.time * 3);
+  rrect(ctx, -3.5, -0.8, 7, 1.6, 0.6, o.tiers[1] >= 1 ? "#3ddc84" : "#c0c8d8", INK, 0.8);
+  ctx.restore();
+  if (o.tiers[2] >= 3) for (const y of [-2, 2]) rrect(ctx, -4, y - 0.6, 3, 1.2, 0.5, "#ff4f6d", null);
+};
+
+// Mouilleur de mines : petit navire jaune, rampe à l'arrière, mines empilées sur le pont.
+DRAW.mouilleur = function mouilleur(ctx, o, c) {
+  ctx.rotate(o.angle);
+  hull(ctx, 14, 6.5, "#4a5468", o);
+  rrect(ctx, 2, -3.5, 7, 7, 1.5, c, INK, 1.2);
+  rrect(ctx, -14, -2.5, 6, 5, 1, "#2b2f3a", INK, 1);                      // rampe
+  for (const [x, y] of [[-5, -3], [-5, 3], [-1, 0]]) {
+    circle(ctx, x, y, 2.3, "#2b2f3a", INK, 1);
+    for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2 + 0.4; circle(ctx, x + Math.cos(a) * 2.6, y + Math.sin(a) * 2.6, 0.6, "#ffd23f", null); }
+  }
+  glow(ctx, 5.5, 0, 1.2, Math.sin(o.time * 5) > 0 ? "#ff3b5c" : "#5a1a26", 1);
+};
+
+// Porte-avions : grand pont gris, piste et îlot de commandement, avions garés.
+DRAW.porteavions = function porteavions(ctx, o, c) {
+  ctx.rotate(o.angle);
+  hull(ctx, 21, 8, "#4b5468", o);
+  rrect(ctx, -18, -6, 34, 12, 2, "#5d6880", INK, 1.2);
+  ctx.strokeStyle = "#e6ecf5"; ctx.lineWidth = 0.8; ctx.setLineDash([2.5, 2]);
+  ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(15, -2); ctx.stroke(); ctx.setLineDash([]);
+  rrect(ctx, 2, 3.5, 7, 3.5, 1, "#3a4256", INK, 1);                      // îlot
+  glow(ctx, 5.5, 5.2, 0.9, "#3ddc84", 1);
+  for (const x of [-12, -6]) {
+    ctx.save(); ctx.translate(x, -3); ctx.rotate(Math.PI / 2); ctx.scale(0.45, 0.45);
+    poly(ctx, [[0, -2], [10, 4], [10, 6], [0, 3], [-10, 6], [-10, 4]], "#8a93a6", INK, 2);
+    ctx.beginPath(); ctx.ellipse(0, 1, 2.6, 9, 0, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill();
+    ctx.restore();
+  }
+};

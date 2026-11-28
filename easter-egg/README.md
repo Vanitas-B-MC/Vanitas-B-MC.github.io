@@ -92,8 +92,8 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 
 | **Pièces bleues** | Data Snake (pièce rare), Tetris (1 toutes les 6 lignes), longues parties de Survivor Arena, piratages complets, succès de la ferme, bestiaire de la pêche | Roulette, surcadençage des bâtiments du Clicker, graine de fruit ancien, canne néon quantique |
 | **Trophées ✦** | Chasse aux Titans uniquement (dresseurs, Gardiens, captures) | Objets, modules de capture et Atelier des capacités du RPG |
 | **Âmes** | Donjon | Améliorations permanentes, classes, armes et ultimes du Donjon |
-| **Noyaux ◈** | Survivor Arena uniquement (temps survécu, élites, boss, voleur, caisses) | Implants permanents de Survivor Arena, éléments d'avatar |
-| **Éclats ❖** | Grimoire Néon uniquement (étages gravis, élites, boss, victoire, bonus d'Ascension) | Améliorations permanentes et héros de Grimoire Néon, titres d'avatar |
+| **Noyaux ◈** | Survivor Arena uniquement (temps survécu, élites, boss, voleur, caisses) | Implants permanents de Survivor Arena |
+| **Éclats ❖** | Grimoire Néon uniquement (étages gravis, élites, boss, victoire, bonus d'Ascension) | Améliorations permanentes et héros de Grimoire Néon |
 | **Or** | Vallée Néon (ventes de la ferme) | Graines, outils, bâtiments et animaux de la ferme |
 | **Perles** | Grand Bleu (vente des poissons) | Cannes, appâts, accessoires et lieux de pêche |
 | **Ressources de la cité** | Cité des Âges (nourriture, bois, pierre, métal, or, savoir) | Bâtiments, routes et passage aux ères suivantes |
@@ -143,21 +143,6 @@ Façon *Vampire Survivors*, entièrement au canvas (`js/survivors.js` pour la lo
 - **21 implants permanents** payés en **noyaux**, un **codex** des ennemis et des armes, des statistiques globales, et un écran de fin avec les dégâts par arme.
 - **Récompenses** : crédits (+ un pourcentage de ta fortune), une pièce bleue toutes les 2 minutes, et des noyaux.
 
-### Personnage (en détail)
-
-Un onglet « Personnage » (lien sur l'accueil et petit portrait dans le portefeuille, toujours visible) pour créer son avatar en pied, dans un style anime à la *Idling to Rule the Gods* qui mélange fantasy divine et cyberpunk. Tout est dessiné au canvas : grands yeux brillants (iris en dégradé, reflets, cils effilés), joues rosées, cheveux en grosses mèches qui épousent la forme du crâne et du visage, avec des reflets brillants, ombres douces et lumière venant d'en haut à gauche, plis des vêtements, pose main sur la hanche et légère respiration (`js/avatar.js` pour le catalogue, `js/avatar-art.js` pour le dessin, `js/ui-avatar.js` pour l'interface).
-
-- **327 éléments en 25 catégories** :
-  - Décor : fond (dont Paradis, Temple céleste, Forêt enchantée et des fonds animés), cadre, effet (pluie, glitch, flammes, pétales…).
-  - Corps et visage : silhouette, peau (dont chrome, hologramme, statue d'or), **8 formes de visage** (ovale, oblong, carré, rectangle, rond, triangle, triangle inversé, diamant), yeux, sourcils, expression, pilosité, tatouages, cyberware (optiques Kiroshi, visière Mantis, Sandevistan…).
-  - Cheveux, en deux parties à combiner librement : **cheveux avant** (20 franges et dessus de tête : courte, droite, raie au milieu, princesse, crête…) et **cheveux arrière** (14 longueurs : nuque courte, carré, longs, ondulés, très longs, queue de cheval, couettes, tresses…). Les anciennes sauvegardes sont converties automatiquement.
-  - Tenue : haut (veste Samurai, toge, armure de paladin, robe de sorcière…), **bas** (jean, jupe plissée, hakama, jambières…), **chaussures** (baskets, geta, bottes ailées…), cou, couvre-chef, lunettes et masques, boucles.
-  - Équipement : **dos** (ailes d'ange, de démon, mécaniques, de dragon, cape, anneau divin, jetpack…), **arme** (katana, lames Mantis, faux, grimoire, épée d'énergie, Lame des dieux…), **familier** (renard, drone, phénix, slime, fée…) et **titre** affiché sous le pseudo.
-- **5 couleurs réglables** (cheveux, yeux, haut, bas, néon) dans **7 palettes** (Basique, Néon, Pastel, Métaux, Ténèbres, Holographique animée, Royale).
-- **Toutes les monnaies servent** : crédits (de 500 à 1e39, pour les très grosses fortunes), pièces bleues, trophées, âmes, or, perles, noyaux.
-- **34 éléments d'exploit**, gratuits une fois l'exploit réalisé dans un jeu (vaincre le Blackwall, devenir Champion des Titans, étage 50 du Donjon, ère Cyberpunk de la Cité, 30 espèces pêchées…).
-- Vignettes cadrées selon la catégorie (visage, corps entier ou jambes), essayer avant d'acheter (aperçu), 3 tenues enregistrables, tenue aléatoire, pseudo, export en image PNG.
-
 ### Grimoire Néon (en détail)
 
 Un roguelite deckbuilder façon *Slay the Spire*, dans un univers qui mélange dieux anciens et cyberpunk (`js/deck.js` pour la logique, `js/deck-art.js` pour les portraits des ennemis, `js/ui-deck.js` pour l'interface).
@@ -168,8 +153,8 @@ Un roguelite deckbuilder façon *Slay the Spire*, dans un univers qui mélange d
 - **3 actes** (Catacombes néon, Tour corporative céleste, Cœur du Réseau divin) avec chacun une **carte à embranchements** : combats, élites, événements, marchands, feux de camp, trésors, puis un **boss** (l'Archon de cristal, la Directrice Séraphine, le Dieu-Machine). 32 ennemis en tout.
 - **37 reliques** (dont des reliques de boss puissantes avec un défaut), **10 stims** utilisables en combat, **10 événements** à choix, une boutique (cartes, reliques, stims, retrait de carte), des feux de camp (repos ou amélioration).
 - **Méta-progression** : chaque partie rapporte des **éclats ❖** (selon les étages, élites et boss), qui achètent 10 améliorations permanentes (PV, or de départ, stims, relique de départ, relances, nouvelles cartes débloquées, chance de rares, réductions…). Gagner une partie débloque l'**Ascension** suivante (10 niveaux de difficulté, +10 % d'éclats par niveau).
-- **Récompenses dans l'arcade** : 2 pièces bleues par boss vaincu (+5 pour une victoire), éclats utilisables dans l'onglet Personnage (titres), titres d'exploit.
-- La partie est **sauvegardée à chaque action** : on peut quitter et reprendre plus tard, même en plein combat. Le portrait du joueur en combat est l'avatar de l'onglet Personnage.
+- **Récompenses dans l'arcade** : 2 pièces bleues par boss vaincu (+5 pour une victoire).
+- La partie est **sauvegardée à chaque action** : on peut quitter et reprendre plus tard, même en plein combat.
 - Commandes : clic sur une carte puis sur l'ennemi visé ; au clavier, 1 à 9 et 0 pour choisir une carte, E pour finir le tour, Échap pour annuler.
 
 ### Cité des Âges (en détail)

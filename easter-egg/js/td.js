@@ -27,7 +27,7 @@ export const POWER_CAPS = { spent: 60000, kills: 90000, upgrades: 10000 };   // 
 export const POWER_RATES = { spent: 4, kills: 20, upgrades: 100 };           // puissance par énergie investie, par élimination, par palier
 
 export const PATH_COUNT = 3;        // chemins d'amélioration par tour
-export const MAX_TIER = 4;          // paliers par chemin ; le palier 4 est l'amélioration ultime du chemin
+export const MAX_TIER = 5;          // paliers par chemin (comme BTD6) ; le palier 5 est l'amélioration ultime du chemin
 
 /* ---------- Difficulté ---------- */
 
@@ -67,8 +67,8 @@ export const MAPS = [
     lanes: [[[-1, 1], [8, 1], [8, 4], [14, 4]], [[-1, 7], [8, 7], [8, 4]]], obstacles: [[11.3, 1.4, 0.8], [11.3, 6.8, 0.8]] },
   { id: "zigzag",     name: "Zigzag",     desc: "Sept virages serrés : peu de place pour les tours.", unlock: 5000, hpMul: 1,  reward: 2,
     lanes: [[[-1, 4], [3, 4], [3, 1], [8, 1], [8, 7], [12, 7], [12, 4], [14, 4]]], obstacles: [] },
-  { id: "riviere",    name: "Rivière",    desc: "Des étangs empêchent de construire au centre.", unlock: 8000, hpMul: 0.7, reward: 2.3, smooth: true,
-    lanes: [[[-1, 2], [4, 2], [4, 6], [9, 6], [9, 2], [14, 2]]], obstacles: [[6.5, 3.7, 1.25], [11.9, 5.2, 1.0], [1.6, 5.5, 0.9]] },
+  { id: "riviere",    name: "Rivière",    desc: "Des étangs au centre : seules les tours marines peuvent s'y poser.", unlock: 8000, hpMul: 0.7, reward: 2.3, smooth: true,
+    lanes: [[[-1, 2], [4, 2], [4, 6], [9, 6], [9, 2], [14, 2]]], obstacles: [], water: [["e", 6.5, 3.7, 1.4, 1.3], ["e", 11.9, 5.2, 1.1, 1.0], ["e", 1.6, 5.5, 1.0, 0.9]] },
   { id: "labyrinthe", name: "Labyrinthe", desc: "Un très long chemin : beaucoup d'ennemis, beaucoup de crédits.", unlock: 15000, hpMul: 1.4, reward: 2.6,
     lanes: [[[-1, 1], [12, 1], [12, 3], [1, 3], [1, 5], [12, 5], [12, 7], [14, 7]]], obstacles: [] },
   { id: "infernal",   name: "Infernal",   desc: "Trois chemins qui se croisent puis fusionnent : le défi ultime.", unlock: 25000, hpMul: 0.4, reward: 3.2, smooth: true, bonusGold: 160,
@@ -84,7 +84,24 @@ export const MAPS = [
   { id: "croix",      name: "Croix",      desc: "Un chemin horizontal et un chemin vertical qui se croisent : l'un sort en bas.", unlock: 18000, hpMul: 0.55, reward: 2.6, smooth: true, bonusGold: 80,
     lanes: [[[-1, 2], [5, 2], [5, 6], [14, 6]], [[9, -1], [9, 9]]], obstacles: [[2.5, 6.5, 0.8], [12, 2.5, 0.8]] },
   { id: "orbite",     name: "Orbite",     desc: "Une spirale qui s'enroule jusqu'au cœur du plateau : le chemin le plus long, les crédits les plus gros.", unlock: 50000, hpMul: 1.5, reward: 4.2, space: true,
-    lanes: [[[-1, 0.5], [13, 0.5], [13, 8], [1, 8], [1, 2.5], [11, 2.5], [11, 6], [3, 6], [3, 4.2], [8, 4.2]]], obstacles: [] }
+    lanes: [[[-1, 0.5], [13, 0.5], [13, 8], [1, 8], [1, 2.5], [11, 2.5], [11, 6], [3, 6], [3, 4.2], [8, 4.2]]], obstacles: [] },
+  // Cartes avec de l'eau (comme dans BTD6) : les tours marines se posent sur l'eau, les autres sur la terre ferme.
+  // water : zones d'eau, en cases — ["e", centre col, centre ligne, rayon x, rayon y] (ellipse) ou ["r", col1, ligne1, col2, ligne2] (rectangle).
+  // islands : zones de terre découpées dans l'eau (même format). Le chemin qui traverse l'eau est un pont.
+  { id: "lagon",      name: "Lagon",      desc: "Un grand lagon au centre, traversé par un pont.", unlock: 2500, hpMul: 0.9, reward: 1.6, smooth: true,
+    lanes: [[[-1, 1], [11.5, 1], [11.5, 7], [2, 7], [2, 4], [14, 4]]], obstacles: [], water: [["e", 6.8, 4, 3.7, 1.9], ["e", 13.2, 7.6, 1.2, 1]] },
+  { id: "archipel",   name: "Archipel",   desc: "Une mer parsemée d'îles : la terre ferme est rare.", unlock: 10000, hpMul: 0.75, reward: 2.4, smooth: true,
+    lanes: [[[-1, 4.5], [3, 4.5], [3, 1.2], [7.5, 1.2], [7.5, 4.2], [10.5, 4.2], [10.5, 7.6], [14, 7.6]]], obstacles: [],
+    water: [["r", -1, -1, 15, 10]], islands: [["e", 1.3, 1.6, 1.9, 1.5], ["e", 5.2, 3, 1.5, 1.2], ["e", 10.3, 1.7, 2.4, 1.5], ["e", 5.6, 6.7, 3, 1.5], ["e", 12.6, 5.4, 1.3, 1.1], ["e", 0.8, 7.4, 1.4, 1.2]] },
+  { id: "delta",      name: "Delta",      desc: "Deux chemins enjambent un fleuve avant de se rejoindre.", unlock: 20000, hpMul: 0.5, reward: 2.8, smooth: true, bonusGold: 80,
+    lanes: [[[-1, 1], [10, 1], [10, 4.5], [14, 4.5]], [[-1, 7.5], [10, 7.5], [10, 4.5]]], obstacles: [[12.4, 2.4, 0.6]],
+    water: [["r", 5.2, -1, 7.4, 10], ["e", 6.3, 4.3, 2.2, 1.6], ["e", 12.6, 7.4, 1.5, 1.1]] },
+  { id: "port",       name: "Port",       desc: "Les quais longent la mer : de la place pour une vraie flotte.", unlock: 30000, hpMul: 1.2, reward: 3.2,
+    lanes: [[[-1, 1.5], [4, 1.5], [4, 4.3], [11, 4.3], [11, 1.2], [14, 1.2]]], obstacles: [[7.5, 2.2, 0.7]],
+    water: [["r", -1, 5.6, 15, 10]], islands: [["r", 3, 5.6, 4.4, 7.4], ["r", 9.2, 5.6, 10.6, 7.8]] },
+  { id: "abysses",    name: "Abysses",    desc: "L'océan à perte de vue, quelques rochers : place aux tours marines.", unlock: 45000, hpMul: 1.35, reward: 3.9, deep: true,
+    lanes: [[[-1, 3], [4, 3], [4, 6.6], [9, 6.6], [9, 2.4], [14, 2.4]]], obstacles: [],
+    water: [["r", -1, -1, 15, 10]], islands: [["e", 1.4, 1.2, 1.5, 1.1], ["e", 11.8, 0.9, 1.5, 1], ["e", 6.5, 4.4, 1.5, 1.2], ["e", 1.5, 7.6, 1.6, 1.1], ["e", 12.2, 7, 1.6, 1.3]] }
 ];
 export const MAP_IDS = MAPS.map((m) => m.id);
 export const FREE_MAP = "serpent";
@@ -136,8 +153,27 @@ function buildMap(def) {
     return buildLane(pts);
   });
   const obstacles = (def.obstacles || []).map(([c, r, rad]) => ({ x: (c + 0.5) * CELL, y: (r + 0.5) * CELL, r: rad * CELL }));
+  const shape = ([k, a, b, c, d]) => (k === "e"
+    ? { k, x: (a + 0.5) * CELL, y: (b + 0.5) * CELL, rx: c * CELL, ry: d * CELL }
+    : { k, x1: a * CELL, y1: b * CELL, x2: c * CELL, y2: d * CELL });
+  const water = (def.water || []).map(shape);
+  const islands = (def.islands || []).map(shape);
   const first = lanes[0];
-  return { ...def, lanes, laneCount: lanes.length, obstacles, points: first.points, segments: first.segments, length: first.length };
+  return { ...def, lanes, laneCount: lanes.length, obstacles, water, islands, hasWater: water.length > 0, points: first.points, segments: first.segments, length: first.length };
+}
+
+// Le point (x, y) est-il dans l'eau ? (dans une zone d'eau et hors des îles)
+const inShape = (sh, x, y) => (sh.k === "e" ? ((x - sh.x) / sh.rx) ** 2 + ((y - sh.y) / sh.ry) ** 2 <= 1 : x >= sh.x1 && x <= sh.x2 && y >= sh.y1 && y <= sh.y2);
+export function inWater(map, x, y) {
+  if (!map.water || !map.water.length) return false;
+  if (!map.water.some((sh) => inShape(sh, x, y))) return false;
+  return !map.islands.some((sh) => inShape(sh, x, y));
+}
+// Une tour (rayon r) est-elle entièrement dans l'eau / entièrement sur la terre ? On teste le centre et 8 points du bord.
+function footprint(x, y, r) {
+  const pts = [[x, y]];
+  for (let i = 0; i < 8; i++) pts.push([x + Math.cos((i * Math.PI) / 4) * r * 0.8, y + Math.sin((i * Math.PI) / 4) * r * 0.8]);
+  return pts;
 }
 
 const BUILT = Object.fromEntries(MAPS.map((m) => [m.id, buildMap(m)]));
@@ -202,7 +238,20 @@ export const TOWER_DEFS = {
   flame:     { id: "flame",     name: "Lance-flammes", desc: "Crache un cône de feu : touche tous les ennemis devant lui et les brûle. Portée courte.", cost: 110, unlock: 2000, range: 1.8, rate: 4, dmg: 4, color: "#ff5a1f", cone: 0.5, burn: 8, burnTime: 2 },
   satellite: { id: "satellite", name: "Satellite",     desc: "Frappe depuis l'orbite n'importe où sur la carte : un rayon puissant toutes les 2,5 s. Repère les furtifs.", cost: 300, unlock: 15000, range: 99, rate: 0.4, dmg: 120, color: "#e0e6ff", splash: 0.8, detect: true, orbital: true },
   sonic:     { id: "sonic",     name: "Canon sonique", desc: "Une onde de choc en ligne qui traverse les ennemis et les repousse en arrière sur le chemin.", cost: 140, unlock: 4500, range: 3, rate: 0.8, dmg: 10, color: "#ffc2e2", sonic: true, knock: 25 },
-  drone:     { id: "drone",     name: "Drone de patrouille", desc: "Des drones tournent autour de la tour et mitraillent ce qu'ils survolent. Repèrent les furtifs.", cost: 175, unlock: 10000, range: 1.9, rate: 3, dmg: 12, color: "#8fa8ff", patrol: 1.6, detect: true }
+  drone:     { id: "drone",     name: "Drone de patrouille", desc: "Des drones tournent autour de la tour et mitraillent ce qu'ils survolent. Repèrent les furtifs.", cost: 175, unlock: 10000, range: 1.9, rate: 3, dmg: 12, color: "#8fa8ff", patrol: 1.6, detect: true },
+  // Nouvelles tours terrestres
+  ninja:     { id: "ninja",     name: "Ninja",         desc: "Lance des shurikens très vite et repère les furtifs. Chemins : plusieurs cibles, bombes flash qui étourdissent, ou coups critiques mortels.", cost: 110, unlock: 2200, range: 2.6, rate: 1.8, dmg: 9, color: "#e04050", detect: true },
+  arbalete:  { id: "arbalete",  name: "Arbalétrière",  desc: "Longue portée et gros carreaux. Chemins : carreaux explosifs, critiques dévastateurs, ou volées de carreaux.", cost: 130, unlock: 5500, range: 4.2, rate: 0.9, dmg: 38, color: "#c9a36b" },
+  druide:    { id: "druide",    name: "Druide",        desc: "Magie de la nature : un éclair qui rebondit sur 2 ennemis et ignore le blindage. Chemins : tempête, ronces qui immobilisent, ou force de la forêt.", cost: 120, unlock: 3200, range: 2.8, rate: 1.3, dmg: 11, color: "#5fd068", chain: 2, magic: true },
+  roquette:  { id: "roquette",  name: "Lance-roquettes", desc: "Roquettes explosives de zone. Le chemin Guidage mène à l'ICBM, qui frappe de très loin.", cost: 160, unlock: 9500, range: 3.6, rate: 0.7, dmg: 45, color: "#ff4f6d", splash: 1 },
+  helico:    { id: "helico",    name: "Hélicoptère",   desc: "Un hélicoptère tourne autour de sa piste et mitraille ce qu'il survole. Repère les furtifs.", cost: 220, unlock: 14000, range: 2, rate: 4, dmg: 10, color: "#9ad94a", patrol: 2.2, detect: true, heli: true },
+  totem:     { id: "totem",     name: "Totem",         desc: "Ne tire pas : booste les dégâts, la cadence ET la portée des tours voisines, et leur fait repérer les furtifs. Se cumule avec les Beacons (même plafond).", cost: 150, unlock: 11000, range: 2.4, rate: 0, dmg: 0, color: "#ffb86b", support: true, boost: [0.1, 0.1, 0.08] },
+  // Tours marines : elles se posent uniquement sur l'eau (cartes Lagon, Rivière, Archipel, Delta, Port, Abysses).
+  sub:       { id: "sub",       name: "Sous-marin",    desc: "Tour marine : se pose uniquement sur l'eau. Torpilles explosives ; le chemin Sonar repère les furtifs.", cost: 140, unlock: 2000, range: 2.8, rate: 1.1, dmg: 22, color: "#3fb6ff", splash: 0.4, water: true },
+  galion:    { id: "galion",    name: "Galion",        desc: "Tour marine : se pose uniquement sur l'eau. Tire deux boulets à la fois ; grappins pour achever, ou commerce pour gagner de l'énergie.", cost: 180, unlock: 4500, range: 3, rate: 1, dmg: 20, color: "#d9a066", splash: 0.35, targets: 2, water: true },
+  destroyer: { id: "destroyer", name: "Destroyer",     desc: "Tour marine : se pose uniquement sur l'eau. Mitrailleuses à cadence folle, radar, puis missiles.", cost: 200, unlock: 8500, range: 3.2, rate: 5, dmg: 6, color: "#a8b8d0", water: true },
+  mouilleur: { id: "mouilleur", name: "Mouilleur de mines", desc: "Tour marine : se pose uniquement sur l'eau. Pose des mines sur le chemin à portée : elles explosent au passage des ennemis.", cost: 150, unlock: 6500, range: 2.2, rate: 0.5, dmg: 40, color: "#ffd23f", spikes: true, mine: true, splash: 0.8, water: true },
+  porteavions: { id: "porteavions", name: "Porte-avions", desc: "Tour marine : se pose uniquement sur l'eau. Des avions décollent et patrouillent loin autour du navire. Repèrent les furtifs.", cost: 420, unlock: 22000, range: 2.2, rate: 3, dmg: 14, color: "#c0d0e8", patrol: 2.6, detect: true, water: true, plane: true }
 };
 export const TOWER_IDS = Object.keys(TOWER_DEFS);
 
@@ -290,7 +339,8 @@ export function levelFromXp(xp) {
 
 // Rayon (px) de chaque tour sur le plateau : sert aux collisions et au dessin.
 const SIZES = { laser: 12, cryo: 12, canon: 14, sniper: 12, tesla: 13, venin: 12, mortier: 15, gatling: 13, pulsar: 14, beacon: 14,
-  miner: 14, dartling: 16, desperado: 12, tack: 10.5, boomerang: 12, wizard: 13, spikes: 16, super: 18, glue: 12, alchemist: 13, drone: 13, flame: 12, satellite: 14, sonic: 14 };
+  miner: 14, dartling: 16, desperado: 12, tack: 10.5, boomerang: 12, wizard: 13, spikes: 16, super: 18, glue: 12, alchemist: 13, drone: 13, flame: 12, satellite: 14, sonic: 14,
+  ninja: 11, arbalete: 12, druide: 12, roquette: 14, helico: 15, totem: 13, sub: 14, galion: 17, destroyer: 15, mouilleur: 15, porteavions: 20 };
 for (const [id, r] of Object.entries(SIZES)) TOWER_DEFS[id].size = r;
 export const towerRadius = (type) => (TOWER_DEFS[type] && TOWER_DEFS[type].size) || TOWER_RADIUS;
 export const LINE_WIDTH = 11;           // demi-largeur (px) du tir en ligne du Dartling
@@ -334,7 +384,18 @@ export const PATH_NAMES = {
   drone:     ["Armement", "Moteurs", "Escadrille"],
   flame:     ["Napalm", "Portée", "Chalumeau"],
   satellite: ["Rayon", "Cadence", "Constellation"],
-  sonic:     ["Onde", "Recul", "Fréquence"]
+  sonic:     ["Onde", "Recul", "Fréquence"],
+  ninja:     ["Ninjutsu", "Sabotage", "Ombres"],
+  arbalete:  ["Carreaux", "Précision", "Répétition"],
+  druide:    ["Tempête", "Ronces", "Nature"],
+  roquette:  ["Ogives", "Guidage", "Salves"],
+  helico:    ["Armement", "Rotor", "Escadron"],
+  totem:     ["Force", "Transe", "Esprit"],
+  sub:       ["Torpilles", "Sonar", "Réacteur"],
+  galion:    ["Canons", "Grappins", "Commerce"],
+  destroyer: ["Mitrailleuses", "Radar", "Missiles"],
+  mouilleur: ["Fabrication", "Charges", "Ciblage"],
+  porteavions: ["Escadrilles", "Armement", "Pont d'envol"]
 };
 
 export const UPGRADES = {
@@ -469,6 +530,93 @@ UPGRADES.sonic = [
   [U("Résonateur", 0.6, { rate: 1.3 }), U("Basse fréquence", 1.2, { rate: 1.3, range: 1.15 }), U("Double onde", 2.4, { targets: 1 }), U("Infrasons", 5, { targets: 1, rate: 1.5 })]
 ];
 
+
+// ---------- Nouvelles tours (5 paliers par chemin) ----------
+UPGRADES.ninja = [
+  [U("Shurikens doubles", 0.6, { targets: 1 }), U("Kunaï aiguisés", 1.2, { dmg: 1.4, rate: 1.15 }), U("Triple lancer", 2.5, { targets: 1, rate: 1.2 }), U("Maître ninja", 5.2, { targets: 2, dmg: 1.4, rate: 1.3 }), U("Grand maître des ombres", 14, { targets: 3, dmg: 2, rate: 1.4 })],
+  [U("Bombe fumigène", 0.6, { slow: 0.4, slowTime: 1.5 }), U("Bombe flash", 1.2, { stun: 0.3, splash: 0.6 }), U("Chausse-trapes", 2.5, { rate: 1.2, stun: 0.4 }), U("Sabotage", 5.2, { stun: 0.6, slow: 0.6, slowTime: 1 }), U("Ninja fantôme", 14, { stun: 0.9, splash: 0.5, dmg: 1.6 })],
+  [U("Coup précis", 0.7, { crit: 0.15, critMul: 2.5 }), U("Assassinat", 1.3, { execute: 0.15, crit: 0.1 }), U("Marque de mort", 2.6, { crit: 0.15, critMul: 3.5, dmg: 1.3 }), U("Clan de l'ombre", 5.5, { execute: 0.25, dmg: 1.5, ability: "shadowstrike" }), U("Lame du néant", 14, { crit: 0.2, critMul: 6, execute: 0.35, dmg: 2 })]
+];
+UPGRADES.arbalete = [
+  [U("Pointes d'acier", 0.6, { dmg: 1.3, pierce: true }), U("Carreaux lourds", 1.2, { dmg: 1.4, crit: 0.1 }), U("Carreaux explosifs", 2.5, { splash: 0.6, dmg: 1.3 }), U("Arbalète de siège", 5.2, { dmg: 2, splash: 0.3 }), U("Baliste titanesque", 14, { dmg: 3, splash: 0.5 })],
+  [U("Lunette", 0.6, { range: 1.15, detect: 1 }), U("Tir à la tête", 1.2, { crit: 0.15, critMul: 3 }), U("Tireuse d'élite", 2.5, { crit: 0.15, range: 1.1 }), U("Œil de faucon", 5.2, { crit: 0.2, critMul: 4.5, execute: 0.2 }), U("Légende de la forêt", 14, { crit: 0.25, critMul: 7, execute: 0.3 })],
+  [U("Tension rapide", 0.7, { rate: 1.3 }), U("Double carreau", 1.3, { targets: 1 }), U("Arbalète à répétition", 2.6, { rate: 1.5 }), U("Volée", 5.5, { targets: 2, rate: 1.2, ability: "volley" }), U("Pluie de carreaux", 14, { targets: 3, rate: 1.6 })]
+];
+UPGRADES.druide = [
+  [U("Foudre", 0.6, { chain: 1, dmg: 1.2 }), U("Orage", 1.2, { chain: 2, stun: 0.2 }), U("Ouragan", 2.5, { chain: 2, chainFalloff: 0.95, dmg: 1.3 }), U("Colère divine", 5.2, { chain: 4, dmg: 1.6, stun: 0.4 }), U("Avatar de la tempête", 14, { chain: 6, chainFalloff: 1, dmg: 2.2, stun: 0.6 })],
+  [U("Ronces", 0.6, { slow: 0.35, slowTime: 1.5 }), U("Lianes", 1.2, { slow: 0.5, slowTime: 1 }), U("Racines", 2.5, { freezeChance: 0.2, freezeTime: 0.8 }), U("Étreinte de la jungle", 5.2, { freezeChance: 0.35, freezeTime: 1, slow: 0.6 }), U("Esprit de la forêt", 14, { freezeChance: 0.5, freezeTime: 1.3, slow: 0.7, dmg: 1.8 })],
+  [U("Communion", 0.7, { rate: 1.3 }), U("Sève", 1.3, { range: 1.15, dmg: 1.2 }), U("Druide des cimes", 2.6, { rate: 1.4, dmg: 1.2 }), U("Cycle de vie", 5.5, { rate: 1.3, goldGen: 40, ability: "wrath" }), U("Gardien primordial", 14, { rate: 1.8, dmg: 1.8, goldGen: 120 })]
+];
+UPGRADES.roquette = [
+  [U("Ogive lourde", 0.6, { dmg: 1.4 }), U("Charge thermobarique", 1.2, { splash: 0.4, dmg: 1.3 }), U("Ogive incendiaire", 2.5, { burn: 30, burnTime: 2, splash: 0.2 }), U("Ogive à fragmentation", 5.2, { dmg: 1.8, splash: 0.5 }), U("Ogive tactique", 14, { dmg: 3, splash: 0.8, burn: 80 })],
+  [U("Autodirecteur", 0.6, { range: 1.2 }), U("Radar", 1.2, { detect: 1, range: 1.1 }), U("Guidage laser", 2.5, { rate: 1.3, crit: 0.1 }), U("Missiles de croisière", 5.2, { range: 1.4, dmg: 1.5, rate: 1.2 }), U("ICBM", 14, { range: 3, dmg: 2.5, splash: 0.5 })],
+  [U("Chargeur double", 0.7, { rate: 1.3 }), U("Double tube", 1.3, { targets: 1 }), U("Lance-roquettes multiple", 2.6, { targets: 1, rate: 1.2 }), U("Pluie de missiles", 5.5, { targets: 2, rate: 1.3, ability: "carpet" }), U("Orgue de feu", 14, { targets: 3, rate: 1.6, dmg: 1.3 })]
+];
+UPGRADES.helico = [
+  [U("Mitrailleuse lourde", 0.6, { dmg: 1.4 }), U("Roquettes", 1.3, { splash: 0.5, dmg: 1.2 }), U("Missiles Hellfire", 2.5, { dmg: 1.6, pierce: true }), U("Hélico d'assaut", 5.4, { dmg: 1.8, splash: 0.3 }), U("Faucheur des cieux", 14, { dmg: 2.8, splash: 0.5 })],
+  [U("Rotor rapide", 0.6, { orbit: 0.4, rate: 1.2 }), U("Turbine", 1.2, { rate: 1.3, range: 1.1 }), U("Moteur à réaction", 2.4, { orbit: 0.5, patrolR: 0.5, rate: 1.3 }), U("Hélico furtif", 5, { rate: 1.5, range: 1.2 }), U("Ombre des cieux", 14, { rate: 2, orbit: 0.6, patrolR: 0.8 })],
+  [U("Copilote", 0.9, { drones: 1 }), U("Formation serrée", 1.5, { dmg: 1.2, range: 1.1 }), U("Deux appareils", 2.8, { drones: 1 }), U("Escadron lourd", 5.6, { drones: 1, dmg: 1.3, ability: "airstrike" }), U("Escadrille royale", 14, { drones: 2, dmg: 1.5 })]
+];
+UPGRADES.totem = [
+  [U("Peintures de guerre", 0.6, { boostDamage: 1.3 }), U("Cri de guerre", 1.2, { boostDamage: 1.3 }), U("Rage ancestrale", 2.5, { boostDamage: 1.4 }), U("Totem de bataille", 5, { boostDamage: 1.6 }), U("Esprit du conquérant", 14, { boostDamage: 1.8 })],
+  [U("Tambours", 0.6, { boostRate: 1.3 }), U("Danse", 1.2, { boostRate: 1.3 }), U("Transe", 2.5, { boostRate: 1.4 }), U("Rythme sacré", 5, { boostRate: 1.6 }), U("Battement du monde", 14, { boostRate: 1.8 })],
+  [U("Plumes", 0.7, { range: 1.15, boostRange: 0.04 }), U("Vision", 1.3, { range: 1.15, boostRange: 0.04 }), U("Grand esprit", 2.6, { range: 1.15, boostDamage: 1.2 }), U("Rituel", 5.4, { range: 1.2, boostRate: 1.2, ability: "surge" }), U("Totem céleste", 14, { range: 1.3, boostRange: 0.1, boostDamage: 1.3, boostRate: 1.3 })]
+];
+UPGRADES.sub = [
+  [U("Torpilles lourdes", 0.6, { dmg: 1.4 }), U("Têtes chercheuses", 1.2, { dmg: 1.3, range: 1.15 }), U("Ogives nucléaires", 2.5, { splash: 0.5, dmg: 1.5 }), U("Sous-marin d'attaque", 5.2, { dmg: 2, splash: 0.4 }), U("Léviathan", 14, { dmg: 3, splash: 0.8 })],
+  [U("Sonar", 0.6, { detect: 1, range: 1.1 }), U("Sonar avancé", 1.2, { range: 1.2, crit: 0.1 }), U("Radar de réseau", 2.5, { range: 1.2, crit: 0.1, critMul: 3 }), U("Brise-coque", 5.2, { pierce: true, dmg: 1.6, shred: 3 }), U("Seigneur des abysses", 14, { dmg: 2.2, execute: 0.25, pierce: true })],
+  [U("Hélices", 0.7, { rate: 1.3 }), U("Double tube", 1.3, { targets: 1 }), U("Réacteur", 2.6, { rate: 1.4 }), U("Sous-marin nucléaire", 5.5, { targets: 1, rate: 1.3, ability: "torpedoes" }), U("Flotte fantôme", 14, { targets: 3, rate: 1.6 })]
+];
+UPGRADES.galion = [
+  [U("Boulets ramés", 0.6, { dmg: 1.3 }), U("Double bordée", 1.2, { targets: 1 }), U("Boulets chauffés", 2.5, { burn: 25, burnTime: 2, dmg: 1.2 }), U("Vaisseau de ligne", 5.2, { targets: 2, dmg: 1.5 }), U("Navire amiral", 14, { targets: 3, dmg: 2.2, splash: 0.4 })],
+  [U("Longue-vue", 0.6, { range: 1.15, detect: 1 }), U("Grappins", 1.2, { execute: 0.12 }), U("Abordage", 2.5, { execute: 0.2, crit: 0.1 }), U("Pirate redouté", 5.2, { execute: 0.25, pctDmg: 0.02 }), U("Seigneur pirate", 14, { execute: 0.35, pctDmg: 0.04, dmg: 1.5 })],
+  [U("Cale marchande", 0.7, { goldGen: 30 }), U("Comptoir", 1.3, { goldGen: 50, bounty: 0.2 }), U("Compagnie des Indes", 2.6, { goldGen: 120 }), U("Flotte marchande", 5.5, { goldGen: 220, bounty: 0.3, ability: "broadside" }), U("Empire maritime", 14, { goldGen: 380, bounty: 0.5, rate: 1.3 })]
+];
+UPGRADES.destroyer = [
+  [U("Canons jumeaux", 0.6, { rate: 1.3 }), U("Tourelles rapides", 1.2, { rate: 1.3 }), U("Phalanx", 2.5, { rate: 1.5, dmg: 1.2 }), U("Mur de plomb", 5, { rate: 1.8 }), U("Tempête d'acier navale", 14, { rate: 2.4, dmg: 1.4 })],
+  [U("Radar", 0.6, { detect: 1 }), U("Radar AESA", 1.2, { range: 1.2, crit: 0.1 }), U("Contre-mesures", 2.5, { range: 1.15, crit: 0.1, critMul: 3 }), U("Croiseur Aegis", 5.2, { range: 1.3, dmg: 1.6, pierce: true }), U("Dôme de défense", 14, { range: 1.5, dmg: 2.2, crit: 0.15 })],
+  [U("Obus explosifs", 0.7, { splash: 0.3, dmg: 1.2 }), U("Deuxième tourelle", 1.3, { targets: 1 }), U("Missiles mer-mer", 2.6, { splash: 0.3, targets: 1 }), U("Salve de missiles", 5.5, { targets: 1, dmg: 1.5, ability: "frenzy" }), U("Cuirassé", 14, { targets: 2, dmg: 2, splash: 0.4 })]
+];
+UPGRADES.mouilleur = [
+  [U("Chaîne rapide", 0.6, { rate: 1.4 }), U("Deux mines", 1.2, { batch: 1 }), U("Atelier", 2.4, { rate: 1.4 }), U("Champ de mines", 5, { batch: 2, rate: 1.3 }), U("Chantier naval", 14, { batch: 3, rate: 1.6 })],
+  [U("Charge lourde", 0.6, { dmg: 1.5 }), U("Mines à contact", 1.2, { splash: 0.3, dmg: 1.2 }), U("Mines magnétiques", 2.5, { pierceN: 1, dmg: 1.4, pierce: true }), U("Mines nucléaires", 5.2, { splash: 0.5, dmg: 2 }), U("Tsar Bomba", 14, { splash: 0.8, dmg: 3, pierceN: 1 })],
+  [U("Pose ciblée", 0.7, { aimSpikes: 1, range: 1.2 }), U("Long câble", 1.3, { range: 1.2, batch: 1 }), U("Barrage flottant", 2.6, { range: 1.1, batch: 1 }), U("Mur de mines", 5.5, { batch: 2, ability: "spikestorm" }), U("Barrage infranchissable", 14, { batch: 3, rate: 1.4 })]
+];
+UPGRADES.porteavions = [
+  [U("Deuxième avion", 0.9, { drones: 1 }), U("Hangar agrandi", 1.5, { drones: 1 }), U("Escadre", 2.8, { drones: 1, dmg: 1.2 }), U("Groupe aéronaval", 5.6, { drones: 2, dmg: 1.3 }), U("Armada aérienne", 14, { drones: 3, dmg: 1.6 })],
+  [U("Bombes", 0.6, { splash: 0.5 }), U("Missiles air-sol", 1.3, { dmg: 1.5 }), U("Napalm", 2.5, { burn: 40, burnTime: 2, dmg: 1.2 }), U("Bombardiers lourds", 5.4, { dmg: 1.8, splash: 0.4 }), U("Frappe stratégique", 14, { dmg: 3, splash: 0.6 })],
+  [U("Catapultes", 0.6, { rate: 1.3 }), U("Pilotes d'élite", 1.2, { rate: 1.3, crit: 0.1 }), U("Réacteurs", 2.4, { orbit: 0.5, patrolR: 0.5 }), U("Porte-avions géant", 5, { rate: 1.4, patrolR: 0.6, ability: "airstrike" }), U("Supercarrier", 14, { rate: 2, patrolR: 1, dmg: 1.5 })]
+];
+
+// ---------- Palier 5 des tours existantes : l'amélioration ultime de chaque chemin (comme les paliers 5 de BTD6) ----------
+const T5 = {
+  laser:     [["Faisceau prismatique", { targets: 3, dmg: 1.8, crit: 0.1 }], ["Laser stroboscopique", { rate: 2.2, dmg: 1.4 }], ["Soleil captif", { dmg: 3, pierce: true, splash: 0.4 }]],
+  cryo:      [["Ère glaciaire", { splash: 0.8, slow: 0.8, slowTime: 2, dmg: 2.5 }], ["Cryostase", { freezeChance: 0.7, freezeTime: 1.4, rate: 1.4 }], ["Comète de glace", { dmg: 3, splash: 0.6, rate: 1.3 }]],
+  canon:     [["Annihilateur", { splash: 0.8, dmg: 2.5 }], ["Tremblement de terre", { stun: 1, rate: 1.5, dmg: 1.6 }], ["Flotte de bombardiers", { targets: 2, dmg: 1.8, rate: 1.3 }]],
+  sniper:    [["Main du destin", { crit: 0.25, critMul: 6, execute: 0.4 }], ["Fusil automatique", { rate: 2.2, dmg: 1.4 }], ["Canon électromagnétique", { dmg: 3, targets: 1, pierce: true }]],
+  tesla:     [["Ciel déchaîné", { chain: 6, dmg: 2 }], ["Arc paralysant", { stun: 1, chain: 3, rate: 1.4 }], ["Cœur d'étoile", { dmg: 2.6, rate: 1.4 }]],
+  venin:     [["Peste noire", { poisonDps: 3, poisonTime: 3 }], ["Pandémie", { spreadCount: 6, spreadRadius: 0.8, poisonDps: 1.5 }], ["Mutagène", { targets: 2, poisonDps: 2, rate: 1.4 }]],
+  mortier:   [["Bombe à neutrons", { splash: 1, dmg: 2.5 }], ["Artillerie sismique", { stun: 1, targets: 1, dmg: 1.6 }], ["Barrage roulant", { targets: 2, rate: 1.6, dmg: 1.5 }]],
+  gatling:   [["Balles à fragmentation", { dmg: 2.4, splash: 0.3 }], ["Vulcan", { rate: 2.2, range: 1.15 }], ["Forteresse volante", { targets: 3, dmg: 1.6 }]],
+  pulsar:    [["Supernova", { dmg: 2.8, range: 1.25 }], ["Horizon des événements", { stun: 1, pulseSlow: 0.8, pulseSlowTime: 1.5, dmg: 1.4 }], ["Pulsar binaire", { rate: 2, dmg: 1.6 }]],
+  beacon:    [["Matrice divine", { boostDamage: 1.6 }], ["Temps suspendu", { boostRate: 1.6 }], ["Hypernœud", { range: 1.3, boostRange: 0.1, boostDamage: 1.2, boostRate: 1.2 }]],
+  miner:     [["Ferme quantique", { income: 1.8 }], ["Fonds souverain", { interest: 0.04, income: 1.3 }], ["Cryptomine", { income: 1.7 }]],
+  dartling:  [["Rayon d'annihilation", { dmg: 2.5, rate: 1.3 }, 60000], ["Tempête de fléchettes", { rate: 2, dmg: 1.5 }], ["Batterie de rayons", { targets: 2, dmg: 1.8 }]],
+  desperado: [["Légende de l'Ouest", { dmg: 2.5, duel: 1, rate: 1.3 }], ["Chasseur de primes", { crit: 0.25, critFar: 0.3, execute: 0.3, bounty: 1 }], ["Douze coups", { burst: 6, dmg: 1.4 }]],
+  tack:      [["Tempête d'aiguilles", { radial: 16, rate: 1.5 }], ["Lames de la mort", { dmg: 3, pierceN: 4, range: 1.15 }], ["Soleil de fer", { burn: 120, burnTime: 2, dmg: 1.5 }]],
+  boomerang: [["Roi des glaives", { returns: 1, pierceN: 8, dmg: 2 }], ["Ouragan de lames", { rate: 2.2 }], ["Œil du cyclone", { dmg: 2.5, pierceN: 4 }]],
+  wizard:    [["Phénix ancestral", { burn: 160, splash: 0.6, dmg: 1.8 }], ["Archimage", { chain: 4, dmg: 2.2, rate: 1.3 }], ["Nécromancien", { targets: 3, dmg: 1.8 }]],
+  spikes:    [["Usine robotisée", { batch: 3, rate: 1.6 }], ["Pointes de diamant", { pierceN: 8, dmg: 2.5 }], ["Pluie de pointes", { batch: 4, dmg: 1.5 }]],
+  super:     [["Dieu du soleil", { dmg: 3, splash: 0.4, rate: 1.3 }], ["Techno-terroriste", { targets: 2, dmg: 1.8, pierce: true, execute: 0.15 }], ["Légende cosmique", { rate: 2, crit: 0.2 }]],
+  glue:      [["Super glu", { slow: 0.8, freezeChance: 0.35, freezeTime: 1, slowTime: 2 }], ["Acide universel", { poisonDps: 3, shred: 4, pctDmg: 0.02 }], ["Tsunami de glu", { targets: 3, splash: 0.6, rate: 1.5 }]],
+  alchemist: [["Pierre d'éternité", { brewCount: 6, brewDmg: 0.25, brewRate: 0.2, brewTime: 4 }], ["Dissolution totale", { pctDmg: 0.06, dmg: 2, splash: 0.3 }], ["Midas", { goldGen: 300, bounty: 0.8 }]],
+  flame:     [["Souffle du dragon", { burn: 250, dmg: 1.8, burnTime: 2 }], ["Mur infernal", { cone: 0.5, range: 1.3, dmg: 1.5 }], ["Rayon de plasma", { dmg: 3, rate: 1.4, shred: 2 }]],
+  satellite: [["Lance céleste", { dmg: 3, splash: 0.6 }], ["Pluie orbitale", { rate: 2.2 }], ["Réseau stellaire", { targets: 4, dmg: 1.5 }]],
+  sonic:     [["Cri du titan", { dmg: 3, waveW: 10 }], ["Trou noir sonore", { knock: 40, stun: 0.8 }], ["Chœur infini", { targets: 2, rate: 1.6 }]],
+  drone:     [["Bombardier furtif", { dmg: 2.5, splash: 0.5 }], ["Hypersonique", { rate: 2, orbit: 0.6, patrolR: 0.8 }], ["Armada", { drones: 3, dmg: 1.4 }]]
+};
+for (const [id, paths] of Object.entries(T5)) paths.forEach(([name, fx, price], p) => UPGRADES[id][p].push(U(name, 14, fx, price)));
+
 // Détection des furtifs : quelques améliorations des tours existantes donnent aussi la détection.
 UPGRADES.laser[0][0].fx.detect = 1;          // Lentille focale
 UPGRADES.canon[2][1].fx.detect = 1;          // Canon long
@@ -494,13 +642,13 @@ function applyFx(st, fx) {
 function baseStats(def) {
   return {
     damage: def.dmg, range: def.range * CELL, rate: def.rate,                 // portée en pixels
-    targets: 1, splash: def.splash || 0, chain: def.chain || 0, chainFalloff: 0.85, chainReach: 2,
+    targets: def.targets || 1, splash: def.splash || 0, chain: def.chain || 0, chainFalloff: 0.85, chainReach: 2,
     stun: 0, slow: def.slow || 0, slowTime: def.slowTime || 0, freezeChance: 0, freezeTime: 0,
     poisonDps: def.poisonDps || 0, poisonTime: def.poisonTime || 0,
     spreadCount: 0, spreadRadius: 0, crit: 0, critMul: 2, pierce: !!def.magic, execute: 0,
-    pulseSlow: 0, pulseSlowTime: 0, pierceN: def.line ? 3 : def.radial ? 1 : def.boom ? 4 : def.spikes ? 4 : 0, burst: 0, duel: 0, quick: 0, critFar: 0,
+    pulseSlow: 0, pulseSlowTime: 0, pierceN: def.line ? 3 : def.radial ? 1 : def.boom ? 4 : def.mine ? 1 : def.spikes ? 4 : 0, burst: 0, duel: 0, quick: 0, critFar: 0,
     radial: def.radial || 0, returns: def.boom ? 1 : 0, batch: def.spikes ? 1 : 0, burn: def.burn || 0, burnTime: def.burnTime || 0, bounty: 0,
-    boostDamage: def.id === "beacon" ? 0.2 : 0, boostRate: def.id === "beacon" ? 0.15 : 0, boostRange: 0,
+    boostDamage: def.id === "beacon" ? 0.2 : def.boost ? def.boost[0] : 0, boostRate: def.id === "beacon" ? 0.15 : def.boost ? def.boost[1] : 0, boostRange: def.boost ? def.boost[2] : 0,
     income: def.id === "miner" ? 24 : 0, interest: 0, ability: null,
     beam: 0,          // Dartling : 1 = laser continu, 2 = Rayon de la mort (plus large)
     aimSpikes: 0,     // Spike Factory : le joueur choisit où tombent les pointes
@@ -821,7 +969,7 @@ export function towerAt(state, x, y) {
   return best;
 }
 
-// Pourquoi on ne peut pas poser une tour en (x, y) : bounds (hors plateau) | path | obstacle | tower | null si c'est possible.
+// Pourquoi on ne peut pas poser une tour en (x, y) : bounds (hors plateau) | path | obstacle | water | land | tower | null si c'est possible.
 // type : sorte de tour à poser (sa taille compte). Deux tours peuvent se toucher (1 px de tolérance pour les arrondis).
 export function placeIssue(state, x, y, type) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return "bounds";
@@ -829,6 +977,13 @@ export function placeIssue(state, x, y, type) {
   if (x < r || x > W - r || y < r || y > H - r) return "bounds";
   if (distToPath(state.map, x, y) < PATH_HALF + r) return "path";
   for (const o of state.map.obstacles) if (Math.hypot(x - o.x, y - o.y) < o.r + r) return "obstacle";
+  // Eau : les tours marines seulement sur l'eau, les autres seulement sur la terre ferme (les héros sont terrestres).
+  const def = TOWER_DEFS[type];
+  if (def) {
+    const pts = footprint(x, y, r);
+    if (def.water) { if (!pts.every(([px, py]) => inWater(state.map, px, py))) return "land"; }
+    else if (state.map.hasWater && pts.some(([px, py]) => inWater(state.map, px, py))) return "water";
+  }
   for (const t of state.towers) if (Math.hypot(x - t.x, y - t.y) < r + towerRadius(t.type) - 1) return "tower";
   return null;
 }
@@ -1126,7 +1281,7 @@ export function useHeroAbility(state, slot) {
 export function canSee(state, tower) {
   if (tower.st.detect) return true;
   for (const b of state.towers) {
-    if (b.type !== "beacon") continue;
+    if (!TOWER_DEFS[b.type].support) continue;
     if ((b.x - tower.x) ** 2 + (b.y - tower.y) ** 2 <= b.st.range ** 2) return true;
   }
   return false;
@@ -1147,7 +1302,7 @@ export function beaconBuff(state, tower) {
   if (TOWER_DEFS[tower.type].support) return buff;
   let d = 0, r = 0, g = 0, surge = false, para = false;
   for (const b of state.towers) {
-    if (b.type !== "beacon") continue;
+    if (!TOWER_DEFS[b.type].support) continue;
     const reach = b.st.range;
     const dx = b.x - tower.x, dy = b.y - tower.y;
     if (dx * dx + dy * dy > reach * reach) continue;
@@ -1199,8 +1354,10 @@ function fire(state, tower, events) {
 const RAY_LENGTH = 1300;
 
 // Projectiles visibles : vitesse (px/s) des tirs qui « voyagent » ; les autres sont instantanés (durée d'affichage SHOT_TTL).
-const SHOT_SPEED = { canon: 650, mortier: 520, cryo: 700, venin: 600, wizard: 560, boomerang: 0, glue: 520, alchemist: 460 };
-const SHOT_TTL = { satellite: 0.3, laser: 0.12, sniper: 0.16, tesla: 0.16, chain: 0.16, arcane: 0.16, gatling: 0.09, desperado: 0.12, super: 0.1, spread: 0.25, drone: 0.09, potion: 0.4 };
+const SHOT_SPEED = { canon: 650, mortier: 520, cryo: 700, venin: 600, wizard: 560, boomerang: 0, glue: 520, alchemist: 460,
+  ninja: 900, arbalete: 1100, roquette: 430, sub: 380, galion: 620 };
+const SHOT_TTL = { satellite: 0.3, laser: 0.12, sniper: 0.16, tesla: 0.16, chain: 0.16, arcane: 0.16, gatling: 0.09, desperado: 0.12, super: 0.1, spread: 0.25, drone: 0.09, potion: 0.4,
+  destroyer: 0.09, druide: 0.18, vine: 0.18, heli: 0.09, plane: 0.1 };
 
 // Ennemis touchés par un rayon qui part de (x, y) dans la direction (ux, uy) sur `length` pixels, du plus proche au plus lointain.
 function rayEnemies(state, x, y, ux, uy, length, width) {
@@ -1236,6 +1393,7 @@ function addSpikes(state, tower, st, count) {
   const rng = state.rng || Math.random;
   const look = tower.paragon ? 5 : Math.min(4, tower.tiers[1]);
   const pierce = Math.max(1, Math.round(st.pierceN));
+  const mine = TOWER_DEFS[tower.type] && TOWER_DEFS[tower.type].mine ? Math.max(CELL * 0.4, st.splash * CELL) : 0;   // rayon d'explosion d'une mine
   for (let k = 0; k < count; k++) {
     const sp = spots[Math.floor(rng() * rng() * rng() * spots.length)];      // les premiers tas tombent au même endroit, donc ils s'empilent
     const dist = sp.dist + (rng() - 0.5) * 10;
@@ -1248,8 +1406,9 @@ function addSpikes(state, tower, st, count) {
       near.ignore = near.ignore || st.pierce;
       near.look = Math.max(near.look, look);
       near.src = tower;
+      if (mine) near.mine = Math.max(near.mine || 0, mine);
     } else {
-      state.spikes.push({ lane: sp.lane, dist, x: sp.x, y: sp.y, pierce, stack: 1, look, dmg: st.damage, ignore: st.pierce, src: tower });
+      state.spikes.push({ lane: sp.lane, dist, x: sp.x, y: sp.y, pierce, stack: 1, look, dmg: st.damage, ignore: st.pierce, src: tower, mine });
     }
   }
   if (state.spikes.length > 240) state.spikes.splice(0, state.spikes.length - 240);
@@ -1330,7 +1489,11 @@ function crossSpikes(state, e, before, events) {
   for (const sp of state.spikes) {
     if (sp.pierce <= 0 || sp.lane !== e.lane || sp.dist <= before || sp.dist > e.dist) continue;
     state.src = sp.src;
-    hit(state, e, sp.dmg, events, sp.ignore);
+    if (sp.mine) {
+      // Mine : elle explose et touche tout ce qui est autour
+      state.fx.push({ kind: "boom", style: "mine", x: sp.x, y: sp.y, r: sp.mine, ttl: 0.35, max: 0.35, color: "#ffd23f", seed: (sp.dist * 7) | 0 });
+      for (const o of state.enemies) if (!o.dead && (o.x - sp.x) ** 2 + (o.y - sp.y) ** 2 <= sp.mine * sp.mine) hit(state, o, sp.dmg, events, sp.ignore);
+    } else hit(state, e, sp.dmg, events, sp.ignore);
     state.src = null;
     sp.pierce -= 1;
     if (e.dead) break;
@@ -1419,7 +1582,7 @@ function fireShots(state, tower, events) {
       const target = near[0];
       if (!target) continue;
       fired = true;
-      const travel = beam(p, target, "drone");
+      const travel = beam(p, target, def.heli ? "heli" : def.plane ? "plane" : "drone");
       if (st.splash) {
         const radius = st.splash * CELL;
         state.fx.push({ kind: "boom", style: "canon", x: target.x, y: target.y, r: radius, ttl: travel + 0.25, max: travel + 0.25, delay: travel, color: def.color, seed: (rng() * 1e6) | 0 });
@@ -1572,7 +1735,7 @@ function fireShots(state, tower, events) {
         }
         if (!next) break;
         struck.add(next.id);
-        beam(from, next, def.id === "wizard" ? "arcane" : "chain");
+        beam(from, next, def.id === "wizard" ? "arcane" : def.id === "druide" ? "vine" : "chain");
         dmg *= st.chainFalloff;
         strike(next, dmg);
         applyEffects(state, next, st);
@@ -2184,6 +2347,15 @@ export const towerPower = (def, tiers = [MAX_TIER, MAX_TIER, MAX_TIER]) => power
 
 // Les 18 paragons : nom, description, « forme » (ce qui change par rapport à la tour de base), puissance visée (ratio par rapport
 // à 3 tours maximales, au degré 1) et capacité (version renforcée d'une capacité du type, sous un nom propre).
+// Capacités des nouvelles tours (palier 4 du chemin 3)
+Object.assign(ABILITIES, {
+  shadowstrike: { name: "Frappe de l'ombre", cd: 40, desc: "5 s : cadence ×2,5, dégâts ×2, tous les coups sont critiques.", fury: { time: 5, rate: 2.5, dmg: 2, crit: 1 } },
+  volley:       { name: "Volée", cd: 40, desc: "5 s : cadence ×2,5 et 3 cibles de plus.", fury: { time: 5, rate: 2.5, targets: 3 } },
+  wrath:        { name: "Colère de la nature", cd: 45, desc: "6 s : cadence ×2, dégâts ×2 et 3 rebonds de plus.", fury: { time: 6, rate: 2, dmg: 2, chain: 3 } },
+  torpedoes:    { name: "Barrage de torpilles", cd: 40, desc: "5 s : cadence ×3, dégâts ×1,5 et 2 cibles de plus.", fury: { time: 5, rate: 3, dmg: 1.5, targets: 2 } },
+  broadside:    { name: "Bordée totale", cd: 45, desc: "5 s : cadence ×3, dégâts ×1,8 et 3 cibles de plus.", fury: { time: 5, rate: 3, dmg: 1.8, targets: 3 } }
+});
+
 export const PARAGONS = {
   laser:    { name: "Prisme Absolu", desc: "7 rayons perforants, critiques fréquents.", ratio: 3, ability: ["overdrive", "Rayon absolu"], shape: { targets: 6, range: 1.4, rate: 1.5, crit: 0.2, critMul: 3, pierce: true } },
   cryo:     { name: "Zéro Éternel", desc: "Gel de zone fréquent, ralentit presque à l'arrêt.", ratio: 2.5, ability: ["absolute", "Hiver éternel"], shape: { splash: 1.6, slow: 0.75, slowTime: 4, freezeChance: 0.5, freezeTime: 1, rate: 1.6, range: 1.4 } },
@@ -2208,6 +2380,17 @@ export const PARAGONS = {
   flame:    { name: "Souffle du Léviathan", desc: "Un torrent de flammes tout autour de lui, qui brûle tout jusqu'au blindage.", ratio: 3, ability: ["firestorm", "Apocalypse"], shape: { cone: 3.2, range: 1.6, burn: 200, burnTime: 3, rate: 1.5, pierce: true } },
   satellite:{ name: "Œil du Ciel", desc: "Sept frappes orbitales explosives à la fois, partout sur la carte.", ratio: 3, ability: ["orbitalstrike", "Jugement céleste"], shape: { targets: 6, splash: 1.2, rate: 2, pierce: true, crit: 0.2, critMul: 3 } },
   sonic:    { name: "Tonnerre Primordial", desc: "Trois ondes colossales qui renvoient les ennemis loin en arrière.", ratio: 3, ability: ["sonicboom", "Big Bang"], shape: { knock: 60, waveW: 30, targets: 2, rate: 1.6, stun: 0.6, pierce: true, range: 1.3 } },
+  ninja:    { name: "Grand Sensei", desc: "Une nuée de shurikens critiques qui étourdissent.", ratio: 3, ability: ["shadowstrike", "Mille lames"], shape: { targets: 6, rate: 2, crit: 0.3, critMul: 4, execute: 0.2, stun: 0.4, range: 1.3 } },
+  arbalete: { name: "Maîtresse des Carreaux", desc: "Volées de carreaux explosifs et critiques.", ratio: 3, ability: ["volley", "Ciel de carreaux"], shape: { targets: 5, rate: 1.8, crit: 0.4, critMul: 5, splash: 0.5, range: 1.4, pierce: true } },
+  druide:   { name: "Gaïa", desc: "Éclairs de 12 rebonds sans perte qui enracinent les ennemis.", ratio: 3, ability: ["wrath", "Colère de Gaïa"], shape: { chain: 10, chainFalloff: 1, stun: 0.6, freezeChance: 0.4, freezeTime: 1, rate: 1.8, range: 1.3 } },
+  roquette: { name: "Arsenal Apocalypse", desc: "Salves de missiles incendiaires géants.", ratio: 3, ability: ["carpet", "Feu à volonté"], shape: { targets: 4, splash: 1.6, rate: 2, range: 1.6, burn: 120, burnTime: 2 } },
+  helico:   { name: "Escadron Tonnerre", desc: "Cinq hélicoptères lance-roquettes en large patrouille.", ratio: 3, ability: ["airstrike", "Tonnerre d'acier"], shape: { drones: 4, splash: 0.7, pierce: true, rate: 1.8, range: 1.3, patrolR: 0.8 } },
+  totem:    { name: "Totem Primordial", desc: "Aura immense : dégâts, cadence et portée des alliés au maximum.", ratio: 2.5, ability: ["surge", "Grand rituel"], shape: { range: 1.6, boostRange: 0.25 } },
+  sub:      { name: "Kraken d'Acier", desc: "Torpilles géantes sur 5 cibles qui achèvent les blessés.", ratio: 3, ability: ["torpedoes", "Fureur des abysses"], shape: { targets: 4, splash: 1.2, rate: 2, range: 1.4, pierce: true, execute: 0.2 } },
+  galion:   { name: "Vaisseau Fantôme", desc: "Bordées de 8 boulets maudits qui achèvent les ennemis.", ratio: 3, ability: ["broadside", "Bordée maudite"], shape: { targets: 6, splash: 0.8, rate: 1.8, execute: 0.3, range: 1.3 } },
+  destroyer:{ name: "Flotte Invincible", desc: "Un mur de balles perforantes et explosives.", ratio: 3, ability: ["frenzy", "Mur d'acier"], shape: { targets: 4, rate: 2, pierce: true, crit: 0.2, splash: 0.4, range: 1.4 } },
+  mouilleur:{ name: "Abîme Explosif", desc: "Des chapelets de mines géantes sur tout le chemin à portée.", ratio: 3, ability: ["spikestorm", "Mer de feu"], shape: { batch: 5, rate: 3, pierceN: 3, splash: 1, pierce: true } },
+  porteavions: { name: "Forteresse des Mers", desc: "Neuf bombardiers en patrouille géante.", ratio: 3, ability: ["airstrike", "Ciel noir"], shape: { drones: 6, splash: 0.9, pierce: true, rate: 1.8, patrolR: 1 } },
   drone:    { name: "Porte-Drones", desc: "Six drones lourds lance-roquettes en large patrouille.", ratio: 3, ability: ["airstrike", "Pluie de missiles"], shape: { drones: 5, splash: 0.8, pierce: true, rate: 1.6, range: 1.3, patrolR: 0.8, orbit: 0.5 } }
 };
 
@@ -2429,7 +2612,10 @@ export const TD_ACHIEVEMENTS = [
   { id: "td-boss3", name: "Vermifuge",            text: "Détruire le Ver.",                          credits: 2500,  test: bossKill("boss3") },
   { id: "td-boss4", name: "Rançon refusée",       text: "Détruire le Ransomware.",                   credits: 4000,  test: bossKill("boss4") },
   { id: "td-boss5", name: "Botnet démantelé",     text: "Détruire le Botnet.",                       credits: 6000,  test: bossKill("boss5") },
-  { id: "td-tier4", name: "Spécialiste",          text: "Amener un chemin au palier 4.",             credits: 800,   test: (s) => s.towers.some((t) => !t.paragon && t.tiers.some((x) => x >= MAX_TIER)) },
+  { id: "td-tier4", name: "Spécialiste",          text: "Amener un chemin au palier 4.",             credits: 800,   test: (s) => s.towers.some((t) => !t.paragon && t.tiers.some((x) => x >= 4)) },
+  { id: "td-tier5", name: "Légende",              text: "Amener un chemin au palier 5.",             credits: 3000,  test: (s) => s.towers.some((t) => !t.paragon && t.tiers.some((x) => x >= MAX_TIER)) },
+  { id: "td-navy",  name: "Amiral",               text: "Avoir 5 tours marines en même temps.",      credits: 1500,  test: (s) => s.towers.filter((t) => TOWER_DEFS[t.type].water).length >= 5 },
+  { id: "td-abyss", name: "Loup de mer",          text: "Atteindre la vague 30 sur Abysses.",        credits: 6000,  test: (s) => s.map.id === "abysses" && s.wave >= 30 },
   { id: "td-para",  name: "Paragon",              text: "Créer un paragon.",                         credits: 3000,  test: (s) => s.towers.some((t) => t.paragon) },
   { id: "td-deg100", name: "Au sommet",           text: "Avoir un paragon de degré 100.",            credits: 20000, test: (s) => s.towers.some((t) => t.paragon && t.st.degree >= PARAGON_MAX_DEGREE) },
   { id: "td-hero10", name: "Vétéran",             text: "Amener un héros au niveau 10.",             credits: 1500,  test: (s) => s.towers.some((t) => t.level >= 10) },

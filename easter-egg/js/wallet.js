@@ -15,7 +15,6 @@ import { freshAngler, sanitizeAngler } from "./fishing.js";
 import { LEVEL_IDS } from "./mines.js";
 import { QUEST_IDS, questById, applyRunToQuests } from "./hub.js";
 import { MAX_CREDITS } from "./limits.js";
-import { freshAvatar, sanitizeAvatar, balanceOf } from "./avatar.js";
 import { freshDeckSave, sanitizeDeckSave } from "./deck.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -28,7 +27,7 @@ const MAX_BACKUPS = 6;
 // Version du code de l'arcade. À augmenter à chaque mise à jour qui ajoute des jeux, des tours, des cartes…
 // Un onglet resté sur une ancienne version (ou servi depuis le cache du navigateur) voit qu'une sauvegarde a été
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
-export const BUILD = 8;
+export const BUILD = 7;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -51,7 +50,6 @@ function freshData() {
     maps: [FREE_MAP],      // cartes du Tower Defense débloquées
     heroes: [FREE_HERO],   // héros du Tower Defense débloqués
     chars: [FREE_CHARACTER], // personnages de Survivor Arena débloqués
-    avatar: freshAvatar(), // onglet « Personnage » : pseudo, tenue portée, objets achetés, palettes, tenues enregistrées
     sv: freshSv(),         // Survivor Arena : noyaux, implants, records par carte, Surtension, codex, statistiques
     deck: freshDeckSave(), // Grimoire Néon : éclats, améliorations permanentes, héros, Ascension, partie en cours
     achievements: [],
@@ -115,7 +113,6 @@ export function sanitize(raw) {
       for (const id of raw.dungeon.weapons) if (WEAPON_IDS.includes(id) && !d.weapons.includes(id)) d.weapons.push(id);
     }
   }
-  data.avatar = sanitizeAvatar(raw.avatar);
   data.sv = sanitizeSv(raw.sv);
   data.deck = sanitizeDeckSave(raw.deck);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
@@ -331,27 +328,8 @@ export function createWallet(storage = defaultStorage()) {
     saveAngler() { commit(); },
     saveCity() { commit(); },
     saveSurvivor() { commit(); },
-    saveAvatar() { commit(); },
     saveDeck() { commit(); },
 
-    // Paiement dans n'importe quelle monnaie de l'arcade (onglet Personnage). false si le solde est insuffisant.
-    spendCurrency(cur, n) {
-      const amount = Math.max(0, Math.floor(Number(n) || 0));
-      if (!Number.isFinite(amount) || balanceOf(data, cur) < amount) return false;
-      switch (cur) {
-        case "credits": data.credits -= amount; break;
-        case "blue": data.blue -= amount; break;
-        case "trophies": data.trophies -= amount; break;
-        case "souls": data.dungeon.souls -= amount; break;
-        case "gold": data.ranch.gold -= amount; break;
-        case "pearls": data.angler.pearls -= amount; break;
-        case "cores": data.sv.cores -= amount; break;
-        case "shards": data.deck.shards -= amount; break;
-        default: return false;
-      }
-      commit();
-      return true;
-    },
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.
     setMinesBest(level, seconds) {
