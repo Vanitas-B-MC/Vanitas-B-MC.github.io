@@ -27,7 +27,9 @@ const MAX_BACKUPS = 6;
 // Version du code de l'arcade. À augmenter à chaque mise à jour qui ajoute des jeux, des tours, des cartes…
 // Un onglet resté sur une ancienne version (ou servi depuis le cache du navigateur) voit qu'une sauvegarde a été
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
-export const BUILD = 7;
+// ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
+// l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
+export const BUILD = 8;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
