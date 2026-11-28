@@ -93,6 +93,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 
 | **Trophées ✦** | Chasse aux Titans uniquement (dresseurs, Gardiens, captures) | Objets, modules de capture et Atelier des capacités du RPG |
 | **Âmes** | Donjon | Améliorations permanentes, classes, armes et ultimes du Donjon |
 | **Noyaux ◈** | Survivor Arena uniquement (temps survécu, élites, boss, voleur, caisses) | Implants permanents de Survivor Arena |
+| **Graines 🌱** | Potager Néon uniquement (niveaux gagnés, nouvelles étoiles, Zone sans fin) | Améliorations et niveaux des plantes de Potager Néon |
 | **Éclats ❖** | Grimoire Néon uniquement (étages gravis, élites, boss, victoire, bonus d'Ascension) | Améliorations permanentes et héros de Grimoire Néon |
 | **Or** | Vallée Néon (ventes de la ferme) | Graines, outils, bâtiments et animaux de la ferme |
 | **Perles** | Grand Bleu (vente des poissons) | Cannes, appâts, accessoires et lieux de pêche |
@@ -101,7 +102,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 19 jeux
+### Les 20 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -124,6 +125,7 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 17 | **Machine à sous** | Casino | 5 rouleaux sans lignes : 3 symboles identiques sur des rouleaux côte à côte gagnent, où qu'ils soient. Wilds, et trois ✸ pour des tours gratuits à gains doublés. |
 | 18 | **Cité des Âges** | City builder | Voir le détail plus bas. |
 | 19 | **Grimoire Néon** | Deckbuilder | Roguelite à cartes façon *Slay the Spire* : voir le détail plus bas. |
+| 20 | **Potager Néon** | Défense de couloirs | Façon *Plants vs. Zombies 2* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -142,6 +144,18 @@ Façon *Vampire Survivors*, entièrement au canvas (`js/survivors.js` pour la lo
 - **5 cartes** (Ruelles néon, Datacenter, Désert toxique, Station gelée, Le Noyau), débloquées en survivant 10 minutes sur la précédente, et **6 niveaux de Surtension** (difficulté et récompenses en hausse).
 - **21 implants permanents** payés en **noyaux**, un **codex** des ennemis et des armes, des statistiques globales, et un écran de fin avec les dégâts par arme.
 - **Récompenses** : crédits (+ un pourcentage de ta fortune), une pièce bleue toutes les 2 minutes, et des noyaux.
+
+### Potager Néon (en détail)
+
+Défense de couloirs façon *Plants vs. Zombies 2*, avec des plantes et des rôdeurs originaux (`js/garden.js` pour les données et le moteur, `js/garden-art.js` pour les dessins au canvas, `js/ui-garden.js` pour l'interface).
+
+- **Le principe** : un terrain de 5 lignes × 9 cases. On pose des plantes avec des photons (qui tombent du ciel ou que produisent les Héliofleurs) ; les rôdeurs arrivent par la droite, vague après vague. Une faucheuse par ligne sauve la mise une fois, ensuite c'est perdu.
+- **19 plantes** : producteurs, tireurs (droits, cryo, doubles), murs, mines, bombes, mâchoire, corps à corps, catapultes (tirs en cloche qui passent les boucliers), roseau tesla, souche plasma (×2 dégâts aux tirs qui la traversent), ronces, laser, melons… dont 2 plantes premium achetées avec des pièces bleues. Chaque plante a un **pouvoir Nitro** (l'équivalent du « plant food ») : on ramasse le Nitro sur les rôdeurs lumineux.
+- **15 rôdeurs** : à cône, à bidon, coureur, sauteur, porte-bouclier, fouisseur (ressort derrière les plantes), colosse (écrase les plantes et lance un diablotin), soigneur, bombe-sur-pattes, hacker (désactive les plantes), drone volant… et le **Méga-Rôdeur**, boss de chaque monde (change de ligne, invoque des renforts, tire des missiles).
+- **4 mondes de 8 niveaux** avec chacun sa particularité : Toit-terrasse (tutoriel sur 1 puis 3 lignes), Désert de silice (bornes qui bloquent les tirs, tempêtes de sable), Usine Volt (niveaux au tapis roulant), Datacentre (dalles d'énergie qui partagent le Nitro, drones). Types de niveaux : normal, Dernier rempart (grosse réserve de photons, on lance les vagues quand on est prêt), tapis roulant, boss.
+- **3 étoiles par niveau** : gagner, ne pas utiliser de faucheuse, et un défi (photons dépensés, aucune plante perdue, nombre de plantes maximum…). Les premières victoires débloquent de nouvelles plantes.
+- **Améliorations** (graines 🌱) : 7e et 8e emplacement de plante, réserve de photons, Nitro de départ, aimant à photons, et 5 niveaux pour chaque plante. **Almanach** de toutes les plantes et des rôdeurs rencontrés. **Zone sans fin** après le premier boss.
+- Les victoires rapportent aussi des **crédits** (plus à la première victoire, en partie proportionnels à ta fortune). Commandes : clic / toucher, raccourcis 1-8 (plantes), X (pelle), N (Nitro), Espace (pause) ; vitesse ×2 et plein écran.
 
 ### Grimoire Néon (en détail)
 
@@ -297,6 +311,7 @@ easter-egg/
     ├── hunt-world.js, hunt-world-art.js, ui-hunt-world.js   monde explorable de Chasse aux Titans
     ├── dungeon.js, enemies2.js, items.js, weapons.js, synergy.js, hub.js   contenu du Donjon
     ├── deck.js, deck-art.js   Grimoire Néon : cartes, ennemis, reliques, moteur de combat ; portraits des ennemis
+    ├── garden.js, garden-art.js   Potager Néon : plantes, rôdeurs, niveaux, moteur ; dessins
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
 

@@ -23,6 +23,8 @@ import { SPECIES_IDS } from "./hunt-data.js";
 import { createDungeonUI } from "./ui-dungeon.js";
 import { createCityUI } from "./ui-city.js";
 import { createDeckUI } from "./ui-deck.js";
+import { createGardenUI } from "./ui-garden.js";
+import { totalStars as gardenStars } from "./garden.js";
 import { ERAS as CITY_ERAS } from "./city.js";
 import { createMusic } from "./music.js";
 import { fmt, fmtShort, fmtRate } from "./ui.js";
@@ -67,7 +69,8 @@ const GAMES = {
   hunt: { title: "Chasse aux Titans", ui: mount(createHuntUI, "#hunt-root") },
   dungeon: { title: "Donjon", ui: mount(createDungeonUI, "#dungeon-root") },
   city: { title: "Cité des Âges", ui: mount(createCityUI, "#city-root") },
-  deck: { title: "Grimoire Néon", ui: mount(createDeckUI, "#deck-root") }
+  deck: { title: "Grimoire Néon", ui: mount(createDeckUI, "#deck-root") },
+  garden: { title: "Potager Néon", ui: mount(createGardenUI, "#garden-root") }
 };
 
 
@@ -125,6 +128,9 @@ function renderWallet() {
       ? `Partie en cours : acte ${dk.run.act}, étage ${dk.run.floor} · ${fmt(dk.shards)} ❖`
       : dk.stats.runs ? `Victoires : ${fmt(dk.stats.wins)} · Étage max : ${dk.stats.bestFloor} · ${fmt(dk.shards)} ❖` : "Aucune partie jouée";
   }
+  const gd = wallet.data.garden;
+  const metaGarden = $("#meta-garden");
+  if (metaGarden && gd) metaGarden.textContent = `★ ${gardenStars(gd)} / 96 · ${gd.unlocked.length} plantes${gd.best ? ` · sans fin : ${gd.best} vagues` : ""}`;
   $("#meta-td").textContent = `Record : ${fmt(wallet.data.bestWave)} vague${wallet.data.bestWave > 1 ? "s" : ""} · ${towers} tour${towers > 1 ? "s" : ""}`;
 }
 
@@ -153,7 +159,8 @@ const sections = {
   hunt: $("#game-hunt"),
   dungeon: $("#game-dungeon"),
   city: $("#game-city"),
-  deck: $("#game-deck")
+  deck: $("#game-deck"),
+  garden: $("#game-garden")
 };
 let current = null;
 

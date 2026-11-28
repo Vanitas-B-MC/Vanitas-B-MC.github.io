@@ -16,6 +16,7 @@ import { LEVEL_IDS } from "./mines.js";
 import { QUEST_IDS, questById, applyRunToQuests } from "./hub.js";
 import { MAX_CREDITS } from "./limits.js";
 import { freshDeckSave, sanitizeDeckSave } from "./deck.js";
+import { freshGarden, sanitizeGarden } from "./garden.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
 const KEY = "mc-arcade-wallet-v1";
@@ -54,6 +55,7 @@ function freshData() {
     chars: [FREE_CHARACTER], // personnages de Survivor Arena débloqués
     sv: freshSv(),         // Survivor Arena : noyaux, implants, records par carte, Surtension, codex, statistiques
     deck: freshDeckSave(), // Grimoire Néon : éclats, améliorations permanentes, héros, Ascension, partie en cours
+    garden: freshGarden(), // Potager Néon : plantes débloquées, étoiles, graines, améliorations
     achievements: [],
     hunt: freshHunt(),     // « Chasse aux Titans » : équipe, box, sac, badges et Titadex du RPG de capture
     trophies: 0,           // monnaie du RPG : gagnée uniquement en chassant
@@ -117,6 +119,7 @@ export function sanitize(raw) {
   }
   data.sv = sanitizeSv(raw.sv);
   data.deck = sanitizeDeckSave(raw.deck);
+  data.garden = sanitizeGarden(raw.garden);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -327,6 +330,7 @@ export function createWallet(storage = defaultStorage()) {
 
     // Vallée Néon et Grand Bleu : le jeu modifie `data.ranch` / `data.angler` directement, puis demande la sauvegarde.
     saveRanch() { commit(); },
+    saveGarden() { commit(); },
     saveAngler() { commit(); },
     saveCity() { commit(); },
     saveSurvivor() { commit(); },
