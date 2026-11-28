@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T23:31:36Z",
+ "updated": "2026-11-28T17:38:09Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,56 @@
   }
  },
  "items": [
+  {
+   "id": "tag:linuxfr.org,2005:News/43333",
+   "title": "SPIP et ses mises à jour",
+   "link": "https://linuxfr.org/news/spip-et-ses-mises-a-jour",
+   "summary": "Le système de gestion de contenu (CMS) a l’écureuil a connu un été et un début d’automne chargé en mises à jour diverse, parfois à distance de quelques jours : SPIP est passé de la version 4.4.16 le 6 juillet 2026 à celle numérotée 4.4.31…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-11-28T15:39:29Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+   "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+   "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+   "summary": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-11-28T15:32:49Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5312034",
+   "title": "Quantum: 'Five years, that's all we got…'",
+   "link": "https://www.theregister.com/hpc/2026/11/28/quantum-five-years-thats-all-we-got/5312034",
+   "summary": "Futuristic computing had a major presence in Chicago supercomputer show this year",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-11-28T09:24:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5313200",
+   "title": "Unkernel and Trynix just transported computing to 2035",
+   "link": "https://www.theregister.com/software/2026/11/28/unkernel-and-trynix-just-transported-computing-to-2035/5313200",
+   "summary": "A fun demo has the potential to flip computing inside-out",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-11-28T08:34:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+   "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+   "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+   "summary": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-11-28T08:08:11Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
    "title": "pCloud confirms password manager hack after suspicious login alerts",
@@ -337,26 +387,6 @@
    "published": "2026-11-27T09:15:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
-   "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
-   "summary": "Microsoft has released an emergency hotpatch update to address Windows Server 2025 crashes triggered after installing this month's security hotpatch update (KB5131077).",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-11-27T09:08:16Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312283",
-   "title": "Support team put in an emergency order for vodka – lots of vodka – to bring PCs back online",
-   "link": "https://www.theregister.com/on-prem/2026/11/27/support-team-put-in-an-emergency-order-for-vodka-lots-of-vodka-to-bring-pcs-back-online/5312283",
-   "summary": "Some clean-up jobs need powerful stuff",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-11-27T07:34:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
    "title": "Switzerland Confirms AI-Assisted Cyberattacks Breached Critical Infrastructure Operators",
    "link": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
@@ -375,16 +405,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-11-27T05:48:20Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312457",
-   "title": "AWS adds virtual iPhones to its cloud",
-   "link": "https://www.theregister.com/off-prem/2026/11/27/aws-adds-virtual-iphones-to-its-cloud/5312457",
-   "summary": "Emulating Android, too, but offers just two handsets and one tablet",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-11-27T05:13:32Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1631/",
@@ -525,16 +545,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-11-26T10:57:55Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
-   "title": "1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach",
-   "link": "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
-   "summary": "Popular password management software 1Password on Wednesday disclosed a security incident involving its backend systems that led to the unauthorized access of some customer information, but emphasized that customer password vaults and…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-11-26T10:57:25Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43336",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-11-16T08:15:59Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43315",
-   "title": "Agenda du Libre pour la semaine 47 de l’année 2026",
-   "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-47-de-l-annee-2026",
-   "summary": "Calendrier Web, regroupant des événements liés au Libre (logiciel, salon, atelier, install party , conférence), annoncés par leurs organisateurs. Voici un récapitulatif de la semaine à venir. Le détail de chacun de ces 77 événements…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-15T17:44:37Z"
   },
   {
    "id": "https://github.blog/?p=100130",
