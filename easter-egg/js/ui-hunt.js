@@ -1,5 +1,6 @@
 // js/ui-hunt.js — affichage de « Chasse aux Titans », RPG de capture au tour par tour (logique dans hunt.js).
-// Écrans : choix du starter, camp (carte, équipe, boutique, Titadex), combat, fin de combat.
+// Écrans : camp (monde explorable, équipe, Titadex, boutique du Centre de soin), combat, fin de combat.
+// Le monde (ui-hunt-world.js) se parcourt case par case : il déclenche les combats décrits ici.
 // Le combat rejoue les événements du moteur un par un (messages, barres de PV, animations) ;
 // un clic sur la boîte de texte ou Espace accélère. Tout se joue au doigt, à la souris et au clavier.
 
@@ -8,8 +9,9 @@ import {
   TEAM_MAX, MAX_LEVEL, RELEARN_COST, STAT_KEYS,
   statsOf, maxHpOf, nameOf, typesOf, abilityOf, xpFor, ivStars, effectiveness, effLabel, relearnable, teachMove, canEvolve, evolve,
   createBattle, startBattle, playTurn, replaceFainted, checkAction, finishBattle, active as activeMon, isWild,
-  wildEncounter, trainerEncounter, leaderTeam, legendOpen, createMon, chooseStarter, healTeam, teamReady
+  wildEncounter, leaderTeam, createMon, chooseStarter, teamReady, zoneById
 } from "./hunt.js";
+import { createWorld } from "./ui-hunt-world.js";
 import { monImg, monSrc } from "./hunt-art.js";
 import { h, fmt, fmtShort, prefersReducedMotion } from "./ui.js";
 
@@ -27,6 +29,14 @@ const SHOP_GROUPS = [
   ["Stimulants (combat)", ["stimatk", "stimspa", "stimdef", "stimspe"]],
   ["Objets à tenir", ["restes", "orbevie", "ceinture", "baie", "lentille", "bandeau", "lunettes", "gilet"]]
 ];
+
+// Badges nécessaires pour trouver un objet au comptoir (comme les boutiques qui s'étoffent au fil de l'aventure).
+const SHOP_TIER = {
+  potion: 0, superpotion: 1, hyperpotion: 3, potionmax: 5, totalsoin: 1, rappel: 2, elixir: 2,
+  module: 0, supermodule: 2, hypermodule: 4, moduletitan: 7,
+  stimatk: 1, stimspa: 1, stimdef: 1, stimspe: 1,
+  restes: 3, orbevie: 5, ceinture: 3, baie: 1, lentille: 3, bandeau: 4, lunettes: 4, gilet: 5
+};
 
 const pct = (n) => `${Math.round(n * 100)} %`;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -88,7 +98,8 @@ const weatherHelp = {
 export function createHuntUI(root, wallet) {
   let active = false;
   let screen = "camp";            // starter | camp | battle | after
-  let tab = "map";                // map | team | shop | dex
+  let tab = "map";                // map (monde) | team | shop | dex
+  let shopOpen = false;           // la boutique s'ouvre depuis le comptoir d'un Centre de soin
   let notice = "";
   let selected = null;            // { where: "team" | "box", i }
   let dexPick = null;
@@ -108,46 +119,33 @@ export function createHuntUI(root, wallet) {
   const save = () => wallet.saveHunt();
   const fast = () => hunt().fast || prefersReducedMotion();
 
-  /* =========================================================
-     STARTER
-  ========================================================= */
-
-  function renderStarter() {
-    root.replaceChildren(
-      h("div", { class: "tt-starter" },
-        h("p", { class: "game-rules" }, "Bienvenue, chasseur. Dans cette ville, les machines ont pris vie : capture-les, entraîne ton équipe, bats les 8 Gardiens et le Conseil, puis pars à la chasse aux Titans légendaires. Choisis ta première créature :"),
-        h("div", { class: "tt-starter-row" }, STARTERS.map((id) => {
-          const sp = SPECIES[id];
-          return h("button", { class: "tt-starter-card chamfer", type: "button", "data-starter": id, onclick: () => pickStarter(id) },
-            monImg(id, 120), h("strong", {}, sp.name), typeChips(sp.types), h("span", { class: "tt-muted" }, sp.desc));
-        })),
-        h("p", { class: "hint" }, "Astuce : Plasma bat Bio, Bio bat Hydro, Hydro bat Plasma.")));
-  }
-
-  function pickStarter(id) {
-    const mon = chooseStarter(hunt(), id);
-    if (!mon) return;
-    save();
-    screen = "camp";
-    tab = "map";
-    notice = `${nameOf(mon)} rejoint ton équipe ! Va explorer les Ruelles Néon pour capturer d'autres créatures.`;
-    render();
-  }
+  const world = createWorld({
+    hunt, save, fast, maxHp: maxHpOf,
+    isActive: () => active && screen === "camp" && tab === "map",
+    onWild: (zoneId) => goWild(zoneById(zoneId)),
+    onTrainer: (info) => goTrainer(info),
+    onLeader: (i) => goLeader(i),
+    onCouncil: () => goCouncil(0),
+    onLegend: (def) => goLegend(def),
+    onShop: () => { shopOpen = true; tab = "shop"; notice = ""; renderCamp(); },
+    onTab: (t) => { tab = t; notice = ""; renderCamp(); },
+    onStarter: (id) => { const mon = chooseStarter(hunt(), id); if (mon) save(); return mon; }
+  });
 
   /* =========================================================
      CAMP
   ========================================================= */
 
   function render() {
-    if (!hunt().team.length && !hunt().box.length) { screen = "starter"; renderStarter(); return; }
     if (screen === "camp") renderCamp();
   }
 
   function renderCamp() {
     const hd = hunt();
     const caught = hd.dex.caught.length;
-    const healthy = hd.team.every((m) => m.hp === maxHpOf(m) && !m.st && m.m.every(([id, pp]) => pp === MOVES[id].pp));
-    const tabs = [["map", "Carte"], ["team", `Équipe (${hd.team.length}/${TEAM_MAX})`], ["shop", "Boutique"], ["dex", `Titadex (${caught}/${SPECIES_IDS.length})`]];
+    if (tab === "shop" && !shopOpen) tab = "map";
+    const tabs = [["map", "Monde"], ["team", `Équipe (${hd.team.length}/${TEAM_MAX})`], ["dex", `Titadex (${caught}/${SPECIES_IDS.length})`]];
+    if (shopOpen) tabs.push(["shop", "Boutique"]);
     root.replaceChildren(
       h("div", { class: "tt-camp" },
         h("div", { class: "tt-header chamfer" },
@@ -156,60 +154,15 @@ export function createHuntUI(root, wallet) {
             LEADERS.map((l, i) => h("span", { class: `tt-badge${i < hd.badges ? " is-on" : ""}`, style: `--tc:${TYPES[l.type].color}`, title: i < hd.badges ? l.badge : "???" })),
             hd.champion ? h("span", { class: "tt-champion" }, "★ Champion") : null),
           h("span", { class: "tt-team-dots" }, hd.team.map((m) => h("span", { class: `tt-dot${m.hp <= 0 ? " is-ko" : m.st || m.hp < maxHpOf(m) ? " is-hurt" : ""}`, title: `${nameOf(m)} : ${m.hp}/${maxHpOf(m)} PV` }))),
-          h("button", { class: "button button-secondary tt-heal", type: "button", id: "tt-heal", disabled: healthy, onclick: () => { healTeam(hunt()); save(); notice = "Centre de soin : ton équipe est en pleine forme !"; renderCamp(); } }, healthy ? "Équipe en forme" : "Centre de soin"),
           h("label", { class: "tt-fast" }, h("input", { type: "checkbox", checked: hd.fast, onchange: (e) => { hunt().fast = e.target.checked; save(); } }), "Texte rapide")),
         h("div", { class: "tt-tabs", role: "tablist" }, tabs.map(([id, text]) =>
-          h("button", { class: `tt-tab${tab === id ? " is-active" : ""}`, type: "button", role: "tab", "aria-selected": String(tab === id), "data-tab": id, onclick: () => { tab = id; notice = ""; renderCamp(); } }, text))),
+          h("button", { class: `tt-tab${tab === id ? " is-active" : ""}`, type: "button", role: "tab", "aria-selected": String(tab === id), "data-tab": id, onclick: () => { if (id !== "shop") shopOpen = false; tab = id; notice = ""; renderCamp(); } }, text))),
         notice ? h("p", { class: "tt-notice", role: "status", id: "tt-notice" }, notice) : null,
-        tab === "map" ? renderMap() : tab === "team" ? renderTeam() : tab === "shop" ? renderShop() : renderDex()));
+        tab === "map" ? world.el : tab === "team" ? renderTeam() : tab === "shop" ? renderShop() : renderDex()));
+    if (tab === "map") world.show(); else world.hide();
   }
 
-  /* ---------- Carte ---------- */
-
-  function renderMap() {
-    const hd = hunt();
-    const cards = ZONES.map((z, i) => {
-      const open = i <= hd.badges;
-      const leader = LEADERS[i];
-      const beaten = i < hd.badges;
-      const species = [...new Set(z.wild.map(([id]) => id))];
-      const legend = LEGENDS.find((l) => l.zone === z.id);
-      return h("li", { class: `tt-zone chamfer${open ? "" : " is-locked"}`, style: `--z1:${ZONE_BG[z.id][0]};--z2:${ZONE_BG[z.id][1]}`, "data-zone": z.id },
-        h("div", { class: "tt-zone-head" },
-          h("strong", {}, `${i + 1}. ${z.name}`),
-          h("span", { class: "tt-muted" }, `Niv. ${z.lv[0]}–${z.lv[1]}`)),
-        h("p", { class: "tt-muted" }, open ? z.desc : `Bats ${LEADERS[i - 1].name} (${LEADERS[i - 1].title}) pour ouvrir cette zone.`),
-        open ? h("div", { class: "tt-zone-mons" }, species.map((id) => {
-          const seen = hd.dex.seen.includes(id);
-          const img = monImg(id, 34, { silhouette: !seen });
-          img.title = seen ? SPECIES[id].name : "???";
-          if (hd.dex.caught.includes(id)) img.classList.add("is-caught");
-          return img;
-        })) : null,
-        open ? h("div", { class: "tt-zone-actions" },
-          h("button", { class: "button button-primary", type: "button", "data-act": "wild", onclick: () => goWild(z) }, "Explorer"),
-          h("button", { class: "button button-secondary", type: "button", "data-act": "trainer", onclick: () => goTrainer(z) }, "Dresseur"),
-          h("button", { class: `button ${beaten ? "button-secondary" : "button-primary"} tt-leader-btn`, type: "button", "data-act": "leader", style: `--tc:${TYPES[leader.type].color}`, onclick: () => goLeader(i) },
-            beaten ? `Revanche : ${leader.name}` : `Gardien : ${leader.name}`),
-          legend && legendOpen(hd, legend) ? h("button", { class: "button button-primary tt-legend-btn", type: "button", "data-act": "legend", title: legend.hint, onclick: () => goLegend(legend) }, `Traque : ${SPECIES[legend.id].name}`) : null) : null,
-        open && !beaten ? h("p", { class: "tt-leader-info" }, typeChip(leader.type), ` ${leader.title} — équipe niv. ${leader.team[0][1]}–${Math.max(...leader.team.map((t) => t[1]))}`) : null);
-    });
-
-    const council = hd.badges >= LEADERS.length;
-    const omega = LEGENDS.find((l) => l.id === "titanomega");
-    cards.push(h("li", { class: `tt-zone chamfer tt-council${council ? "" : " is-locked"}`, style: `--z1:${ZONE_BG.conseil[0]};--z2:${ZONE_BG.conseil[1]}` },
-      h("div", { class: "tt-zone-head" }, h("strong", {}, "Conseil des Titans"), h("span", { class: "tt-muted" }, "Niv. 50–59")),
-      h("p", { class: "tt-muted" }, council
-        ? "5 combats d'affilée (Vex, Boréa, Krag, Lyra puis le Champion Axel), sans passer par le Centre de soin. Tes objets restent utilisables."
-        : "Il faut les 8 badges des Gardiens pour défier le Conseil."),
-      council ? h("div", { class: "tt-zone-actions" },
-        h("button", { class: "button button-primary", type: "button", "data-act": "council", onclick: () => goCouncil(0) }, hd.champion ? "Revanche du Conseil" : "Défier le Conseil"),
-        legendOpen(hd, omega) ? h("button", { class: "button button-primary tt-legend-btn", type: "button", "data-act": "omega", title: omega.hint, onclick: () => goLegend(omega) }, "Cœur du réseau : Titan Omega") : null) : null));
-
-    return h("div", {},
-      h("p", { class: "game-rules" }, "Explore pour capturer des créatures (affaiblis-les d'abord), affronte des dresseurs pour gagner des trophées ✦, puis bats le Gardien de la zone pour ouvrir la suivante. Les types comptent : une attaque super efficace fait ×2, et une attaque du même type que son lanceur fait ×1,5."),
-      h("ul", { class: "tt-zones" }, cards));
-  }
+  const backToWorld = () => h("button", { class: "button button-primary tt-small tt-back-world", type: "button", onclick: () => { shopOpen = false; tab = "map"; notice = ""; renderCamp(); } }, "◀ Retour au monde");
 
   /* ---------- Équipe & box ---------- */
 
@@ -232,6 +185,7 @@ export function createHuntUI(root, wallet) {
     if (!selected && hd.team.length) selected = { where: "team", i: 0 };
     return h("div", { class: "tt-team-layout" },
       h("section", {},
+        backToWorld(),
         h("h3", { class: "subhead" }, "Équipe"),
         h("p", { class: "hint" }, "La première créature part au combat. Les autres gagnent quand même la moitié de l'expérience."),
         h("div", { class: "tt-mon-grid" }, hd.team.map((m, i) => monCard(m, "team", i))),
@@ -329,11 +283,17 @@ export function createHuntUI(root, wallet) {
   function renderShop() {
     const hd = hunt();
     return h("div", {},
-      h("p", { class: "game-rules" }, "Tout se paie en trophées ✦, gagnés uniquement dans ce jeu (dresseurs, Gardiens, captures). Les objets à tenir se donnent depuis l'onglet Équipe."),
+      backToWorld(),
+      h("p", { class: "game-rules" }, "Comptoir du Centre de soin. Tout se paie en trophées ✦, gagnés uniquement dans ce jeu (dresseurs, Gardiens, captures). Le choix s'étoffe avec tes badges. Les objets à tenir se donnent depuis l'onglet Équipe."),
       SHOP_GROUPS.map(([title, ids]) => h("section", { class: "tt-shop-group" },
         h("h3", { class: "subhead" }, title),
         h("ul", { class: "tt-shop" }, ids.map((id) => {
           const it = ITEMS[id];
+          const need = SHOP_TIER[id] ?? 0;
+          if (hd.badges < need) {
+            return h("li", { class: "tt-shop-item is-locked", "data-item": id },
+              h("div", {}, h("strong", {}, it.name), h("div", { class: "tt-meta" }, `Disponible avec ${need} badge${need > 1 ? "s" : ""}`)));
+          }
           const buy = (n) => {
             const cost = it.price * n;
             if (!wallet.spendTrophies(cost)) { notice = "Pas assez de trophées."; renderCamp(); return; }
@@ -382,7 +342,7 @@ export function createHuntUI(root, wallet) {
         h("p", { class: "tt-muted" }, legend ? `Titan légendaire : ${legend.hint}` : where.length ? `Habitat : ${where.join(", ")}` : "Introuvable à l'état sauvage."));
     }
     return h("div", { class: "tt-team-layout" },
-      h("div", { class: "tt-dex" }, cells),
+      h("div", {}, backToWorld(), h("div", { class: "tt-dex" }, cells)),
       h("section", { class: "tt-detail chamfer" }, info));
   }
 
@@ -397,19 +357,19 @@ export function createHuntUI(root, wallet) {
 
   function needTeam() {
     if (teamReady(hunt())) return true;
-    notice = "Toute ton équipe est K.O. : passe d'abord au Centre de soin.";
+    notice = "Toute ton équipe est K.O. : passe d'abord par un Centre de soin.";
     renderCamp();
     return false;
   }
 
   function goWild(zone) {
-    if (!needTeam()) return;
+    if (!zone || !needTeam()) return;
     begin(wildEncounter(zone), { kind: "wild" }, { kind: "wild", zone: zone.id });
   }
-  function goTrainer(zone) {
+  // Dresseur du monde : équipe fixe (ou nouvelle équipe en revanche), id pour le marquer « battu ».
+  function goTrainer({ team, trainer, entId, zone }) {
     if (!needTeam()) return;
-    const { team, trainer } = trainerEncounter(zone);
-    begin(team, { kind: "trainer", trainer }, { kind: "trainer", zone: zone.id });
+    begin(team, { kind: "trainer", trainer }, { kind: "trainer", zone, entId });
   }
   function goLeader(i) {
     if (!needTeam()) return;
@@ -430,6 +390,7 @@ export function createHuntUI(root, wallet) {
   }
 
   function begin(foes, opts, m) {
+    world.hide();
     mode = m;
     b = createBattle(hunt(), foes, opts);
     screen = "battle";
@@ -752,7 +713,7 @@ export function createHuntUI(root, wallet) {
         if (!mode.rematch && hd.badges === mode.leader) {
           hd.badges += 1;
           lines.push(`Tu reçois le ${def.badge} !`);
-          if (ZONES[mode.leader + 1]) lines.push(`Nouvelle zone : ${ZONES[mode.leader + 1].name}.`);
+          if (ZONES[mode.leader + 1]) lines.push(`La barrière vers ${ZONES[mode.leader + 1].name} est ouverte.`);
           else lines.push("Les 8 badges ! Le Conseil des Titans t'attend.");
           const legend = LEGENDS.find((l) => l.need === hd.badges);
           if (legend) lines.push(`Une présence étrange se fait sentir : ${ZONES.find((z) => z.id === legend.zone)?.name || "quelque part"}…`);
@@ -784,7 +745,7 @@ export function createHuntUI(root, wallet) {
     save();
 
     const councilNext = mode.kind === "council" && result === "win" && mode.council < COUNCIL.length - 1 ? mode.council + 1 : null;
-    after = { title, lines, queue: [...out.learn.map((l) => ({ k: "learn", ...l })), ...out.evolutions.map((mon) => ({ k: "evo", mon }))], councilNext, result };
+    after = { title, lines, queue: [...out.learn.map((l) => ({ k: "learn", ...l })), ...out.evolutions.map((mon) => ({ k: "evo", mon }))], councilNext, result, back: { kind: mode.kind, result, entId: mode.entId, leader: mode.leader } };
     b = null;
     bv = null;
     screen = "after";
@@ -844,8 +805,13 @@ export function createHuntUI(root, wallet) {
             ? h("button", { class: "button button-primary", type: "button", id: "tt-next", onclick: () => goCouncil(a.councilNext) }, `Combat suivant : ${COUNCIL[a.councilNext].name}`)
             : null,
           a.councilNext !== null ? h("p", { class: "hint" }, "Pas de Centre de soin pendant le Conseil : soigne-toi avec ton sac pendant les combats.") : null,
-          h("button", { class: `button ${a.councilNext !== null ? "button-secondary" : "button-primary"}`, type: "button", id: "tt-camp", onclick: () => { screen = "camp"; after = null; notice = a.councilNext !== null ? "Tu as quitté le Conseil : il faudra recommencer depuis le début." : ""; renderCamp(); } },
-            a.councilNext !== null ? "Abandonner le Conseil" : "Retour au camp")) : null));
+          h("button", { class: `button ${a.councilNext !== null ? "button-secondary" : "button-primary"}`, type: "button", id: "tt-camp", onclick: () => {
+            screen = "camp"; tab = "map"; shopOpen = false; after = null;
+            notice = a.councilNext !== null ? "Tu as quitté le Conseil : il faudra recommencer depuis le début." : "";
+            renderCamp();
+            world.afterBattle(a.back);
+          } },
+            a.councilNext !== null ? "Abandonner le Conseil" : "Continuer l'exploration")) : null));
     root.querySelector("#tt-next, #tt-camp, #tt-evolve, [data-forget]")?.focus({ preventScroll: true });
   }
 
@@ -887,8 +853,8 @@ export function createHuntUI(root, wallet) {
   return {
     activate() {
       active = true;
-      if (screen === "camp" || screen === "starter") render();
+      if (screen === "camp") render();
     },
-    deactivate() { active = false; }   // un combat en cours reste tel quel (au tour par tour, rien ne s'écoule)
+    deactivate() { active = false; world.hide(); }   // un combat en cours reste tel quel (au tour par tour, rien ne s'écoule)
   };
 }

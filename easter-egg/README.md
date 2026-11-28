@@ -171,14 +171,21 @@ Un vrai city builder en vue isométrique, dessiné entièrement au canvas (`js/c
 
 ### Chasse aux Titans (en détail)
 
-Un RPG de capture au tour par tour façon *Pokémon*, centré sur la tactique (`js/hunt-data.js` pour les données, `js/hunt.js` pour le moteur de combat, `js/hunt-art.js` pour les sprites dessinés au canvas, `js/ui-hunt.js` pour l'interface).
+Un RPG de capture au tour par tour façon *Pokémon*, centré sur la tactique, avec une **région explorable** en vue de dessus (`js/hunt-data.js` pour les données, `js/hunt.js` pour le moteur de combat, `js/hunt-art.js` pour les sprites des créatures, `js/hunt-world.js` pour les cartes et les règles du monde, `js/hunt-world-art.js` pour les décors et les personnages en pixel art, `js/ui-hunt-world.js` pour l'exploration, `js/ui-hunt.js` pour l'interface et les combats).
+
+- **Monde explorable** : 11 cartes reliées par leurs bords, comme les routes d'un jeu Pokémon (Néo-Bourg → Ruelles Néon → Égouts Hydro → Serres Bio → Centrale Volt → Désert de Silice → Fonderie → Pic Cryo → Datacentre Hanté → Plateau du Conseil → Cœur du réseau). Chaque carte a son thème et son ambiance (pluie, neige, braises, tempête de sable, glitchs…).
+- **Bâtiments où entrer** (23 intérieurs) : ta maison, le labo de la Prof. Ada (choix du starter), un **Centre de soin** par zone (infirmière, comptoir de la boutique, PC du box), les 8 **Arènes** (2 dresseurs à battre avant le Gardien) et le bâtiment du **Conseil**.
+- **PNJ et dresseurs** : des habitants qui donnent des conseils ou des objets, et 40 dresseurs qui **te repèrent quand tu passes dans leur champ de vision** (point d'exclamation, ils s'approchent, puis combat). Une fois battus, on peut leur redemander une revanche.
+- **Hautes herbes** : une chance de rencontre à chaque pas, avec les créatures de la zone. **Objets au sol**, **rebords** qu'on ne peut que descendre, **barrières** qui s'ouvrent avec les badges, et les **Titans légendaires** visibles sur la carte quand ils apparaissent.
+- **Menu** (Échap) : équipe, Titadex, sac, carte de la région et **taxi volant** vers les Centres de soin déjà visités. Après une défaite, on se réveille au dernier Centre de soin.
+- Commandes : flèches / ZQSD / WASD pour marcher, Maj pour courir, Espace / Entrée / E pour parler, Échap pour le menu. Sur téléphone : croix, boutons A / B et Menu, ou toucher une case pour y aller. Bouton plein écran sur PC.
 
 - **51 créatures** (dont des lignées à 2 ou 3 évolutions et 5 Titans légendaires) et **3 starters** au choix : Braisinet (Plasma), Aquabit (Hydro), Pousseron (Bio).
 - **14 types** avec leur table de faiblesses (Chrome, Plasma, Hydro, Bio, Volt, Cryo, Impact, Virus, Séisme, Aéro, Psi, Glitch, Acier, Néant). Bonus ×1,5 quand l'attaque est du type du lanceur (STAB).
 - **Combat** : 6 stats (PV, Attaque, Défense, Atq. Spé, Déf. Spé, Vitesse), ~100 attaques physiques, spéciales ou de statut avec PP, précision et priorité, coups critiques, stats modifiables de −6 à +6.
 - **Tactique** : statuts (brûlure, paralysie, poison, sommeil, gel, confusion), météo (soleil, pluie, tempête de silice, grêle), protection, peur, vampigraine, pièges d'entrée, 19 talents (Intimidation, Fermeté, Lévitation, Régénérateur…), 8 objets à tenir (Restes, Orbe Vie, Ceinture Force…), changement de créature (l'adversaire attaque celle qui entre).
 - **IA des dresseurs** : choisit l'attaque la plus utile (K.O., statut, boost, soin), et les meilleurs dresseurs changent de créature quand le duel est perdu d'avance et se soignent.
-- **Progression** : 8 zones, chacune avec ses créatures sauvages, des dresseurs et un **Gardien** (un badge chacun) ; puis le **Conseil des Titans** (5 combats d'affilée sans soin) et 5 **Titans légendaires** à capturer.
+- **Progression** : 8 zones, chacune avec ses créatures sauvages, des dresseurs et un **Gardien** (un badge chacun) ; puis le **Conseil des Titans** (5 combats d'affilée sans soin) et 5 **Titans légendaires** à capturer. Le comptoir des Centres de soin propose plus d'objets à chaque nouveau badge.
 - **Capture** : modules de capture (plus la cible est affaiblie ou endormie, plus c'est facile), équipe de 6 et box.
 - **Expérience** : pleine pour ceux qui ont combattu, moitié pour le reste de l'équipe ; évolutions, nouvelles attaques (choix de l'attaque à oublier) et **Atelier des capacités** pour réapprendre une attaque oubliée.
 - **Titadex** : toutes les créatures vues ou capturées, avec stats, faiblesses et habitat.
@@ -287,6 +294,7 @@ easter-egg/
     ├── ui-<jeu>.js        affichage et commandes de chaque jeu
     ├── ranch-art.js, fishing-art.js, td-art.js, td-fx.js   dessins de la ferme, de la pêche et du tower defense
     ├── hunt-data.js, hunt-art.js   données et sprites de Chasse aux Titans
+    ├── hunt-world.js, hunt-world-art.js, ui-hunt-world.js   monde explorable de Chasse aux Titans
     ├── dungeon.js, enemies2.js, items.js, weapons.js, synergy.js, hub.js   contenu du Donjon
     ├── deck.js, deck-art.js   Grimoire Néon : cartes, ennemis, reliques, moteur de combat ; portraits des ennemis
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)

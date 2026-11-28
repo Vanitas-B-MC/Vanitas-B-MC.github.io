@@ -895,7 +895,7 @@ function weighted(rng, entries) {
 }
 
 // Une créature sauvage à son niveau : elle a évolué si son niveau le permet.
-function wildSpecies(id, lv) {
+export function wildSpecies(id, lv) {
   let s = id;
   for (let guard = 0; guard < 3; guard++) {
     const e = SPECIES[s].evo;
@@ -985,7 +985,10 @@ export const freshHunt = () => ({
   badges: 0, champion: false, legends: [],
   dex: { seen: [], caught: [] },
   stats: { wins: 0, losses: 0, wild: 0, trainers: 0, caught: 0 },
-  fast: false, uid: 0
+  fast: false, uid: 0,
+  // Monde explorable : position (carte, x, y, direction), dresseurs battus, objets ramassés,
+  // cartes visitées (taxi volant) et dernier Centre de soin (réveil après une défaite).
+  w: null, beat: [], got: [], vis: [], ctr: "ville"
 });
 
 const int = (v, lo, hi, def = lo) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
@@ -1027,6 +1030,12 @@ export function sanitizeHunt(raw) {
   for (const k of ["seen", "caught"]) h.dex[k] = Array.isArray(raw.dex?.[k]) ? [...new Set(raw.dex[k].filter((id) => SPECIES[id]))] : [];
   for (const k of Object.keys(h.stats)) h.stats[k] = int(raw.stats?.[k], 0, 1e9);
   h.fast = !!raw.fast;
+  const ids = (list) => (Array.isArray(list) ? [...new Set(list.filter((v) => typeof v === "string" && v.length < 60))].slice(0, 2000) : []);
+  if (raw.w && typeof raw.w === "object" && typeof raw.w.m === "string") h.w = { m: raw.w.m.slice(0, 60), x: int(raw.w.x, 0, 99), y: int(raw.w.y, 0, 99), d: typeof raw.w.d === "string" ? raw.w.d : "down" };
+  h.beat = ids(raw.beat);
+  h.got = ids(raw.got);
+  h.vis = ids(raw.vis);
+  h.ctr = typeof raw.ctr === "string" ? raw.ctr.slice(0, 60) : "ville";
   h.uid = Math.max(int(raw.uid, 0, 1e9), ...h.team.map((m) => m.u), ...h.box.map((m) => m.u), 0);
   return h;
 }
