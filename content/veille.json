@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:38:09Z",
+ "updated": "2026-11-28T23:44:21Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,26 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+   "title": "College Board confirms data breach after unauthorized password changes",
+   "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+   "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-11-28T17:45:59Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389567/Le-physicien-Michael-Nielsen-retire-de-la-circulation-son-manuel-gratuit-sur-l-IA-intitule-Neural-Networks-and-Deep-Learning-apres-13-ans-Les-labos-de-pointe-en-IA-mettent-en-danger-l-humanite/",
+   "title": "Le physicien Michael Nielsen retire de la circulation son manuel gratuit sur l'IA intitulé « Neural Networks and Deep Learning », après 13 ans : « Les labos de pointe en IA mettent en danger l'humanité »",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389567/Le-physicien-Michael-Nielsen-retire-de-la-circulation-son-manuel-gratuit-sur-l-IA-intitule-Neural-Networks-and-Deep-Learning-apres-13-ans-Les-labos-de-pointe-en-IA-mettent-en-danger-l-humanite/",
+   "summary": "Le physicien Michael Nielsen retire de la circulation son manuel gratuit sur l'IA intitulé « Neural Networks and Deep Learning », après 13 ans : « Les labos de pointe en IA mettent en danger l'humanité » Michael Nielsen a remplacé le…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-11-28T17:41:00Z"
+  },
   {
    "id": "tag:linuxfr.org,2005:News/43333",
    "title": "SPIP et ses mises à jour",
@@ -357,16 +377,6 @@
    "published": "2026-11-27T10:01:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
-   "title": "SAP confirms security incident after suspicious GitHub activity",
-   "link": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
-   "summary": "SAP has confirmed to BleepingComputer that it took urgent action to protect its customers after detecting suspicious activity in its IT environment.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-11-27T09:56:36Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
    "title": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
    "link": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
@@ -505,16 +515,6 @@
    "category": "Cybersécurité",
    "lang": "fr",
    "published": "2026-11-27T00:00:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389505/Anthropic-et-OpenAI-font-face-a-un-probleme-de-plus-en-plus-urgent-leurs-modeles-IA-non-publies-deviennent-si-puissants-que-les-employes-ne-pensent-plus-qu-ils-puissent-etre-lances-en-toute-securite/",
-   "title": "Anthropic et OpenAI font face à un problème de plus en plus urgent : leurs modèles IA non publiés deviennent si puissants que les employés ne pensent plus qu'ils puissent être lancés en toute sécurité",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389505/Anthropic-et-OpenAI-font-face-a-un-probleme-de-plus-en-plus-urgent-leurs-modeles-IA-non-publies-deviennent-si-puissants-que-les-employes-ne-pensent-plus-qu-ils-puissent-etre-lances-en-toute-securite/",
-   "summary": "Anthropic et OpenAI font face à un problème de plus en plus urgent : leurs modèles IA non publiés deviennent si puissants que les employés ne pensent plus qu'ils puissent être lancés en toute sécurité Les employés d'Anthropic et d'OpenAI…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-26T23:16:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html",
