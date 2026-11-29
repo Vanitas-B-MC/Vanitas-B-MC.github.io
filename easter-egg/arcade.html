@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/arcade.css">
   <link rel="stylesheet" href="css/city.css">
   <link rel="stylesheet" href="css/clicker.css">
+  <link rel="stylesheet" href="css/avatar.css">
   <link rel="stylesheet" href="../css/neon.css">
   <link rel="stylesheet" href="../css/edgerunners.css">
   <link rel="stylesheet" href="../css/blackwall.css">
@@ -85,6 +86,15 @@
       <p class="arcade-lead">Tu as trouvé le code. Choisis un jeu : les pièces bleues (Snake, Tetris) se jouent à la Roulette ou boostent le Clicker ; les crédits servent au Blackjack, au Plinko, au Crash, à la Machine à sous, aux Courses d'IA et à débloquer les tours du Tower Defense. Vallée Néon et Grand Bleu ont leur propre monnaie (or et perles).</p>
 
       <ul class="game-grid">
+        <li class="game-grid-avatar">
+          <a class="game-card game-card-avatar chamfer" href="#avatar">
+            <canvas class="hub-avatar" id="hub-avatar" aria-hidden="true"></canvas>
+            <span class="card-index">// 00</span>
+            <span class="card-name">Personnage</span>
+            <span class="card-desc">Ton avatar en pixel art : coiffures, tenues, accessoires, couleurs et fonds, achetés avec les crédits, les pièces bleues, les trophées ou les âmes du Donjon. Certains se débloquent par des exploits.</span>
+            <span class="card-meta" id="meta-avatar">Collection : 0</span>
+          </a>
+        </li>
         <li>
           <a class="game-card chamfer" href="#snake">
             <span class="card-index">// 01</span>
@@ -261,6 +271,14 @@
           <button class="button button-primary" type="button" id="saves-close">Fermer</button>
         </div>
       </dialog>
+    </section>
+
+    <!-- ============ PERSONNAGE ============ -->
+    <section id="game-avatar" class="game-view" aria-labelledby="title-avatar" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-avatar" data-text="Personnage" tabindex="-1">Personnage</h2>
+      <p class="game-rules">Clique sur un élément pour l'équiper, ou pour l'essayer s'il n'est pas encore à toi. Les prix sont en crédits ¤, pièces bleues ●, trophées ✦ (Chasse aux Titans) ou âmes ☽ (Donjon). Les éléments 🔒 se gagnent en réussissant un exploit dans un jeu.</p>
+      <div class="game-body" id="avatar-root"></div>
     </section>
 
     <!-- ============ SNAKE ============ -->

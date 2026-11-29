@@ -24,6 +24,9 @@ import { createDungeonUI } from "./ui-dungeon.js";
 import { createCityUI } from "./ui-city.js";
 import { createDeckUI } from "./ui-deck.js";
 import { createGardenUI } from "./ui-garden.js";
+import { createAvatarUI } from "./ui-avatar.js";
+import { drawAvatar } from "./avatar-art.js";
+import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
 import { totalStars as gardenStars } from "./garden.js";
 import { ERAS as CITY_ERAS } from "./city.js";
 import { createMusic } from "./music.js";
@@ -70,7 +73,8 @@ const GAMES = {
   dungeon: { title: "Donjon", ui: mount(createDungeonUI, "#dungeon-root") },
   city: { title: "Cité des Âges", ui: mount(createCityUI, "#city-root") },
   deck: { title: "Grimoire Néon", ui: mount(createDeckUI, "#deck-root") },
-  garden: { title: "Potager Néon", ui: mount(createGardenUI, "#garden-root") }
+  garden: { title: "Potager Néon", ui: mount(createGardenUI, "#garden-root") },
+  avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
 
@@ -81,6 +85,7 @@ const creditsEl = $("#wallet-credits");
 const trophiesEl = $("#wallet-trophies");
 let lastBlue = wallet.blue;
 let lastCredits = wallet.credits;
+let lastLookSig = "";
 
 // Petite animation quand une valeur augmente.
 function bump(el) {
@@ -131,6 +136,17 @@ function renderWallet() {
   const gd = wallet.data.garden;
   const metaGarden = $("#meta-garden");
   if (metaGarden && gd) metaGarden.textContent = `★ ${gardenStars(gd)} / 96 · ${gd.unlocked.length} plantes${gd.best ? ` · sans fin : ${gd.best} vagues` : ""}`;
+  // Personnage : vignette sur la carte du hub (redessinée seulement quand l'apparence change).
+  const avatar = wallet.data.avatar;
+  const lookSig = JSON.stringify(avatar.look);
+  const hubAvatar = $("#hub-avatar");
+  if (hubAvatar && lookSig !== lastLookSig) { lastLookSig = lookSig; drawAvatar(hubAvatar, avatar.look, 2); }
+  const metaAvatar = $("#meta-avatar");
+  if (metaAvatar) {
+    let got = 0;
+    for (const key of AVATAR_CATALOG.keys()) if (avatarOwns(avatar, wallet.data, key)) got++;
+    metaAvatar.textContent = `Collection : ${got} / ${AVATAR_CATALOG.size}`;
+  }
   $("#meta-td").textContent = `Record : ${fmt(wallet.data.bestWave)} vague${wallet.data.bestWave > 1 ? "s" : ""} · ${towers} tour${towers > 1 ? "s" : ""}`;
 }
 
@@ -160,7 +176,8 @@ const sections = {
   dungeon: $("#game-dungeon"),
   city: $("#game-city"),
   deck: $("#game-deck"),
-  garden: $("#game-garden")
+  garden: $("#game-garden"),
+  avatar: $("#game-avatar")
 };
 let current = null;
 

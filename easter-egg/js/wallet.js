@@ -17,6 +17,7 @@ import { QUEST_IDS, questById, applyRunToQuests } from "./hub.js";
 import { MAX_CREDITS } from "./limits.js";
 import { freshDeckSave, sanitizeDeckSave } from "./deck.js";
 import { freshGarden, sanitizeGarden } from "./garden.js";
+import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
 const KEY = "mc-arcade-wallet-v1";
@@ -30,7 +31,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 8;
+export const BUILD = 9;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -67,6 +68,7 @@ function freshData() {
     angler: freshAngler(), // « Grand Bleu » : le jeu de pêche (perles, équipement, bestiaire)
     city: freshCity(),     // « Cité des Âges » : le city builder (carte, bâtiments, ressources, ère)
     mines: Object.fromEntries(LEVEL_IDS.map((id) => [id, 0])),  // Démineur : meilleur temps (secondes) par niveau, 0 = aucun
+    avatar: freshAvatar(), // onglet « Personnage » : éléments achetés et apparence équipée
     build: BUILD           // version du code qui a écrit la sauvegarde
   };
 }
@@ -127,6 +129,7 @@ export function sanitize(raw) {
   data.angler = sanitizeAngler(raw.angler);
   data.city = sanitizeCity(raw.city);
   for (const id of LEVEL_IDS) data.mines[id] = toCount(raw.mines?.[id]);
+  data.avatar = sanitizeAvatar(raw.avatar);
   if (Array.isArray(raw.chars)) {
     for (const id of raw.chars) if (CHARACTER_IDS.includes(id) && !data.chars.includes(id)) data.chars.push(id);
   }
@@ -449,6 +452,35 @@ export function createWallet(storage = defaultStorage()) {
       commit();
       return true;
     },
+    // Personnage : achat d'un élément du catalogue (crédits, pièces bleues, trophées ou âmes du Donjon).
+    // Renvoie false (sans rien retirer) si l'élément est inconnu, déjà possédé, non achetable ou trop cher.
+    avatarBuy(key) {
+      const it = AVATAR_CATALOG.get(key);
+      const av = data.avatar;
+      if (!it || !it.price || av.owned.includes(key)) return false;
+      const { cur, n } = it.price;
+      const balance = cur === "souls" ? data.dungeon.souls : data[cur];
+      if (!(cur in { credits: 1, blue: 1, trophies: 1, souls: 1 }) || balance < n) return false;
+      if (cur === "souls") data.dungeon.souls -= n; else data[cur] -= n;
+      av.owned.push(key);
+      commit();
+      return true;
+    },
+    // Équipe un élément (ou une couleur) possédé. k : clé du look (hair, hairColor, bg…).
+    avatarEquip(k, value) {
+      if (!(k in data.avatar.look) || !avatarOwns(data.avatar, data, avatarLookKey(k, value))) return false;
+      data.avatar.look[k] = value;
+      commit();
+      return true;
+    },
+    // Applique plusieurs changements d'un coup (bouton « Hasard »), en ignorant ce qui n'est pas possédé.
+    avatarEquipMany(changes) {
+      for (const [k, value] of Object.entries(changes)) {
+        if (k in data.avatar.look && avatarOwns(data.avatar, data, avatarLookKey(k, value))) data.avatar.look[k] = value;
+      }
+      commit();
+    },
+
     // Chasse aux Titans : le jeu modifie `data.hunt` directement, puis demande la sauvegarde.
     saveHunt() { commit(); },
     addTrophies(n) {
