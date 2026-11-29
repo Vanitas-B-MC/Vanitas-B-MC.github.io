@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:44:21Z",
+ "updated": "2026-11-29T17:57:33Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,66 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+   "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+   "link": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+   "summary": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-11-29T15:16:42Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+   "title": "Webz.io launches self-service dark web APIs with free monthly credits",
+   "link": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+   "summary": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-11-29T14:20:29Z"
+  },
+  {
+   "id": "https://quantique.developpez.com/actu/389569/Les-premieres-solutions-concretes-des-ordinateurs-quantiques-peuvent-le-jour-dans-le-domaine-de-la-production-d-energie-d-apres-des-rapports-dont-certains-annoncent-les-applications-commerciales-pour-2029/",
+   "title": "Les premières solutions concrètes des ordinateurs quantiques peuvent le jour dans le domaine de la production d'énergie, d'après des rapports dont certains annoncent les applications commerciales pour 2029",
+   "link": "https://quantique.developpez.com/actu/389569/Les-premieres-solutions-concretes-des-ordinateurs-quantiques-peuvent-le-jour-dans-le-domaine-de-la-production-d-energie-d-apres-des-rapports-dont-certains-annoncent-les-applications-commerciales-pour-2029/",
+   "summary": "Les premières solutions concrètes des ordinateurs quantiques peuvent le jour dans le domaine de la production d'énergie, d'après des rapports dont certains annoncent les applications commerciales pour 2029 Les ordinateurs quantiques, comme…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-11-29T10:55:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5312337",
+   "title": "Bus display knows its name, but not when any services are arriving",
+   "link": "https://www.theregister.com/offbeat/2026/11/29/bus-display-knows-its-name-but-not-when-any-services-are-arriving/5312337",
+   "summary": "The modern world is great: even bus stops can get stuck booting",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-11-29T10:13:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5312478",
+   "title": "BOFH: I've started, so I'll blame someone else",
+   "link": "https://www.theregister.com/bofh/2026/11/29/bofh-ive-started-so-ill-blame-someone-else/5312478",
+   "summary": "Our unfriendly neighborhood sysadmin takes the hot seat for two minutes",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-11-29T09:08:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43341",
+   "title": "Nos chroniqueuses et chroniqueurs ont du talent — « Libre à vous ! » du 10 novembre 2026 — Podcasts et références",
+   "link": "https://linuxfr.org/news/nos-chroniqueuses-et-chroniqueurs-ont-du-talent-libre-a-vous-du-10-novembre-2026-podcasts-et-references",
+   "summary": "290e émission « Libre à vous ! » de l’April. Podcast et programme : La chronique Que libérer d’autre que du logiciel d’Antanak La chronique Brouillon pour des wikis féministes de Clara sur « Réduire le biais de genre dans nos lectures avec…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-11-29T08:05:11Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
    "title": "College Board confirms data breach after unauthorized password changes",
@@ -317,26 +377,6 @@
    "published": "2026-11-27T11:32:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389547/Une-etude-estime-a-97-pourcent-la-probabilite-que-les-actions-liees-a-l-IA-etaient-dans-une-bulle-financiere-en-septembre-2026-Elle-etablit-des-paralleles-avec-la-bulle-Internet-et-laisse-presager-un-krach-majeur/",
-   "title": "Une étude estime à 97 % la probabilité que les actions liées à l'IA étaient dans une bulle financière en septembre 2026. Elle établit des parallèles avec la bulle Internet et laisse présager un krach majeur",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389547/Une-etude-estime-a-97-pourcent-la-probabilite-que-les-actions-liees-a-l-IA-etaient-dans-une-bulle-financiere-en-septembre-2026-Elle-etablit-des-paralleles-avec-la-bulle-Internet-et-laisse-presager-un-krach-majeur/",
-   "summary": "Une étude estime à 97 % la probabilité que les actions liées à l'IA étaient dans une bulle financière en septembre 2026. Elle établit des parallèles avec la bulle Internet et laisse présager un krach majeur Une nouvelle étude estime à 97 %…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-27T11:20:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/",
-   "title": "Microsoft removes WSUS server role in Windows Server 2028",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/",
-   "summary": "Microsoft will remove the WSUS server role from Windows Server 2028, the next major release of its server operating system.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-11-27T11:18:36Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5312366",
    "title": "AI boom leaves network operators waiting up to 18 months for kit",
    "link": "https://www.theregister.com/networks/2026/11/27/ai-boom-leaves-network-operators-waiting-up-to-18-months-for-kit/5312366",
@@ -357,26 +397,6 @@
    "published": "2026-11-27T10:32:18Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
-   "title": "Drupal warns of new site takeover flaw exploited in attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
-   "summary": "The Drupal security team says attackers are exploiting a second critical vulnerability that lets them breach and hijack unpatched websites.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-11-27T10:10:15Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312522",
-   "title": "British social security system techies yank services offline following 'cyber incident'",
-   "link": "https://www.theregister.com/security/2026/11/27/british-social-security-system-techies-yank-services-offline-following-cyber-incident/5312522",
-   "summary": "Pensioners assured their funds will arrive as normal",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-11-27T10:01:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
    "title": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
    "link": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
@@ -385,16 +405,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-11-27T09:29:30Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312291",
-   "title": "Royal Navy orders £142M in minehunting drones from US supplier",
-   "link": "https://www.theregister.com/offbeat/2026/11/27/royal-navy-orders-142m-in-minehunting-drones-from-us-supplier/5312291",
-   "summary": "Huntington Ingalls Industries lands deal despite MoD pledge to buy British wherever possible",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-11-27T09:15:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-11-16T09:35:56Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43288",
-   "title": "🏆 Meilleures contributions LinuxFr.org : les primées d’octobre 2026",
-   "link": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-d-octobre-2026",
-   "summary": "Nous continuons sur notre lancée de récompenser celles et ceux qui chaque mois contribuent au site LinuxFr.org (dépêches, commentaires, logo, journaux, correctifs, etc.). Vous n’êtes pas sans risquer de gagner un livre des éditions…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-16T08:15:59Z"
   },
   {
    "id": "https://github.blog/?p=100130",
