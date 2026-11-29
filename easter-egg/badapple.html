@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Bad Apple · ASCII</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/badapple.css">
+</head>
+<body>
+
+<div class="ba-top">
+  <a href="../index.html">← Retour au portfolio</a>
+  <span class="ba-title">// BAD APPLE · ASCII</span>
+  <span class="ba-actions">
+    <button type="button" id="ba-invert" title="Inverser (I)">Inverser</button>
+    <button type="button" id="ba-mute" title="Son (M)">Son : on</button>
+    <button type="button" id="ba-fs" title="Plein écran (F)">Plein écran</button>
+  </span>
+</div>
+
+<main id="ba-stage" class="ba-stage">
+  <pre id="ba-screen" class="ba-screen" aria-label="Animation en caractères ASCII"></pre>
+  <div id="ba-overlay" class="ba-overlay">
+    <p class="ba-big">BAD APPLE</p>
+    <p class="ba-sub">ASCII · 8 bits</p>
+    <button type="button" id="ba-play" class="ba-play">▶ Lancer</button>
+    <p class="ba-hint">Espace : pause · ← → : avancer / reculer · I : inverser · M : son · F : plein écran</p>
+  </div>
+  <div class="ba-bar"><div id="ba-progress"></div></div>
+</main>
+
+<!-- preload="none" : rien n'est téléchargé tant qu'on n'a pas cliqué sur « Lancer ». -->
+<video id="ba-video" src="badapple/video.mp4" preload="none" muted playsinline hidden></video>
+<audio id="ba-music" src="badapple/musique.mp3" preload="none"></audio>
+
+<script type="module" src="js/badapple.js"></script>
+</body>
+</html>

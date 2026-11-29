@@ -35,6 +35,7 @@ Il suffit de **taper un code au clavier** n'importe où sur le site : sur la pag
 | --- | --- |
 | `awesome` | Ouvre la salle d'arcade cachée (`easter-egg/arcade.html`) |
 | `supersecret` | Ouvre la 2e page cachée : le jeu d'action **Crypte Néon** (`easter-egg/supersecret.html`) |
+| `badapple` | Ouvre **Bad Apple en ASCII** (`easter-egg/badapple.html`), depuis le portfolio, la veille ou l'arcade |
 | `edgerunner` | Thème **Edgerunners** (rouge et vert) |
 | `neon` | Thème **Neon** (rose électrique et cyan) |
 | `blackwall` | Thème **Blackwall** (noir, rouge sang, ambre) avec alerte NetWatch |
@@ -403,6 +404,16 @@ Taper `supersecret` ouvre **`easter-egg/supersecret.html`** : un **jeu d'action 
 
 Sur téléphone, des boutons tactiles s'affichent à l'écran. Le jeu a aussi un bouton plein écran. Sa progression est enregistrée à part, sous la clé `mc-supersecret-v1`.
 
+### Bad Apple en ASCII (« badapple »)
+
+Taper `badapple` ouvre **`easter-egg/badapple.html`** : la vidéo est lue en direct, chaque image est réduite dans un petit canvas puis transformée en caractères (du plus clair au plus dense selon la luminosité), avec la musique en version 8 bits.
+
+- La vidéo (`badapple/video.mp4`) et la musique (`badapple/musique.mp3`) ne sont pas dans le dépôt de base : voir `badapple/LISEZMOI.md`. Rien n'est téléchargé avant le clic sur « Lancer ».
+- La musique sert d'horloge : si l'image prend plus de 0,12 s d'écart, elle se recale dessus.
+- La grille s'adapte à l'écran (48 à 200 colonnes) et la police est calculée pour remplir la zone.
+- **Commandes** : Espace pour la pause, ← → pour avancer ou reculer de 5 s, I pour inverser les couleurs, M pour le son, F pour le plein écran.
+- Fichiers : `badapple.html`, `js/badapple.js`, `css/badapple.css`, `js/secret-badapple.js` (le code secret).
+
 ## 7. Sauvegarde de la progression
 
 Toute la progression de l'arcade est enregistrée **dans le navigateur** (`localStorage`, clé `mc-arcade-wallet-v1`). Il n'y a ni compte ni serveur. Si on change de navigateur ou qu'on efface ses données, on repart de zéro, sauf si on a exporté sa sauvegarde.
@@ -422,6 +433,7 @@ Les protections mises en place :
 easter-egg/
 ├── arcade.html            page de l'arcade (code « awesome »)
 ├── supersecret.html       page de Crypte Néon (code « supersecret »)
+├── badapple.html          Bad Apple en ASCII (code « badapple ») ; vidéo et musique dans badapple/
 ├── css/arcade.css         style de l'arcade
 ├── css/supersecret.css    style de Crypte Néon
 └── js/
