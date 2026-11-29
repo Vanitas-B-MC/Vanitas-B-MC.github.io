@@ -312,6 +312,15 @@ export function createWallet(storage = defaultStorage()) {
       commit();
     },
 
+    // Âmes du Donjon (utilisées aussi par la boutique du personnage de la page secrète).
+    spendSouls(n) {
+      const amount = toCount(n);
+      if (amount > data.dungeon.souls) return false;
+      data.dungeon.souls -= amount;
+      commit();
+      return true;
+    },
+
     spendBlue(n) {
       const amount = toCount(n);
       if (amount > data.blue) return false;

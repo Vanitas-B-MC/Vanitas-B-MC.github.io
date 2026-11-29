@@ -1,0 +1,218 @@
+/* css/avatar.css — onglet « Personnage » de l'arcade (avatar en pixel art). */
+
+/* ---------- Carte du hub ---------- */
+
+.game-grid-avatar { grid-column: 1 / -1; }
+
+.game-card-avatar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 22px;
+  min-height: 0;
+}
+.game-card-avatar > span { grid-column: 2; }
+
+.hub-avatar {
+  grid-row: 1 / -1;
+  width: 112px;
+  height: 170px;
+  image-rendering: pixelated;
+  background: #0a0a12;
+  border: 1px solid var(--line-strong);
+}
+
+/* ---------- Disposition ---------- */
+
+.av-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.av-stage {
+  --cut: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.av-frame {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  background: repeating-conic-gradient(#14141f 0 25%, #10101a 0 50%) 0 0 / 16px 16px;
+  border: 1px solid var(--line-strong);
+  padding: 8px;
+}
+
+.av-canvas {
+  width: 384px;            /* corps : 96 × 200 pixels, ×4 → environ 664 px de haut pour le personnage */
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.av-portrait {
+  width: 336px;            /* portrait : 112 × 170 pixels, ×3 */
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.av-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.av-actions .button { padding: 10px 16px; font-size: 13px; }
+
+.av-balances {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.av-bal-credits { color: var(--yellow); }
+.av-bal-blue { color: var(--coin, #3aa9ff); }
+.av-bal-trophies { color: #c78bff; }
+.av-bal-souls { color: #ff8ab0; }
+
+.av-collection { margin: 0; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+.av-notice { min-height: 1.4em; margin: 0; color: var(--cyan); font-size: 14px; text-align: center; }
+
+.av-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed var(--cyan);
+  font-size: 14px;
+  text-align: center;
+}
+.av-preview-bar[hidden] { display: none; }
+.av-req { color: var(--muted); font-size: 13px; }
+
+/* ---------- Onglets ---------- */
+
+.av-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+.av-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.av-tab:hover { border-color: var(--cyan); }
+.av-tab.is-active { background: var(--yellow); border-color: var(--yellow); color: #000; }
+
+/* ---------- Vignettes ---------- */
+
+.av-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+.av-grid[hidden] { display: none; }
+
+.av-card, .av-swatch {
+  --rc: var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border: 1px solid var(--rc);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.av-card:hover, .av-swatch:hover,
+.av-card:focus-visible, .av-swatch:focus-visible { transform: translateY(-2px); box-shadow: 0 0 14px -4px var(--rc); outline: none; }
+.av-card.is-equipped, .av-swatch.is-equipped { box-shadow: 0 0 0 2px var(--cyan); }
+.av-card.is-preview, .av-swatch.is-preview { box-shadow: 0 0 0 2px var(--yellow); }
+.av-card.is-locked .av-thumb, .av-swatch.is-locked .av-dot { opacity: .55; }
+
+.av-thumb {
+  width: 72px;
+  height: 150px;
+  image-rendering: pixelated;
+  background: #0a0a12;
+}
+
+.av-thumb-portrait { width: 93px; height: 150px; }
+
+.av-name { font-size: 13px; line-height: 1.2; }
+
+.av-rarity {
+  color: var(--rc);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.av-state { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+.av-equipped { color: var(--cyan); }
+.av-locked { color: #ff8ab0; }
+
+.av-buy { padding: 6px 10px; font-size: 12px; letter-spacing: .06em; }
+
+/* Raretés */
+.av-r-commun { --rc: #6c6c88; }
+.av-r-rare { --rc: #3aa9ff; }
+.av-r-epique { --rc: #b58cff; }
+.av-r-legendaire { --rc: #ffb020; }
+.av-r-mythique { --rc: #ff2a6d; }
+.av-rarity.av-r-commun { color: #a3a3bb; }
+
+/* ---------- Couleurs ---------- */
+
+.av-subhead { margin: 22px 0 10px; }
+.av-subhead[hidden] { display: none; }
+
+.av-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.av-dot {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #000;
+  image-rendering: pixelated;
+}
+
+/* ---------- Téléphone ---------- */
+
+@media (max-width: 760px) {
+  .av-layout { grid-template-columns: 1fr; }
+  .av-stage { position: static; }
+  .av-canvas { width: 46vw; }
+  .av-portrait { width: 44vw; }
+  .av-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .av-thumb { width: 58px; height: 120px; }
+  .av-thumb-portrait { width: 75px; height: 120px; }
+  .hub-avatar { width: 74px; height: 112px; }
+  .game-card-avatar { column-gap: 14px; }
+}
+
+/* ---------- Dégradés ---------- */
+.av-palette .av-grad-title { grid-column: 1 / -1; margin: 18px 0 4px; }
+.av-grad-modes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.av-chip { font-size: 13px; padding: 6px 10px; }
+.av-palette-2 { grid-column: 1 / -1; padding: 0; }
