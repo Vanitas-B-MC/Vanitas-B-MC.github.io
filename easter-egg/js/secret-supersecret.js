@@ -19,6 +19,7 @@ function openSecretPage() {
   opening = true;
 
   const veil = document.createElement("div");
+veil.className = "secret-veil";
   veil.setAttribute("aria-hidden", "true");
   veil.textContent = "// ACCÈS AUTORISÉ — DESCENTE EN COURS…";
   veil.style.cssText = [
@@ -33,6 +34,14 @@ function openSecretPage() {
 
   setTimeout(() => { window.location.href = TARGET; }, 750);
 }
+
+// Retour arrière : le navigateur restaure la page telle qu'on l'a quittée (cache « page précédente »),
+// voile compris. On l'enlève pour que l'arcade soit de nouveau utilisable.
+window.addEventListener("pageshow", () => {
+  document.querySelectorAll(".secret-veil").forEach((el) => el.remove());
+  opening = false;
+  buffer = "";
+});
 
 window.addEventListener("keydown", (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
