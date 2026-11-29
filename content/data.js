@@ -54,7 +54,7 @@ export const portfolio = {
 
   // ne pas oublier
   // status : "completed" | "in-progress" (optionnel)
-  // image  : chemin d'une capture dans assets/ (optionnel), ex : "assets/scrabble.png"
+  // image  : chemin d'une capture dans assets/ (optionnel), ex : "assets/scrabble.webp"
   // tags   : technologies du projet (optionnel), ex : ["C#", "WinForms"]
   projects: [
     {
@@ -63,7 +63,7 @@ export const portfolio = {
       category: "Projet réalisé",
       status: "completed",
       tags: [],
-      image: "assets/scrabble.png",
+      image: "assets/scrabble.webp",
       github: "https://github.com/Vanitas-B-MC/PRJ_Scrabble2J"
     },
     {
