@@ -1,0 +1,96 @@
+/* css/checkpoint.css — « Poste-frontière 7 » (façon Papers, Please). Préfixe cp-. */
+
+.cp-hud { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; align-items: baseline; padding: 10px 16px; margin-bottom: 12px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.cp-hud p { margin: 0; }
+.cp-hud strong { color: var(--text); font-size: 17px; }
+.cp-money strong { color: #ffb347; }
+.cp-bad, .cp-hud strong.cp-bad { color: var(--pink); }
+.cp-good { color: #5dffb0; }
+.cp-note { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Briefing et soir */
+.cp-brief, .cp-end { display: grid; gap: 12px; max-width: 720px; margin: 0 auto; padding: 20px; background: var(--surface); text-align: left; }
+.cp-brief .subhead, .cp-end .subhead { margin: 0; }
+.cp-brief h4, .cp-end h4 { margin: 4px 0 0; font-family: var(--font-display); font-size: 17px; }
+.cp-brief .button, .cp-end .button { justify-self: start; }
+.cp-ministry { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--yellow); }
+.cp-news { margin: 0; font-size: 17px; line-height: 1.5; }
+.cp-events { padding: 10px 12px; border-left: 3px solid var(--pink); background: #0c0b16; }
+.cp-events p { margin: 2px 0; }
+.cp-family { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-family li { display: grid; gap: 2px; min-width: 150px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.cp-family strong { font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: #5dffb0; }
+.cp-family .is-faim strong { color: var(--yellow); }
+.cp-family .is-malade strong, .cp-family .is-malade2 strong, .cp-family .is-hopital strong { color: var(--pink); }
+.cp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cp-lines li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cp-lines strong { color: #ffb347; font-family: var(--font-mono); }
+.cp-checks { display: grid; gap: 6px; }
+.cp-check { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.cp-check input { width: 18px; height: 18px; accent-color: var(--cyan); }
+.cp-check strong { font-family: var(--font-mono); color: #ffb347; }
+
+/* Poste */
+.cp-work { display: grid; gap: 12px; text-align: left; }
+.cp-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.cp-left, .cp-right { display: grid; gap: 10px; }
+.cp-boothwrap { background: #07060d; overflow: hidden; }
+.cp-booth { display: block; width: 100%; height: auto; aspect-ratio: 320 / 240; image-rendering: pixelated; }
+.cp-talk { min-height: 96px; padding: 10px 12px; background: var(--surface); font-size: 14.5px; }
+.cp-talk p { margin: 0 0 4px; }
+.cp-talk em { color: var(--cyan); font-style: normal; font-family: var(--font-mono); font-size: 13px; }
+.cp-bribe { color: #ffb347; font-style: italic; }
+.cp-scan { font-family: var(--font-mono); font-size: 13px; color: #5dffb0; }
+.cp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-feedback { margin: 0; padding: 8px 12px; border-radius: 6px; font-family: var(--font-mono); font-size: 14px; }
+.cp-feedback.is-ok { color: #5dffb0; background: rgba(93, 255, 176, .08); border: 1px solid rgba(93, 255, 176, .4); }
+.cp-feedback.is-bad { color: var(--pink); background: rgba(255, 42, 109, .08); border: 1px solid rgba(255, 42, 109, .45); }
+
+/* Documents */
+.cp-desk { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border-radius: 10px; background: repeating-linear-gradient(90deg, #2a1f18 0 18px, #2e221a 18px 36px); }
+.cp-doc { --dc: #c9d3e0; display: grid; gap: 4px; align-content: start; width: 230px; padding: 10px 12px; color: #14121c; background: var(--dc); border-radius: 6px; box-shadow: 0 6px 14px -6px #000; font-size: 13px; }
+.cp-doc.d-permit { --dc: #f0e2b6; }
+.cp-doc.d-work { --dc: #cfe8d2; }
+.cp-doc.d-badge { --dc: #e0d0f0; }
+.cp-doc.d-cert { --dc: #f3d0d4; }
+.cp-dtitle { margin: 0 0 4px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: #4a4458; border-bottom: 1px solid rgba(0, 0, 0, .2); padding-bottom: 3px; }
+.cp-field { display: grid; grid-template-columns: 86px 1fr; gap: 6px; align-items: baseline; }
+.cp-field span { font-size: 11px; color: #5a5468; }
+.cp-field strong { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: #111; word-break: break-word; }
+.cp-idgrid { display: grid; grid-template-columns: 84px 1fr; gap: 8px; }
+.cp-idgrid .cp-field { grid-template-columns: 1fr; gap: 0; }
+.cp-photo { width: 84px; height: 96px; border: 2px solid #8a94a6; border-radius: 3px; image-rendering: pixelated; }
+.cp-seal { --sl: #fff; justify-self: end; display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 9px; font: 700 12px var(--font-mono); letter-spacing: .08em; color: var(--sl); border: 2px solid var(--sl); border-radius: 999px; background: #14121c; transform: rotate(-6deg); }
+.cp-seal b { font-size: 15px; }
+
+/* Manuel */
+.cp-manual { display: grid; gap: 8px; padding: 12px 14px; background: var(--surface); }
+.cp-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.cp-tab { padding: 5px 11px; font: 13px var(--font-mono); color: var(--text); background: #1b1930; border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer; }
+.cp-tab.is-on { color: #000; background: var(--yellow); border-color: var(--yellow); }
+.cp-rules { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+.cp-rules .is-new { color: var(--yellow); }
+.cp-seals { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cp-seals .cp-note { flex-basis: 100%; }
+.cp-seals .cp-seal { transform: none; justify-self: start; }
+.cp-manual p { margin: 0; font-size: 14px; }
+.cp-districts { margin: 0; padding-left: 20px; columns: 2; font-size: 14px; }
+.cp-wanted { display: flex; flex-wrap: wrap; gap: 10px; }
+.cp-wanted figure { margin: 0; display: grid; gap: 4px; justify-items: center; font-size: 12px; }
+.cp-wanted .cp-photo { width: 64px; height: 74px; border-color: var(--pink); }
+
+/* Tampons */
+.cp-stamps { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cp-stamp { min-width: 150px; padding: 12px 18px; font: 700 18px var(--font-display); letter-spacing: .12em; background: transparent; border: 3px solid currentColor; border-radius: 8px; cursor: pointer; transition: transform .1s ease, background .1s ease; }
+.cp-stamp:hover, .cp-stamp:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
+.cp-stamp:active { transform: scale(.96); }
+.cp-stamp.is-admit { color: #5dffb0; }
+.cp-stamp.is-deny { color: var(--pink); }
+.cp-stamp.is-detain { color: var(--yellow); }
+.cp-stamp.is-bribe { color: #ffb347; font-size: 14px; letter-spacing: .02em; border-style: dashed; }
+
+@media (max-width: 760px) {
+  .cp-layout { grid-template-columns: minmax(0, 1fr); }
+  .cp-doc { width: 100%; }
+  .cp-stamp { min-width: 0; flex: 1 1 40%; }
+}

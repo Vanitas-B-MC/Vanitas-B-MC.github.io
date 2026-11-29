@@ -1,0 +1,61 @@
+/* css/stocks.css — « Bourse de Night City ». Préfixe st-. */
+
+.st-ticker { overflow: hidden; white-space: nowrap; margin-bottom: 10px; padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--yellow); }
+.st-ticker-track { display: inline-block; padding-left: 100%; animation: st-scroll 40s linear infinite; }
+@keyframes st-scroll { to { transform: translateX(-100%); } }
+.st-summary { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; padding: 10px 16px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.st-summary p { margin: 0; }
+.st-summary strong { color: var(--text); font-size: 17px; }
+.is-up, .st-summary strong.is-up { color: #5dffb0; }
+.is-down, .st-summary strong.is-down { color: var(--pink); }
+.st-msg { min-height: 1.3em; margin: 8px 0; font-family: var(--font-mono); font-size: 13px; color: var(--yellow); }
+.st-note { margin: 0; font-size: 13px; color: var(--muted); }
+
+.st-layout { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 14px; align-items: start; text-align: left; }
+.st-list { display: grid; gap: 6px; }
+.st-row {
+  --cc: #fff;
+  display: grid; grid-template-columns: 46px 1fr 90px; grid-template-rows: auto auto; gap: 2px 10px; align-items: center;
+  padding: 8px 10px; font: inherit; color: var(--text); text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--cc); border-radius: 6px;
+}
+.st-row:hover, .st-row:focus-visible { border-color: var(--cc); }
+.st-row.is-sel { background: color-mix(in srgb, var(--cc) 12%, var(--surface)); border-color: var(--cc); }
+.st-tick { grid-row: 1 / 3; font: 700 15px var(--font-mono); color: var(--cc); }
+.st-name { display: grid; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.15; }
+.st-name small { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.st-spark { grid-column: 3; grid-row: 1 / 3; width: 90px; height: 24px; }
+.st-price { font-family: var(--font-mono); font-size: 14px; }
+.st-chg { font-family: var(--font-mono); font-size: 12px; justify-self: start; }
+.st-row .st-price { grid-column: 2; grid-row: 2; justify-self: start; }
+.st-row .st-chg { grid-column: 2; grid-row: 2; justify-self: end; }
+.st-own { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 11px; color: var(--yellow); }
+.st-own:empty { display: none; }
+
+.st-detail { display: grid; gap: 10px; padding: 14px 16px; background: var(--surface); }
+.st-title { margin: 0; font-family: var(--font-display); font-size: 22px; }
+.st-desc { margin: 0; font-size: 14px; color: var(--muted); }
+.st-chartwrap { border-radius: 8px; background: #0a0912; border: 1px solid var(--line); }
+.st-chart { display: block; width: 100%; height: auto; aspect-ratio: 680 / 260; }
+.st-pos p { margin: 0; font-size: 14px; }
+.st-order { display: grid; gap: 8px; }
+.st-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.st-newsbox { margin-top: 14px; display: grid; gap: 8px; padding: 14px 16px; background: var(--surface); text-align: left; }
+.st-newsbox .subhead { margin: 0; }
+.st-tip { margin: 0; color: #ffb347; font-style: italic; }
+.st-tip:empty { display: none; }
+.st-news { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.st-news li { padding: 6px 10px; border-left: 3px solid currentColor; background: #0c0b16; color: var(--text); }
+.st-news li.is-up { border-left-color: #5dffb0; }
+.st-news li.is-down { border-left-color: var(--pink); }
+.st-news b { color: inherit; }
+.st-news li.is-up b { color: #5dffb0; }
+.st-news li.is-down b { color: var(--pink); }
+.st-news small { font-family: var(--font-mono); color: var(--muted); }
+
+@media (max-width: 760px) {
+  .st-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .st-ticker-track { animation: none; padding-left: 0; } }
+.st-chartnote { padding: 0 10px 6px; font-family: var(--font-mono); font-size: 11px; }

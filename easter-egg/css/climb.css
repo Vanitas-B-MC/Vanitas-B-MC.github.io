@@ -1,0 +1,43 @@
+/* css/climb.css — « Ascension » (platformer façon Celeste). Préfixe cl-. */
+
+.cl-hud { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; align-items: baseline; padding: 10px 16px; margin-bottom: 8px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.cl-hud p { margin: 0; }
+.cl-hud strong { color: var(--text); font-size: 16px; }
+.cl-assist-tag { color: #7fb8ff; }
+.cl-stage { background: #07060d; padding: 6px; }
+.cl-canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 184; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+.cl-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.cl-hint { min-height: 1.4em; margin: 8px 0; font-family: var(--font-mono); font-size: 14px; color: var(--yellow); }
+.cl-panel { display: grid; gap: 12px; text-align: left; }
+.cl-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cl-note { margin: 0; font-size: 13px; color: var(--muted); }
+.cl-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.cl-chapter { --cc: #fff; display: grid; gap: 6px; align-content: start; padding: 14px; background: var(--surface); border-top: 3px solid var(--cc); }
+.cl-chapter strong { font-family: var(--font-display); font-size: 20px; color: var(--cc); }
+.cl-chapter p { margin: 0; font-size: 14px; }
+.cl-chapter .button { justify-self: start; margin-top: 4px; }
+.cl-chapter.is-locked { opacity: .5; }
+.cl-chnum { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.cl-end, .cl-resume { display: grid; gap: 8px; padding: 14px 16px; background: var(--surface); }
+.cl-end .subhead { margin: 0; }
+.cl-end p, .cl-resume p { margin: 0; }
+.cl-resume { grid-template-columns: 1fr auto; align-items: center; }
+.cl-assistbox { padding: 10px 14px; border: 1px dashed var(--line-strong); border-radius: 8px; }
+.cl-assistbox summary { cursor: pointer; font-family: var(--font-mono); color: #7fb8ff; }
+.cl-assistbox[open] { display: grid; gap: 6px; }
+.cl-check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.cl-check input { width: 18px; height: 18px; accent-color: #7fb8ff; }
+
+/* Commandes tactiles : visibles seulement sur écran tactile */
+.cl-touch { display: none; justify-content: space-between; gap: 12px; margin: 6px 0 4px; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse) { .cl-touch { display: flex; } }
+.cl-pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 48px); gap: 4px; }
+.cl-pad .is-up { grid-column: 2; grid-row: 1; }
+.cl-pad .is-left { grid-column: 1; grid-row: 2; }
+.cl-pad .is-right { grid-column: 3; grid-row: 2; }
+.cl-pad .is-down { grid-column: 2; grid-row: 3; }
+.cl-acts { display: grid; grid-template-columns: repeat(2, 76px); grid-template-rows: repeat(2, 56px); gap: 6px; align-content: center; }
+.cl-acts .is-jump { grid-column: 1 / -1; }
+.cl-tbtn { font: 700 14px var(--font-display); color: var(--text); background: #1b1930; border: 2px solid var(--line-strong); border-radius: 10px; touch-action: none; }
+.cl-tbtn.is-on { background: var(--cyan); color: #000; border-color: var(--cyan); }
+.cl-settings { display: grid; gap: 8px; }

@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 19 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 29 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -82,7 +82,7 @@ Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant envir
 
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **29 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -95,6 +95,9 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 
 | **Noyaux ◈** | Survivor Arena uniquement (temps survécu, élites, boss, voleur, caisses) | Implants permanents de Survivor Arena |
 | **Graines 🌱** | Potager Néon uniquement (niveaux gagnés, nouvelles étoiles, Zone sans fin) | Améliorations et niveaux des plantes de Potager Néon |
 | **Éclats ❖** | Grimoire Néon uniquement (étages gravis, élites, boss, victoire, bonus d'Ascension) | Améliorations permanentes et héros de Grimoire Néon |
+| **€$ (Main Chromée)** | Main Chromée uniquement, le temps d'une partie (manches gagnées, intérêts, implants) | Implants, Patchs, Hacks et cartes de la boutique du fixer |
+| **€$ (Le Dernier Verre)** | Le Dernier Verre uniquement (prix des cocktails et pourboires) | Améliorations du bar |
+| **€$ (Poste-frontière 7)** | Poste-frontière 7 uniquement (salaire, pots-de-vin) | Loyer, nourriture, chauffage et médicaments de la famille |
 | **Or** | Vallée Néon (ventes de la ferme) | Graines, outils, bâtiments et animaux de la ferme |
 | **Perles** | Grand Bleu (vente des poissons) | Cannes, appâts, accessoires et lieux de pêche |
 | **Ressources de la cité** | Cité des Âges (nourriture, bois, pierre, métal, or, savoir) | Bâtiments, routes et passage aux ères suivantes |
@@ -102,7 +105,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **19 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 20 jeux
+### Les 29 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -126,6 +129,15 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 18 | **Cité des Âges** | City builder | Voir le détail plus bas. |
 | 19 | **Grimoire Néon** | Deckbuilder | Roguelite à cartes façon *Slay the Spire* : voir le détail plus bas. |
 | 20 | **Potager Néon** | Défense de couloirs | Façon *Plants vs. Zombies 2* : voir le détail plus bas. |
+| 21 | **Main Chromée** | Roguelike de poker | Façon *Balatro* : voir le détail plus bas. |
+| 22 | **Le Dernier Verre** | Barman / histoire | Façon *VA-11 Hall-A* : voir le détail plus bas. |
+| 23 | **Poste-frontière 7** | Contrôle de documents | Façon *Papers, Please* : voir le détail plus bas. |
+| 24 | **Bourse de Night City** | Bourse | Investis tes crédits dans 8 corpos : voir le détail plus bas. |
+| 25 | **Billard néon** | Billard | Le 8 contre une IA : voir le détail plus bas. |
+| 26 | **Mini-golf néon** | Mini-golf | 9 trous au néon : voir le détail plus bas. |
+| 27 | **Duel Néon** | Jeu de cartes | Façon *Gwent* : voir le détail plus bas. |
+| 28 | **Ascension** | Platformer | Façon *Celeste* : voir le détail plus bas. |
+| 29 | **Purge Néon** | FPS | Façon *Doom* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -170,6 +182,101 @@ Un roguelite deckbuilder façon *Slay the Spire*, dans un univers qui mélange d
 - **Récompenses dans l'arcade** : 2 pièces bleues par boss vaincu (+5 pour une victoire).
 - La partie est **sauvegardée à chaque action** : on peut quitter et reprendre plus tard, même en plein combat.
 - Commandes : clic sur une carte puis sur l'ennemi visé ; au clavier, 1 à 9 et 0 pour choisir une carte, E pour finir le tour, Échap pour annuler.
+
+### Main Chromée (en détail)
+
+Un roguelike de poker façon *Balatro* (`js/poker.js` pour la logique, `js/ui-poker.js` pour l'interface, `css/poker.css`).
+
+- On joue des mains de poker (1 à 5 cartes) pour atteindre l'objectif de chaque manche. **Score = jetons × multi** : la main (paire, brelan, quinte…) donne des jetons et un multi de base, chaque carte comptée ajoute ses jetons, puis les implants s'appliquent de gauche à droite.
+- **8 mises** de 3 manches : petite mise, grosse mise et un **boss** qui change les règles (13 boss, dont 2 finaux : la Blackwall et le Noyau Corpo). On peut **passer** la petite ou la grosse mise pour gagner une étiquette (argent, coupon, Patch, Hack, relances). Après la mise 8 : mode sans fin.
+- **42 implants** (communs, peu communs, rares) : +multi, ×multi, jetons, argent, règles (quintes à 4 cartes, main en plus…), implants qui grandissent au fil de la partie, Miroir qui copie son voisin. L'ordre compte : on peut les déplacer.
+- **10 Patchs** (montent une main de niveau) et **14 Hacks** (améliorations Néon, Chrome, Verre, Acier, Or ; changement de couleur, de rang, clonage, purge…).
+- **Boutique du fixer** entre les manches, avec relances ; intérêts de 1 €$ par tranche de 5 (5 max).
+- **7 decks de départ**, débloqués avec des **pièces bleues** (Rouge, Bleu, Doré, Chrome, Abysse, Fantôme).
+- **Récompenses dans l'arcade** : des crédits selon la mise atteinte (en partie proportionnels à ta fortune), 5 pièces bleues pour une victoire (+1 par mise en sans fin), 1 si on atteint la mise 6.
+- La partie est sauvegardée à chaque action. Raccourci : Entrée pour jouer la sélection.
+
+### Le Dernier Verre (en détail)
+
+Un jeu de barman façon *VA-11 Hall-A* (`js/bar-data.js` pour les cocktails, les clients et l'histoire, `js/bar.js` pour la logique, `js/bar-art.js` pour la salle et les portraits au canvas, `js/ui-bar.js` pour l'interface, `css/bar.css`).
+
+- On écoute les clients, on devine ce qu'ils veulent (un cocktail précis, une saveur, une catégorie, sans alcool, grand format, le plus cher…), puis on le prépare au **mixeur** : 5 ingrédients (Néonine, Ferrox, Delta, Flux, Volt), glaçons, vieilli, remuer ou secouer. Grand format = toutes les doses ×2.
+- **22 cocktails** dans le carnet de recettes (filtrable par saveur, catégorie, sans alcool).
+- **Histoire en 8 nuits** avec 6 habitués : Nyx la netrunneuse, Brick le mercenaire, la Dre Sato, Pixel la streameuse, Vasco le dernier chauffeur de taxi et K-7 l'androïde. Leurs histoires se croisent ; les cocktails réussis (et leur préféré) renforcent le lien, qui décide de l'**épilogue** de chacun.
+- Ensuite, **service libre** : des nuits de 4 à 6 clients au hasard (habitués et inconnus). L'histoire peut être rejouée.
+- L'argent du bar achète **6 améliorations** visibles dans la salle (plantes, jukebox, chat robot, enseigne, écran holo, carnet de l'habitué qui surligne les bons cocktails).
+- **Récompenses dans l'arcade** : des crédits à chaque nuit, 1 pièce bleue par service parfait, 5 à la fin de l'histoire.
+
+### Poste-frontière 7 (en détail)
+
+Un jeu de contrôle de documents façon *Papers, Please* (`js/checkpoint.js` pour la logique, `js/ui-checkpoint.js` pour l'interface, `css/checkpoint.css` ; les portraits réutilisent ceux du Dernier Verre).
+
+- Chaque voyageur présente ses documents : **carte d'identité** (avec photo), **permis d'entrée** (et son sceau), **permis de travail**, **badge corpo**, **certificat d'implants**. On peut l'**interroger** (motif et durée) et **scanner ses implants**, puis on tamponne **ADMIS**, **REFUSÉ** ou **DÉTENIR**.
+- **Une nouvelle règle par jour** pendant 7 jours : résidents seulement, permis d'entrée, sceaux officiels et quarantaine de Pacifica, photos, implants (militaires interdits), permis de travail et motif annoncé, liste des recherchés et badges corpo, dates de naissance et mineurs. Ensuite toutes les règles restent actives.
+- 2 erreurs tolérées par jour, puis une amende par erreur. Certains voyageurs proposent un **pot-de-vin** (accepter = les laisser passer, donc une erreur).
+- Le soir, le salaire paie le **loyer**, la **nourriture**, le **chauffage** et les **médicaments** de ta sœur Mira et de ton père. Sans nourriture ils ont faim puis tombent malades ; un malade non soigné finit à l'hôpital.
+- **Récompenses dans l'arcade** : des crédits chaque jour, 1 pièce bleue par journée parfaite (+2 le jour 7).
+
+### Bourse de Night City (en détail)
+
+Un marché d'actions fictives (`js/stocks.js` pour la simulation, `js/ui-stocks.js` pour l'interface, `css/stocks.css`).
+
+- **8 corpos** dans 7 secteurs (sécurité, implants, énergie, armes, données, alimentation, transport), chacune avec sa volatilité. Les cours bougent toutes les 3 secondes (marche aléatoire avec rappel vers une tendance de fond).
+- Des **nouvelles** tombent toutes les 36 à 90 secondes : contrat, scandale, piratage, percée, krach… sur une corpo, un secteur ou tout le marché.
+- On investit des **crédits de l'arcade** (montant libre, « 2,5 M » ou « 10 Qa » acceptés, ou un pourcentage de ses crédits) ; les actions sont fractionnables. 0,5 % de frais par ordre. Graphique des 10 dernières minutes avec ton prix d'achat moyen.
+- **Tuyau du fixer** : contre 1 pièce bleue, il révèle la prochaine nouvelle (cible et sens) avant qu'elle tombe.
+- Le marché rattrape le temps passé quand on revient (30 minutes au plus).
+
+### Billard néon (en détail)
+
+Billard américain (le 8) contre une IA (`js/billiard.js` pour la physique, les règles et l'IA, `js/ui-billiard.js`, `css/billiard.css`).
+
+- **Physique** : frottement du tapis, chocs élastiques entre boules, rebonds sur les bandes (sauf devant les poches), 6 poches.
+- **Règles** : casse, table ouverte jusqu'à la première boule empochée (pleines ou rayées), on rejoue tant qu'on empoche ses boules, puis le 8. Fautes (blanche empochée, aucune boule touchée, mauvaise boule touchée en premier) : l'adversaire a la **blanche en main**. Le 8 empoché trop tôt fait perdre.
+- **IA en 3 niveaux** : elle calcule les angles vers chaque poche (« boule fantôme »), simule des dizaines de coups avant de choisir, puis tire avec plus ou moins d'imprécision selon le niveau.
+- Commandes : viser à la souris, appuyer et tirer en arrière pour la puissance ; ← → ↑ ↓ et Espace au clavier ; ligne de visée avec la trajectoire de la boule touchée.
+- **Récompenses** : 150 / 400 / 1 000 crédits (plus un % de la fortune) et 0 / 1 / 2 pièces bleues selon le niveau.
+
+### Mini-golf néon (en détail)
+
+Un parcours de 9 trous, par 27 (`js/golf.js` pour les trous et la physique, `js/ui-golf.js`, `css/golf.css`).
+
+- Obstacles : murs, plots qui renvoient la balle, sable qui freine, eau (+1 coup), tapis roulants, portails et portes mobiles.
+- On tire comme avec un lance-pierre (appuyer, tirer en arrière, relâcher) ou au clavier. Carte de score avec birdies et bogeys, records par trou et du parcours.
+- **Récompenses** : des crédits selon le score, 1 pièce bleue sous le par (+1 à −4), +1 par trou en un (3 au plus par parcours).
+
+### Duel Néon (en détail)
+
+Un jeu de cartes façon *Gwent* (`js/gwent-data.js` pour les cartes et les adversaires, `js/gwent.js` pour les règles et l'IA, `js/ui-gwent.js`, `css/gwent.css`).
+
+- **Règles** : 3 rangées (Mêlée, Distance, Hack), 10 cartes en main pour tout le match (2 peuvent être échangées au début), 2 vies. On pose une carte ou on passe ; quand les deux ont passé, la plus grosse force gagne la manche.
+- **44 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
+- **6 adversaires** à battre dans l'ordre (Pixel, Vasco, Nyx, la Dre Sato, Brick, puis Jun), chacun avec son deck. Chaque victoire rapporte des crédits et une carte de son deck (+ des pièces bleues la première fois).
+- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon).
+- Construction du deck (22 à 40 cartes, 10 spéciales au plus) et **paquets** de 3 cartes contre 2 pièces bleues.
+
+### Ascension (en détail)
+
+Un platformer de précision façon *Celeste* (`js/climb.js` pour le moteur, `js/climb-levels.js` pour les salles, `js/ui-climb.js` pour l'interface et le dessin, `css/climb.css`).
+
+- **Moteur** : pas fixe de 1/60 s, collisions au pixel, constantes reprises de Celeste : course, saut à hauteur variable (on relâche = saut plus court), marge pour sauter juste après le bord, saut mémorisé si on appuie un poil trop tôt, correction de coin quand on se cogne de justesse.
+- **Mouvements** : **dash** dans 8 directions (un en l'air, rechargé au sol ; les cheveux deviennent cyan quand il est utilisé), **escalade** avec une jauge d'endurance, **saut mural**, saut au sortir d'un dash au sol.
+- **Éléments** : pics, ressorts, cristaux qui rechargent le dash, blocs qui s'effondrent, fraises à récolter, drapeau de fin de chapitre. Sortir par un bord ouvert mène à la salle suivante ; tomber, c'est recommencer la salle.
+- **3 chapitres de 6 salles** : Les ruelles (bases), La façade (escalade), Le sommet (tout combiné). Chaque salle a été vérifiée par un robot qui cherche un chemin jusqu'à la sortie (recherche en faisceau sur les touches).
+- **Mode Assistance** comme dans Celeste : dash infini, endurance infinie, invincibilité, jeu ralenti (pas de récompense dans ce cas).
+- Commandes : clavier (flèches, ou Q et D pour aller à gauche et à droite ; ↑, Espace ou C saut — le saut avec ↑ se désactive dans les réglages ; X/Maj dash ; Z/V s'agripper ; Échap pause), **manette** et **boutons tactiles** sur téléphone. La partie est sauvegardée à chaque salle.
+- **Récompenses** : crédits et pièces bleues au premier passage de chaque chapitre (2, 3 puis 5 ●), 2 ● de plus pour toutes les fraises d'un chapitre, et la carte héros « La Grimpeuse » dans Duel Néon au sommet.
+
+### Purge Néon (en détail)
+
+Un FPS façon *Doom*, avec un moteur 3D en raycasting écrit à la main (`js/doom.js` pour la logique, `js/doom-render.js` pour le rendu, `js/doom-assets.js` pour les textures et sprites, `js/doom-levels.js` pour les cartes, `js/ui-doom.js` pour l'interface, `css/doom.css`).
+
+- **Rendu** : image de 320 × 168 calculée pixel par pixel (sol et plafond texturés, murs par lancer de rayons « DDA », portes coulissantes au milieu de leur case, sprites masqués par les murs grâce à un z-buffer, brouillard violet), puis agrandie sans flou. Toutes les textures et tous les sprites sont générés par le code.
+- **4 niveaux** (Le parking, Les labos, La tour, Le cœur du réseau) avec portes, cartes d'accès rouge / bleue / jaune, interrupteur de sortie et carte automatique (Tab). Un vérificateur (parcours en largeur qui tient compte des cartes ramassées) contrôle que chaque niveau est finissable.
+- **5 armes** : lame mono, pistolet, fusil à pompe (7 plombs), mitrailleuse, fusil plasma (projectiles). Munitions, trousses, stims, armure, barils explosifs.
+- **Ennemis** : gardes cyborgs (balles traçantes), drones (plasma), cyberpsychos (corps à corps rapide) et un méca de garde en boss (roquettes et rafales en éventail). Tous les tirs ennemis sont de vrais projectiles visibles, qu'on peut esquiver en se déplaçant. Ils se réveillent à vue ou au bruit des tirs, ouvrent les portes et te trouvent grâce à une carte de distances recalculée en continu (parcours en largeur depuis le joueur).
+- **Commandes** : souris capturée (clic sur l'écran), ZQSD / WASD / flèches, E ou Espace pour utiliser, clic, Ctrl ou F pour tirer, & é " ' ( en AZERTY (1-5 en QWERTY, pavé numérique ou molette) pour les armes ; bouton **plein écran** ; manette tactile sur téléphone. 3 difficultés, sensibilité de la souris, bruitages synthétisés.
+- **Récompenses** : crédits et pièces bleues au premier passage de chaque niveau (plus en Cauchemar néon), et la carte héros « Le Purgeur » dans Duel Néon à la fin du dernier niveau.
 
 ### Cité des Âges (en détail)
 
@@ -312,6 +419,15 @@ easter-egg/
     ├── dungeon.js, enemies2.js, items.js, weapons.js, synergy.js, hub.js   contenu du Donjon
     ├── deck.js, deck-art.js   Grimoire Néon : cartes, ennemis, reliques, moteur de combat ; portraits des ennemis
     ├── garden.js, garden-art.js   Potager Néon : plantes, rôdeurs, niveaux, moteur ; dessins
+    ├── poker.js, ui-poker.js   Main Chromée : mains, implants, boss, boutique ; interface
+    ├── bar-data.js, bar.js, bar-art.js, ui-bar.js   Le Dernier Verre : cocktails, histoire, logique, dessins, interface
+    ├── checkpoint.js, ui-checkpoint.js   Poste-frontière 7 : règles, voyageurs, documents ; interface
+    ├── stocks.js, ui-stocks.js   Bourse de Night City : simulation du marché ; interface
+    ├── billiard.js, ui-billiard.js   Billard néon : physique, règles du 8, IA ; interface
+    ├── golf.js, ui-golf.js   Mini-golf néon : trous, physique ; interface
+    ├── gwent-data.js, gwent.js, ui-gwent.js   Duel Néon : cartes, règles et IA ; interface
+    ├── climb.js, climb-levels.js, ui-climb.js   Ascension : moteur façon Celeste, salles ; interface
+    ├── doom.js, doom-levels.js, doom-assets.js, doom-render.js, ui-doom.js   Purge Néon : logique, cartes, textures et sprites, raycasting ; interface
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
 

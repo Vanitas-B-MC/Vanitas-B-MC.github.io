@@ -1,0 +1,17 @@
+/* css/golf.css — « Mini-golf néon ». Préfixe gf- (la barre de puissance réutilise .bl-power du billard). */
+
+.gf-hud { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; padding: 10px 16px; margin-bottom: 6px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.gf-hud p { margin: 0; }
+.gf-hud strong { color: var(--text); font-size: 17px; }
+.gf-msg { min-height: 1.4em; margin: 6px 0; font-family: var(--font-mono); font-size: 14px; color: var(--yellow); }
+.gf-field { background: #07060d; padding: 6px; }
+.gf-canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 500; touch-action: none; cursor: crosshair; }
+.gf-panel { display: grid; gap: 10px; justify-items: center; margin-top: 12px; }
+.gf-card { border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; overflow-x: auto; display: block; max-width: 100%; }
+.gf-card th, .gf-card td { min-width: 30px; padding: 4px 6px; text-align: center; border: 1px solid var(--line); }
+.gf-card th { color: var(--muted); font-weight: 400; }
+.gf-card td.is-under { color: #5dffb0; }
+.gf-card td.is-par { color: var(--text); }
+.gf-card td.is-over { color: var(--pink); }
+.gf-summary { text-align: center; }
+.gf-summary p { margin: 2px 0; font-family: var(--font-mono); color: #ffb347; }

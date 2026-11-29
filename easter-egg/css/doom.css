@@ -1,0 +1,37 @@
+/* css/doom.css — « Purge Néon » (FPS façon Doom). Préfixe dm-. */
+
+.dm-stage { background: #07060d; padding: 6px; }
+.dm-canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 600; image-rendering: pixelated; cursor: crosshair; outline: none; touch-action: none; }
+.dm-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.dm-panel { display: grid; gap: 12px; margin-top: 12px; text-align: left; }
+.dm-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.dm-actions p { margin: 0; color: var(--yellow); }
+.dm-note { margin: 0; font-size: 13px; color: var(--muted); }
+.dm-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.dm-level { display: grid; gap: 6px; align-content: start; padding: 14px; background: var(--surface); border-top: 3px solid var(--pink); }
+.dm-level strong { font-family: var(--font-display); font-size: 20px; color: var(--pink); }
+.dm-level p { margin: 0; font-size: 14px; }
+.dm-level .button { justify-self: start; margin-top: 4px; }
+.dm-level.is-locked { opacity: .5; }
+.dm-num { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.dm-options { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; }
+.dm-options label { display: flex; gap: 6px; align-items: center; }
+.dm-options select { font: inherit; color: var(--text); background: #1b1930; border: 1px solid var(--line-strong); border-radius: 4px; padding: 4px 8px; }
+.dm-options input[type="range"] { accent-color: var(--pink); }
+.dm-options input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--pink); }
+.dm-stats { display: grid; gap: 10px; max-width: 620px; width: 100%; margin: 0 auto; padding: 18px; background: var(--surface); }
+.dm-stats .subhead { margin: 0; }
+.dm-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.dm-lines li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.dm-lines strong { color: #ffb347; font-family: var(--font-mono); }
+.dm-touch { display: none; gap: 8px; justify-content: flex-end; margin-top: 8px; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse) { .dm-touch { display: flex; } }
+.dm-tbtn { min-width: 84px; min-height: 52px; font: 700 15px var(--font-display); color: var(--text); background: #1b1930; border: 2px solid var(--line-strong); border-radius: 10px; touch-action: none; }
+.dm-tbtn:last-child { min-width: 120px; color: #000; background: var(--pink); border-color: var(--pink); }
+.dm-tbtn.is-on { filter: brightness(1.4); }
+
+/* Plein écran : l'écran de jeu remplit l'écran en gardant ses proportions */
+.dm-stage:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.dm-stage:fullscreen .dm-canvas { width: min(100vw, calc(100vh * 960 / 600)); height: auto; max-height: 100vh; }
+.dm-stage:fullscreen .dm-touch { position: absolute; right: 12px; bottom: 12px; margin: 0; }
+.dm-stage:-webkit-full-screen { display: flex; align-items: center; justify-content: center; background: #000; }

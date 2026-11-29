@@ -1,0 +1,107 @@
+/* css/gwent.css — « Duel Néon » (jeu de cartes façon Gwent). Préfixe gw-. */
+
+.gw-root { text-align: left; }
+.gw-home, .gw-deck, .gw-match { display: grid; gap: 12px; }
+.gw-home .subhead, .gw-deck .subhead { margin: 6px 0 0; }
+.gw-note { margin: 0; font-size: 13px; color: var(--muted); }
+.gw-warn { margin: 0; color: var(--pink); font-family: var(--font-mono); font-size: 13px; }
+.gw-small { padding: 6px 12px; font-size: 14px; }
+.gw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gw-resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; background: var(--surface); }
+.gw-resume p { margin: 0; flex: 1 1 200px; }
+
+/* Échelle des adversaires */
+.gw-ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.gw-opp { --oc: #fff; display: grid; gap: 4px; padding: 12px; background: var(--surface); border-left: 3px solid var(--oc); }
+.gw-opp strong { font-family: var(--font-display); font-size: 18px; color: var(--oc); }
+.gw-opp small { color: var(--muted); }
+.gw-oppmeta { font-family: var(--font-mono); font-size: 12px; color: #ffb347; }
+.gw-opp.is-locked { opacity: .5; }
+.gw-opp .button { justify-self: start; margin-top: 4px; }
+.gw-claim { display: flex; gap: 10px; align-items: center; margin: 0; color: var(--yellow); font-family: var(--font-mono); }
+.gw-unlocks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.gw-unlocks li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); }
+.gw-unlocks li.is-got { color: #5dffb0; border-color: rgba(93, 255, 176, .4); }
+.gw-unlocks li.is-ready { color: var(--yellow); border-color: var(--yellow); }
+.gw-unlocks li:not(.is-got) .gw-card { filter: grayscale(.7) brightness(.8); }
+.gw-pack { display: grid; gap: 6px; }
+
+/* Cartes */
+.gw-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.gw-card {
+  --gc: #9be7ff;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 2px; align-items: start;
+  width: 84px; min-height: 104px; padding: 18px 5px 4px; font: inherit; color: var(--text); text-align: center;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--gc) 22%, #0d0b1a), #08070f 75%);
+  border: 2px solid color-mix(in srgb, var(--gc) 50%, #333); border-radius: 7px;
+}
+button.gw-card { cursor: pointer; }
+button.gw-card:hover, button.gw-card:focus-visible { border-color: var(--gc); box-shadow: 0 0 14px -4px var(--gc); }
+.gw-card.r2 { --gc: #5aa9ff; }
+.gw-card.r3 { --gc: #c77dff; }
+.gw-card.is-hero { --gc: var(--yellow); box-shadow: 0 0 12px -5px var(--yellow); }
+.gw-card.is-special { --gc: #5dffb0; }
+.gw-card.is-off { opacity: .35; }
+.gw-card.is-sel { transform: translateY(-10px); border-color: var(--yellow); box-shadow: 0 0 18px -3px var(--yellow); }
+.gw-card.is-target { border-color: var(--pink); box-shadow: 0 0 14px -2px var(--pink); }
+.gw-card.is-decoy { opacity: .6; border-style: dashed; }
+.gw-card.is-big { width: 170px; min-height: 0; padding-top: 24px; }
+.gw-str { position: absolute; top: -8px; left: -8px; width: 26px; height: 26px; display: grid; place-items: center; font: 700 14px var(--font-display); color: #000; background: var(--gc); border-radius: 50%; }
+.gw-str.is-up { background: #5dffb0; }
+.gw-str.is-down { background: var(--pink); color: #fff; }
+.gw-cname { font-family: var(--font-display); font-weight: 700; font-size: 12px; line-height: 1.15; }
+.gw-ctext { font-size: 12px; line-height: 1.3; color: var(--muted); text-align: left; }
+.gw-cfoot { display: flex; justify-content: space-between; gap: 4px; font: 9.5px var(--font-mono); color: var(--muted); }
+.gw-count { position: absolute; top: 2px; right: 4px; font: 11px var(--font-mono); color: var(--yellow); }
+
+/* Construction du deck */
+.gw-deckinfo { font-family: var(--font-mono); font-size: 13px; color: #5dffb0; }
+.gw-deckinfo.is-bad { color: var(--pink); }
+.gw-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.gw-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+
+/* Plateau */
+.gw-match { grid-template-columns: minmax(0, 1fr) 220px; align-items: start; }
+.gw-board, .gw-banner, .gw-hand, .gw-medic { grid-column: 1; }
+.gw-side { grid-column: 2; grid-row: 1 / span 4; display: grid; gap: 10px; align-content: start; }
+.gw-board { display: grid; gap: 4px; padding: 10px; background: radial-gradient(ellipse at center, #1a1430, #0a0812 80%); }
+.gw-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.gw-bar.is-turn { background: rgba(252, 238, 10, .08); box-shadow: inset 0 0 0 1px rgba(252, 238, 10, .5); }
+.gw-bar strong { font-family: var(--font-display); font-size: 17px; color: var(--text); }
+.gw-lives { color: var(--pink); letter-spacing: 2px; }
+.gw-total { margin-left: auto; font: 700 22px var(--font-display); color: var(--yellow); }
+.gw-passed { color: var(--pink); }
+.gw-row { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; min-height: 112px; padding: 4px 6px; width: 100%; font: inherit; color: inherit; text-align: left;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--line); border-radius: 6px; }
+.gw-row.is-opp { background: rgba(255, 42, 109, .04); }
+button.gw-row { cursor: pointer; }
+.gw-row.is-target { border-color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow); background: rgba(252, 238, 10, .06); }
+.gw-rowhead { display: grid; justify-items: center; gap: 2px; font-family: var(--font-mono); }
+.gw-rowhead b { font-size: 18px; color: var(--cyan); }
+.gw-rowhead strong { font-size: 18px; }
+.gw-rowhead i { font-style: normal; font-size: 12px; color: var(--yellow); }
+.gw-rowhead i.is-weather { color: #7fb8ff; }
+.gw-rowcards { display: flex; flex-wrap: wrap; gap: 4px; }
+.gw-rowcards .gw-card { width: 66px; min-height: 92px; padding-top: 16px; }
+.gw-rowcards .gw-cfoot { font-size: 8.5px; }
+.gw-weather { text-align: center; font-family: var(--font-mono); font-size: 12px; color: #7fb8ff; padding: 3px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.gw-banner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; min-height: 40px; font-family: var(--font-mono); font-size: 14px; color: var(--yellow); }
+.gw-hand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding-top: 10px; }
+.gw-medic { display: grid; gap: 6px; padding: 10px; border: 1px dashed var(--pink); border-radius: 8px; }
+.gw-log { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.gw-log li:first-child { color: var(--text); }
+.gw-result { display: grid; gap: 10px; justify-items: center; max-width: 520px; margin: 0 auto; padding: 20px; background: var(--surface); text-align: center; }
+.gw-result p { margin: 0; }
+
+@media (max-width: 860px) {
+  .gw-match { grid-template-columns: minmax(0, 1fr); }
+  .gw-side { grid-column: 1; grid-row: auto; }
+  .gw-split { grid-template-columns: 1fr; }
+  .gw-row { grid-template-columns: 40px 1fr; min-height: 84px; }
+  .gw-rowcards .gw-card { width: 52px; min-height: 74px; }
+  .gw-rowcards .gw-cname { font-size: 10px; }
+  .gw-card { width: 74px; }
+}
+.gw-rowcards .gw-cname { font-size: 10px; overflow-wrap: anywhere; hyphens: auto; }
+.gw-rowcards .gw-cfoot span:last-child { display: none; }
+.gw-cname { overflow-wrap: anywhere; }

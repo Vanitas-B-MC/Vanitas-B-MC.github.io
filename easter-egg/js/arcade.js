@@ -24,6 +24,16 @@ import { createDungeonUI } from "./ui-dungeon.js";
 import { createCityUI } from "./ui-city.js";
 import { createDeckUI } from "./ui-deck.js";
 import { createGardenUI } from "./ui-garden.js";
+import { createPokerUI } from "./ui-poker.js";
+import { createBarUI } from "./ui-bar.js";
+import { createCheckpointUI } from "./ui-checkpoint.js";
+import { createStocksUI } from "./ui-stocks.js";
+import { portfolioValue } from "./stocks.js";
+import { createBilliardUI } from "./ui-billiard.js";
+import { createGolfUI } from "./ui-golf.js";
+import { createGwentUI } from "./ui-gwent.js";
+import { createClimbUI } from "./ui-climb.js";
+import { createDoomUI } from "./ui-doom.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -74,6 +84,15 @@ const GAMES = {
   city: { title: "Cité des Âges", ui: mount(createCityUI, "#city-root") },
   deck: { title: "Grimoire Néon", ui: mount(createDeckUI, "#deck-root") },
   garden: { title: "Potager Néon", ui: mount(createGardenUI, "#garden-root") },
+  poker: { title: "Main Chromée", ui: mount(createPokerUI, "#poker-root") },
+  bar: { title: "Le Dernier Verre", ui: mount(createBarUI, "#bar-root") },
+  checkpoint: { title: "Poste-frontière 7", ui: mount(createCheckpointUI, "#checkpoint-root") },
+  stocks: { title: "Bourse de Night City", ui: mount(createStocksUI, "#stocks-root") },
+  billiard: { title: "Billard néon", ui: mount(createBilliardUI, "#billiard-root") },
+  golf: { title: "Mini-golf néon", ui: mount(createGolfUI, "#golf-root") },
+  gwent: { title: "Duel Néon", ui: mount(createGwentUI, "#gwent-root") },
+  climb: { title: "Ascension", ui: mount(createClimbUI, "#climb-root") },
+  doom: { title: "Purge Néon", ui: mount(createDoomUI, "#doom-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -136,6 +155,41 @@ function renderWallet() {
   const gd = wallet.data.garden;
   const metaGarden = $("#meta-garden");
   if (metaGarden && gd) metaGarden.textContent = `★ ${gardenStars(gd)} / 96 · ${gd.unlocked.length} plantes${gd.best ? ` · sans fin : ${gd.best} vagues` : ""}`;
+  const pk = wallet.data.poker;
+  const metaPoker = $("#meta-poker");
+  if (metaPoker && pk) {
+    metaPoker.textContent = pk.run
+      ? `Partie en cours : mise ${pk.run.ante}`
+      : pk.stats.runs ? `Mise max : ${pk.stats.bestAnte} · victoires : ${fmt(pk.stats.wins)} · meilleure main : ${fmtShort(pk.stats.bestHand)}` : "Aucune partie jouée";
+  }
+  const br = wallet.data.bar;
+  const metaBar = $("#meta-bar");
+  if (metaBar && br) metaBar.textContent = br.night > 1 || br.shift ? `Nuit ${br.night} · ${fmtShort(br.money)} €$ en caisse` : "Premier service ce soir";
+  const cp = wallet.data.checkpoint;
+  const metaCp = $("#meta-checkpoint");
+  if (metaCp && cp) metaCp.textContent = cp.stats.days ? `Jour ${cp.day} · ${fmt(cp.money)} €$ · ${fmt(cp.stats.ok)} voyageurs bien traités` : "Premier jour au poste";
+  const mk = wallet.data.market;
+  const metaSt = $("#meta-stocks");
+  if (metaSt && mk) { const v = portfolioValue(mk); metaSt.textContent = v > 0 ? `Portefeuille : ${fmtShort(v)} crédits` : "Aucune action détenue"; }
+  const bl = wallet.data.billiard;
+  const metaBl = $("#meta-billiard");
+  if (metaBl && bl) metaBl.textContent = bl.games ? `Victoires : ${bl.wins.easy + bl.wins.normal + bl.wins.hard} · dont ${bl.wins.hard} en difficile` : "Aucune partie jouée";
+  const gf = wallet.data.golf;
+  const metaGf = $("#meta-golf");
+  if (metaGf && gf) metaGf.textContent = gf.best ? `Record : ${gf.best} coups (par 27) · trous en un : ${gf.aces}` : "Aucun parcours joué";
+  const gw = wallet.data.gwent;
+  const metaGw = $("#meta-gwent");
+  if (metaGw && gw) metaGw.textContent = `Adversaires battus : ${gw.beaten.length} / 6 · cartes : ${Object.values(gw.coll).reduce((x, n) => x + n, 0)}`;
+  const cl = wallet.data.climb;
+  const metaCl = $("#meta-climb");
+  if (metaCl && cl) {
+    const done = Object.values(cl.ch).filter((c) => c.done).length;
+    const berries = Object.values(cl.ch).reduce((x, c) => x + c.berries.length, 0);
+    metaCl.textContent = cl.run ? `En cours · chapitre ${cl.unlocked}` : done ? `Chapitres : ${done} / 3 · fraises : ${berries} · morts : ${fmt(cl.deaths)}` : "Pas encore grimpé";
+  }
+  const dm = wallet.data.doom;
+  const metaDm = $("#meta-doom");
+  if (metaDm && dm) { const n = Object.keys(dm.best).length; metaDm.textContent = n ? `Niveaux terminés : ${n} / 4${dm.finished ? " · tour purgée" : ""}` : "Aucun niveau terminé"; }
   // Personnage : vignette sur la carte du hub (redessinée seulement quand l'apparence change).
   const avatar = wallet.data.avatar;
   const lookSig = JSON.stringify(avatar.look);
@@ -177,6 +231,15 @@ const sections = {
   city: $("#game-city"),
   deck: $("#game-deck"),
   garden: $("#game-garden"),
+  poker: $("#game-poker"),
+  bar: $("#game-bar"),
+  checkpoint: $("#game-checkpoint"),
+  stocks: $("#game-stocks"),
+  billiard: $("#game-billiard"),
+  golf: $("#game-golf"),
+  gwent: $("#game-gwent"),
+  climb: $("#game-climb"),
+  doom: $("#game-doom"),
   avatar: $("#game-avatar")
 };
 let current = null;

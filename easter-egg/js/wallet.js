@@ -17,6 +17,15 @@ import { QUEST_IDS, questById, applyRunToQuests } from "./hub.js";
 import { MAX_CREDITS } from "./limits.js";
 import { freshDeckSave, sanitizeDeckSave } from "./deck.js";
 import { freshGarden, sanitizeGarden } from "./garden.js";
+import { freshPokerSave, sanitizePokerSave } from "./poker.js";
+import { freshBarSave, sanitizeBarSave } from "./bar.js";
+import { freshCheckpoint, sanitizeCheckpoint } from "./checkpoint.js";
+import { freshMarket, sanitizeMarket } from "./stocks.js";
+import { freshBilliard, sanitizeBilliard } from "./billiard.js";
+import { freshGolf, sanitizeGolf } from "./golf.js";
+import { freshGwent, sanitizeGwent } from "./gwent.js";
+import { CHAPTERS as CLIMB_CHAPTERS } from "./climb-levels.js";
+import { freshDoom, sanitizeDoom } from "./doom.js";
 import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -31,7 +40,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 9;
+export const BUILD = 14;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -57,6 +66,15 @@ function freshData() {
     sv: freshSv(),         // Survivor Arena : noyaux, implants, records par carte, Surtension, codex, statistiques
     deck: freshDeckSave(), // Grimoire Néon : éclats, améliorations permanentes, héros, Ascension, partie en cours
     garden: freshGarden(), // Potager Néon : plantes débloquées, étoiles, graines, améliorations
+    poker: freshPokerSave(), // Main Chromée : decks débloqués, statistiques, partie en cours
+    bar: freshBarSave(),     // Le Dernier Verre : nuits, argent du bar, améliorations, liens avec les clients
+    checkpoint: freshCheckpoint(), // Poste-frontière 7 : jour, file de voyageurs, argent, famille
+    market: freshMarket(),   // Bourse de Night City : cours, historique, actions détenues, nouvelles
+    billiard: freshBilliard(), // Billard néon : victoires par niveau, séries
+    golf: freshGolf(),       // Mini-golf néon : records par trou et du parcours
+    gwent: freshGwent(),     // Duel Néon : collection, deck, adversaires battus, match en cours
+    climb: freshClimb(),     // Ascension : chapitres débloqués, records, fraises, partie en cours
+    doom: freshDoom(),       // Purge Néon : niveaux débloqués, records, difficulté, réglages
     achievements: [],
     hunt: freshHunt(),     // « Chasse aux Titans » : équipe, box, sac, badges et Titadex du RPG de capture
     trophies: 0,           // monnaie du RPG : gagnée uniquement en chassant
@@ -71,6 +89,27 @@ function freshData() {
     avatar: freshAvatar(), // onglet « Personnage » : éléments achetés et apparence équipée
     build: BUILD           // version du code qui a écrit la sauvegarde
   };
+}
+
+// Ascension (platformer) : sauvegarde.
+function freshClimb() { return { unlocked: 1, ch: {}, deaths: 0, run: null, upJump: true }; }
+function sanitizeClimb(raw) {
+  const s = freshClimb();
+  if (!raw || typeof raw !== "object") return s;
+  const n = (v) => Math.max(0, Math.floor(Number(v)) || 0);
+  s.unlocked = Math.min(CLIMB_CHAPTERS.length, Math.max(1, n(raw.unlocked)));
+  s.deaths = n(raw.deaths);
+  if (raw.upJump === false) s.upJump = false;   // réglage « sauter avec ↑ » (activé par défaut)
+  for (const c of CLIMB_CHAPTERS) {
+    const r = raw.ch?.[c.id];
+    if (r && typeof r === "object") s.ch[c.id] = { done: !!r.done, bestTime: Math.max(0, Number(r.bestTime) || 0), bestDeaths: n(r.bestDeaths), berries: Array.isArray(r.berries) ? r.berries.filter((b) => typeof b === "string").slice(0, 50) : [] };
+  }
+  const run = raw.run;
+  if (run && typeof run === "object" && CLIMB_CHAPTERS.some((c) => c.id === run.ch)) {
+    const ch = CLIMB_CHAPTERS.find((c) => c.id === run.ch);
+    s.run = { ch: run.ch, room: Math.min(ch.rooms.length - 1, n(run.room)), time: Math.max(0, Number(run.time) || 0), deaths: n(run.deaths), berries: Array.isArray(run.berries) ? run.berries.filter((b) => typeof b === "string").slice(0, 50) : [], assisted: !!run.assisted };
+  }
+  return s;
 }
 
 const toCount = (value, fallback = 0) => {
@@ -122,6 +161,15 @@ export function sanitize(raw) {
   data.sv = sanitizeSv(raw.sv);
   data.deck = sanitizeDeckSave(raw.deck);
   data.garden = sanitizeGarden(raw.garden);
+  data.poker = sanitizePokerSave(raw.poker);
+  data.bar = sanitizeBarSave(raw.bar);
+  data.checkpoint = sanitizeCheckpoint(raw.checkpoint);
+  data.market = sanitizeMarket(raw.market);
+  data.billiard = sanitizeBilliard(raw.billiard);
+  data.golf = sanitizeGolf(raw.golf);
+  data.gwent = sanitizeGwent(raw.gwent);
+  data.climb = sanitizeClimb(raw.climb);
+  data.doom = sanitizeDoom(raw.doom);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -347,6 +395,15 @@ export function createWallet(storage = defaultStorage()) {
     saveCity() { commit(); },
     saveSurvivor() { commit(); },
     saveDeck() { commit(); },
+    savePoker() { commit(); },
+    saveBar() { commit(); },
+    saveCheckpoint() { commit(); },
+    saveMarket() { commit(); },
+    saveBilliard() { commit(); },
+    saveGolf() { commit(); },
+    saveGwent() { commit(); },
+    saveClimb() { commit(); },
+    saveDoom() { commit(); },
 
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.

@@ -21,6 +21,15 @@
   <link rel="stylesheet" href="css/city.css">
   <link rel="stylesheet" href="css/clicker.css">
   <link rel="stylesheet" href="css/avatar.css">
+  <link rel="stylesheet" href="css/poker.css">
+  <link rel="stylesheet" href="css/bar.css">
+  <link rel="stylesheet" href="css/checkpoint.css">
+  <link rel="stylesheet" href="css/stocks.css">
+  <link rel="stylesheet" href="css/billiard.css">
+  <link rel="stylesheet" href="css/golf.css">
+  <link rel="stylesheet" href="css/gwent.css">
+  <link rel="stylesheet" href="css/climb.css">
+  <link rel="stylesheet" href="css/doom.css">
   <link rel="stylesheet" href="../css/neon.css">
   <link rel="stylesheet" href="../css/edgerunners.css">
   <link rel="stylesheet" href="../css/blackwall.css">
@@ -256,6 +265,78 @@
             <span class="card-meta" id="meta-garden">Aucune partie jouée</span>
           </a>
         </li>
+        <li>
+          <a class="game-card chamfer" href="#poker">
+            <span class="card-index">// 21</span>
+            <span class="card-name">Main Chromée</span>
+            <span class="card-desc">Roguelike de poker façon Balatro : jetons × multi, 42 implants, Patchs, Hacks, 8 mises et leurs boss. 7 decks à débloquer avec des pièces bleues.</span>
+            <span class="card-meta" id="meta-poker">Aucune partie jouée</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#bar">
+            <span class="card-index">// 22</span>
+            <span class="card-name">Le Dernier Verre</span>
+            <span class="card-desc">Barman cyberpunk façon VA-11 Hall-A : prépare les cocktails, écoute les histoires de 6 habitués sur 8 nuits, puis service libre.</span>
+            <span class="card-meta" id="meta-bar">Premier service ce soir</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#checkpoint">
+            <span class="card-index">// 23</span>
+            <span class="card-name">Poste-frontière 7</span>
+            <span class="card-desc">Façon Papers, Please : contrôle les documents à l'entrée de la Cité Haute. Une nouvelle règle chaque jour, scanner d'implants, recherchés, pots-de-vin, et une famille à nourrir.</span>
+            <span class="card-meta" id="meta-checkpoint">Premier jour au poste</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#stocks">
+            <span class="card-index">// 24</span>
+            <span class="card-name">Bourse de Night City</span>
+            <span class="card-desc">Investis tes crédits dans 8 corpos. Cours en direct, nouvelles qui font bondir ou chuter le marché, tuyaux de fixer contre des pièces bleues.</span>
+            <span class="card-meta" id="meta-stocks">Aucune action détenue</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#billiard">
+            <span class="card-index">// 25</span>
+            <span class="card-name">Billard néon</span>
+            <span class="card-desc">Billard américain (le 8) contre une IA en 3 niveaux. Vraie physique des boules, ligne de visée, fautes et blanche en main.</span>
+            <span class="card-meta" id="meta-billiard">Aucune partie jouée</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#golf">
+            <span class="card-index">// 26</span>
+            <span class="card-name">Mini-golf néon</span>
+            <span class="card-desc">9 trous au néon : plots, sable, eau, tapis roulants, portails et portes mobiles. Bats le par et tes records.</span>
+            <span class="card-meta" id="meta-golf">Aucun parcours joué</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#gwent">
+            <span class="card-index">// 27</span>
+            <span class="card-name">Duel Néon</span>
+            <span class="card-desc">Jeu de cartes façon Gwent : 6 adversaires, 44 cartes, deck à construire. Les héros (Brick, Nyx, le Dieu-Machine…) se gagnent dans les autres jeux de l'arcade.</span>
+            <span class="card-meta" id="meta-gwent">Adversaires battus : 0 / 6</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#climb">
+            <span class="card-index">// 28</span>
+            <span class="card-name">Ascension</span>
+            <span class="card-desc">Platformer façon Celeste : grimpe la tour Kagemori. Dash en 8 directions, escalade, sauts muraux, 3 chapitres, 18 salles, fraises et mode Assistance.</span>
+            <span class="card-meta" id="meta-climb">Pas encore grimpé</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#doom">
+            <span class="card-index">// 29</span>
+            <span class="card-name">Purge Néon</span>
+            <span class="card-desc">FPS façon Doom en raycasting fait main : 4 niveaux, 5 armes, cartes d'accès, barils, drones, cyberpsychos et un méca en boss. Souris, clavier et tactile.</span>
+            <span class="card-meta" id="meta-doom">Aucun niveau terminé</span>
+          </a>
+        </li>
       </ul>
 
       <p class="hub-note">Ta progression est enregistrée dans ce navigateur (avec une copie automatique toutes les 10 minutes).
@@ -445,6 +526,69 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-garden" data-text="Potager Néon" tabindex="-1">Potager Néon</h2>
       <div class="game-body" id="garden-root"></div>
+    </section>
+
+    <!-- ============ MAIN CHROMÉE (POKER ROGUELIKE) ============ -->
+    <section id="game-poker" class="game-view" aria-labelledby="title-poker" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-poker" data-text="Main Chromée" tabindex="-1">Main Chromée</h2>
+      <div class="game-body" id="poker-root"></div>
+    </section>
+
+    <!-- ============ LE DERNIER VERRE (BARMAN) ============ -->
+    <section id="game-bar" class="game-view" aria-labelledby="title-bar" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-bar" data-text="Le Dernier Verre" tabindex="-1">Le Dernier Verre</h2>
+      <div class="game-body" id="bar-root"></div>
+    </section>
+
+    <!-- ============ POSTE-FRONTIÈRE 7 (PAPERS, PLEASE) ============ -->
+    <section id="game-checkpoint" class="game-view" aria-labelledby="title-checkpoint" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-checkpoint" data-text="Poste-frontière 7" tabindex="-1">Poste-frontière 7</h2>
+      <div class="game-body" id="checkpoint-root"></div>
+    </section>
+
+    <!-- ============ BOURSE DE NIGHT CITY ============ -->
+    <section id="game-stocks" class="game-view" aria-labelledby="title-stocks" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-stocks" data-text="Bourse de Night City" tabindex="-1">Bourse de Night City</h2>
+      <div class="game-body" id="stocks-root"></div>
+    </section>
+
+    <!-- ============ BILLARD NÉON ============ -->
+    <section id="game-billiard" class="game-view" aria-labelledby="title-billiard" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-billiard" data-text="Billard néon" tabindex="-1">Billard néon</h2>
+      <div class="game-body" id="billiard-root"></div>
+    </section>
+
+    <!-- ============ MINI-GOLF NÉON ============ -->
+    <section id="game-golf" class="game-view" aria-labelledby="title-golf" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-golf" data-text="Mini-golf néon" tabindex="-1">Mini-golf néon</h2>
+      <div class="game-body" id="golf-root"></div>
+    </section>
+
+    <!-- ============ DUEL NÉON (CARTES FAÇON GWENT) ============ -->
+    <section id="game-gwent" class="game-view" aria-labelledby="title-gwent" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-gwent" data-text="Duel Néon" tabindex="-1">Duel Néon</h2>
+      <div class="game-body" id="gwent-root"></div>
+    </section>
+
+    <!-- ============ ASCENSION (PLATFORMER FAÇON CELESTE) ============ -->
+    <section id="game-climb" class="game-view" aria-labelledby="title-climb" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-climb" data-text="Ascension" tabindex="-1">Ascension</h2>
+      <div class="game-body" id="climb-root"></div>
+    </section>
+
+    <!-- ============ PURGE NÉON (FPS FAÇON DOOM) ============ -->
+    <section id="game-doom" class="game-view" aria-labelledby="title-doom" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-doom" data-text="Purge Néon" tabindex="-1">Purge Néon</h2>
+      <div class="game-body" id="doom-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->

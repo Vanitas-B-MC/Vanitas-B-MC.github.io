@@ -1,0 +1,179 @@
+/* css/poker.css — « Main Chromée » (roguelike de poker). Préfixe pk-. */
+
+.pk-root { text-align: left; display: grid; gap: 14px; }
+.pk-game { display: grid; gap: 14px; }
+.pk-toast { min-height: 1.4em; margin: 0; text-align: center; font-family: var(--font-mono); color: var(--yellow); }
+.pk-toast.is-empty { visibility: hidden; }
+.pk-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.pk-note.is-bad, .pk-jval.is-bad { color: var(--pink); }
+.pk-empty { margin: 0; color: var(--muted); font-size: 13px; }
+.pk-small { padding: 6px 12px; font-size: 14px; }
+.pk-big { justify-self: center; min-width: 240px; }
+
+/* Barre d'infos */
+.pk-hud { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; align-items: baseline; padding: 10px 16px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; }
+.pk-hud p { margin: 0; color: var(--muted); }
+.pk-hud strong { color: var(--text); font-size: 17px; }
+.pk-hud-score strong { color: var(--yellow); }
+.pk-hud-hands strong { color: #5aa9ff; }
+.pk-hud-disc strong { color: var(--pink); }
+.pk-hud-money strong { color: #ffb347; }
+
+/* Implants et consommables */
+.pk-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr); gap: 12px; }
+.pk-zone { padding: 8px 10px 10px; border: 1px dashed var(--line-strong); border-radius: 8px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.pk-zone-title { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pk-jokers { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-joker, .pk-cons, .pk-shopitem, .pk-deck {
+  --jc: #9be7ff;
+  position: relative; display: grid; gap: 3px; align-content: start; justify-items: center; text-align: center;
+  width: 128px; min-height: 150px; padding: 8px 7px; border-radius: 9px;
+  border: 2px solid color-mix(in srgb, var(--jc) 55%, #333);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--jc) 20%, #0d0b1a), #08070f 70%);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pk-joker.r2, .pk-shopitem.r2 { --jc: #5aa9ff; }
+.pk-joker.r3, .pk-shopitem.r3 { --jc: var(--yellow); box-shadow: 0 0 16px -6px var(--yellow); }
+.pk-cons.k-patch, .pk-shopitem.k-patch { --jc: #7dffb0; }
+.pk-cons.k-hack, .pk-shopitem.k-hack { --jc: #c77dff; }
+.pk-shopitem.k-card { --jc: #ffb347; }
+.pk-joker.is-hi { transform: translateY(-6px) scale(1.04); box-shadow: 0 0 22px -2px var(--jc); }
+.pk-joker.is-jam { opacity: .45; filter: grayscale(1); }
+.pk-jicon { font-size: 26px; line-height: 1.2; color: var(--jc); text-shadow: 0 0 12px var(--jc); }
+.pk-jname { font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.15; }
+.pk-jtext { font-size: 11.5px; line-height: 1.3; color: var(--text); opacity: .9; }
+.pk-jval { font-family: var(--font-mono); font-size: 11px; color: #7dffb0; }
+.pk-jact { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: auto; padding-top: 4px; }
+.pk-mini { padding: 2px 7px; font: 12px var(--font-mono); color: var(--text); background: #1b1930; border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer; }
+.pk-mini:hover:not(:disabled), .pk-mini:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+.pk-mini:disabled { opacity: .4; cursor: default; }
+.pk-mini.is-sell { color: #ffb347; }
+.pk-mini.is-use { color: #7dffb0; }
+.pk-kind { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* Outils (tableau des mains, deck) */
+.pk-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pk-table { flex-basis: 100%; max-width: 520px; margin: 4px auto 0; border-collapse: collapse; font-size: 14px; }
+.pk-table th, .pk-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.pk-table th { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+.pk-deckview { flex-basis: 100%; display: grid; gap: 6px; }
+.pk-deckline { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
+
+/* Cartes à jouer */
+.pk-card {
+  --sc: #fff;
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 74px; height: 104px; padding: 0; font: inherit; color: var(--sc);
+  background: linear-gradient(160deg, #1a1830, #0b0a16 70%);
+  border: 2px solid color-mix(in srgb, var(--sc) 55%, #2a2a3a); border-radius: 8px;
+  box-shadow: 0 4px 10px -4px #000; transition: transform .14s ease, box-shadow .14s ease, opacity .14s;
+}
+button.pk-card { cursor: pointer; }
+button.pk-card:hover, button.pk-card:focus-visible { transform: translateY(-6px); box-shadow: 0 8px 18px -6px var(--sc); }
+.pk-card.is-sel { transform: translateY(-20px); border-color: var(--yellow); box-shadow: 0 0 18px -3px var(--yellow); }
+.pk-card.is-dim { opacity: .4; }
+.pk-card.is-hi { transform: translateY(-12px) scale(1.08); box-shadow: 0 0 24px 0 var(--sc); z-index: 2; }
+.pk-card.is-dead { filter: grayscale(.9) brightness(.7); }
+.pk-card.is-dead::after { content: "⊘"; position: absolute; right: 4px; bottom: 2px; font-size: 14px; color: var(--pink); }
+.pk-rank { position: absolute; top: 4px; left: 6px; display: grid; justify-items: center; font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: .95; }
+.pk-rank small { font-size: 13px; }
+.pk-suit { font-size: 38px; text-shadow: 0 0 14px var(--sc); }
+.pk-enh { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font: 9.5px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--text); opacity: .85; }
+.pk-card.e-neon { background: linear-gradient(160deg, #0d2d3a, #071219 70%); box-shadow: 0 0 14px -4px var(--cyan); }
+.pk-card.e-chrome { background: linear-gradient(160deg, #4a4f5e, #15161d 55%, #3a3e4a); }
+.pk-card.e-verre { background: linear-gradient(160deg, rgba(160, 220, 255, .22), rgba(20, 30, 50, .5)); border-style: dashed; }
+.pk-card.e-acier { background: repeating-linear-gradient(135deg, #22252e 0 6px, #1a1c24 6px 12px); }
+.pk-card.e-or { background: linear-gradient(160deg, #4b3a07, #1a1404 70%); border-color: #e7c34a; }
+.pk-card.is-small { width: 34px; height: 46px; border-radius: 5px; border-width: 1px; }
+.pk-card.is-small .pk-rank { top: 2px; left: 3px; font-size: 12px; }
+.pk-card.is-small .pk-rank small, .pk-card.is-small .pk-enh { display: none; }
+.pk-card.is-small .pk-suit { font-size: 16px; margin-top: 10px; }
+
+/* Manche en cours */
+.pk-play { display: grid; gap: 14px; }
+.pk-bossline { margin: 0; text-align: center; font-family: var(--font-mono); color: var(--pink); }
+.pk-playtop { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 12px; align-items: stretch; }
+.pk-scorebox { display: grid; gap: 8px; align-content: center; padding: 12px 14px; background: var(--surface); }
+.pk-handname { margin: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.pk-cm { margin: 0; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 28px; }
+.pk-chips, .pk-mult { min-width: 88px; padding: 2px 10px; border-radius: 6px; text-align: center; color: #000; }
+.pk-chips { background: #5aa9ff; }
+.pk-mult { background: var(--pink); color: #fff; }
+.pk-x { color: var(--muted); }
+.pk-bar { height: 10px; border-radius: 5px; background: #1b1930; overflow: hidden; }
+.pk-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--yellow)); transition: width .35s ease; }
+.pk-table-zone { position: relative; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; min-height: 140px; padding: 14px;
+  border-radius: 10px; background: radial-gradient(ellipse at 50% 40%, #12302a, #08130f 75%); border: 1px solid #1d4a3e; }
+.pk-float { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-weight: 700; font-size: 22px; pointer-events: none; text-shadow: 0 2px 4px #000; animation: pk-pop .3s ease-out; }
+.pk-float.k-chips { color: #5aa9ff; }
+.pk-float.k-mult, .pk-float.k-xmult { color: var(--pink); }
+.pk-float.k-xmult { font-size: 26px; }
+.pk-float.k-money { color: #ffb347; }
+.pk-float.k-dead { color: var(--muted); }
+.pk-float.k-total { top: auto; bottom: 8px; font-size: 34px; color: var(--yellow); }
+@keyframes pk-pop { from { transform: translate(-50%, 8px) scale(.8); opacity: 0; } to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+
+.pk-hand { display: flex; justify-content: center; padding: 26px 4px 6px; }
+.pk-hand .pk-card { margin: 0 -6px; }
+.pk-hand .pk-card:not(.is-sel):not(:hover) { transform: rotate(calc(var(--i, 0) * 1.6deg)) translateY(calc(var(--i, 0) * var(--i, 0) * 1.3px)); }
+.pk-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+
+/* Choix de la manche */
+.pk-blinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pk-blind { display: grid; gap: 6px; align-content: start; justify-items: center; text-align: center; padding: 14px 12px; background: var(--surface); }
+.pk-blind.is-done, .pk-blind.is-later { opacity: .55; }
+.pk-blind.is-now { box-shadow: 0 0 0 2px var(--yellow) inset; }
+.pk-blind.is-boss .pk-bname { color: var(--pink); }
+.pk-bname { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.pk-btarget { font-family: var(--font-mono); color: var(--yellow); }
+.pk-bosstext { color: var(--pink); }
+.pk-tag { font-size: 12px; color: #7dffb0; }
+.pk-bact { display: flex; gap: 8px; margin-top: 4px; }
+
+/* Gains, fin, menu */
+.pk-cash { display: grid; gap: 12px; max-width: 520px; width: 100%; margin: 0 auto; padding: 18px; background: var(--surface); }
+.pk-cash .subhead { margin: 0; }
+.pk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pk-lines li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.pk-lines strong { color: #ffb347; font-family: var(--font-mono); }
+.pk-menu { display: grid; gap: 14px; }
+.pk-menu .subhead { margin: 0; }
+.pk-decks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pk-deck { width: 150px; min-height: 140px; --jc: var(--cyan); }
+.pk-deck.is-sel { --jc: var(--yellow); box-shadow: 0 0 16px -4px var(--yellow); }
+.pk-deck.is-locked { --jc: #555; opacity: .8; }
+.pk-deck .button { margin-top: auto; }
+
+/* Boutique */
+.pk-shop { display: grid; gap: 12px; }
+.pk-shop .subhead { margin: 0; text-align: center; }
+.pk-shopgrid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pk-shopitem { width: 150px; min-height: 200px; }
+.pk-shopitem .button { margin-top: auto; }
+.pk-shopitem.is-sold { display: grid; place-items: center; color: var(--muted); border-style: dashed; font-family: var(--font-mono); }
+
+@media (max-width: 760px) {
+  .pk-row, .pk-playtop, .pk-blinds { grid-template-columns: minmax(0, 1fr); }
+  .pk-joker, .pk-cons { width: calc(50% - 4px); min-height: 0; }
+  .pk-card { width: 52px; height: 74px; }
+  .pk-rank { font-size: 15px; left: 4px; }
+  .pk-rank small { font-size: 10px; }
+  .pk-suit { font-size: 26px; }
+  .pk-enh { font-size: 7.5px; }
+  .pk-hand { flex-wrap: wrap; row-gap: 10px; padding-top: 22px; }
+  .pk-hand .pk-card { margin: 0 2px; }
+  .pk-hand .pk-card:not(.is-sel):not(:hover) { transform: none; }
+  .pk-card.is-sel { transform: translateY(-12px); }
+  .pk-cm { font-size: 22px; }
+  .pk-chips, .pk-mult { min-width: 64px; }
+  .pk-shopitem { width: calc(50% - 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-card, .pk-joker, .pk-bar span { transition: none; }
+  .pk-float { animation: none; }
+}
+.pk-shopitem .button { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+
+/* Zone de survol agrandie vers le bas : quand la carte se soulève, la souris reste dessus (sinon elle « clignote »). */
+button.pk-card::before { content: ""; position: absolute; left: -2px; right: -2px; top: 0; bottom: -24px; }
