@@ -67,7 +67,9 @@ export const CARDS = [
   U("survivant", "Survivant de l'Arène", 0, 10, { hero: true, rarity: 3, text: "Héros. Dix minutes dans l'Arène, et toujours debout." }),
   U("ame", "Âme du Donjon", 1, 10, { hero: true, rarity: 3, text: "Héros. Remontée des profondeurs du Donjon." }),
   U("grimpeuse", "La Grimpeuse", "agile", 9, { hero: true, rarity: 3, text: "Héros. Agile. Elle a planté son drapeau au sommet de la tour Kagemori." }),
-  U("purgeur", "Le Purgeur", 0, 11, { hero: true, rarity: 3, text: "Héros. Il a nettoyé la tour Kagemori, étage par étage, au fusil à pompe." })
+  U("purgeur", "Le Purgeur", 0, 11, { hero: true, rarity: 3, text: "Héros. Il a nettoyé la tour Kagemori, étage par étage, au fusil à pompe." }),
+  U("pilote", "La Pilote de nuit", 1, 8, { hero: true, ab: "draw", rarity: 3, text: "Héros. Pioche 1 carte. Elle a traversé les 5 quartiers avant la fin du chrono." }),
+  U("mere", "La Drone-mère", 2, 13, { hero: true, rarity: 3, text: "Héros. Elle régnait sur les Profondeurs, jusqu'à ce que tu la fasses tomber." })
 ];
 export const CARD_IDS = CARDS.map((c) => c.id);
 export const cardById = (id) => CARDS.find((c) => c.id === id);
@@ -92,7 +94,9 @@ export const UNLOCKS = [
   { id: "survivant", how: "Survivre 10 minutes dans Survivor Arena", test: (d) => (d.bestSurvivor || 0) >= 600 },
   { id: "ame", how: "Atteindre l'étage 10 du Donjon", test: (d) => (d.bestDungeon || 0) >= 10 },
   { id: "grimpeuse", how: "Atteindre le sommet dans Ascension (chapitre 3)", test: (d) => !!d.climb?.ch?.sommet?.done },
-  { id: "purgeur", how: "Terminer le dernier niveau de Purge Néon", test: (d) => !!d.doom?.finished }
+  { id: "purgeur", how: "Terminer le dernier niveau de Purge Néon", test: (d) => !!d.doom?.finished },
+  { id: "pilote", how: "Franchir la ligne d'arrivée de Néon Drive", test: (d) => (d.drive?.finishes || 0) >= 1 },
+  { id: "mere", how: "Vaincre la Drone-mère dans Profondeurs", test: (d) => (d.survival?.bossKills || 0) >= 1 }
 ];
 
 // Collection de départ (et deck de départ).

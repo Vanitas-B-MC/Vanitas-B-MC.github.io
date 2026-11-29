@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 29 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 31 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -82,7 +82,7 @@ Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant envir
 
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **29 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **31 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -105,7 +105,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **29 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 29 jeux
+### Les 31 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -138,6 +138,8 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 27 | **Duel Néon** | Jeu de cartes | Façon *Gwent* : voir le détail plus bas. |
 | 28 | **Ascension** | Platformer | Façon *Celeste* : voir le détail plus bas. |
 | 29 | **Purge Néon** | FPS | Façon *Doom* : voir le détail plus bas. |
+| 30 | **Néon Drive** | Course | Façon *OutRun* : voir le détail plus bas. |
+| 31 | **Profondeurs** | Survie | Façon *Terraria* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -250,9 +252,9 @@ Un parcours de 9 trous, par 27 (`js/golf.js` pour les trous et la physique, `js/
 Un jeu de cartes façon *Gwent* (`js/gwent-data.js` pour les cartes et les adversaires, `js/gwent.js` pour les règles et l'IA, `js/ui-gwent.js`, `css/gwent.css`).
 
 - **Règles** : 3 rangées (Mêlée, Distance, Hack), 10 cartes en main pour tout le match (2 peuvent être échangées au début), 2 vies. On pose une carte ou on passe ; quand les deux ont passé, la plus grosse force gagne la manche.
-- **44 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
+- **46 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
 - **6 adversaires** à battre dans l'ordre (Pixel, Vasco, Nyx, la Dre Sato, Brick, puis Jun), chacun avec son deck. Chaque victoire rapporte des crédits et une carte de son deck (+ des pièces bleues la première fois).
-- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon).
+- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon, Néon Drive, Profondeurs).
 - Construction du deck (22 à 40 cartes, 10 spéciales au plus) et **paquets** de 3 cartes contre 2 pièces bleues.
 
 ### Ascension (en détail)
@@ -277,6 +279,27 @@ Un FPS façon *Doom*, avec un moteur 3D en raycasting écrit à la main (`js/doo
 - **Ennemis** : gardes cyborgs (balles traçantes), drones (plasma), cyberpsychos (corps à corps rapide) et un méca de garde en boss (roquettes et rafales en éventail). Tous les tirs ennemis sont de vrais projectiles visibles, qu'on peut esquiver en se déplaçant. Ils se réveillent à vue ou au bruit des tirs, ouvrent les portes et te trouvent grâce à une carte de distances recalculée en continu (parcours en largeur depuis le joueur).
 - **Commandes** : souris capturée (clic sur l'écran), ZQSD / WASD / flèches, E ou Espace pour utiliser, clic, Ctrl ou F pour tirer, & é " ' ( en AZERTY (1-5 en QWERTY, pavé numérique ou molette) pour les armes ; bouton **plein écran** ; manette tactile sur téléphone. 3 difficultés, sensibilité de la souris, bruitages synthétisés.
 - **Récompenses** : crédits et pièces bleues au premier passage de chaque niveau (plus en Cauchemar néon), et la carte héros « Le Purgeur » dans Duel Néon à la fin du dernier niveau.
+
+### Néon Drive (en détail)
+
+Une course de nuit façon *OutRun*, avec une route en pseudo-3D par segments projetés (`js/drive.js` pour la logique, `js/ui-drive.js` pour le rendu et l'interface, `css/drive.css`).
+
+- **5 étapes** enchaînées (Kabuki, Watson, Pacifica, Badlands, Cité Haute), chacune avec ses couleurs, son décor (immeubles, enseignes, hologrammes, palmiers, pylônes…) et son fond en parallaxe. Virages et collines sur toute la piste.
+- **Contre la montre** : 42 s au départ, et du temps en plus à chaque portique. Le trafic (70 voitures) et les décors en bord de route ralentissent fortement sans tout arrêter.
+- **Nitro** : ×1,25 de vitesse max, recharge en 12 s.
+- **Commandes** : ← → ou Q / D pour tourner, ↑ / Z / W pour accélérer, ↓ / S pour freiner, Espace ou Maj pour le nitro ; boutons tactiles (accélération automatique sur téléphone) ; bouton **plein écran**.
+- **Récompenses** : crédits selon le score, pièces bleues à l'arrivée (3 la première fois, puis 1) et la carte héros « La Pilote de nuit » dans Duel Néon.
+
+### Profondeurs (en détail)
+
+Un jeu de survie en 2D façon *Terraria*, sur une carte en tuiles générée à partir d'une graine (`js/survival.js` pour la logique, `js/ui-survival.js` pour le rendu et l'interface, `css/profondeurs.css`).
+
+- **Monde de 360 × 180 tuiles** : relief, grottes, tunnels, filons (cuivre, fer, néonite, cristal), arbres et ruines en béton. Lumière propagée case par case (torches, cristaux, soleil).
+- **Minage, construction et artisanat** : 23 recettes à la main, à l'établi ou à la forge (pioches, épées et armures en bois, cuivre, fer et néon, soins, balise).
+- **Cycle jour / nuit** de 8 minutes : la nuit, rôdeurs, gelées et drones sortent. Une balise utilisée la nuit invoque le boss, la **Drone-mère**.
+- **Commandes** : Q / D (ou A, ←, →) pour bouger, Z / W / ↑ / Espace pour sauter, clic maintenu pour utiliser l'objet tenu, & é " ' ( … ou 1-9 ou molette pour la barre d'objets, E pour l'inventaire.
+- **Sauvegarde** : seulement la graine et la liste des cases modifiées, toutes les 15 s et en quittant.
+- **Récompenses** : crédits et pièces bleues aux profondeurs 30, 60, 90 et 115, gros gain contre la Drone-mère et la carte héros « La Drone-mère » dans Duel Néon.
 
 ### Cité des Âges (en détail)
 
@@ -428,6 +451,8 @@ easter-egg/
     ├── gwent-data.js, gwent.js, ui-gwent.js   Duel Néon : cartes, règles et IA ; interface
     ├── climb.js, climb-levels.js, ui-climb.js   Ascension : moteur façon Celeste, salles ; interface
     ├── doom.js, doom-levels.js, doom-assets.js, doom-render.js, ui-doom.js   Purge Néon : logique, cartes, textures et sprites, raycasting ; interface
+    ├── drive.js, ui-drive.js   Néon Drive : piste, trafic, physique ; rendu pseudo-3D et interface
+    ├── survival.js, ui-survival.js   Profondeurs : monde en tuiles, lumière, monstres, artisanat ; rendu et interface
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
 

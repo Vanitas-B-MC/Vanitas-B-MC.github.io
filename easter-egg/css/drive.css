@@ -1,0 +1,20 @@
+/* css/drive.css — « Néon Drive » (course façon OutRun). Préfixe dr-. */
+
+.dr-stage { background: #07060d; padding: 6px; position: relative; }
+.dr-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; touch-action: none; }
+.dr-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.dr-panel { display: grid; gap: 10px; margin-top: 12px; text-align: left; }
+.dr-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.dr-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.dr-end { display: grid; gap: 6px; max-width: 620px; width: 100%; margin: 0 auto; padding: 16px; background: var(--surface); }
+.dr-end .subhead { margin: 0; }
+.dr-end p { margin: 0; font-family: var(--font-mono); }
+.dr-touch { display: none; justify-content: space-between; gap: 10px; margin-top: 8px; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse) { .dr-touch { display: flex; } }
+.dr-tgroup { display: flex; gap: 8px; }
+.dr-tbtn { min-width: 70px; min-height: 56px; font: 700 16px var(--font-display); color: var(--text); background: #1b1930; border: 2px solid var(--line-strong); border-radius: 10px; touch-action: none; }
+.dr-tbtn.is-nitro { border-color: var(--cyan); color: var(--cyan); }
+.dr-tbtn.is-on { filter: brightness(1.5); }
+.dr-stage:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.dr-stage:fullscreen .dr-canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+.dr-stage:fullscreen .dr-touch { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; }

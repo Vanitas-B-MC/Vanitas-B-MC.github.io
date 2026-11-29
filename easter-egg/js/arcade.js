@@ -34,6 +34,8 @@ import { createGolfUI } from "./ui-golf.js";
 import { createGwentUI } from "./ui-gwent.js";
 import { createClimbUI } from "./ui-climb.js";
 import { createDoomUI } from "./ui-doom.js";
+import { createDriveUI } from "./ui-drive.js";
+import { createSurvivalUI } from "./ui-survival.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -93,6 +95,8 @@ const GAMES = {
   gwent: { title: "Duel Néon", ui: mount(createGwentUI, "#gwent-root") },
   climb: { title: "Ascension", ui: mount(createClimbUI, "#climb-root") },
   doom: { title: "Purge Néon", ui: mount(createDoomUI, "#doom-root") },
+  drive: { title: "Néon Drive", ui: mount(createDriveUI, "#drive-root") },
+  survival: { title: "Profondeurs", ui: mount(createSurvivalUI, "#survival-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -190,6 +194,12 @@ function renderWallet() {
   const dm = wallet.data.doom;
   const metaDm = $("#meta-doom");
   if (metaDm && dm) { const n = Object.keys(dm.best).length; metaDm.textContent = n ? `Niveaux terminés : ${n} / 4${dm.finished ? " · tour purgée" : ""}` : "Aucun niveau terminé"; }
+  const dv = wallet.data.drive;
+  const metaDv = $("#meta-drive");
+  if (metaDv && dv) metaDv.textContent = dv.runs ? `Record : ${fmt(Math.round(dv.best))} · arrivées : ${dv.finishes}` : "Aucune course";
+  const su = wallet.data.survival;
+  const metaSu = $("#meta-survival");
+  if (metaSu && su) metaSu.textContent = su.world ? `Jour ${su.world.day || 1} · profondeur max ${su.bestDepth}${su.bossKills ? " · Drone-mère vaincue" : ""}` : "Aucun monde créé";
   // Personnage : vignette sur la carte du hub (redessinée seulement quand l'apparence change).
   const avatar = wallet.data.avatar;
   const lookSig = JSON.stringify(avatar.look);
@@ -240,6 +250,8 @@ const sections = {
   gwent: $("#game-gwent"),
   climb: $("#game-climb"),
   doom: $("#game-doom"),
+  drive: $("#game-drive"),
+  survival: $("#game-survival"),
   avatar: $("#game-avatar")
 };
 let current = null;
