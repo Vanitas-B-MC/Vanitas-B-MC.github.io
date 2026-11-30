@@ -31,6 +31,7 @@ export function createRenderer(T, S, WP) {
     if (t === "x") return S.barrel;
     if (m.state === "dead") return S[`${t}_dead${Math.min(2, Math.floor(m.t / 0.15))}`];
     if (m.state === "pain") return S[`${t}_pain`];
+    if (m.state === "stagger") return S[`${t}_pain`];
     if (m.state === "attack") return S[`${t}_attack`];
     return S[`${t}_walk${m.awake ? Math.floor(m.anim * 4) % 2 : 0}`];
   }
@@ -133,13 +134,18 @@ export function createRenderer(T, S, WP) {
     for (const m of g.monsters) {
       if (m.state === "gone") continue;
       const def = m.type;
-      const size = def === "M" ? 1.6 : def === "z" ? 0.75 : def === "x" ? 0.8 : 1;
-      list.push({ x: m.x, y: m.y, img: frameOf(m), size, lift: def === "z" && m.state !== "dead" ? 0.35 : 0, white: m.hurt > 0 });
+      const size = def === "M" ? 1.6 : def === "z" || def === "k" ? 0.75 : def === "x" ? 0.8 : def === "H" ? 1.1 : def === "B" ? 1.2 : 1;
+      // chancelant (mode Brutal) : clignote en blanc → exécutable
+      const blink = m.state === "stagger" && Math.floor(m.anim * 8) % 2 === 0;
+      list.push({ x: m.x, y: m.y, img: frameOf(m), size, lift: (def === "z" || def === "k") && m.state !== "dead" ? 0.35 : 0, white: m.hurt > 0 || blink });
     }
+    // taches au sol (mode Brutal) : seulement les proches
+    if (g.decals) for (const d of g.decals) if ((d.x - posX) ** 2 + (d.y - posY) ** 2 < 144) list.push({ x: d.x, y: d.y, img: S[d.type], size: 0.5, lift: 0 });
     for (const it of g.items) if (!it.taken) list.push({ x: it.x, y: it.y, img: S[it.type], size: 0.7, lift: 0 });
     for (const pr of g.projectiles) list.push({ x: pr.x, y: pr.y, img: S[pr.type], size: pr.type === "bullet" ? 0.22 : 0.45, lift: pr.type === "bullet" ? 0.42 : 0.3, bright: true });
     for (const e of g.effects) {
       const img = e.type === "boom" ? S[`boom${Math.min(2, Math.floor((e.t / e.life) * 3))}`] : S[e.type];
+      if (e.gib) { list.push({ x: e.x, y: e.y, img, size: e.type === "chunk" ? 0.3 : 0.2, lift: Math.max(0, e.z), bright: e.type === "spark" }); continue; }
       list.push({ x: e.x, y: e.y, img, size: e.type === "boom" ? 1.4 : e.type === "puff" ? 0.22 : 0.45, lift: e.type === "boom" ? 0 : 0.4, bright: true });
     }
     const invDet = 1 / (planeX * dirY - dirX * planeY);
@@ -179,7 +185,7 @@ export function createRenderer(T, S, WP) {
     }
 
     // 4) arme
-    const w = WP[`${p.cur}_${p.fireT > 0 ? "fire" : "idle"}`];
+    const w = p.kickT > 0 && WP.kick ? WP.kick : WP[`${p.cur}_${p.fireT > 0 ? "fire" : "idle"}`];
     if (w) {
       const bx = p.moving ? Math.round(Math.sin(p.bob * 0.5) * 6) : 0;
       const by = (p.moving ? Math.round(Math.abs(Math.cos(p.bob * 0.5)) * 4) : 0) + Math.round(p.switchT * 160);

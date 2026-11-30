@@ -25,6 +25,7 @@ export function createPokerUI(root, wallet) {
   let showHands = false;
   let showDeck = false;
   let showGuide = false;
+  let showVouchers = false;
   let deckChoice = "neon";
   let summary = null;            // écran de fin : récompenses déjà versées
   let collection = null;         // { filter, origin, q } : collection ouverte depuis le menu
@@ -95,7 +96,7 @@ export function createPokerUI(root, wallet) {
     const usable = !busy && P.canUse(r, c.id, selected);
     const need = P.needText(def);
     return h("div", { class: `pk-cons k-${def.kind}${c.neg ? " ed-neg" : ""}` },
-      h("span", { class: "pk-kind" }, `${P.CONS_KIND[def.kind]}${c.neg ? " · Négatif" : ""}`),
+      h("span", { class: "pk-kind" }, `${P.CONS_KIND[def.kind]}${c.neg ? " · Négatif" : ""}${c.u > 1 ? ` · ${c.u} utilisations` : ""}`),
       h("span", { class: "pk-jicon", "aria-hidden": "true" }, def.icon),
       h("span", { class: "pk-jname" }, def.name),
       h("span", { class: "pk-jtext" }, def.text),
@@ -150,11 +151,29 @@ export function createPokerUI(root, wallet) {
       h("button", { class: "button button-secondary pk-small", type: "button", "aria-expanded": String(showHands), onclick: () => { showHands = !showHands; render(); } }, "Mains de poker"),
       h("button", { class: "button button-secondary pk-small", type: "button", "aria-expanded": String(showDeck), onclick: () => { showDeck = !showDeck; render(); } }, `Deck (${r.deck.length})`),
       h("button", { class: "button button-secondary pk-small", type: "button", "aria-expanded": String(showGuide), onclick: () => { showGuide = !showGuide; render(); } }, "Guide"),
+      h("button", { class: "button button-secondary pk-small", type: "button", "aria-expanded": String(showVouchers), onclick: () => { showVouchers = !showVouchers; render(); } }, `Bons d'achat (${r.vouchers.length})`),
       h("button", { class: "button button-secondary pk-small", type: "button", onclick: abandon }, "Abandonner"),
+      showVouchers ? ownedVouchers() : null,
       showHands ? handsTable() : null,
       showDeck ? deckView() : null,
       showGuide ? guideView() : null
     );
+  }
+
+  function voucherEl(v, extra = null, cls = "") {
+    return h("div", { class: `pk-shopitem pk-voucher${cls}`, title: `${v.name} — ${v.text}` },
+      h("span", { class: "pk-kind" }, `Bon d'achat · ${v.origin}`),
+      h("span", { class: "pk-jicon", "aria-hidden": "true" }, v.icon),
+      h("span", { class: "pk-jname" }, v.name),
+      h("span", { class: "pk-jtext" }, v.text),
+      v.req ? h("span", { class: "pk-jval" }, `Après : ${P.voucherById(v.req).name}`) : null,
+      extra);
+  }
+  function ownedVouchers() {
+    const r = run();
+    return h("div", { class: "pk-deckview" },
+      r.vouchers.length ? h("div", { class: "pk-shopgrid" }, r.vouchers.map((id) => voucherEl(P.voucherById(id))))
+        : h("p", { class: "pk-note" }, "Aucun bon d'achat : la boutique en propose un nouveau à chaque mise."));
   }
 
   function handsTable() {
@@ -222,6 +241,7 @@ export function createPokerUI(root, wallet) {
 
   function collectionView() {
     const c = collection;
+    if (c.kind === "vouchers") return vouchersCollection();
     const q = c.q.trim().toLowerCase();
     const list = P.IMPLANTS.filter((d) => (c.filter === "all" || d.rarity === c.filter)
       && (c.origin === "all" || ORIGIN(d.id) === c.origin)
@@ -230,7 +250,8 @@ export function createPokerUI(root, wallet) {
     return h("div", { class: "pk-menu" },
       h("div", { class: "pk-controls" },
         h("button", { class: "button button-secondary pk-small", type: "button", onclick: () => { collection = null; render(); } }, "← Retour"),
-        h("h3", { class: "subhead" }, `Collection — ${list.length} implant${list.length > 1 ? "s" : ""}`)),
+        h("h3", { class: "subhead" }, `Collection — ${list.length} implant${list.length > 1 ? "s" : ""}`),
+        h("button", { class: "button button-secondary pk-small", type: "button", onclick: () => { c.kind = "vouchers"; render(); } }, `Bons d'achat (${P.VOUCHERS.length}) →`)),
       h("div", { class: "pk-filters" }, RARITY_FILTERS.map((f) => chip(c.filter === f.id, f.name, () => { c.filter = f.id; render(); }))),
       h("div", { class: "pk-filters" }, ["all", "Main Chromée", "Balatro", "Cryptid"].map((o) => chip(c.origin === o, o === "all" ? "Toutes origines" : o, () => { c.origin = o; render(); })),
         h("input", { class: "pk-search", type: "search", placeholder: "Chercher un implant…", value: c.q, "aria-label": "Chercher un implant", oninput: (e) => { c.q = e.target.value; renderSoon(e.target); } })),
@@ -242,6 +263,22 @@ export function createPokerUI(root, wallet) {
         h("span", { class: "pk-jval" }, d.rarity === 4 ? "Spectre L'Âme" : d.rarity === 6 ? "Spectre Passerelle" : d.rarity === 8 ? "Maudit" : d.hidden ? "Créé par un autre implant" : `${d.price} €$`))))
     );
   }
+  function vouchersCollection() {
+    const c = collection;
+    // regroupés par lignée : un bon de départ suivi de ses niveaux supérieurs
+    const lines = P.VOUCHERS.filter((v) => !v.req).map((v) => {
+      const out = [v];
+      for (let cur = v; ;) { const nx = P.VOUCHERS.find((w) => w.req === cur.id); if (!nx) break; out.push(nx); cur = nx; }
+      return out;
+    });
+    return h("div", { class: "pk-menu" },
+      h("div", { class: "pk-controls" },
+        h("button", { class: "button button-secondary pk-small", type: "button", onclick: () => { c.kind = ""; render(); } }, "← Implants"),
+        h("h3", { class: "subhead" }, `Bons d'achat — ${P.VOUCHERS.length}`)),
+      h("p", { class: "pk-note" }, "Un bon apparaît dans la boutique à chaque mise (10 €$, effet permanent pour la partie). Le niveau suivant d'une lignée n'apparaît qu'après avoir acheté le précédent."),
+      h("div", { class: "pk-vlines" }, lines.map((line) => h("div", { class: "pk-vline" }, line.map((v, i) => voucherEl(v, null, ` tier${i + 1}`))))));
+  }
+
   // Recherche : on redessine après la frappe en gardant le focus dans le champ.
   let searchTimer = 0;
   function renderSoon() {
@@ -268,6 +305,11 @@ export function createPokerUI(root, wallet) {
         state === "now" ? h("span", { class: "pk-bact" },
           h("button", { class: "button button-primary pk-small", type: "button", onclick: () => { P.startBlind(r); selected = []; toast = ""; save(); render(); } }, "Jouer"),
           i < 2 ? h("button", { class: "button button-secondary pk-small", type: "button", onclick: () => { const msg = P.skipBlind(r); say(`Manche passée : ${msg}`); save(); render(); } }, "Passer") : null)
+          : null,
+        i === 2 && P.canRerollBoss(r) ? h("button", { class: "button button-secondary pk-small", type: "button", disabled: !P.canAfford(r, 10), onclick: () => {
+          if (P.rerollBoss(r)) { say(`Nouveau boss : ${P.currentBoss(r).name}`); save(); render(); }
+        } }, "Relancer le boss · 10 €$") : null,
+        state === "now" ? null
           : h("span", { class: "pk-jval" }, state === "done" ? "terminée" : "à venir"));
     }));
   }
@@ -368,28 +410,36 @@ export function createPokerUI(root, wallet) {
       h("span", { class: "pk-jname" }, def.name),
       h("span", { class: "pk-jtext" }, isImp ? P.implantText(def) : def.text),
       isImp ? badges(it) : null,
-      h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, it.price), onclick: () => {
+      h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, P.shopCost(r, it.price)), onclick: () => {
         const err = P.buy(r, i); say(err || `${def.name} acheté.`); save(); render();
-      } }, it.price ? `Acheter · ${it.price} €$` : "Gratuit !"),
+      } }, it.price ? `Acheter · ${P.shopCost(r, it.price)} €$` : "Gratuit !"),
       canKeep ? h("button", { class: "pk-mini", type: "button", onclick: () => { P.storeItem(r, i); say(`${def.name} gardé par le Potimarron.`); save(); render(); } }, "Garder (Potimarron)") : null);
   }
 
   function shopView() {
     const r = run();
     const s = r.shop;
-    const card = s.card;
     const cost = P.rerollCost(r);
+    const cardEls = s.cards.map((card, ci) => !card || card.sold
+      ? h("div", { class: "pk-shopitem is-sold" }, "Vendu")
+      : h("div", { class: "pk-shopitem k-card" },
+        h("span", { class: "pk-kind" }, "Carte à ajouter au deck"),
+        cardEl(card),
+        h("span", { class: "pk-jtext" }, [card.e ? P.ENH[card.e].text : "", card.ed ? `${P.EDITIONS[card.ed].name} : ${P.EDITIONS[card.ed].text}` : "", card.sl ? P.SEALS[card.sl].name : ""].filter(Boolean).join(" · ") || "Carte simple"),
+        h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, P.shopCost(r, card.price)), onclick: () => { const err = P.buy(r, `card:${ci}`); say(err || "Carte ajoutée à ton deck."); save(); render(); } }, `Acheter · ${P.shopCost(r, card.price)} €$`)));
     return h("div", { class: "pk-shop" },
       h("h3", { class: "subhead" }, "Boutique du fixer"),
       h("div", { class: "pk-shopgrid" },
         s.items.map(shopItem),
-        !card || card.sold
-          ? h("div", { class: "pk-shopitem is-sold" }, "Vendu")
-          : h("div", { class: "pk-shopitem k-card" },
-            h("span", { class: "pk-kind" }, "Carte à ajouter au deck"),
-            cardEl(card),
-            h("span", { class: "pk-jtext" }, [card.e ? P.ENH[card.e].text : "", card.ed ? `${P.EDITIONS[card.ed].name} : ${P.EDITIONS[card.ed].text}` : "", card.sl ? P.SEALS[card.sl].name : ""].filter(Boolean).join(" · ")),
-            h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, card.price), onclick: () => { const err = P.buy(r, "card"); say(err || "Carte ajoutée à ton deck."); save(); render(); } }, `Acheter · ${card.price} €$`))),
+        cardEls),
+      r.vStock.length ? h("h4", { class: "pk-subtitle" }, "Bons d'achat") : null,
+      h("div", { class: "pk-shopgrid" }, r.vStock.map((v, i) => {
+        const def = P.voucherById(v.id);
+        const price = P.shopCost(r, def.price, "voucher");
+        return voucherEl(def, h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, price), onclick: () => {
+          const err = P.buyVoucher(r, i); say(err || `${def.name} activé pour toute la partie !`); save(); render();
+        } }, `Acheter · ${price} €$`));
+      })),
       s.packs.length ? h("h4", { class: "pk-subtitle" }, "Paquets booster") : null,
       h("div", { class: "pk-shopgrid" }, s.packs.map((p, i) => p.sold
         ? h("div", { class: "pk-shopitem pk-pack is-sold" }, "Ouvert")
@@ -398,7 +448,7 @@ export function createPokerUI(root, wallet) {
           h("span", { class: "pk-jicon", "aria-hidden": "true" }, P.PACKS[p.kind].icon),
           h("span", { class: "pk-jname" }, P.PACKS[p.kind].name),
           h("span", { class: "pk-jtext" }, P.packText(p)),
-          h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, p.price), onclick: () => { const err = P.buy(r, `pack:${i}`); selected = []; say(err || ""); save(); render(); } }, `Ouvrir · ${p.price} €$`)))),
+          h("button", { class: "button button-primary pk-small", type: "button", disabled: !P.canAfford(r, P.shopCost(r, p.price)), onclick: () => { const err = P.buy(r, `pack:${i}`); selected = []; say(err || ""); save(); render(); } }, `Ouvrir · ${P.shopCost(r, p.price)} €$`)))),
       h("div", { class: "pk-controls" },
         h("button", { class: "button button-secondary", type: "button", disabled: !r.freeRerolls && !P.canAfford(r, cost), onclick: () => { if (P.reroll(r)) { toast = ""; save(); render(); } } },
           r.freeRerolls ? `Relancer (gratuit ×${r.freeRerolls})` : cost ? `Relancer · ${cost} €$` : "Relancer (gratuit)"),

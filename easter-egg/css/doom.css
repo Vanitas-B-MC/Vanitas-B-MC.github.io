@@ -35,3 +35,11 @@
 .dm-stage:fullscreen .dm-canvas { width: min(100vw, calc(100vh * 960 / 600)); height: auto; max-height: 100vh; }
 .dm-stage:fullscreen .dm-touch { position: absolute; right: 12px; bottom: 12px; margin: 0; }
 .dm-stage:-webkit-full-screen { display: flex; align-items: center; justify-content: center; background: #000; }
+
+/* Mode Brutal */
+.dm-touch:not(.is-brutal) .dm-tbtn:nth-child(3) { display: none; }
+.dm-brutal { padding: 4px 10px; border: 2px solid #6a1a2a; border-radius: 8px; font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; color: #ff5a6a; cursor: pointer; }
+.dm-brutal.is-on { background: #3a0a14; border-color: #ff2a4a; color: #fff; box-shadow: 0 0 12px #ff2a4a66; }
+.dm-brutal-info { margin-top: 10px; padding: 10px 14px; background: #1a0a10; border: 1px solid #6a1a2a; }
+.dm-brutal-info strong { color: #ff4a5a; font-family: var(--font-display); letter-spacing: .05em; }
+.dm-brutal-info p { margin: 6px 0 0; font-size: .92em; }

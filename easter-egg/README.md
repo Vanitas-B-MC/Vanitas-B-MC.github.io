@@ -203,6 +203,7 @@ Un roguelike de poker façon *Balatro*, avec tout le contenu joker du mod **Cryp
 - **Consommables** : 17 Patchs (planètes), 24 Hacks (les 22 tarots + Clonage et Éclipse), 19 Spectres et 12 Codes (Cryptid).
 - **Cartes** : 9 améliorations (Néon, Chrome, Verre, Acier, Or, Polymorphe, Chance, Pierre, Écho), 4 éditions (Brillant, Holo, Polychrome, Astral), 4 sceaux. Implants : éditions + **Négatif** (ne prend pas de place) et autocollants Éternel / Périssable / Location / Banane (à partir de la mise 4).
 - **Boutique du fixer** : implants, consommables, une carte et des **paquets booster** (Arcane, Céleste, Standard, Fixer, Spectral, Code, en version normale ou Méga).
+- **57 bons d'achat** (les « vouchers » de Balatro et les niveaux 3 / lignées de Cryptid) : un par mise dans la boutique, 10 €$, effet permanent. Lignées à 2 ou 3 niveaux (Surstock → Surstock+ → Multistock, Soldes → Liquidation → Production de masse, Pinceau → Palette → Toile vierge…), plus le Badge double et le Badge bon d'achat. Les 3 bons « double-face » de Cryptid sont absents (pas de cartes double-face dans le jeu).
 - **9 decks de départ**, débloqués avec des **pièces bleues** (Rouge, Bleu, Doré, Chrome, Abysse, Fantôme, Spectral, Cryptide).
 - **Récompenses dans l'arcade** : des crédits selon la mise atteinte (en partie proportionnels à ta fortune), 5 pièces bleues pour une victoire (+1 par mise en sans fin), 1 si on atteint la mise 6.
 - La partie est sauvegardée à chaque action (les anciennes sauvegardes restent lisibles). Raccourci : Entrée pour jouer la sélection.
@@ -288,6 +289,13 @@ Un FPS façon *Doom*, avec un moteur 3D en raycasting écrit à la main (`js/doo
 - **Ennemis** : gardes cyborgs (balles traçantes), drones (plasma), cyberpsychos (corps à corps rapide) et un méca de garde en boss (roquettes et rafales en éventail). Tous les tirs ennemis sont de vrais projectiles visibles, qu'on peut esquiver en se déplaçant. Ils se réveillent à vue ou au bruit des tirs, ouvrent les portes et te trouvent grâce à une carte de distances recalculée en continu (parcours en largeur depuis le joueur).
 - **Commandes** : souris capturée (clic sur l'écran), ZQSD / WASD / flèches, E ou Espace pour utiliser, clic, Ctrl ou F pour tirer, & é " ' ( en AZERTY (1-5 en QWERTY, pavé numérique ou molette) pour les armes ; bouton **plein écran** ; manette tactile sur téléphone. 3 difficultés, sensibilité de la souris, bruitages synthétisés.
 - **Récompenses** : crédits et pièces bleues au premier passage de chaque niveau (plus en Cauchemar néon), et la carte héros « Le Purgeur » dans Duel Néon à la fin du dernier niveau.
+- **Mode Brutal** (inspiré du mod *Brutal Doom*, case à cocher sous les niveaux) :
+  - ennemis plus rapides et plus agressifs, et 3 nouveaux modèles qui remplacent une partie des anciens : **mitrailleur lourd** (rafales de 4 balles), **drone kamikaze** (fonce et explose) et **brute** (charge au corps à corps) ;
+  - **exécutions** : un ennemi très affaibli chancelle en clignotant ; E (ou « Utiliser ») à bout portant l'achève et rend 15 PV (jusqu'à 125), 10 d'armure et un court instant d'invulnérabilité ;
+  - **coup de pied** (V ou bouton « Pied ») qui repousse et étourdit ;
+  - **démembrement** : les gros coups (super fusil à bout portant, roquettes) pulvérisent ; morceaux, huile et étincelles retombent et laissent des taches au sol ;
+  - **2 armes lourdes** : super fusil à pompe (16 plombs, 2 cartouches par tir, touche 6 ou -) et lance-roquettes (touche 7 ou è, nouvelles munitions) ; plus de munitions lâchées par les ennemis ;
+  - **combos** affichés à l'écran, crédits ×1,3 et +1 ● au premier passage brutal de chaque niveau.
 
 ### Néon Drive (en détail)
 

@@ -228,6 +228,57 @@ export function makeSprites() {
   S.zap = sprite(64, 64, (c) => { circ(c, 32, 32, 10, "#00f0ff88"); circ(c, 32, 32, 5, "#ffffff"); });
   S.zapr = sprite(64, 64, (c) => { circ(c, 32, 32, 10, "#ff2a6d88"); circ(c, 32, 32, 5, "#ffffff"); });
   for (const f of [0, 1, 2]) S[`boom${f}`] = sprite(64, 64, (c) => { const r = 12 + f * 9; circ(c, 32, 32, r, ["#fff2a0", "#ff9a3c", "#ff3b3b"][f]); circ(c, 32, 32, r * 0.6, ["#ffffff", "#fff2a0", "#ff9a3c"][f]); });
+
+  /* --- mode Brutal --- */
+  // mitrailleur lourd : armure épaisse, canon rotatif
+  const heavy = (c, f, attack, hurt) => {
+    humanoid(c, { body: hurt ? "#7a7f5e" : "#4f5a3a", accent: "#fcee0a", head: "#2a2d20", visor: "#ff3b3b", frame: f, gun: false, lean: hurt ? -3 : 0 });
+    rect(c, 16, 18, 32, 8, "#3a4228");
+    rect(c, 36, 30, 22, 10, "#2a2d38"); for (let i = 0; i < 3; i++) rect(c, 50, 31 + i * 3, 12, 2, "#888");
+    if (attack) { circ(c, 62, 35, 7, "#fcee0a"); circ(c, 62, 35, 3, "#ffffff"); }
+  };
+  for (const f of [0, 1]) S[`H_walk${f}`] = sprite(64, 64, (c) => heavy(c, f, false, false));
+  S.H_attack = sprite(64, 64, (c) => heavy(c, 0, true, false));
+  S.H_pain = sprite(64, 64, (c) => heavy(c, 1, false, true));
+  for (const st of [0, 1, 2]) S[`H_dead${st}`] = sprite(64, 64, (c) => deadBody(c, "#4f5a3a", st));
+  // drone kamikaze : charge explosive clignotante
+  const kami = (c, f, lit) => {
+    drone(c, lit ? "#ffffff" : "#fcee0a", f);
+    rect(c, 24, 38 + (f ? 2 : 0), 16, 10, "#8a1a1a"); rect(c, 26, 40 + (f ? 2 : 0), 12, 2, lit ? "#fcee0a" : "#ff3b3b");
+  };
+  for (const f of [0, 1]) S[`k_walk${f}`] = sprite(64, 64, (c) => kami(c, f, f === 1));
+  S.k_attack = S.k_walk1; S.k_pain = S.k_walk1;
+  S.k_dead0 = S.z_dead0; S.k_dead1 = S.z_dead1; S.k_dead2 = S.z_dead2;
+  // brute : grosse carrure, poings hydrauliques
+  const brute = (c, f, attack, hurt) => {
+    const step = f ? 3 : 0;
+    rect(c, 18 - step, 44, 10, 20, "#1d1b26"); rect(c, 36 + step, 44, 10, 20, "#1d1b26");
+    rect(c, 12, 16, 40, 30, hurt ? "#9a5a5a" : "#6a2a2a");
+    rect(c, 16, 20, 32, 3, "#ff9a3c");
+    rect(c, 26, 4, 12, 13, "#c88a6a"); rect(c, 27, 9, 10, 3, "#ff2a6d");
+    const up = attack ? -10 : 0;
+    rect(c, 2, 18 + up, 10, 22, "#4a1a1a"); rect(c, 52, 18 + up, 10, 22, "#4a1a1a");
+    rect(c, 0, 38 + up, 14, 10, "#888"); rect(c, 50, 38 + up, 14, 10, "#888");
+  };
+  for (const f of [0, 1]) S[`B_walk${f}`] = sprite(64, 64, (c) => brute(c, f, false, false));
+  S.B_attack = sprite(64, 64, (c) => brute(c, 0, true, false));
+  S.B_pain = sprite(64, 64, (c) => brute(c, 1, false, true));
+  for (const st of [0, 1, 2]) S[`B_dead${st}`] = sprite(64, 64, (c) => deadBody(c, "#6a2a2a", st));
+  // morceaux qui volent (stylisés) et taches au sol
+  S.blood = sprite(64, 64, (c) => { circ(c, 32, 32, 9, "#a0102a"); circ(c, 29, 29, 4, "#ff3b4a"); });
+  S.oil = sprite(64, 64, (c) => { circ(c, 32, 32, 8, "#1a1a2a"); circ(c, 30, 30, 3, "#5d4aff"); });
+  S.spark = sprite(64, 64, (c) => { circ(c, 32, 32, 7, "#fcee0a"); circ(c, 32, 32, 3, "#ffffff"); });
+  S.chunk = sprite(64, 64, (c) => { rect(c, 22, 24, 20, 14, "#5a2030"); rect(c, 26, 26, 8, 6, "#8a8f9e"); rect(c, 36, 30, 4, 6, "#00f0ff"); });
+  const stain = (col, col2) => sprite(64, 64, (c) => { c.fillStyle = col; c.beginPath(); c.ellipse(32, 60, 26, 4, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = col2; c.beginPath(); c.ellipse(26, 60, 9, 2, 0, 0, Math.PI * 2); c.fill(); });
+  S.blood_floor = stain("#6a0a1a", "#a0102a");
+  S.oil_floor = stain("#14141e", "#3a2a8a");
+  S.spark_floor = stain("#2a2a33", "#5a5a40");
+  S.chunk_floor = sprite(64, 64, (c) => { rect(c, 18, 56, 26, 7, "#4a1a28"); rect(c, 24, 54, 8, 4, "#8a8f9e"); rect(c, 36, 57, 6, 3, "#6a0a1a"); });
+  // ramassables : super fusil, lance-roquettes, roquettes
+  S.W = sprite(64, 64, (c) => { rect(c, 6, 50, 42, 8, "#3a2a1a"); rect(c, 6, 47, 34, 3, "#666"); rect(c, 6, 51, 34, 3, "#666"); rect(c, 46, 50, 12, 10, "#5a3a1a"); rect(c, 30, 46, 6, 3, "#ff3b3b"); });
+  S.K = sprite(64, 64, (c) => { rect(c, 4, 46, 52, 12, "#3a4228"); circ(c, 8, 52, 6, "#222"); rect(c, 26, 56, 8, 8, "#2a2d20"); rect(c, 40, 44, 10, 3, "#fcee0a"); });
+  S.k = sprite(64, 64, (c) => { for (let i = 0; i < 3; i++) { rect(c, 20 + i * 9, 40, 6, 22, "#4f5a3a"); rect(c, 20 + i * 9, 36, 6, 5, "#ff3b3b"); } });
+  S.procket = sprite(64, 64, (c) => { circ(c, 32, 32, 9, "#ff9a3c"); circ(c, 32, 32, 5, "#fff2a0"); circ(c, 32, 32, 2, "#ffffff"); });
   return S;
 }
 
@@ -246,5 +297,12 @@ export function makeWeapons() {
   W.chaingun_fire = sprite(160, 100, (c) => { gunBase(c); rect(c, 62, 46, 38, 36, "#2a2d38"); for (let i = 0; i < 4; i++) rect(c, 70 + i * 7, 24, 4, 26, "#aaa"); circ(c, 81, 16, 14, "#fcee0a"); circ(c, 81, 16, 7, "#ffffff"); });
   W.plasma_idle = sprite(160, 100, (c) => { gunBase(c); rect(c, 60, 40, 42, 40, "#20303a"); rect(c, 66, 46, 30, 8, "#00f0ff"); rect(c, 74, 26, 14, 18, "#304a5a"); });
   W.plasma_fire = sprite(160, 100, (c) => { gunBase(c); rect(c, 60, 42, 42, 40, "#20303a"); rect(c, 66, 48, 30, 8, "#e0ffff"); rect(c, 74, 28, 14, 18, "#304a5a"); circ(c, 81, 20, 12, "#00f0ff"); circ(c, 81, 20, 6, "#ffffff"); });
+  // mode Brutal
+  W.ssg_idle = sprite(160, 100, (c) => { gunBase(c); rect(c, 64, 42, 34, 40, "#3a2a1a"); rect(c, 70, 24, 10, 26, "#666"); rect(c, 82, 24, 10, 26, "#666"); rect(c, 72, 24, 6, 3, "#222"); rect(c, 84, 24, 6, 3, "#222"); rect(c, 62, 62, 38, 8, "#5a3a1a"); });
+  W.ssg_fire = sprite(160, 100, (c) => { gunBase(c); rect(c, 64, 50, 34, 40, "#3a2a1a"); rect(c, 70, 32, 10, 26, "#666"); rect(c, 82, 32, 10, 26, "#666"); circ(c, 81, 22, 22, "#ff9a3c"); circ(c, 81, 22, 12, "#fff2a0"); circ(c, 81, 22, 5, "#ffffff"); });
+  W.rocket_idle = sprite(160, 100, (c) => { gunBase(c); rect(c, 56, 40, 50, 30, "#3a4228"); circ(c, 81, 40, 12, "#222"); circ(c, 81, 40, 6, "#ff3b3b"); rect(c, 58, 50, 46, 3, "#fcee0a"); });
+  W.rocket_fire = sprite(160, 100, (c) => { gunBase(c); rect(c, 56, 46, 50, 30, "#3a4228"); circ(c, 81, 40, 12, "#222"); circ(c, 81, 26, 18, "#ff9a3c"); circ(c, 81, 26, 9, "#fff2a0"); });
+  // coup de pied
+  W.kick = sprite(160, 100, (c) => { rect(c, 70, 50, 30, 34, "#1d1b26"); rect(c, 60, 30, 46, 24, "#0c0b12"); rect(c, 62, 34, 42, 3, "#ff2a6d"); });
   return W;
 }

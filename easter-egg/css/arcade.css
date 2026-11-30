@@ -3102,3 +3102,13 @@ button.dk-card:hover:not(.is-off), button.dk-card:focus-visible { transform: tra
 .sv-quick:hover, .sv-quick:focus-visible { border-color: var(--cc, var(--yellow)); }
 .sv-quick.is-active { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow) inset, 0 0 12px -4px var(--cc); }
 .sv-quick-more { font-size: 11px; }
+
+/* Chasse aux Titans : fusions (façon Infinite Fusion) */
+.tt-fusion { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+.tt-fuse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.tt-fuse-card { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 10px; background: linear-gradient(160deg, rgba(255, 42, 109, .08), rgba(0, 240, 255, .08)); border: 1px solid var(--line-strong); }
+.tt-fuse-card p { margin: 0; font-size: 12px; }
+.tt-fuse-parts { display: flex; align-items: center; gap: 4px; font-family: var(--font-mono); color: var(--muted); }
+.tt-fusiodex { margin: 10px 0; }
+.tt-fusiolist { display: flex; flex-wrap: wrap; gap: 6px; }
+.tt-fusio { display: grid; justify-items: center; width: 66px; font-size: 10px; text-align: center; color: var(--muted); }

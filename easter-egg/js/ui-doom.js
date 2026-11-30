@@ -2,7 +2,7 @@
 //
 // Souris : clique sur l'écran pour capturer la souris (viser), clic gauche pour tirer, Échap pour la libérer.
 // Clavier : Z/W ↑ avancer · S ↓ reculer · Q/A et D pas de côté · ← → tourner · E ou Espace utiliser ·
-//           Ctrl ou F tirer · 1 à 5 armes (ou molette) · Tab carte · P pause.
+//           Ctrl ou F tirer · 1 à 7 armes (ou molette) · Tab carte · P pause · V coup de pied (mode Brutal).
 // Tactile : moitié gauche = se déplacer, moitié droite = tourner, boutons Tir / Utiliser / Arme.
 
 import * as D from "./doom.js";
@@ -33,6 +33,7 @@ export function createDoomUI(root, wallet) {
   let useQueued = false;
   let weaponQueued = null;
   let cycleQueued = 0;
+  let kickQueued = false;
   let mouseFire = false;
   const keys = new Set();
   const touch = { mx: 0, my: 0, turn: 0, fire: false, moveId: null, turnId: null, mx0: 0, my0: 0, tx0: 0 };
@@ -61,6 +62,7 @@ export function createDoomUI(root, wallet) {
   const touchEl = h("div", { class: "dm-touch" },
     tb("Utiliser", () => { useQueued = true; }),
     tb("Arme", () => { cycleQueued = 1; }),
+    tb("Pied", () => { kickQueued = true; }),
     tb("TIR", () => { touch.fire = true; }, () => { touch.fire = false; }));
 
   const stage = h("div", { class: "dm-stage chamfer" }, canvas, touchEl);
@@ -75,7 +77,8 @@ export function createDoomUI(root, wallet) {
   root.replaceChildren(
     h("p", { class: "game-rules" },
       "Un FPS façon Doom, en raycasting fait main. Nettoie les 4 niveaux de la tour Kagemori : trouve les cartes d'accès et l'interrupteur de sortie. ",
-      "Clique sur l'écran pour viser à la souris · Z/↑ S/↓ avancer, reculer · Q D pas de côté · ← → tourner · E ou Espace : utiliser · clic, Ctrl ou F : tirer · & é \" ' ( (ou 1-5, ou molette) : armes · Tab : carte · bouton Plein écran sous le jeu."),
+      "Clique sur l'écran pour viser à la souris · Z/↑ S/↓ avancer, reculer · Q D pas de côté · ← → tourner · E ou Espace : utiliser · clic, Ctrl ou F : tirer · & é \" ' ( (ou 1-5, ou molette) : armes · Tab : carte · bouton Plein écran sous le jeu. ",
+      "Mode Brutal (case sous les niveaux) : exécutions avec E, coup de pied avec V, armes 6 et 7."),
     stage, panelEl);
 
   /* ---------- Sons (petits bruitages synthétisés) ---------- */
@@ -92,7 +95,9 @@ export function createDoomUI(root, wallet) {
         pistol: ["square", 220, 80, 0.12, 0.08], shotgun: ["sawtooth", 120, 40, 0.25, 0.14], chaingun: ["square", 260, 120, 0.06, 0.06],
         plasma: ["sine", 900, 300, 0.12, 0.07], blade: ["triangle", 600, 200, 0.1, 0.06], hurt: ["sawtooth", 160, 60, 0.18, 0.1],
         pickup: ["sine", 700, 1200, 0.1, 0.06], door: ["triangle", 90, 60, 0.35, 0.06], boom: ["sawtooth", 80, 20, 0.5, 0.18],
-        kill: ["square", 300, 60, 0.2, 0.06], enemy: ["square", 180, 90, 0.1, 0.04], denied: ["square", 140, 140, 0.15, 0.06]
+        kill: ["square", 300, 60, 0.2, 0.06], gib: ["sawtooth", 140, 30, 0.35, 0.16], execute: ["sawtooth", 90, 30, 0.4, 0.2],
+        kick: ["triangle", 160, 60, 0.12, 0.08], thud: ["square", 70, 40, 0.15, 0.12], stagger: ["sine", 500, 900, 0.15, 0.05],
+        ssg: ["sawtooth", 90, 25, 0.35, 0.2], rocket: ["sawtooth", 200, 60, 0.3, 0.12], enemy: ["square", 180, 90, 0.1, 0.04], denied: ["square", 140, 140, 0.15, 0.06]
       }[kind];
       if (!P) return;
       o.type = P[0];
@@ -116,9 +121,10 @@ export function createDoomUI(root, wallet) {
     const k = e.key.toLowerCase();
     if (KEYS[k]) { keys.add(KEYS[k]); e.preventDefault(); return; }
     // armes : rangée du haut du clavier, quelle que soit la disposition (1 2 3 4 5 en QWERTY, & é " ' ( en AZERTY), ou pavé numérique
-    const slot = /^(Digit|Numpad)([1-5])$/.exec(e.code || "")?.[2] || "&é\"'(".indexOf(e.key) + 1 || (k >= "1" && k <= "5" ? Number(k) : 0);
+    const slot = /^(Digit|Numpad)([1-7])$/.exec(e.code || "")?.[2] || "&é\"'(-è".indexOf(e.key) + 1 || (k >= "1" && k <= "7" ? Number(k) : 0);
     if (k === "e" || k === " ") { useQueued = true; e.preventDefault(); }
-    else if (slot) { weaponQueued = D.WEAPONS[Number(slot) - 1].id; e.preventDefault(); }
+    else if (k === "v") { kickQueued = true; e.preventDefault(); }
+    else if (slot && D.WEAPONS[Number(slot) - 1]) { weaponQueued = D.WEAPONS[Number(slot) - 1].id; e.preventDefault(); }
     else if (k === "tab") { showMap = !showMap; e.preventDefault(); }
     else if (k === "p") { paused = !paused; renderPanel(); }
   });
@@ -160,8 +166,8 @@ export function createDoomUI(root, wallet) {
     const strafe = (keys.has("right") ? 1 : 0) - (keys.has("left") ? 1 : 0) + touch.mx;
     const turn = ((keys.has("tr") ? 1 : 0) - (keys.has("tl") ? 1 : 0)) * 2.8 * dt + mouseTurn;
     mouseTurn = 0;
-    const input = { fwd: Math.max(-1, Math.min(1, fwd)), strafe: Math.max(-1, Math.min(1, strafe)), turn, fire: keys.has("fire") || mouseFire || touch.fire, use: useQueued, weapon: weaponQueued, cycle: cycleQueued };
-    useQueued = false; weaponQueued = null; cycleQueued = 0;
+    const input = { fwd: Math.max(-1, Math.min(1, fwd)), strafe: Math.max(-1, Math.min(1, strafe)), turn, fire: keys.has("fire") || mouseFire || touch.fire, use: useQueued, weapon: weaponQueued, cycle: cycleQueued, kick: kickQueued };
+    useQueued = false; weaponQueued = null; cycleQueued = 0; kickQueued = false;
     return input;
   }
 
@@ -175,7 +181,8 @@ export function createDoomUI(root, wallet) {
 
   function startLevel(i, carry = null) {
     ensureAssets();
-    g = D.loadLevel(i, sv().skill, carry);
+    g = D.loadLevel(i, sv().skill, carry, { brutal: sv().brutal });
+    touchEl.classList.toggle("is-brutal", g.brutal);
     carryStart = carry;
     screen = "play";
     paused = false;
@@ -194,6 +201,10 @@ export function createDoomUI(root, wallet) {
       else if (e === "door") sfx("door");
       else if (e === "boom") sfx("boom");
       else if (e === "kill" || e === "bossdie") sfx("kill");
+      else if (e === "gib") sfx("gib");
+      else if (e === "execute") sfx("execute");
+      else if (e === "kick" || e === "thud") sfx(e);
+      else if (e === "stagger") sfx("stagger");
       else if (e === "enemyshot" || e === "enemyplasma" || e === "rocket") sfx("enemy");
       else if (e === "denied") sfx("denied");
       else if (e === "restart") startLevel(g.idx, carryStart);
@@ -214,13 +225,17 @@ export function createDoomUI(root, wallet) {
     };
     st.unlocked = Math.max(st.unlocked, Math.min(D.LEVELS.length, g.idx + 2));
     if (g.idx === D.LEVELS.length - 1) st.finished = true;
-    const mult = [0.6, 1, 1.6][st.skill];
+    const mult = [0.6, 1, 1.6][st.skill] * (g.brutal ? 1.3 : 1);
     const credits = Math.round((first ? lv.reward.credits : lv.reward.credits / 5) * mult) + wealthBonus(wallet.credits, first ? 0.01 : 0.002);
-    const blue = first ? lv.reward.blue + (st.skill === 2 ? 1 : 0) : 0;
+    // mode Brutal : premier passage brutal d'un niveau = +1 ● bonus
+    const firstBrutal = g.brutal && !st.brutalDone.includes(lv.id);
+    if (firstBrutal) st.brutalDone.push(lv.id);
+    if (g.brutal) st.execs += g.execs;
+    const blue = (first ? lv.reward.blue + (st.skill === 2 ? 1 : 0) : 0) + (firstBrutal ? 1 : 0);
     wallet.addCredits(credits);
     if (blue) wallet.addBlue(blue);
     save();
-    stats = { name: lv.name, time: g.time, killsPct, itemsPct, kills: g.kills, killsTotal: g.killsTotal, credits, blue, idx: g.idx, carry: D.carryOf(g.player) };
+    stats = { name: lv.name, time: g.time, killsPct, itemsPct, kills: g.kills, killsTotal: g.killsTotal, credits, blue, idx: g.idx, carry: D.carryOf(g.player), brutal: g.brutal, execs: g.execs, gibbed: g.gibbed };
     screen = "stats";
     document.exitPointerLock?.();
     renderPanel();
@@ -264,9 +279,12 @@ export function createDoomUI(root, wallet) {
     ctx.fillStyle = "#171424"; ctx.fillRect(330, y0 + 8, 120, HUD_H - 14);
     ctx.font = "700 20px 'Share Tech Mono', monospace";
     D.WEAPONS.forEach((wp, i) => {
+      if (wp.brutal && !g.brutal && !p.weapons.includes(wp.id)) return;
+      if (g.brutal) ctx.font = "700 16px 'Share Tech Mono', monospace";
       const has = p.weapons.includes(wp.id);
       ctx.fillStyle = wp.id === p.cur ? "#fcee0a" : has ? "#e0e0f0" : "#3a3a4a";
-      ctx.fillText(String(wp.key), 350 + (i % 3) * 40, y0 + 30 + Math.floor(i / 3) * 30);
+      if (g.brutal) ctx.fillText(String(wp.key), 345 + (i % 4) * 30, y0 + 26 + Math.floor(i / 4) * 26);
+      else ctx.fillText(String(wp.key), 350 + (i % 3) * 40, y0 + 30 + Math.floor(i / 3) * 30);
     });
     ctx.fillStyle = "#a3a3bb"; ctx.font = "13px 'Share Tech Mono', monospace"; ctx.fillText("ARMES", 390, y0 + 78);
     // visage
@@ -282,9 +300,11 @@ export function createDoomUI(root, wallet) {
     // munitions
     ctx.fillStyle = "#171424"; ctx.fillRect(760, y0 + 8, 190, HUD_H - 14);
     ctx.textAlign = "left"; ctx.font = "15px 'Share Tech Mono', monospace";
-    ["bullets", "shells", "cells"].forEach((k, i) => {
-      ctx.fillStyle = "#a3a3bb"; ctx.fillText(D.AMMO_NAME[k], 772, y0 + 26 + i * 24);
-      ctx.fillStyle = "#fcee0a"; ctx.textAlign = "right"; ctx.fillText(`${p.ammo[k]} / ${D.MAX_AMMO[k]}`, 940, y0 + 26 + i * 24); ctx.textAlign = "left";
+    const ammoKinds = g.brutal ? ["bullets", "shells", "cells", "rockets"] : ["bullets", "shells", "cells"];
+    const step = g.brutal ? 19 : 24;
+    ammoKinds.forEach((k, i) => {
+      ctx.fillStyle = "#a3a3bb"; ctx.fillText(D.AMMO_NAME[k], 772, y0 + 22 + i * step);
+      ctx.fillStyle = "#fcee0a"; ctx.textAlign = "right"; ctx.fillText(`${p.ammo[k] || 0} / ${D.MAX_AMMO[k]}`, 940, y0 + 22 + i * step); ctx.textAlign = "left";
     });
   }
 
@@ -331,6 +351,15 @@ export function createDoomUI(root, wallet) {
     // flashs
     if (g.flash.dmg > 0) { ctx.fillStyle = `rgba(255,30,60,${Math.min(0.55, g.flash.dmg * 0.6)})`; ctx.fillRect(0, 0, CW, VH * SCALE); }
     if (g.flash.pick > 0) { ctx.fillStyle = `rgba(252,238,10,${g.flash.pick * 0.25})`; ctx.fillRect(0, 0, CW, VH * SCALE); }
+    if (g.flash.exec > 0) { ctx.fillStyle = `rgba(200,0,30,${g.flash.exec * 0.35})`; ctx.fillRect(0, 0, CW, VH * SCALE); }
+    if (g.brutal && !g.dead && D.canExecute(g)) {
+      ctx.fillStyle = "#ff2a6d"; ctx.font = "700 26px Rajdhani, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("[E] EXÉCUTER", CW / 2, (VH * SCALE) / 2 + 44);
+    }
+    if (g.brutal && g.combo >= 2 && g.comboT > 0) {
+      ctx.fillStyle = "#fcee0a"; ctx.font = "700 30px Rajdhani, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "top";
+      ctx.fillText(`COMBO ×${g.combo}`, CW - 16, 12);
+    }
     if (showMap) drawMap();
     // messages
     ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = "18px 'Share Tech Mono', monospace";
@@ -388,6 +417,7 @@ export function createDoomUI(root, wallet) {
           h("li", {}, h("span", {}, "Ennemis éliminés"), h("strong", {}, `${stats.killsPct} % (${stats.kills} / ${stats.killsTotal})`)),
           h("li", {}, h("span", {}, "Objets ramassés"), h("strong", {}, `${stats.itemsPct} %`)),
           h("li", {}, h("span", {}, "Temps"), h("strong", {}, fmtTime(stats.time))),
+          stats.brutal ? h("li", {}, h("span", {}, "Mode Brutal"), h("strong", {}, `${stats.execs} exécution${stats.execs > 1 ? "s" : ""} · ${stats.gibbed} pulvérisé${stats.gibbed > 1 ? "s" : ""}`)) : null,
           h("li", {}, h("span", {}, "Récompense"), h("strong", {}, `+${fmtShort(stats.credits)} ¤${stats.blue ? ` · +${stats.blue} ●` : ""}`))),
         h("div", { class: "dm-actions" },
           next ? h("button", { class: "button button-primary", type: "button", onclick: () => startLevel(stats.idx + 1, stats.carry) }, "Niveau suivant (en gardant ton équipement)") : h("p", {}, "Tu as purgé la tour Kagemori. Bravo !"),
@@ -407,7 +437,14 @@ export function createDoomUI(root, wallet) {
         h("select", { onchange: (e) => { st.skill = Number(e.target.value); save(); } }, D.SKILLS.map((s) => h("option", { value: String(s.id), selected: st.skill === s.id }, s.name)))),
       h("label", {}, h("span", {}, "Sensibilité souris "),
         h("input", { type: "range", min: "0.3", max: "3", step: "0.1", value: String(st.sens), oninput: (e) => { st.sens = Number(e.target.value); save(); } })),
-      h("label", {}, h("input", { type: "checkbox", checked: st.sfx, onchange: (e) => { st.sfx = e.target.checked; save(); } }), h("span", {}, " Bruitages"))));
+      h("label", {}, h("input", { type: "checkbox", checked: st.sfx, onchange: (e) => { st.sfx = e.target.checked; save(); } }), h("span", {}, " Bruitages")),
+      h("label", { class: `dm-brutal${st.brutal ? " is-on" : ""}` }, h("input", { type: "checkbox", checked: st.brutal, onchange: (e) => { st.brutal = e.target.checked; save(); renderPanel(); } }), h("span", {}, " MODE BRUTAL"))));
+    if (st.brutal) kids.push(h("div", { class: "dm-brutal-info chamfer" },
+      h("strong", {}, "Mode Brutal activé"),
+      h("p", {}, "Ennemis plus rapides et plus agressifs, nouveaux modèles (mitrailleur lourd, drone kamikaze, brute), super fusil à pompe et lance-roquettes (touches 6 et 7, ou - et è). ",
+        "Un ennemi très affaibli chancelle en clignotant : approche et appuie sur E pour l'exécuter (+15 PV, +10 armure, invulnérable un instant). ",
+        "V : coup de pied (repousse et étourdit). Les gros coups pulvérisent. Crédits ×1,3 et +1 ● au premier passage brutal de chaque niveau."),
+      st.execs ? h("p", { class: "dm-note" }, `Exécutions au total : ${st.execs}`) : null));
     kids.push(h("p", { class: "dm-note" }, "En Cauchemar néon, chaque premier passage rapporte 1 ● de plus. Les crédits dépendent de la difficulté."));
     panelEl.replaceChildren(...kids);
   }

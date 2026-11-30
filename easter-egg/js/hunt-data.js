@@ -240,7 +240,10 @@ export const ITEMS = {
   lentille:    { name: "Lentille Viseur", price: 6000, cat: "held", desc: "Augmente le taux de coups critiques." },
   bandeau:     { name: "Bandeau Muscle", price: 8000, cat: "held", desc: "Attaques physiques ×1,2." },
   lunettes:    { name: "Lunettes Sages", price: 8000, cat: "held", desc: "Attaques spéciales ×1,2." },
-  gilet:       { name: "Veste de Combat", price: 10000, cat: "held", desc: "Déf. Spé ×1,5." }
+  gilet:       { name: "Veste de Combat", price: 10000, cat: "held", desc: "Déf. Spé ×1,5." },
+  // Fusion (façon Pokémon Infinite Fusion) : s'utilise depuis l'onglet Équipe, jamais en combat
+  fusionneur:  { name: "Fusionneur ADN", price: 3000, cat: "fusion", desc: "Fusionne deux créatures de l'équipe (une tête + un corps), ou sépare une fusion. Se consomme." },
+  fusioninf:   { name: "Fusionneur infini", price: 60000, cat: "fusion", desc: "Comme le Fusionneur ADN, mais ne s'use jamais." }
 };
 export const ITEM_IDS = Object.keys(ITEMS);
 
@@ -343,6 +346,65 @@ for (const s of SPECIES_LIST) s.learn = LEARN[s.line];
 export const SPECIES = Object.fromEntries(SPECIES_LIST.map((s, i) => [s.id, { ...s, no: i + 1 }]));
 export const SPECIES_IDS = SPECIES_LIST.map((s) => s.id);
 export const STARTERS = ["braisinet", "aquabit", "pousseron"];
+
+/* =========================================================
+   FUSIONS (façon Pokémon Infinite Fusion)
+   Une fusion = la tête d'une espèce + le corps d'une autre. Elle devient une « espèce » calculée à la volée,
+   enregistrée dans SPECIES sous l'identifiant "F:tête+corps" (elle n'entre pas dans le Titadex).
+   - PV, Atq Spé, Déf Spé : 2/3 de la tête + 1/3 du corps ; Atq, Déf, Vit : 2/3 du corps + 1/3 de la tête ;
+   - types : le 1er type de la tête + le 2e type du corps (ou son 1er) ;
+   - talent de la tête, silhouette du corps aux couleurs de la tête, attaques des deux lignées ;
+   - elle évolue dès que la tête ou le corps peut évoluer.
+========================================================= */
+
+export const fusionId = (head, body) => `F:${head}+${body}`;
+export const isFusionId = (id) => typeof id === "string" && id.startsWith("F:");
+const stageIdx = (id) => {
+  let stage = 0;
+  let cur = id;
+  for (let i = 0; i < 3; i++) {
+    const prev = SPECIES_LIST.find((s) => s.evo && s.evo[1] === cur);
+    if (!prev) break;
+    stage += 1;
+    cur = prev.id;
+  }
+  return SPECIES[id].shape === "titan" ? 3 : stage;
+};
+// Nom fusionné : début du nom de la tête + fin du nom du corps (Braisinet + Aquabit → Braiabit).
+export function fusionName(a, b) {
+  const head = a.slice(0, Math.ceil(a.length / 2));
+  const tail = b.slice(Math.floor(b.length / 2)).toLowerCase();
+  return head.endsWith(tail[0]) ? head + tail.slice(1) : head + tail;
+}
+export function ensureSpecies(id) {
+  if (SPECIES[id]) return SPECIES[id];
+  const m = /^F:([a-z]+)\+([a-z]+)$/.exec(id || "");
+  if (!m || m[1] === m[2]) return null;
+  const H = SPECIES[m[1]];
+  const B = SPECIES[m[2]];
+  if (!H || !B || H.fusion || B.fusion) return null;
+  const mix = (i, headSide) => Math.round(headSide ? (2 * H.base[i] + B.base[i]) / 3 : (H.base[i] + 2 * B.base[i]) / 3);
+  const t1 = H.types[0];
+  let t2 = B.types[1] || B.types[0];
+  if (t2 === t1) t2 = B.types[0] !== t1 ? B.types[0] : H.types[1] || null;
+  const learn = [];
+  for (const [lv, mv] of [...H.learn, ...B.learn].sort((x, y) => x[0] - y[0])) if (!learn.some((x) => x[1] === mv)) learn.push([lv, mv]);
+  const evos = [];
+  if (H.evo) evos.push([H.evo[0], fusionId(H.evo[1], B.id)]);
+  if (B.evo) evos.push([B.evo[0], fusionId(H.id, B.evo[1])]);
+  evos.sort((x, y) => x[0] - y[0]);
+  const sp = {
+    id, fusion: true, head: H.id, body: B.id, no: 0,
+    name: fusionName(H.name, B.name), types: t2 ? [t1, t2] : [t1],
+    base: [mix(0, true), mix(1, false), mix(2, false), mix(3, true), mix(4, true), mix(5, false)],
+    ability: H.ability, rate: Math.max(3, Math.round((H.rate + B.rate) / 2)), xp: Math.round((H.xp + B.xp) / 2 * 1.1),
+    shape: B.shape, col: [H.col[0], B.col[1]], line: null, learn, evo: evos[0] || null,
+    stage: Math.max(stageIdx(H.id), stageIdx(B.id)),
+    desc: `Fusion : la tête de ${H.name} sur le corps de ${B.name}.`
+  };
+  SPECIES[id] = sp;
+  return sp;
+}
 
 /* =========================================================
    ZONES, DRESSEURS, GARDIENS, CONSEIL

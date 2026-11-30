@@ -237,3 +237,10 @@ button.pk-card::before { content: ""; position: absolute; left: -2px; right: -2p
 .pk-collection .pk-joker { min-height: 170px; }
 .pk-lines strong.is-bad { color: var(--pink); }
 @media (prefers-reduced-motion: reduce) { .pk-joker.r6 .pk-jicon { animation: none; } }
+
+/* Bons d'achat */
+.pk-shopitem.pk-voucher { --jc: #ff7a3d; background: linear-gradient(165deg, color-mix(in srgb, var(--jc) 22%, #120b10), #08070f 75%); border-style: double; border-width: 3px; }
+.pk-voucher.tier2 { --jc: #ffb347; } .pk-voucher.tier3 { --jc: #ff4fd8; }
+.pk-vlines { display: grid; gap: 10px; }
+.pk-vline { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px; border: 1px dashed var(--line-strong); border-radius: 8px; }
+.pk-vline .pk-shopitem { width: 190px; }

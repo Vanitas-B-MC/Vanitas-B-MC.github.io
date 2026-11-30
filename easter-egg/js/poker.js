@@ -363,7 +363,7 @@ const passive = (run, key) => run.jokers.reduce((n, j) => {
   if (j.off) return n;
   const v = implantById(j.id)?.[key];
   return n + (typeof v === "function" ? v(j, run) : v || 0);
-}, 0);
+}, 0) + (run.vouchers || []).reduce((n, id) => n + (voucherById(id)?.[key] || 0), 0);
 
 export const usedSlots = (run) => run.jokers.filter((j) => j.ed !== "neg" && !implantById(j.id)?.free).length;
 export const maxJokers = (run) => Math.max(0, 5 + (deckById(run.deckId).slots || 0) + passive(run, "slots") + (run.slotBonus || 0));
@@ -417,7 +417,9 @@ export function randomImplant(run, rarity, { exclude = [], filter = null } = {})
 function addCons(run, id, { neg = false, force = false } = {}) {
   if (!consById(id)) return false;
   if (!neg && !force && !roomC(run)) return false;
-  run.cons.push(neg ? { id, neg: true } : { id });
+  const c = neg ? { id, neg: true } : { id };
+  if (consById(id).kind === "code" && hasV(run, "c_quantum")) c.u = 2;
+  run.cons.push(c);
   return true;
 }
 function randomCons(run, kind) {
@@ -585,10 +587,143 @@ export const TAGS = [
   { id: "poly", name: "Badge polychrome", text: "Le prochain implant de la boutique devient Polychrome" },
   { id: "spectral", name: "Badge éthéré", text: "Un Spectre gratuit (ou 4 €$ si tu n'as plus de place)" },
   { id: "invest", name: "Investissement", text: "+15 €$ après le prochain boss" },
+  { id: "double", name: "Badge double", text: "Le prochain badge obtenu est copié (plus avec les bons Copies)" },
+  { id: "voucher", name: "Badge bon d'achat", text: "Ajoute un bon d'achat à la boutique" },
   { id: "cat", name: "Badge Chat", text: "Miaou. Son niveau monte à chaque Badge Chat obtenu", hidden: true },
   { id: "doublem", name: "Badge Double M", text: "Crée un implant M (s'il reste de la place)", hidden: true }
 ];
 export const tagById = (id) => TAGS.find((x) => x.id === id);
+
+/* =====================================================================
+   Bons d'achat (les « vouchers » de Balatro + ceux du mod Cryptid)
+   Un bon apparaît dans la boutique ; une fois acheté, son effet dure toute la partie.
+   Chaque lignée a 2 ou 3 niveaux : le niveau suivant n'apparaît qu'une fois le précédent acheté.
+   Passifs possibles : shopSlots, packs, vslots, cons, hands, discards, handSize, slots, sel.
+===================================================================== */
+
+const V = (id, name, icon, req, origin, text, o = {}) => ({ id, name, icon, req, origin, text, price: 10, ...o });
+export const VOUCHERS = [
+  V("v_overstock", "Surstock", "▤", null, "Balatro", "+1 objet en vente dans la boutique", { shopSlots: 1 }),
+  V("v_overstock2", "Surstock+", "▤", "v_overstock", "Balatro", "+1 objet en vente dans la boutique", { shopSlots: 1 }),
+  V("c_multistock", "Multistock", "▤", "v_overstock2", "Cryptid", "+1 objet, +1 paquet et +1 bon d'achat dans la boutique", { shopSlots: 1, packs: 1, vslots: 1 }),
+  V("v_clearance", "Soldes", "％", null, "Balatro", "Tout coûte 25 % de moins dans la boutique"),
+  V("v_liquidation", "Liquidation", "％", "v_clearance", "Balatro", "Tout coûte 50 % de moins dans la boutique"),
+  V("c_massprod", "Production de masse", "🏭", "v_liquidation", "Cryptid", "Objets, cartes et paquets de la boutique coûtent 1 €$"),
+  V("v_hone", "Affûtage", "✦", null, "Balatro", "Brillant, Holo et Polychrome 2× plus fréquents"),
+  V("v_glowup", "Éclat", "✦", "v_hone", "Balatro", "Brillant, Holo et Polychrome 4× plus fréquents"),
+  V("c_curate", "Curation", "✦", "v_glowup", "Cryptid", "Tous les implants et cartes de la boutique ont une édition"),
+  V("v_reroll1", "Relance+", "⟳", null, "Balatro", "Les relances coûtent 2 €$ de moins"),
+  V("v_reroll2", "Relance++", "⟳", "v_reroll1", "Balatro", "Les relances coûtent encore 2 €$ de moins"),
+  V("c_rerollx", "Bourse aux relances", "⟳", "v_reroll2", "Cryptid", "Toutes les relances coûtent 2 €$"),
+  V("v_crystal", "Boule de cristal", "🔮", null, "Balatro", "+1 emplacement de consommable", { cons: 1 }),
+  V("v_omen", "Globe des présages", "🔮", "v_crystal", "Balatro", "Des Spectres peuvent apparaître dans les Paquets Arcane"),
+  V("v_telescope", "Télescope", "🔭", null, "Balatro", "Les Paquets Céleste contiennent toujours le Patch de ta main la plus jouée"),
+  V("v_observatory", "Observatoire", "🔭", "v_telescope", "Balatro", "Chaque Patch gardé en consommable donne ×1,5 multi quand sa main est jouée"),
+  V("c_scope", "Lunette galactique", "🔭", "v_observatory", "Cryptid", "Crée le Patch de la main jouée (s'il reste de la place)"),
+  V("v_grabber", "Grappin", "✋", null, "Balatro", "+1 main par manche", { hands: 1 }),
+  V("v_nacho", "Pince à nachos", "✋", "v_grabber", "Balatro", "+1 main par manche", { hands: 1 }),
+  V("c_dexterity", "Dextérité", "✋", "v_nacho", "Cryptid", "+2 mains par manche", { hands: 2 }),
+  V("v_wasteful", "Gaspillage", "♻", null, "Balatro", "+1 défausse par manche", { discards: 1 }),
+  V("v_recyclo", "Recyclomancie", "♻", "v_wasteful", "Balatro", "+1 défausse par manche", { discards: 1 }),
+  V("c_3rs", "Les 3 R", "♻", "v_recyclo", "Cryptid", "+2 défausses par manche", { discards: 2 }),
+  V("v_tarot1", "Marchand de Hacks", "✧", null, "Balatro", "Les Hacks apparaissent 2× plus souvent dans la boutique"),
+  V("v_tarot2", "Magnat des Hacks", "✧", "v_tarot1", "Balatro", "Les Hacks apparaissent 4× plus souvent dans la boutique"),
+  V("c_tarot3", "Acclimateur de Hacks", "✧", "v_tarot2", "Cryptid", "Les Hacks apparaissent 6× plus souvent dans la boutique"),
+  V("v_planet1", "Marchand de Patchs", "⬆", null, "Balatro", "Les Patchs apparaissent 2× plus souvent dans la boutique"),
+  V("v_planet2", "Magnat des Patchs", "⬆", "v_planet1", "Balatro", "Les Patchs apparaissent 4× plus souvent dans la boutique"),
+  V("c_planet3", "Acclimateur de Patchs", "⬆", "v_planet2", "Cryptid", "Les Patchs apparaissent 6× plus souvent dans la boutique"),
+  V("v_seed", "Argent de départ", "🌱", null, "Balatro", "Intérêts maximum : 10 €$ par manche"),
+  V("v_tree", "Arbre à fric", "🌳", "v_seed", "Balatro", "Intérêts maximum : 20 €$ par manche"),
+  V("c_bean", "Haricot magique", "🫘", "v_tree", "Cryptid", "Intérêts sans plafond (1 €$ par tranche de 5)"),
+  V("v_blank", "Bon vierge", "▢", null, "Balatro", "Ne fait rien ?"),
+  V("v_antimatter", "Antimatière", "⊖", "v_blank", "Balatro", "+1 emplacement d'implant", { slots: 1 }),
+  V("c_fabric", "Tissu universel", "⊖", "v_antimatter", "Cryptid", "+2 emplacements d'implant", { slots: 2 }),
+  V("v_magic", "Tour de magie", "🎩", null, "Balatro", "+1 carte à jouer en vente dans la boutique"),
+  V("v_illusion", "Illusion", "🎩", "v_magic", "Balatro", "Les cartes de la boutique sont toujours améliorées, souvent avec édition ou sceau"),
+  V("v_hiero", "Hiéroglyphe", "𓂀", null, "Balatro", "-1 mise · -1 main par manche", { hands: -1, onRedeem: (run) => { run.ante = Math.max(0, run.ante - 1); } }),
+  V("v_petro", "Pétroglyphe", "𓂀", "v_hiero", "Balatro", "-1 mise · -1 défausse par manche", { discards: -1, onRedeem: (run) => { run.ante = Math.max(0, run.ante - 1); } }),
+  V("c_astero", "Astéroglyphe", "☄", "v_petro", "Cryptid", "La mise revient à 0", { onRedeem: (run) => { run.ante = 0; } }),
+  V("v_director", "Director's Cut", "🎬", null, "Balatro", "Relancer le boss une fois par mise (10 €$)"),
+  V("v_retcon", "Retcon", "🎬", "v_director", "Balatro", "Relancer le boss autant de fois que tu veux (10 €$)"),
+  V("v_brush", "Pinceau", "🖌", null, "Balatro", "+1 carte en main", { handSize: 1 }),
+  V("v_palette", "Palette", "🎨", "v_brush", "Balatro", "+1 carte en main", { handSize: 1 }),
+  V("c_canvas", "Toile vierge", "🖼", "v_palette", "Cryptid", "+2 cartes en main", { handSize: 2 }),
+  V("c_copies", "Copies", "⎘", null, "Cryptid", "Les Badges doubles deviennent triples et sont 2× plus fréquents"),
+  V("c_printer", "Imprimante à badges", "⎘", "c_copies", "Cryptid", "Les Badges doubles deviennent quadruples et sont 3× plus fréquents"),
+  V("c_clone", "Machine à cloner", "⎘", "c_printer", "Cryptid", "Les Badges doubles deviennent quintuples et sont 4× plus fréquents"),
+  V("c_pairing", "Appariement", "⚇", null, "Cryptid", "Redéclenche les implants M (et les Duo) si la main jouée est une paire"),
+  V("c_repair", "Réparateur", "⚇", "c_pairing", "Cryptid", "Redéclenche les implants M si la main contient une paire"),
+  V("c_pairamount", "Pairamount Plus", "⚇", "c_repair", "Cryptid", "Redéclenche les implants M une fois par paire contenue dans la main"),
+  V("c_sticky", "Main collante", "🖐", null, "Cryptid", "+1 carte sélectionnable", { sel: 1 }),
+  V("c_grapple", "Grappin d'abordage", "🪝", "c_sticky", "Cryptid", "+2 cartes sélectionnables", { sel: 2 }),
+  V("c_tether", "Attache hyperspatiale", "🌀", "c_grapple", "Cryptid", "+2 cartes sélectionnables", { sel: 2 }),
+  V("c_cmd", "Invite de commande", "</>", null, "Cryptid", "Les Codes apparaissent 3× plus souvent dans la boutique"),
+  V("c_uplink", "Liaison satellite", "📡", "c_cmd", "Cryptid", "Des Codes peuvent apparaître dans les Paquets Céleste"),
+  V("c_quantum", "Informatique quantique", "⚛", "c_uplink", "Cryptid", "Les Codes obtenus désormais s'utilisent 2 fois")
+];
+const VOUCHER_MAP = new Map(VOUCHERS.map((v) => [v.id, v]));
+export const voucherById = (id) => VOUCHER_MAP.get(id);
+export const hasV = (run, id) => !!run.vouchers?.includes(id);
+// Niveau d'une lignée : combien de bons de la liste on possède.
+const vTier = (run, ...ids) => ids.filter((id) => hasV(run, id)).length;
+
+// Bons qu'on peut tirer : pas déjà achetés, pas déjà en boutique, et le niveau précédent possédé.
+function voucherPool(run) {
+  const stock = new Set((run.vStock || []).map((v) => v.id));
+  return VOUCHERS.filter((v) => !hasV(run, v.id) && !stock.has(v.id) && (!v.req || hasV(run, v.req)));
+}
+function rollVoucher(run) {
+  const pool = voucherPool(run);
+  return pool.length ? { id: pick(run, pool).id } : null;
+}
+// Nouvelle mise : les bons de la boutique sont renouvelés.
+function restockVouchers(run) {
+  run.vStock = [];
+  const n = 1 + passive(run, "vslots");
+  for (let i = 0; i < n; i++) { const v = rollVoucher(run); if (v) run.vStock.push(v); }
+}
+export function buyVoucher(run, i) {
+  if (run.phase !== "shop") return "La boutique est fermée.";
+  const v = run.vStock?.[i];
+  if (!v) return "Déjà acheté.";
+  const def = voucherById(v.id);
+  const price = shopCost(run, def.price, "voucher");
+  if (!canAfford(run, price)) return "Pas assez d'€$.";
+  spend(run, price);
+  run.vStock.splice(i, 1);
+  run.vouchers.push(def.id);
+  if (def.onRedeem) def.onRedeem(run);
+  // effets immédiats sur la boutique ouverte
+  if (["v_overstock", "v_overstock2", "c_multistock", "v_magic"].includes(def.id)) {
+    const taken = run.shop.items.map((it) => it.id);
+    const n = Math.min(8, 3 + passive(run, "shopSlots"));
+    while (run.shop.items.length < n) run.shop.items.push(rollItem(run, taken));
+    while (run.shop.cards.length < shopCardCount(run)) run.shop.cards.push(rollShopCard(run));
+    if (def.id === "c_multistock") { run.shop.packs.push(rollPack(run)); const nv = rollVoucher(run); if (nv) run.vStock.push(nv); }
+  }
+  hook(run, "bought", { kind: "voucher", id: def.id });
+  return null;
+}
+
+// Director's Cut / Retcon : relancer le boss de la mise (10 €$).
+export const canRerollBoss = (run) => run.phase === "select" && (hasV(run, "v_retcon") || (hasV(run, "v_director") && !run.bossRerolled));
+export function rerollBoss(run) {
+  if (!canRerollBoss(run) || !canAfford(run, 10)) return false;
+  spend(run, 10);
+  run.bossRerolled = true;
+  const old = run.boss;
+  for (let i = 0; i < 20 && run.boss === old; i++) run.boss = rollBoss(run);
+  return true;
+}
+
+// Prix dans la boutique (Soldes, Liquidation, Production de masse).
+export function shopCost(run, base, kind = "item") {
+  if (base <= 0) return 0;
+  if (hasV(run, "c_massprod") && kind !== "voucher") return 1;
+  const disc = hasV(run, "v_liquidation") ? 0.5 : hasV(run, "v_clearance") ? 0.25 : 0;
+  return Math.max(1, Math.floor(base * (1 - disc)));
+}
+export const interestCap = (run) => (hasV(run, "c_bean") ? BIG : hasV(run, "v_tree") ? 20 : hasV(run, "v_seed") ? 10 : 5);
 
 /* =====================================================================
    Decks de départ (débloqués avec des pièces bleues de l'arcade)
@@ -654,6 +789,11 @@ function sanitizeRun(r) {
     if (!bossById(r.boss)) r.boss = BOSSES[0].id;
     if (r.phase === "pack" && !r.pack) r.phase = "shop";
     if (r.shop && !Array.isArray(r.shop.packs)) r.shop.packs = [];
+    if (r.shop && !Array.isArray(r.shop.cards)) r.shop.cards = r.shop.card ? [r.shop.card] : [];
+    if (r.shop) delete r.shop.card;
+    r.vouchers = Array.isArray(r.vouchers) ? r.vouchers.filter((id) => VOUCHER_MAP.has(id)) : [];
+    r.vStock = Array.isArray(r.vStock) ? r.vStock.filter((v) => v && VOUCHER_MAP.has(v.id)) : null;
+    if (!r.vStock) { r.vStock = []; restockVouchers(r); }
     return r;
   } catch {
     return null;
@@ -684,7 +824,14 @@ function rollBoss(run) {
   run.seenBosses.push(b.id);
   return b.id;
 }
-const rollTag = (run) => pick(run, TAGS.filter((t) => !t.hidden)).id;
+// Copies / Imprimante / Machine à cloner : les Badges doubles sont plus fréquents (×2, ×3, ×4).
+const rollTag = (run) => {
+  const pool = TAGS.filter((t) => !t.hidden);
+  const w = (t) => (t.id === "double" ? 1 + vTier(run, "c_copies", "c_printer", "c_clone") : 1);
+  let r = rand(run) * pool.reduce((a, t) => a + w(t), 0);
+  for (const t of pool) { r -= w(t); if (r < 0) return t.id; }
+  return pool[0].id;
+};
 
 export function newRun(deckId = "neon", seed = (Math.random() * 2 ** 32) >>> 0) {
   const deckDef = deckById(deckId);
@@ -707,6 +854,8 @@ export function newRun(deckId = "neon", seed = (Math.random() * 2 ** 32) >>> 0) 
   for (let i = 0; i < (deckDef.codes || 0); i++) addCons(run, randomCons(run, "code"), { force: true });
   run.boss = rollBoss(run);
   run.tags = [rollTag(run), rollTag(run)];
+  run.vouchers = [];
+  restockVouchers(run);
   return run;
 }
 
@@ -782,7 +931,18 @@ export function skipBlind(run) {
 
 // Applique un badge (Energia en crée des copies).
 function applyTag(run, tag, copy = false) {
-  const msg = applyTagOnce(run, tag);
+  if (tag === "double" && !copy) {
+    const n = 1 + vTier(run, "c_copies", "c_printer", "c_clone");
+    run.doubleTag = (run.doubleTag || 0) + n;
+    return `Le prochain badge sera copié ${n} fois`;
+  }
+  let msg = applyTagOnce(run, tag);
+  if (!copy && run.doubleTag > 0) {
+    const n = Math.min(40, run.doubleTag);
+    run.doubleTag = 0;
+    for (let i = 0; i < n; i++) applyTagOnce(run, tag);
+    msg += ` (×${n + 1})`;
+  }
   if (!copy) {
     hook(run, "tagGained", tag);
     for (const j of run.jokers) {
@@ -807,6 +967,8 @@ function applyTagOnce(run, tag) {
   if (tag === "neg") { run.nextEd = "neg"; return "Le prochain implant de la boutique sera Négatif"; }
   if (tag === "poly") { run.nextEd = "poly"; return "Le prochain implant de la boutique sera Polychrome"; }
   if (tag === "invest") { run.invest = (run.invest || 0) + 15; return "+15 €$ après le prochain boss"; }
+  if (tag === "voucher") { const v = rollVoucher(run); if (v) { run.vStock.push(v); return `Bon d'achat en boutique : ${voucherById(v.id).name}`; } run.money += 5; return "+5 €$ (plus aucun bon disponible)"; }
+  if (tag === "double") { run.doubleTag = (run.doubleTag || 0) + 1; return "Le prochain badge sera copié"; }
   if (tag === "cat") { run.cat = (run.cat || 0) + 1; return `Badge Chat niveau ${run.cat} : miaou`; }
   if (tag === "doublem") { const d = randomImplant(run, 0, { filter: (x) => x.m }); return d && addImplant(run, d.id) ? `Implant M : ${d.name}` : "Plus de place pour l'implant M"; }
   if (tag === "spectral") {
@@ -958,6 +1120,15 @@ function score(run, ids) {
       const def = implantById(jj.id);
       if (def.jRetrig) for (let t = 0; t < run.jokers.length; t++) jTrig[t] += Number(def.jRetrig(run, t, k, jj, x)) || 0;
     }
+    // Appariement / Réparateur / Pairamount Plus : redéclenchent les implants M (et les Duo)
+    let mRet = 0;
+    if (hasV(run, "c_pairamount")) {
+      const byR = {};
+      for (const c of played) { const r0 = rk(run, c); if (r0) byR[r0] = (byR[r0] || 0) + 1; }
+      mRet = Object.values(byR).reduce((a, n) => a + Math.floor(n / 2), 0);
+    } else if (hasV(run, "c_repair")) mRet = has.pair ? 1 : 0;
+    else if (hasV(run, "c_pairing")) mRet = type === "pair" ? 1 : 0;
+    if (mRet) run.jokers.forEach((jj, t) => { if (E.isM(jj)) jTrig[t] += mRet; });
     for (let k = 0; k < run.jokers.length; k++) {
       const jj = run.jokers[k];
       if (!jj || jj.off || k === jammed) continue;
@@ -984,6 +1155,8 @@ function score(run, ids) {
       }
     }
     x.jk = -1;
+    // Observatoire : chaque Patch de cette main gardé en consommable donne ×1,5 multi
+    if (hasV(run, "v_observatory")) for (const c of run.cons) if (c.id === `p_${type}`) { where = null; x.xMult(1.5); }
     // 4) après le score : implants qui grandissent, cartes détruites…
     for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.after) { where = { joker: k }; x.jk = k; e.def.after(x, e.j); }
     x.jk = -1;
@@ -1031,6 +1204,7 @@ export function playHand(run, ids) {
   run.pile.push(...ids.filter((id) => !gone.has(id)));
   if (gone.size) destroyCards(run, [...gone]);
   run.last = { type: res.type, total: res.total };
+  if (hasV(run, "c_scope") && res.type !== "none") addCons(run, `p_${res.type}`);
   checkEnd(run, res);
   return res;
 }
@@ -1080,9 +1254,10 @@ function winRound(run, saved = false) {
   const blind = BLINDS[run.blind];
   lines.push({ label: `${blind.name} battue`, n: blind.reward });
   if (run.hands > 0) lines.push({ label: `Mains restantes (${run.hands})`, n: run.hands });
-  let interest = Math.min(5, Math.floor(Math.max(0, run.money) / 5));
+  const cap = interestCap(run);
+  let interest = clamp(Math.min(cap, Math.floor(Math.max(0, run.money) / 5)));
   if (run.payload) { interest *= 3; run.payload = false; }
-  if (interest) lines.push({ label: "Intérêts (1 €$ par tranche de 5, 5 max)", n: interest });
+  if (interest) lines.push({ label: `Intérêts (1 €$ par tranche de 5${cap < BIG ? `, ${cap} max` : ""})`, n: interest });
   const heldCards = run.hand.map((id) => cardById(run, id)).filter(Boolean);
   const gold = heldCards.filter((c) => c.e === "or").length;
   if (gold) lines.push({ label: `Cartes en or en main (${gold})`, n: 3 * gold });
@@ -1131,6 +1306,8 @@ export function collect(run) {
     run.blind = 0;
     run.boss = rollBoss(run);
     run.tags = [rollTag(run), rollTag(run)];
+    run.bossRerolled = false;
+    restockVouchers(run);
     hook(run, "anteUp");
   } else {
     run.blind += 1;
@@ -1161,13 +1338,17 @@ function rollRarity(run) {
   if (roll < 0.975) return 3;
   return 5;                                  // épiques (Cryptid)
 }
-function rollEdition(run) {
+// Affûtage / Éclat : Brillant, Holo et Polychrome 2× / 4× plus fréquents. Curation : toujours une édition.
+function rollEdition(run, { shop = false } = {}) {
+  const f = hasV(run, "v_glowup") ? 4 : hasV(run, "v_hone") ? 2 : 1;
   const r = rand(run);
-  if (r < 0.006) return "neg";
-  if (r < 0.018) return "poly";
-  if (r < 0.048) return "holo";
-  if (r < 0.088) return "foil";
-  return "";
+  let ed = "";
+  if (r < 0.006) ed = "neg";
+  else if (r < 0.006 + 0.012 * f) ed = "poly";
+  else if (r < 0.006 + 0.042 * f) ed = "holo";
+  else if (r < 0.006 + 0.082 * f) ed = "foil";
+  if (!ed && shop && hasV(run, "c_curate")) ed = pick(run, ["foil", "foil", "holo", "poly"]);
+  return ed;
 }
 function rollStickers(run, def) {
   if (run.ante < 4 || def.rarity >= 7 || rand(run) > 0.15) return null;
@@ -1180,24 +1361,31 @@ export function implantPrice(def, ed, st) {
 }
 
 function rollItem(run, taken) {
+  // poids : implants 55, Patchs 20, Hacks 20, Codes 5 (×2/×4/×6 avec les Marchands, Magnats, Acclimateurs ; Codes ×3)
+  const f = (a, b, c) => (hasV(run, c) ? 6 : hasV(run, b) ? 4 : hasV(run, a) ? 2 : 1);
+  const wI = 55;
+  const wP = 20 * f("v_planet1", "v_planet2", "c_planet3");
+  const wH = 20 * f("v_tarot1", "v_tarot2", "c_tarot3");
+  const wC = 5 * (hasV(run, "c_cmd") ? 3 : 1);
+  const tot = wI + wP + wH + wC;
   const roll = rand(run);
-  if (roll < 0.55) {
+  if (roll < wI / tot) {
     const imp = randomImplant(run, rollRarity(run), { exclude: taken });
     if (imp) {
       taken.push(imp.id);
-      let ed = rollEdition(run);
+      let ed = rollEdition(run, { shop: true });
       if (run.nextEd) { ed = run.nextEd; run.nextEd = ""; }
       const st = rollStickers(run, imp);
       return { kind: "implant", id: imp.id, ed, st, price: implantPrice(imp, ed, st) };
     }
   }
-  if (roll < 0.75) {
+  if (roll < (wI + wP) / tot || roll < wI / tot) {
     // Patchs : on favorise un peu les mains les plus jouées
     const favs = Object.entries(run.played).filter(([k]) => k !== "none").sort((a, b) => b[1] - a[1]).map(([k]) => k);
     const hand = favs.length && rand(run) < 0.4 ? favs[0] : randomCons(run, "patch").slice(2);
     return { kind: "patch", id: `p_${hand}`, price: 3 };
   }
-  if (roll < 0.95) return { kind: "hack", id: randomCons(run, "hack"), price: 3 };
+  if (roll < (wI + wP + wH) / tot) return { kind: "hack", id: randomCons(run, "hack"), price: 3 };
   return { kind: "code", id: randomCons(run, "code"), price: 4 };
 }
 
@@ -1236,9 +1424,17 @@ function fillShop(run) {
   const taken = [];
   const n = Math.min(8, 3 + passive(run, "shopSlots"));
   run.shop.items = Array.from({ length: n }, () => rollItem(run, taken));
-  run.shop.card = randomPlayingCard(run, { enh: 1, ed: 0.15, sl: 0.15 });
-  run.shop.card.price = 3 + (run.shop.card.e === "verre" || run.shop.card.e === "acier" ? 2 : 1) + (run.shop.card.ed ? 2 : 0) + (run.shop.card.sl ? 2 : 0);
-  run.shop.card.sold = false;
+  run.shop.cards = Array.from({ length: shopCardCount(run) }, () => rollShopCard(run));
+}
+// Tour de magie : +1 carte en vente. Illusion : cartes toujours améliorées, souvent avec édition ou sceau.
+const shopCardCount = (run) => 1 + (hasV(run, "v_magic") ? 1 : 0);
+function rollShopCard(run) {
+  const ill = hasV(run, "v_illusion");
+  const c = randomPlayingCard(run, ill ? { enh: 1, ed: 0.3, sl: 0.3 } : { enh: 0.75, ed: 0.12, sl: 0.12 });
+  if (!c.ed && hasV(run, "c_curate")) c.ed = pick(run, ["foil", "holo", "poly"]);
+  c.price = 2 + (c.e ? (c.e === "verre" || c.e === "acier" ? 3 : 2) : 0) + (c.ed ? 2 : 0) + (c.sl ? 2 : 0);
+  c.sold = false;
+  return c;
 }
 
 function randomPlayingCard(run, { enh = 0.4, ed = 0.1, sl = 0.15 } = {}) {
@@ -1252,7 +1448,8 @@ function randomPlayingCard(run, { enh = 0.4, ed = 0.1, sl = 0.15 } = {}) {
 export function rerollCost(run) {
   if (E.has(run, "cr_crustulum")) return 0;
   if (run.candyRerolls > 0) return 1;
-  return run.shop.reroll;
+  if (hasV(run, "c_rerollx")) return 2;
+  return Math.max(0, run.shop.reroll - 2 * vTier(run, "v_reroll1", "v_reroll2"));
 }
 export function reroll(run) {
   if (run.phase !== "shop") return false;
@@ -1262,7 +1459,7 @@ export function reroll(run) {
     if (!canAfford(run, cost)) return false;
     spend(run, cost);
     if (cost === 1 && run.candyRerolls > 0) run.candyRerolls -= 1;
-    else if (cost) run.shop.reroll += 1;
+    else if (!hasV(run, "c_rerollx")) run.shop.reroll += 1;
   }
   const stored = run.shop.items.filter((it) => it.keep);
   fillShop(run);
@@ -1280,11 +1477,13 @@ function spend(run, n) {
 // Achète l'objet n° index de la boutique ("card" pour la carte, "pack:i" pour un paquet). Renvoie un message d'erreur ou null.
 export function buy(run, index) {
   if (run.phase !== "shop") return "La boutique est fermée.";
-  if (index === "card") {
-    const c = run.shop.card;
+  if (index === "card") index = "card:0";
+  if (typeof index === "string" && index.startsWith("card:")) {
+    const c = run.shop.cards[Number(index.slice(5))];
     if (!c || c.sold) return "Déjà vendue.";
-    if (!canAfford(run, c.price)) return "Pas assez d'€$.";
-    spend(run, c.price);
+    const price = shopCost(run, c.price);
+    if (!canAfford(run, price)) return "Pas assez d'€$.";
+    spend(run, price);
     c.sold = true;
     if (monopolyEats(run)) return "Le Billet de Monopoly a détruit ton achat !";
     addCard(run, c);
@@ -1294,12 +1493,13 @@ export function buy(run, index) {
   if (typeof index === "string" && index.startsWith("pack:")) return buyPack(run, Number(index.slice(5)));
   const it = run.shop.items[index];
   if (!it || it.sold) return "Déjà vendu.";
-  if (!canAfford(run, it.price)) return "Pas assez d'€$.";
+  const price = shopCost(run, it.price);
+  if (!canAfford(run, price)) return "Pas assez d'€$.";
   if (it.kind === "implant") {
     const def = implantById(it.id);
     if (it.ed !== "neg" && !def.free && !roomJ(run)) return "Plus d'emplacement d'implant (revends-en un).";
   } else if (!roomC(run)) return "Plus de place pour un consommable (utilise-en un).";
-  spend(run, it.price);
+  spend(run, price);
   it.sold = true;
   if (monopolyEats(run)) return "Le Billet de Monopoly a détruit ton achat !";
   if (it.kind === "implant") addImplant(run, it.id, { ed: it.ed, st: it.st });
@@ -1325,8 +1525,9 @@ export function storeItem(run, index) {
 function buyPack(run, i) {
   const p = run.shop.packs[i];
   if (!p || p.sold) return "Déjà acheté.";
-  if (!canAfford(run, p.price)) return "Pas assez d'€$.";
-  spend(run, p.price);
+  const price = shopCost(run, p.price);
+  if (!canAfford(run, price)) return "Pas assez d'€$.";
+  spend(run, price);
   p.sold = true;
   openPack(run, p);
   return null;
@@ -1336,8 +1537,15 @@ function openPack(run, p) {
   const opts = [];
   const taken = [];
   for (let i = 0; i < p.size; i++) {
-    if (p.kind === "celeste") opts.push({ kind: "patch", id: randomCons(run, "patch") });
-    else if (p.kind === "hack") opts.push(rand(run) < 0.003 ? { kind: "spectre", id: "s_ame" } : { kind: "hack", id: randomCons(run, "hack") });
+    if (p.kind === "celeste") {
+      if (i === 0 && hasV(run, "v_telescope") && Object.keys(run.played).length) opts.push({ kind: "patch", id: `p_${mostPlayed(run)}` });
+      else if (hasV(run, "c_uplink") && rand(run) < 0.2) opts.push({ kind: "code", id: randomCons(run, "code") });
+      else opts.push({ kind: "patch", id: randomCons(run, "patch") });
+    } else if (p.kind === "hack") {
+      if (rand(run) < 0.003) opts.push({ kind: "spectre", id: "s_ame" });
+      else if (hasV(run, "v_omen") && rand(run) < 0.2) opts.push({ kind: "spectre", id: randomCons(run, "spectre") });
+      else opts.push({ kind: "hack", id: randomCons(run, "hack") });
+    }
     else if (p.kind === "spectre") {
       const r = rand(run);
       opts.push({ kind: "spectre", id: r < 0.006 ? "s_ame" : r < 0.012 ? "s_trounoir" : r < 0.016 ? "s_passerelle" : randomCons(run, "spectre") });
@@ -1467,7 +1675,8 @@ export function canUse(run, consId, selected = []) {
 export function useCons(run, k, selected = []) {
   const c = run.cons[k];
   if (!c || !canUse(run, c.id, selected)) return null;
-  run.cons.splice(k, 1);
+  if (c.u > 1) c.u -= 1;             // Code à plusieurs utilisations : il reste
+  else run.cons.splice(k, 1);
   return useDef(run, c.id, selected);
 }
 

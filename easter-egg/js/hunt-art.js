@@ -12,6 +12,7 @@ const stageOf = (() => {
   const memo = {};
   return (id) => {
     if (id in memo) return memo[id];
+    if (SPECIES[id]?.stage !== undefined) return (memo[id] = SPECIES[id].stage);   // fusions
     let stage = 0;
     let cur = id;
     for (let i = 0; i < 3; i++) {
@@ -267,6 +268,22 @@ export function drawMon(ctx, speciesId, size, { flip = false, silhouette = false
   const p = painter(ctx, pal);
   pal.id = speciesId;
   (SHAPES[sp.shape] || SHAPES.blob)(p, pal, Math.min(st, 2), hash(speciesId));
+  // fusion : couture lumineuse entre la tête et le corps, aux couleurs des deux espèces
+  if (sp.fusion && !silhouette) {
+    const hc = TYPES[SPECIES[sp.head].types[0]].color;
+    const bc = TYPES[SPECIES[sp.body].types[0]].color;
+    const g = ctx.createLinearGradient(20, 0, 80, 0);
+    g.addColorStop(0, hc);
+    g.addColorStop(1, bc);
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(24, 52);
+    ctx.quadraticCurveTo(50, 60, 76, 52);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
   ctx.restore();
 }
 

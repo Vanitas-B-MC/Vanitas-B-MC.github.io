@@ -634,7 +634,7 @@ export function trainerTeam(map, tr, rng = seeded(tr.id)) {
     const zone = ZONES[tr.gym];
     // Formes de base du type du Gardien (elles évoluent selon le niveau), sans les starters ni les Titans.
     const evolved = new Set(Object.values(SPECIES).filter((s) => s.evo).map((s) => s.evo[1]));
-    const pool = Object.values(SPECIES).filter((s) => s.types.includes(L.type) && !evolved.has(s.id) && !STARTERS.includes(s.id) && s.shape !== "titan" && s.rate > 3).map((s) => [s.id, 1]);
+    const pool = Object.values(SPECIES).filter((s) => !s.fusion && s.types.includes(L.type) && !evolved.has(s.id) && !STARTERS.includes(s.id) && s.shape !== "titan" && s.rate > 3).map((s) => [s.id, 1]);
     const entries = pool.length ? pool : zone.wild;
     const lv = Math.max(3, L.team[0][1] - 2);
     for (let i = 0; i < tr.n; i++) out.push(createMon(wildSpecies(weightedPick(rng, entries), lv + i), lv + i, rng));

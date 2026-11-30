@@ -42,6 +42,7 @@ import { createFightUI } from "./ui-fight.js";
 import { createFactoryUI } from "./ui-factory.js";
 import { createSniperUI } from "./ui-sniper.js";
 import { createRogueUI } from "./ui-roguelike.js";
+import { createBackpackUI } from "./ui-backpack.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -113,6 +114,7 @@ const GAMES = {
   factory: { title: "Usine Néon", ui: mount(createFactoryUI, "#factory-root") },
   sniper: { title: "Lunette", ui: mount(createSniperUI, "#sniper-root") },
   rogue: { title: "Le Puits", ui: mount(createRogueUI, "#rogue-root") },
+  backpack: { title: "Sac de Contrebande", ui: mount(createBackpackUI, "#backpack-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -230,6 +232,9 @@ function renderWallet() {
   const snp = wallet.data.sniper;
   const metaSn = $("#meta-sniper");
   if (metaSn && snp) { const n = Object.keys(snp.done).length; metaSn.textContent = n ? `Contrats remplis : ${n} / 8` : "Aucun contrat rempli"; }
+  const bp = wallet.data.backpack;
+  const metaBp = $("#meta-backpack");
+  if (metaBp && bp) metaBp.textContent = bp.run ? `En cours · ${bp.run.wins} victoire${bp.run.wins > 1 ? "s" : ""}, ${bp.run.lives} vie${bp.run.lives > 1 ? "s" : ""}` : bp.stats.runs ? `Victoires finales : ${bp.stats.victories} · record : ${bp.stats.bestWins} / 10` : "Aucune partie jouée";
   const pu = wallet.data.rogue;
   const metaPu = $("#meta-rogue");
   if (metaPu && pu) metaPu.textContent = pu.run ? `Partie en cours · niveau ${pu.run.depth}` : pu.bestDepth ? `Plus profond : niveau ${pu.bestDepth}${pu.wins ? ` · ${pu.wins} victoire${pu.wins > 1 ? "s" : ""}` : ""}` : "Aucune descente";
@@ -292,6 +297,7 @@ const sections = {
   factory: $("#game-factory"),
   sniper: $("#game-sniper"),
   rogue: $("#game-rogue"),
+  backpack: $("#game-backpack"),
   avatar: $("#game-avatar")
 };
 let current = null;

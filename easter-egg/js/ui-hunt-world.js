@@ -15,7 +15,7 @@ import {
   renderMapLayer, themeOf, animateWater, grassOverlay, drawChar, drawCapsule, drawSign, drawGate, drawPcGlow, drawLegend,
   makeParticles, drawParticles
 } from "./hunt-world-art.js";
-import { ZONES, LEADERS, LEGENDS, SPECIES, TYPES, ITEMS, ITEM_IDS, zoneById, healTeam, teamReady } from "./hunt.js";
+import { ZONES, LEADERS, LEGENDS, SPECIES, SPECIES_IDS, TYPES, ITEMS, ITEM_IDS, zoneById, healTeam, teamReady } from "./hunt.js";
 import { h, prefersReducedMotion } from "./ui.js";
 
 const VW = 17 * TILE;   // 272 px
@@ -345,7 +345,7 @@ export function createWorld(api) {
       case "prof": {
         const n = hd.dex.caught.length;
         if (!hd.team.length && !hd.box.length) say(["Prof. Ada : Ah, te voilà ! Les machines de la ville ont pris vie, et il faut des chasseurs pour les étudier.", "Choisis l'une des trois capsules sur la table. Approche-toi et appuie sur A."]);
-        else say([`Prof. Ada : Ton Titadex compte ${n} créature${n > 1 ? "s" : ""} capturée${n > 1 ? "s" : ""} sur ${Object.keys(SPECIES).length}.`, n < 10 ? "Continue, chaque zone abrite des espèces différentes !" : n < 30 ? "Beau travail ! Les zones lointaines cachent des créatures rares." : "Incroyable… Tu deviens une vraie légende."]);
+        else say([`Prof. Ada : Ton Titadex compte ${n} créature${n > 1 ? "s" : ""} capturée${n > 1 ? "s" : ""} sur ${SPECIES_IDS.length}.`, n < 10 ? "Continue, chaque zone abrite des espèces différentes !" : n < 30 ? "Beau travail ! Les zones lointaines cachent des créatures rares." : "Incroyable… Tu deviens une vraie légende."]);
         break;
       }
       case "starter": {

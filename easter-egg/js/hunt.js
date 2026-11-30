@@ -8,9 +8,9 @@
 // Le combat produit une liste d'événements (message, PV, animation, envoi d'une créature…) que l'interface
 // rejoue un par un : la logique reste testable sans navigateur.
 
-import { TYPES, CHART, MOVES, STATUS, WEATHER, STAT_NAMES, ABILITIES, ITEMS, ITEM_IDS, SPECIES, SPECIES_IDS, STARTERS, ZONES, LEADERS, COUNCIL, LEGENDS } from "./hunt-data.js";
+import { TYPES, CHART, MOVES, STATUS, WEATHER, STAT_NAMES, ABILITIES, ITEMS, ITEM_IDS, SPECIES, SPECIES_IDS, STARTERS, ZONES, LEADERS, COUNCIL, LEGENDS, ensureSpecies, fusionId, isFusionId } from "./hunt-data.js";
 
-export { TYPES, MOVES, STATUS, WEATHER, STAT_NAMES, ABILITIES, ITEMS, ITEM_IDS, SPECIES, SPECIES_IDS, STARTERS, ZONES, LEADERS, COUNCIL, LEGENDS };
+export { TYPES, MOVES, STATUS, WEATHER, STAT_NAMES, ABILITIES, ITEMS, ITEM_IDS, SPECIES, SPECIES_IDS, STARTERS, ZONES, LEADERS, COUNCIL, LEGENDS, ensureSpecies, fusionId, isFusionId };
 
 export const MAX_LEVEL = 70;
 export const TEAM_MAX = 6;
@@ -99,6 +99,7 @@ export function evolve(mon) {
   const e = SPECIES[mon.s].evo;
   if (!e) return null;
   const lost = maxHpOf(mon) - mon.hp;
+  ensureSpecies(e[1]);
   mon.s = e[1];
   if (mon.hp > 0) mon.hp = Math.max(1, maxHpOf(mon) - lost);
   return e[1];
@@ -677,6 +678,7 @@ export function checkAction(b, action) {
     case "item": {
       const item = ITEMS[action.id];
       if (!item || !(bag[action.id] > 0)) return "Tu n'as plus cet objet.";
+      if (item.cat === "fusion" || item.cat === "held") return "Cet objet ne s'utilise pas en combat.";
       const t = b.sides[0].mons[action.target ?? b.sides[0].active];
       if (item.cat === "ball") {
         if (!isWild(b)) return "On ne capture pas la créature d'un dresseur !";
@@ -907,9 +909,21 @@ export function wildSpecies(id, lv) {
 export const zoneById = (id) => ZONES.find((z) => z.id === id);
 export const zoneOpen = (hunt, i) => i <= hunt.badges;
 
+// 1 rencontre sur 15 est une fusion sauvage de deux espèces de la zone.
+export const WILD_FUSION_RATE = 1 / 15;
+function maybeFuse(zone, s, lv, rng) {
+  if (rng() >= WILD_FUSION_RATE || zone.wild.length < 2) return s;
+  for (let tries = 0; tries < 6; tries++) {
+    const other = wildSpecies(weighted(rng, zone.wild), lv);
+    if (other === s) continue;
+    const id = rng() < 0.5 ? fusionId(s, other) : fusionId(other, s);
+    if (ensureSpecies(id)) return id;
+  }
+  return s;
+}
 export function wildEncounter(zone, rng = Math.random) {
   const lv = between(rng, zone.lv);
-  return [createMon(wildSpecies(weighted(rng, zone.wild), lv), lv, rng)];
+  return [createMon(maybeFuse(zone, wildSpecies(weighted(rng, zone.wild), lv), lv, rng), lv, rng)];
 }
 
 export function trainerEncounter(zone, rng = Math.random) {
@@ -917,7 +931,7 @@ export function trainerEncounter(zone, rng = Math.random) {
   const team = [];
   for (let i = 0; i < n; i++) {
     const lv = zone.lv[1] - 1 + Math.floor(rng() * 3);
-    team.push(createMon(wildSpecies(weighted(rng, zone.wild), lv), lv, rng));
+    team.push(createMon(maybeFuse(zone, wildSpecies(weighted(rng, zone.wild), lv), lv, rng), lv, rng));
   }
   const level = Math.max(...team.map((m) => m.lv));
   return { team, trainer: { name: pick(rng, zone.trainers), title: "", skill: 1, potions: 0, reward: Math.round(level * n * 18) } };
@@ -943,11 +957,78 @@ export function addMon(hunt, mon) {
   return null;
 }
 
-const markDex = (list, id) => { if (!list.includes(id)) list.push(id); };
+const markDex = (list, id) => { if (!isFusionId(id) && !list.includes(id)) list.push(id); };
+const markFusion = (hunt, id) => { if (isFusionId(id) && !hunt.fusions.includes(id)) hunt.fusions.push(id); };
+
+/* =========================================================
+   FUSIONS (façon Pokémon Infinite Fusion)
+========================================================= */
+
+export const fusionItem = (hunt) => ((hunt.bag.fusioninf || 0) > 0 ? "fusioninf" : (hunt.bag.fusionneur || 0) > 0 ? "fusionneur" : null);
+const useFusionItem = (hunt) => { const it = fusionItem(hunt); if (it === "fusionneur") hunt.bag.fusionneur -= 1; return it; };
+
+// Aperçu de la fusion de deux créatures (sans rien modifier).
+export function fusionPreview(head, body) {
+  if (!head || !body || head === body || SPECIES[head.s].fusion || SPECIES[body.s].fusion) return null;
+  const sp = ensureSpecies(fusionId(head.s, body.s));
+  if (!sp) return null;
+  const mon = {
+    u: head.u, s: sp.id, lv: Math.max(head.lv, body.lv), xp: Math.max(head.xp, body.xp), hp: 0, st: "", sl: 0, it: head.it || body.it || "",
+    iv: head.iv.map((v, i) => Math.max(v, body.iv[i])),
+    m: []
+  };
+  for (const mv of [...head.m.slice(0, 2), ...body.m, ...head.m.slice(2)]) if (mon.m.length < 4 && !mon.m.some((x) => x[0] === mv[0])) mon.m.push([mv[0], MOVES[mv[0]].pp]);
+  mon.hp = maxHpOf(mon);
+  return mon;
+}
+
+// Fusionne deux créatures de l'équipe (indices). La tête garde sa place ; le corps quitte l'équipe.
+export function fuse(hunt, headIdx, bodyIdx) {
+  const head = hunt.team[headIdx];
+  const body = hunt.team[bodyIdx];
+  if (!fusionItem(hunt)) return { err: "Il te faut un Fusionneur ADN (boutique)." };
+  const mon = fusionPreview(head, body);
+  if (!mon) return { err: "Ces deux créatures ne peuvent pas fusionner." };
+  // l'objet tenu en trop retourne dans le sac
+  if (head.it && body.it) hunt.bag[body.it] = (hunt.bag[body.it] || 0) + 1;
+  const strip = (m) => { const c = structuredClone(m); delete c.fz; delete c._fainted; return c; };
+  mon.fz = { h: strip(head), b: strip(body) };
+  useFusionItem(hunt);
+  hunt.team[headIdx] = mon;
+  hunt.team.splice(bodyIdx, 1);
+  markFusion(hunt, mon.s);
+  return { mon };
+}
+
+// Sépare une fusion (de l'équipe ou du box) : les deux créatures reviennent au niveau de la fusion.
+export function unfuse(hunt, where, idx) {
+  const list = where === "team" ? hunt.team : hunt.box;
+  const mon = list[idx];
+  const sp = mon && SPECIES[mon.s];
+  if (!sp?.fusion) return { err: "Ce n'est pas une fusion." };
+  if (!fusionItem(hunt)) return { err: "Il te faut un Fusionneur ADN pour séparer une fusion." };
+  if (hunt.team.length + hunt.box.length >= TEAM_MAX + BOX_MAX) return { err: "Plus de place pour séparer cette fusion." };
+  useFusionItem(hunt);
+  // fusion capturée à l'état sauvage : on recrée les deux créatures
+  const parts = mon.fz ? [mon.fz.h, mon.fz.b] : [createMon(sp.head, mon.lv), createMon(sp.body, mon.lv)];
+  const back = parts.map((part, k) => {
+    const p = structuredClone(part);
+    p.s = k === 0 ? sp.head : sp.body;           // si la fusion a évolué, les parties ont évolué aussi
+    p.lv = mon.lv;
+    p.xp = mon.xp;
+    healMon(p);
+    p.u = k === 0 ? mon.u : nextUid(hunt);
+    return p;
+  });
+  if (mon.it) back[0].it = mon.it;
+  list.splice(idx, 1, back[0]);
+  if (hunt.team.length < TEAM_MAX) hunt.team.push(back[1]); else hunt.box.push(back[1]);
+  return { parts: back };
+}
 
 // Applique le résultat d'un combat à la sauvegarde. Renvoie { trophies, lost, where, evolutions, learn }.
 export function finishBattle(hunt, b) {
-  for (const id of b.seen) markDex(hunt.dex.seen, id);
+  for (const id of b.seen) { markDex(hunt.dex.seen, id); markFusion(hunt, id); }
   for (const m of hunt.team) delete m._fainted;
   const out = { trophies: 0, lost: 0, where: null, learn: b.learn.slice(), evolutions: [] };
   const foes = b.sides[1].mons;
@@ -962,6 +1043,8 @@ export function finishBattle(hunt, b) {
     out.where = addMon(hunt, keep);
     markDex(hunt.dex.caught, mon.s);
     markDex(hunt.dex.seen, mon.s);
+    markFusion(hunt, mon.s);
+    if (SPECIES[mon.s].fusion) { markDex(hunt.dex.caught, SPECIES[mon.s].head); markDex(hunt.dex.seen, SPECIES[mon.s].body); }
     hunt.stats.caught += 1;
     out.trophies = mon.lv * 2;
     out.caught = keep;
@@ -988,13 +1071,14 @@ export const freshHunt = () => ({
   fast: false, uid: 0,
   // Monde explorable : position (carte, x, y, direction), dresseurs battus, objets ramassés,
   // cartes visitées (taxi volant) et dernier Centre de soin (réveil après une défaite).
-  w: null, beat: [], got: [], vis: [], ctr: "ville"
+  w: null, beat: [], got: [], vis: [], ctr: "ville",
+  fusions: []    // fusions découvertes (rencontrées ou créées)
 });
 
 const int = (v, lo, hi, def = lo) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def; };
 
-function sanitizeMon(raw) {
-  if (!raw || typeof raw !== "object" || !SPECIES[raw.s]) return null;
+function sanitizeMon(raw, depth = 0) {
+  if (!raw || typeof raw !== "object" || !(SPECIES[raw.s] || ensureSpecies(raw.s))) return null;
   const mon = {
     u: int(raw.u, 0, 1e9), s: raw.s, lv: int(raw.lv, 1, MAX_LEVEL, 5), xp: 0, hp: 0,
     st: STATUS[raw.st] ? raw.st : "", sl: int(raw.sl, 0, 4), it: ITEMS[raw.it]?.cat === "held" ? raw.it : "",
@@ -1013,6 +1097,12 @@ function sanitizeMon(raw) {
   mon.hp = int(raw.hp, 0, maxHpOf(mon), maxHpOf(mon));
   if (mon.st === "slp" && !mon.sl) mon.sl = 1;
   if (mon.hp === 0) { mon.st = ""; mon.sl = 0; }
+  // fusion : on garde les deux créatures d'origine pour pouvoir les séparer
+  if (SPECIES[mon.s].fusion && depth === 0 && raw.fz) {
+    const hd = sanitizeMon(raw.fz.h, 1);
+    const bd = sanitizeMon(raw.fz.b, 1);
+    if (hd && bd) mon.fz = { h: hd, b: bd };
+  }
   return mon;
 }
 
@@ -1020,8 +1110,8 @@ function sanitizeMon(raw) {
 export function sanitizeHunt(raw) {
   const h = freshHunt();
   if (!raw || typeof raw !== "object" || raw.v !== 2) return h;
-  h.team = (Array.isArray(raw.team) ? raw.team : []).map(sanitizeMon).filter(Boolean).slice(0, TEAM_MAX);
-  h.box = (Array.isArray(raw.box) ? raw.box : []).map(sanitizeMon).filter(Boolean).slice(0, BOX_MAX);
+  h.team = (Array.isArray(raw.team) ? raw.team : []).map((m) => sanitizeMon(m)).filter(Boolean).slice(0, TEAM_MAX);
+  h.box = (Array.isArray(raw.box) ? raw.box : []).map((m) => sanitizeMon(m)).filter(Boolean).slice(0, BOX_MAX);
   h.bag = {};
   if (raw.bag && typeof raw.bag === "object") for (const id of ITEM_IDS) { const n = int(raw.bag[id], 0, 9999); if (n) h.bag[id] = n; }
   h.badges = int(raw.badges, 0, LEADERS.length);
@@ -1036,6 +1126,7 @@ export function sanitizeHunt(raw) {
   h.got = ids(raw.got);
   h.vis = ids(raw.vis);
   h.ctr = typeof raw.ctr === "string" ? raw.ctr.slice(0, 60) : "ville";
+  h.fusions = Array.isArray(raw.fusions) ? [...new Set(raw.fusions.filter((id) => isFusionId(id) && ensureSpecies(id)))].slice(0, 5000) : [];
   h.uid = Math.max(int(raw.uid, 0, 1e9), ...h.team.map((m) => m.u), ...h.box.map((m) => m.u), 0);
   return h;
 }

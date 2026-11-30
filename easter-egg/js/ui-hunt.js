@@ -9,7 +9,8 @@ import {
   TEAM_MAX, MAX_LEVEL, RELEARN_COST, STAT_KEYS,
   statsOf, maxHpOf, nameOf, typesOf, abilityOf, xpFor, ivStars, effectiveness, effLabel, relearnable, teachMove, canEvolve, evolve,
   createBattle, startBattle, playTurn, replaceFainted, checkAction, finishBattle, active as activeMon, isWild,
-  wildEncounter, leaderTeam, createMon, chooseStarter, teamReady, zoneById
+  wildEncounter, leaderTeam, createMon, chooseStarter, teamReady, zoneById,
+  fuse, unfuse, fusionPreview, fusionItem, ensureSpecies
 } from "./hunt.js";
 import { createWorld } from "./ui-hunt-world.js";
 import { monImg, monSrc } from "./hunt-art.js";
@@ -27,7 +28,8 @@ const SHOP_GROUPS = [
   ["Soins", ["potion", "superpotion", "hyperpotion", "potionmax", "totalsoin", "rappel", "elixir"]],
   ["Capture", ["module", "supermodule", "hypermodule", "moduletitan"]],
   ["Stimulants (combat)", ["stimatk", "stimspa", "stimdef", "stimspe"]],
-  ["Objets à tenir", ["restes", "orbevie", "ceinture", "baie", "lentille", "bandeau", "lunettes", "gilet"]]
+  ["Objets à tenir", ["restes", "orbevie", "ceinture", "baie", "lentille", "bandeau", "lunettes", "gilet"]],
+  ["Fusion", ["fusionneur", "fusioninf"]]
 ];
 
 // Badges nécessaires pour trouver un objet au comptoir (comme les boutiques qui s'étoffent au fil de l'aventure).
@@ -35,7 +37,8 @@ const SHOP_TIER = {
   potion: 0, superpotion: 1, hyperpotion: 3, potionmax: 5, totalsoin: 1, rappel: 2, elixir: 2,
   module: 0, supermodule: 2, hypermodule: 4, moduletitan: 7,
   stimatk: 1, stimspa: 1, stimdef: 1, stimspe: 1,
-  restes: 3, orbevie: 5, ceinture: 3, baie: 1, lentille: 3, bandeau: 4, lunettes: 4, gilet: 5
+  restes: 3, orbevie: 5, ceinture: 3, baie: 1, lentille: 3, bandeau: 4, lunettes: 4, gilet: 5,
+  fusionneur: 1, fusioninf: 4
 };
 
 const pct = (n) => `${Math.round(n * 100)} %`;
@@ -104,6 +107,7 @@ export function createHuntUI(root, wallet) {
   let selected = null;            // { where: "team" | "box", i }
   let dexPick = null;
   let relearnFor = null;          // id d'attaque choisie dans l'Atelier
+  let fusePick = null;            // index dans l'équipe du partenaire de fusion choisi
   let b = null;                   // combat en cours
   let mode = null;                // { kind, leader, council, legend, zone }
   let menu = "none";
@@ -230,14 +234,14 @@ export function createHuntUI(root, wallet) {
         e.currentTarget.dataset.armed = "1"; e.currentTarget.textContent = "Confirmer : relâcher ?";
       } }, "Relâcher"));
     }
-    if (canEvolve(mon)) actions.push(h("button", { class: "button button-primary tt-small", type: "button", onclick: () => { const from = nameOf(mon); evolve(mon); save(); notice = `${from} a évolué en ${SPECIES[mon.s].name} !`; renderCamp(); } }, `Faire évoluer en ${SPECIES[sp.evo[1]].name}`));
+    if (canEvolve(mon)) actions.push(h("button", { class: "button button-primary tt-small", type: "button", onclick: () => { const from = nameOf(mon); evolve(mon); save(); notice = `${from} a évolué en ${SPECIES[mon.s].name} !`; renderCamp(); } }, `Faire évoluer en ${(SPECIES[sp.evo[1]] || ensureSpecies(sp.evo[1])).name}`));
 
     return h("div", { class: "tt-detail-body" },
       h("div", { class: "tt-detail-head" },
         monImg(mon.s, 120),
         h("div", {},
           h("h3", { class: "tt-detail-name" }, nameOf(mon)),
-          h("p", { class: "tt-muted" }, `n° ${String(sp.no).padStart(3, "0")} · Niv. ${mon.lv} · Potentiel ${"★".repeat(ivStars(mon))}${"☆".repeat(5 - ivStars(mon))}`),
+          h("p", { class: "tt-muted" }, `${sp.fusion ? "Fusion" : `n° ${String(sp.no).padStart(3, "0")}`} · Niv. ${mon.lv} · Potentiel ${"★".repeat(ivStars(mon))}${"☆".repeat(5 - ivStars(mon))}`),
           typeChips(sp.types),
           hpBar(mon.hp / maxHpOf(mon)).el,
           h("p", { class: "tt-hp-num" }, `${mon.hp} / ${maxHpOf(mon)} PV `, statusChip(mon.st)),
@@ -265,7 +269,58 @@ export function createHuntUI(root, wallet) {
           hd.bag[id] -= 1; mon.it = id; save(); renderCamp();
         } }, `Donner : ${ITEMS[id].name} (${hd.bag[id]})`)) : (!mon.it ? h("span", { class: "hint" }, "Achète des objets à tenir à la boutique.") : null)),
       h("div", { class: "tt-detail-actions" }, actions),
+      fusionSection(mon, i),
       h("p", { class: "tt-muted tt-flavor" }, sp.desc));
+  }
+
+  /* ---------- Fusion (façon Pokémon Infinite Fusion) ---------- */
+
+  function fusionCard(head, body, headIdx, bodyIdx) {
+    const f = fusionPreview(head, body);
+    if (!f) return null;
+    const fs = SPECIES[f.s];
+    const st = statsOf(f);
+    return h("div", { class: "tt-fuse-card chamfer" },
+      h("div", { class: "tt-fuse-parts" }, monImg(head.s, 44), h("span", {}, "+"), monImg(body.s, 44), h("span", {}, "→"), monImg(f.s, 84)),
+      h("strong", {}, fs.name), typeChips(fs.types),
+      h("p", { class: "tt-muted" }, `Tête : ${nameOf(head)} · Corps : ${nameOf(body)} · Niv. ${f.lv}`),
+      h("p", { class: "tt-muted" }, `PV ${st.hp} · Atq ${st.atk} · Déf ${st.def} · Atq Spé ${st.spa} · Déf Spé ${st.spd} · Vit ${st.spe}`),
+      h("p", { class: "tt-muted" }, `Talent : ${ABILITIES[fs.ability].name}${fs.evo ? ` · évolue au niv. ${fs.evo[0]}` : ""}`),
+      h("button", { class: "button button-primary tt-small", type: "button", disabled: !fusionItem(hunt()), onclick: () => {
+        const r = fuse(hunt(), headIdx, bodyIdx);
+        if (r.err) { notice = r.err; renderCamp(); return; }
+        fusePick = null;
+        selected = { where: "team", i: hunt().team.indexOf(r.mon) };
+        notice = `Fusion réussie : ${nameOf(r.mon)} est né !`;
+        save(); renderCamp();
+      } }, "Fusionner ainsi"));
+  }
+
+  function fusionSection(mon, i) {
+    const hd = hunt();
+    const sp = SPECIES[mon.s];
+    const item = fusionItem(hd);
+    const itemTxt = item ? `${ITEMS[item].name}${item === "fusionneur" ? ` (×${hd.bag.fusionneur})` : ""}` : "aucun Fusionneur (boutique, dès le 1er badge)";
+    if (sp.fusion) {
+      return h("div", { class: "tt-fusion" },
+        h("h4", { class: "tt-h4" }, "Fusion"),
+        h("p", { class: "tt-muted" }, `Tête de ${SPECIES[sp.head].name}, corps de ${SPECIES[sp.body].name}. Séparer la fusion rend les deux créatures au niveau ${mon.lv} (${itemTxt}).`),
+        h("button", { class: "button button-secondary tt-small", type: "button", disabled: !item, onclick: () => {
+          const r = unfuse(hd, selected.where, i);
+          if (r.err) { notice = r.err; renderCamp(); return; }
+          notice = `Fusion séparée : ${r.parts.map((p) => nameOf(p)).join(" et ")}.`;
+          save(); renderCamp();
+        } }, "Séparer la fusion"));
+    }
+    if (selected.where !== "team") return null;
+    const partners = hd.team.map((m, j) => [m, j]).filter(([m, j]) => j !== i && !SPECIES[m.s].fusion);
+    if (!partners.length) return h("div", { class: "tt-fusion" }, h("h4", { class: "tt-h4" }, "Fusion"), h("p", { class: "hint" }, "Il faut une autre créature non fusionnée dans l'équipe."));
+    if (fusePick !== null && (fusePick === i || !hd.team[fusePick] || SPECIES[hd.team[fusePick].s].fusion)) fusePick = null;
+    return h("div", { class: "tt-fusion" },
+      h("h4", { class: "tt-h4" }, "Fusion"),
+      h("p", { class: "hint" }, `Choisis une créature de l'équipe : la tête donne le 1er type, le talent, les PV et les stats spéciales ; le corps donne la silhouette, l'Attaque, la Défense et la Vitesse. Objet : ${itemTxt}.`),
+      h("div", { class: "tt-chip-row" }, partners.map(([m, j]) => h("button", { class: `tt-move-chip${fusePick === j ? " is-active" : ""}`, type: "button", onclick: () => { fusePick = fusePick === j ? null : j; renderCamp(); } }, nameOf(m)))),
+      fusePick !== null ? h("div", { class: "tt-fuse-grid" }, fusionCard(mon, hd.team[fusePick], i, fusePick), fusionCard(hd.team[fusePick], mon, fusePick, i)) : null);
   }
 
   function relearn(mon, id, slot) {
@@ -341,8 +396,14 @@ export function createHuntUI(root, wallet) {
         sp.evo ? h("p", { class: "tt-muted" }, `Évolue au niveau ${sp.evo[0]}.`) : null,
         h("p", { class: "tt-muted" }, legend ? `Titan légendaire : ${legend.hint}` : where.length ? `Habitat : ${where.join(", ")}` : "Introuvable à l'état sauvage."));
     }
+    const fusions = hd.fusions || [];
     return h("div", { class: "tt-team-layout" },
-      h("div", {}, backToWorld(), h("div", { class: "tt-dex" }, cells)),
+      h("div", {}, backToWorld(),
+        h("div", { class: "tt-fusiodex" },
+          h("h3", { class: "subhead" }, `Fusiodex : ${fusions.length} fusion${fusions.length > 1 ? "s" : ""} découverte${fusions.length > 1 ? "s" : ""} sur ${SPECIES_IDS.length * (SPECIES_IDS.length - 1)}`),
+          fusions.length ? h("div", { class: "tt-fusiolist" }, fusions.slice(-40).reverse().map((id) => { ensureSpecies(id); return h("span", { class: "tt-fusio", title: SPECIES[id].desc }, monImg(id, 48), h("small", {}, SPECIES[id].name)); }))
+            : h("p", { class: "hint" }, "Fusionne deux créatures (Fusionneur ADN, en boutique) ou croise une fusion sauvage : environ 1 rencontre sur 15.")),
+        h("div", { class: "tt-dex" }, cells)),
       h("section", { class: "tt-detail chamfer" }, info));
   }
 
@@ -672,7 +733,7 @@ export function createHuntUI(root, wallet) {
     } else if (menu === "bag") {
       cls = "tt-menu-bag";
       const bag = hunt().bag;
-      const ids = ITEM_IDS.filter((id) => (bag[id] || 0) > 0 && ITEMS[id].cat !== "held");
+      const ids = ITEM_IDS.filter((id) => (bag[id] || 0) > 0 && ITEMS[id].cat !== "held" && ITEMS[id].cat !== "fusion");
       if (!ids.length) items.push(h("p", { class: "hint" }, "Ton sac est vide. Achète des objets à la boutique du camp."));
       for (const id of ids) {
         const it = ITEMS[id];
