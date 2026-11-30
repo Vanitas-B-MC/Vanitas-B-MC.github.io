@@ -194,16 +194,18 @@ Un roguelite deckbuilder façon *Slay the Spire*, dans un univers qui mélange d
 
 ### Main Chromée (en détail)
 
-Un roguelike de poker façon *Balatro* (`js/poker.js` pour la logique, `js/ui-poker.js` pour l'interface, `css/poker.css`).
+Un roguelike de poker façon *Balatro*, avec tout le contenu joker du mod **Cryptid** (`js/poker.js` pour la logique, `js/poker-implants.js` pour les implants, `js/ui-poker.js` pour l'interface, `css/poker.css`).
 
-- On joue des mains de poker (1 à 5 cartes) pour atteindre l'objectif de chaque manche. **Score = jetons × multi** : la main (paire, brelan, quinte…) donne des jetons et un multi de base, chaque carte comptée ajoute ses jetons, puis les implants s'appliquent de gauche à droite.
-- **8 mises** de 3 manches : petite mise, grosse mise et un **boss** qui change les règles (13 boss, dont 2 finaux : la Blackwall et le Noyau Corpo). On peut **passer** la petite ou la grosse mise pour gagner une étiquette (argent, coupon, Patch, Hack, relances). Après la mise 8 : mode sans fin.
-- **42 implants** (communs, peu communs, rares) : +multi, ×multi, jetons, argent, règles (quintes à 4 cartes, main en plus…), implants qui grandissent au fil de la partie, Miroir qui copie son voisin. L'ordre compte : on peut les déplacer.
-- **10 Patchs** (montent une main de niveau) et **14 Hacks** (améliorations Néon, Chrome, Verre, Acier, Or ; changement de couleur, de rang, clonage, purge…).
-- **Boutique du fixer** entre les manches, avec relances ; intérêts de 1 €$ par tranche de 5 (5 max).
-- **7 decks de départ**, débloqués avec des **pièces bleues** (Rouge, Bleu, Doré, Chrome, Abysse, Fantôme).
+- On joue des mains de poker pour atteindre l'objectif de chaque manche. **Score = jetons × multi** : la main donne des jetons et un multi de base, chaque carte comptée ajoute ses jetons et les effets de son amélioration, de son édition et de son sceau, puis les implants s'appliquent de gauche à droite. Opérateurs : +jetons, +multi, ×multi, ×jetons et **^multi** (Cryptid).
+- **17 mains**, dont les secrètes : Quintuple, Full couleur, Quintuple couleur et celles de Cryptid (Rempart, Chaos total, Paire ultime, Néant, Le Deck entier).
+- **8 mises** de 3 manches, 13 boss (dont la Blackwall et le Noyau Corpo). Passer une manche donne un badge. Après la mise 8 : mode sans fin.
+- **311 implants** : les 42 d'origine, 44 jokers classiques de Balatro (dont les légendaires Canio, Triboulet, Yorick, Chicot et Perkeo) et les **225 jokers de Cryptid** (communs → exotiques, implants M autour du Duo, bonbons, maudits, Code…). Raretés : commun, peu commun, rare, épique, légendaire (Spectre L'Âme), exotique (Spectre Passerelle), bonbon, maudit. Une **Collection** filtrable est dans le menu.
+- **Consommables** : 17 Patchs (planètes), 24 Hacks (les 22 tarots + Clonage et Éclipse), 19 Spectres et 12 Codes (Cryptid).
+- **Cartes** : 9 améliorations (Néon, Chrome, Verre, Acier, Or, Polymorphe, Chance, Pierre, Écho), 4 éditions (Brillant, Holo, Polychrome, Astral), 4 sceaux. Implants : éditions + **Négatif** (ne prend pas de place) et autocollants Éternel / Périssable / Location / Banane (à partir de la mise 4).
+- **Boutique du fixer** : implants, consommables, une carte et des **paquets booster** (Arcane, Céleste, Standard, Fixer, Spectral, Code, en version normale ou Méga).
+- **9 decks de départ**, débloqués avec des **pièces bleues** (Rouge, Bleu, Doré, Chrome, Abysse, Fantôme, Spectral, Cryptide).
 - **Récompenses dans l'arcade** : des crédits selon la mise atteinte (en partie proportionnels à ta fortune), 5 pièces bleues pour une victoire (+1 par mise en sans fin), 1 si on atteint la mise 6.
-- La partie est sauvegardée à chaque action. Raccourci : Entrée pour jouer la sélection.
+- La partie est sauvegardée à chaque action (les anciennes sauvegardes restent lisibles). Raccourci : Entrée pour jouer la sélection.
 
 ### Le Dernier Verre (en détail)
 

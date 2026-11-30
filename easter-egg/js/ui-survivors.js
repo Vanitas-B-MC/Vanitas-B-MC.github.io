@@ -77,7 +77,9 @@ export function createSurvivorsUI(root, wallet) {
   const overlayText = h("p", { class: "overlay-text" });
   const overlayExtra = h("div", { class: "sv-summary" });
   const startButton = h("button", { class: "button button-primary", id: "sv-start", type: "button" }, "Commencer");
-  const overlay = h("div", { class: "game-overlay", id: "sv-overlay" }, overlayTitle, overlayText, overlayExtra, startButton);
+  // Fin de partie : changer de personnage sans quitter l'écran (marche aussi en plein écran).
+  const quickChars = h("div", { class: "sv-quickchars", hidden: true });
+  const overlay = h("div", { class: "game-overlay", id: "sv-overlay" }, overlayTitle, overlayText, overlayExtra, quickChars, startButton);
 
   const choiceList = h("div", { class: "sv-choices" });
   const rerollBtn = h("button", { class: "map-button", type: "button", onclick: () => doReroll() });
@@ -2037,6 +2039,7 @@ export function createSurvivorsUI(root, wallet) {
     overlayExtra.replaceChildren(...extra);
     overlayExtra.hidden = !extra.length;
     startButton.textContent = label;
+    quickChars.hidden = true;
     overlay.hidden = false;
     if (takeFocus) startButton.focus({ preventScroll: true });
   }
@@ -2138,6 +2141,31 @@ export function createSurvivorsUI(root, wallet) {
       `${clock(seconds)} · ${fmt(state.kills)} éliminés · niveau ${state.level} · ${state.run.bosses} boss`,
       "Rejouer", true, lines);
     renderSetup();
+    renderQuickChars();
+  }
+
+  // Choix rapide du personnage sur l'écran de fin : les personnages débloqués, + un lien vers le menu complet.
+  function renderQuickChars() {
+    const owned = CHARACTERS.filter((c) => charState(c) === "owned");
+    const cur = charById(charId);
+    quickChars.replaceChildren(
+      h("p", { class: "sv-quick-title" }, "Personnage pour la prochaine partie"),
+      h("div", { class: "sv-quick-list", role: "radiogroup", "aria-label": "Personnage" }, owned.map((c) => h("button", {
+        class: `sv-quick${c.id === charId ? " is-active" : ""}`, type: "button", role: "radio", "aria-checked": String(c.id === charId),
+        style: `--cc:${c.color}`, title: `${c.desc} — Ultime : ${ULTS[c.ult].name}`,
+        onclick: () => { onChar(c.id); renderQuickChars(); startButton.focus({ preventScroll: true }); }
+      }, c.name))),
+      h("button", { class: "map-button sv-quick-more", type: "button", onclick: openCharMenu }, "Tous les personnages, cartes et implants…"));
+    startButton.textContent = `Rejouer avec ${cur.name}`;
+    quickChars.hidden = false;
+  }
+  // Ouvre le menu de préparation sur l'onglet Personnages (en sortant du plein écran si besoin).
+  function openCharMenu() {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    tab = "chars";
+    setSetupOpen(true);
+    renderSetup();
+    requestAnimationFrame(() => setupToggle.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" }));
   }
 
   function currentInput() {

@@ -1,0 +1,54 @@
+/* css/fit.css — les jeux s'adaptent à la taille de l'écran.
+   Chargé en dernier. Deux idées :
+   1. quand un jeu est ouvert, la page prend toute la largeur disponible (jusqu'à 1800 px) au lieu de 960 px ;
+   2. chaque zone de jeu (canvas) prend la plus grande taille qui tient à la fois en largeur ET en hauteur
+      dans la fenêtre, en gardant ses proportions : --fit-h = hauteur de l'écran moins une petite marge.
+   Les règles utilisent :where() (spécificité faible) : les règles « plein écran » des jeux restent prioritaires. */
+
+.arcade {
+  /* hauteur cachée par l'en-tête collant + la barre du portefeuille (collante elle aussi) + une petite marge */
+  --fit-off: calc(var(--header-h, 76px) + 84px);
+  --fit-h: max(240px, calc(100dvh - var(--fit-off)));
+}
+.wallet-collapsed .arcade { --fit-off: calc(var(--header-h, 76px) + 24px); }   /* portefeuille replié : plus de place */
+:fullscreen, .is-fullscreen { --fit-off: 0px; }
+
+/* 1. Page élargie pendant une partie (les jeux qui avaient déjà une largeur spéciale l'obtiennent aussi) */
+.arcade:has(.game-view:not([hidden])) { width: min(100% - 24px, 1800px) !important; }
+
+/* 2. Jeux en 16:9 : la scène (cadre + canvas) suit l'écran */
+:where(.arcade) :where(.dr-stage, .fc-stage, .uf-stage, .pf-stage, .rn-stage, .sn-stage, .es-stage, .pu-stage):not(:fullscreen) {
+  width: min(100%, calc(var(--fit-h) * 16 / 9 + 12px));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+:where(.arcade) .dm-stage:not(:fullscreen) { width: min(100%, calc(var(--fit-h) * 960 / 600 + 12px)); margin-inline: auto; box-sizing: border-box; }
+:where(.arcade) .cl-stage { width: min(100%, calc(var(--fit-h) * 320 / 184 + 12px)); margin-inline: auto; box-sizing: border-box; }
+
+/* Canvas posés directement dans leur cadre (billard, golf, Plinko, Crash) */
+:where(.arcade) .bl-canvas { width: min(100%, calc(var(--fit-h) * 880 / 480)); margin-inline: auto; }
+:where(.arcade) .gf-canvas { width: min(100%, calc(var(--fit-h) * 800 / 500)); margin-inline: auto; }
+:where(.arcade) .pl-canvas { width: min(100%, calc(var(--fit-h) * 720 / 560)); margin-inline: auto; }
+:where(.arcade) .cr-canvas { width: min(100%, calc(var(--fit-h) * 720 / 340)); margin-inline: auto; }
+
+/* Scènes qui avaient déjà leurs proportions : on les borne aussi en hauteur */
+:where(.arcade) .sv-stage { width: min(100%, calc(var(--fit-h) * 3 / 2)); margin-inline: auto; }
+:where(.arcade) .td-stage { width: min(100%, calc(var(--fit-h) * 14 / 9)); margin-inline: auto; }
+:where(.arcade) .tt-stage { width: min(100%, calc(var(--fit-h) / 2)); margin-inline: auto; }
+:where(.arcade) .dg-stage { width: min(100%, calc(var(--fit-h) * 1.5)); }
+:where(.arcade) .rv-stage { width: min(100%, calc((100dvh - var(--fit-off) - 120px) * 1.6)); }
+:where(.arcade) .gb-stage { width: min(100%, calc((100dvh - var(--fit-off) - 190px) * 16 / 9)); }
+.td-board-wrap { max-width: none !important; }
+
+/* Snake : le plateau carré grandit avec l'écran */
+#game-snake .game { max-width: min(100%, calc(var(--fit-h) - 40px)); }
+#game-snake .game-stage { width: 100%; margin-inline: auto; }
+
+/* Tetris : le puits (proportions 1:2) suit la hauteur de l'écran */
+:where(.arcade) .tt-board-wrap { width: calc(var(--fit-h) / 2 + 24px); max-width: 100%; }
+
+/* Chasse aux Titans : l'écran de jeu suit l'écran (la barre d'actions reste visible dessous) */
+:where(.arcade) .tw { max-width: min(100%, calc((100dvh - var(--fit-off) - 60px) * 272 / 176)); }
+
+/* Le Dernier Verre : la salle dessinée reste une bannière (40 % de la hauteur au plus) */
+:where(.arcade) .br-canvas { width: min(100%, calc(var(--fit-h) * .4 * 720 / 300)); margin-inline: auto; }

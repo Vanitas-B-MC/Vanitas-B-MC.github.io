@@ -48,7 +48,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 18;
+export const BUILD = 19;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 

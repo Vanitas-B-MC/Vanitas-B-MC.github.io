@@ -1,14 +1,16 @@
-// js/poker.js — « Main Chromée » : roguelike de poker (façon Balatro), logique pure (aucun accès au DOM).
+// js/poker.js — « Main Chromée » : roguelike de poker (façon Balatro + mod Cryptid), logique pure (aucun accès au DOM).
 //
 // Principe : on joue des mains de poker pour atteindre un score. Score d'une main = jetons × multi.
 //   - chaque type de main (paire, brelan…) a des jetons et un multi de base, que les Patchs font monter de niveau ;
-//   - chaque carte comptée ajoute ses jetons (2 à 11) et les effets de son amélioration (néon, chrome, verre…) ;
-//   - les implants (5 emplacements) modifient tout : +multi, ×multi, jetons, argent, règles…
+//   - chaque carte comptée ajoute ses jetons et les effets de son amélioration, de son édition et de son sceau ;
+//   - les implants (les « jokers », définis dans poker-implants.js) modifient tout : +multi, ×multi, ^multi, argent, règles…
 // Une partie = 8 mises (antes) de 3 manches : petite, grosse, puis un boss qui change les règles.
-// Entre les manches, la boutique vend implants, Patchs et Hacks avec les eurodollars (€$) gagnés.
+// Entre les manches, la boutique vend implants, Patchs (planètes), Hacks (tarots), Codes, cartes et paquets booster.
 //
 // Toute la partie est un simple objet JSON (sauvegardé tel quel et repris plus tard). Le hasard est reproductible :
-// l'état du générateur est stocké dans la partie.
+// l'état du générateur est stocké dans la partie. L'aperçu d'une main joue la main sur une copie de la partie.
+
+import { buildImplants } from "./poker-implants.js";
 
 /* =====================================================================
    Hasard reproductible
@@ -30,9 +32,11 @@ function shuffle(run, list) {
   }
   return list;
 }
+const BIG = 1e300;
+export const clamp = (n) => (Number.isNaN(n) ? 0 : Math.max(-BIG, Math.min(BIG, n)));
 
 /* =====================================================================
-   Cartes
+   Cartes : rangs, couleurs, améliorations, éditions, sceaux
 ===================================================================== */
 
 export const SUITS = [
@@ -44,25 +48,53 @@ export const SUITS = [
 export const RANK_LABEL = { 11: "V", 12: "D", 13: "R", 14: "A" };
 export const rankLabel = (r) => RANK_LABEL[r] || String(r);
 export const RANK_NAME = { 11: "Valet", 12: "Dame", 13: "Roi", 14: "As" };
-export const cardName = (c) => `${RANK_NAME[c.r] || c.r} de ${SUITS[c.s].name.toLowerCase()}`;
-export const cardChips = (c) => (c.r === 14 ? 11 : c.r >= 11 ? 10 : c.r);
-export const isFace = (c) => c.r >= 11 && c.r <= 13;
+export const rankName = (r) => RANK_NAME[r] || String(r);
+export const cardName = (c) => (c.e === "pierre" ? "Carte Pierre" : `${RANK_NAME[c.r] || c.r} de ${SUITS[c.s].name.toLowerCase()}`);
+export const isStone = (c) => c.e === "pierre";
+export const isWild = (c) => c.e === "joker";
 
-// Améliorations de cartes (posées par les Hacks).
+// Améliorations (posées par les Hacks, les Spectres, les Codes…). Les 5 premières existaient déjà (Bonus, Multi, Verre, Acier, Or).
 export const ENH = {
   neon: { name: "Néon", text: "+30 jetons quand elle est comptée" },
   chrome: { name: "Chrome", text: "+4 multi quand elle est comptée" },
   verre: { name: "Verre", text: "×2 multi quand elle est comptée, 1 chance sur 4 de se briser" },
   acier: { name: "Acier", text: "×1,5 multi tant qu'elle reste dans ta main" },
-  or: { name: "Or", text: "+3 €$ si elle est dans ta main en fin de manche" }
+  or: { name: "Or", text: "+3 €$ si elle est dans ta main en fin de manche" },
+  joker: { name: "Polymorphe", text: "Compte comme toutes les couleurs" },
+  chance: { name: "Chance", text: "1 chance sur 5 : +20 multi · 1 chance sur 15 : +20 €$" },
+  pierre: { name: "Pierre", text: "+50 jetons, sans rang ni couleur, toujours comptée" },
+  echo: { name: "Écho", text: "1 chance sur 2 d'être redéclenchée 2 fois" }
+};
+export const ENH_IDS = Object.keys(ENH);
+
+// Éditions (cartes et implants). Négatif : un implant négatif ne prend pas d'emplacement. Astral vient de Cryptid.
+export const EDITIONS = {
+  foil: { name: "Brillant", text: "+50 jetons", price: 2 },
+  holo: { name: "Holographique", text: "+10 multi", price: 3 },
+  poly: { name: "Polychrome", text: "×1,5 multi", price: 5 },
+  astral: { name: "Astral", text: "^1,1 multi", price: 8 },
+  neg: { name: "Négatif", text: "Implant : ne prend pas d'emplacement", price: 5 }
+};
+export const SEALS = {
+  rouge: { name: "Sceau rouge", text: "Redéclenche la carte une fois" },
+  or: { name: "Sceau doré", text: "+3 €$ quand elle est comptée" },
+  bleu: { name: "Sceau bleu", text: "Gardée en main en fin de manche : crée le Patch de la dernière main jouée" },
+  violet: { name: "Sceau violet", text: "Défaussée : crée un Hack" }
+};
+export const STICKERS = {
+  e: { name: "Éternel", text: "Ne peut être ni vendu ni détruit" },
+  p: { name: "Périssable", text: "Désactivé au bout de 5 manches" },
+  r: { name: "Location", text: "Achat 1 €$, coûte 3 €$ à chaque fin de manche" },
+  b: { name: "Banane", text: "1 chance sur 10 d'être détruit à chaque fin de manche" }
 };
 
 /* =====================================================================
-   Mains de poker
+   Mains de poker (dont les mains secrètes de Balatro et de Cryptid)
 ===================================================================== */
 
-// c / m : jetons et multi au niveau 1 ; lc / lm : gain par niveau.
+// c / m : jetons et multi au niveau 1 ; lc / lm : gain par niveau. secret : cachée tant qu'elle n'a pas été jouée.
 export const HANDS = [
+  { id: "none", name: "Néant", c: 0, m: 0, lc: 5, lm: 0.5, secret: true },
   { id: "high", name: "Carte haute", c: 5, m: 1, lc: 10, lm: 1 },
   { id: "pair", name: "Paire", c: 10, m: 2, lc: 15, lm: 1 },
   { id: "two", name: "Double paire", c: 20, m: 2, lc: 20, lm: 1 },
@@ -71,177 +103,453 @@ export const HANDS = [
   { id: "flush", name: "Couleur", c: 35, m: 4, lc: 15, lm: 2 },
   { id: "full", name: "Full", c: 40, m: 4, lc: 25, lm: 2 },
   { id: "four", name: "Carré", c: 60, m: 7, lc: 30, lm: 3 },
+  { id: "bulwark", name: "Rempart", c: 100, m: 10, lc: 50, lm: 1, secret: true },
   { id: "sflush", name: "Quinte flush", c: 100, m: 8, lc: 40, lm: 4 },
-  { id: "five", name: "Quintuple", c: 120, m: 12, lc: 35, lm: 3 }
+  { id: "five", name: "Quintuple", c: 120, m: 12, lc: 35, lm: 3, secret: true },
+  { id: "flushhouse", name: "Full couleur", c: 140, m: 14, lc: 40, lm: 4, secret: true },
+  { id: "flushfive", name: "Quintuple couleur", c: 160, m: 16, lc: 50, lm: 3, secret: true },
+  { id: "cluster", name: "Chaos total", c: 200, m: 19, lc: 40, lm: 4, secret: true },
+  { id: "ultpair", name: "Paire ultime", c: 220, m: 22, lc: 40, lm: 4, secret: true },
+  { id: "wholedeck", name: "Le Deck entier", c: 5.25e29, m: 5.25e28, lc: 5.25e28, lm: 5.25e27, secret: true }
 ];
 export const HAND_IDS = HANDS.map((x) => x.id);
-export const handById = (id) => HANDS.find((x) => x.id === id);
+export const handById = (id) => HANDS.find((x) => x.id === id) || HANDS[1];
 export function handBase(run, id) {
   const def = handById(id);
   const lv = (run.levels[id] || 1) - 1;
-  return { chips: def.c + def.lc * lv, mult: def.m + def.lm * lv, level: lv + 1 };
+  const hx = run.handX?.[id] || { c: 1, m: 1 };
+  return { chips: clamp((def.c + def.lc * lv) * hx.c), mult: clamp(Math.max(id === "none" ? 0 : 1, (def.m + def.lm * lv) * hx.m)), level: lv + 1 };
 }
+export const handVisible = (run, id) => !handById(id).secret || run.played[id] || (run.levels[id] || 1) > 1;
 
-const CONTAINS = {
-  pair: ["pair", "two", "three", "full", "four", "five"],
-  two: ["two", "full"],
-  three: ["three", "full", "four", "five"],
-  four: ["four", "five"],
-  straight: ["straight", "sflush"],
-  flush: ["flush", "sflush"]
-};
-export const contains = (type, what) => CONTAINS[what].includes(type);
+/* ---------- Rangs et couleurs « effectifs » (À donf, Polymorphe, Pierre) ---------- */
 
-function isStraight(cards) {
-  const rs = [...new Set(cards.map((c) => c.r))];
-  if (rs.length !== cards.length) return false;
-  const ok = (arr) => arr.every((v, i) => i === 0 || v === arr[i - 1] + 1);
-  if (ok([...rs].sort((a, b) => a - b))) return true;
-  return rs.includes(14) && ok(rs.map((r) => (r === 14 ? 1 : r)).sort((a, b) => a - b));
+// Rang utilisé pour les combinaisons : une Pierre n'en a pas (0). À donf : figures = Rois, cartes numérotées = 10.
+export function rk(run, c) {
+  if (isStone(c)) return 0;
+  if (run?.jokers?.some((j) => j.id === "cr_maximized" && !j.off)) return c.r === 14 ? 14 : c.r >= 11 ? 13 : 10;
+  return c.r;
 }
+export const suitIs = (c, s) => !isStone(c) && (isWild(c) || c.s === s);
+export const isFace = (c, run) => !isStone(c) && rk(run, c) >= 11 && rk(run, c) <= 13;
+export const cardChips = (run, c) => (isStone(c) ? 50 : (rk(run, c) === 14 ? 11 : rk(run, c) >= 11 ? 10 : rk(run, c))) + (c.pb || 0);
 
-// Meilleure main formée par les cartes jouées (1 à 5). four : quintes et couleurs à 4 cartes (implant Raccourci).
-// Renvoie { type, scoring } : scoring = les cartes qui comptent.
-export function evaluate(cards, { four = false } = {}) {
-  if (!cards.length) return { type: "high", scoring: [] };
-  const need = four ? 4 : 5;
-  let straight = null;
-  let flush = null;
-  let sflush = null;
-  if (cards.length >= need) {
-    for (let mask = 1; mask < 1 << cards.length; mask++) {
-      const sub = cards.filter((_, i) => mask & (1 << i));
-      if (sub.length < need) continue;
-      const st = isStraight(sub);
-      const fl = sub.every((c) => c.s === sub[0].s);
-      if (st && (!straight || sub.length > straight.length)) straight = sub;
-      if (fl && (!flush || sub.length > flush.length)) flush = sub;
-      if (st && fl && (!sflush || sub.length > sflush.length)) sflush = sub;
+/* ---------- Évaluation d'une main ---------- */
+
+// Cherche une quinte de `need` rangs consécutifs (l'As compte en haut et en bas), en tolérant `gaps` trous comblés par des Pierres.
+function findStraight(run, cards, need, gaps = 0, stones = []) {
+  const byR = new Map();
+  for (const c of cards) {
+    const r = rk(run, c);
+    if (!r) continue;
+    if (!byR.has(r)) byR.set(r, c);
+    if (r === 14 && !byR.has(1)) byR.set(1, c);
+  }
+  for (let start = 14 - need + 1; start >= 1; start--) {
+    const got = [];
+    let miss = 0;
+    for (let r = start; r < start + need; r++) {
+      if (byR.has(r)) got.push(byR.get(r)); else miss++;
+    }
+    if (miss <= gaps && miss <= stones.length) {
+      const uniq = [...new Set(got)];
+      if (uniq.length + miss >= need) return [...uniq, ...stones.slice(0, miss)];
     }
   }
-  const byRank = new Map();
-  for (const c of cards) byRank.set(c.r, [...(byRank.get(c.r) || []), c]);
-  const groups = [...byRank.values()].sort((a, b) => b.length - a.length || b[0].r - a[0].r);
-  const g0 = groups[0].length;
-  const g1 = groups[1]?.length || 0;
-  const flat = (list) => list.flat();
+  return null;
+}
 
-  if (g0 >= 5) return { type: "five", scoring: groups[0] };
-  if (sflush) return { type: "sflush", scoring: sflush };
-  if (g0 === 4) return { type: "four", scoring: groups[0] };
-  if (g0 === 3 && g1 >= 2) return { type: "full", scoring: flat([groups[0], groups[1]]) };
-  if (flush) return { type: "flush", scoring: flush };
-  if (straight) return { type: "straight", scoring: straight };
-  if (g0 === 3) return { type: "three", scoring: groups[0] };
-  if (g0 === 2 && g1 === 2) return { type: "two", scoring: flat([groups[0], groups[1]]) };
-  if (g0 === 2) return { type: "pair", scoring: groups[0] };
-  const top = [...cards].sort((a, b) => b.r - a.r)[0];
-  return { type: "high", scoring: [top] };
+// Meilleure main formée par les cartes jouées. Renvoie { type, scoring, has } : scoring = les cartes qui comptent,
+// has = les combinaisons contenues (has.pair : « contient une paire »…).
+export function evaluate(cards, { four = false, paved = 0, run = null } = {}) {
+  const has = {};
+  if (!cards.length) return { type: "none", scoring: [], has: { none: true } };
+  has.high = true;
+  const need = four ? 4 : 5;
+  const stones = cards.filter(isStone);
+  const ranked = cards.filter((c) => !isStone(c));
+  const gaps = Math.min(paved, stones.length);
+
+  const byRank = new Map();
+  for (const c of ranked) { const r = rk(run, c); byRank.set(r, [...(byRank.get(r) || []), c]); }
+  const groups = [...byRank.values()].sort((a, b) => b.length - a.length || rk(run, b[0]) - rk(run, a[0]));
+  const g0 = groups[0]?.length || 0;
+  const g1 = groups[1]?.length || 0;
+
+  let flush = null;
+  const flushBySuit = [];
+  for (let s = 0; s < 4; s++) {
+    const fc = ranked.filter((c) => suitIs(c, s));
+    flushBySuit[s] = fc;
+    if (fc.length + gaps >= need && (!flush || fc.length > flush.length)) flush = [...fc, ...stones.slice(0, Math.max(0, need - fc.length))];
+  }
+  const straight = ranked.length + gaps >= need ? findStraight(run, ranked, need, gaps, stones) : null;
+  let sflush = null;
+  for (let s = 0; s < 4 && !sflush; s++) {
+    if (flushBySuit[s].length + gaps >= need) sflush = findStraight(run, flushBySuit[s], need, gaps, stones);
+  }
+  const sameSuit = (list) => [0, 1, 2, 3].some((s) => list.every((c) => suitIs(c, s)));
+
+  // Paire ultime (Cryptid) : deux doubles paires, chacune d'une seule couleur (8 cartes).
+  let ult = null;
+  if (cards.length >= 8) {
+    const suitsWith = [];
+    for (let s = 0; s < 4; s++) {
+      const pairs = [];
+      const m = new Map();
+      for (const c of flushBySuit[s]) { const r = rk(run, c); m.set(r, [...(m.get(r) || []), c]); }
+      for (const list of m.values()) for (let i = 0; i + 1 < list.length; i += 2) pairs.push([list[i], list[i + 1]]);
+      if (pairs.length >= 2) suitsWith.push(pairs.slice(0, 2).flat());
+    }
+    const used = new Set();
+    const picked = [];
+    for (const group of suitsWith) {
+      if (group.some((c) => used.has(c))) continue;
+      group.forEach((c) => used.add(c));
+      picked.push(...group);
+      if (picked.length >= 8) break;
+    }
+    if (picked.length >= 8) ult = picked;
+  }
+
+  has.pair = g0 >= 2;
+  has.two = g0 >= 2 && g1 >= 2;
+  has.three = g0 >= 3;
+  has.four = g0 >= 4;
+  has.five = g0 >= 5;
+  has.full = g0 >= 3 && g1 >= 2;
+  has.straight = !!straight;
+  has.flush = !!flush;
+  has.sflush = !!sflush;
+  has.bulwark = stones.length >= 5;
+  const fullCards = has.full ? [...groups[0], ...groups[1]] : null;
+  has.flushhouse = has.full && sameSuit(fullCards);
+  has.flushfive = has.five && sameSuit(groups[0]);
+  has.cluster = cards.length >= 8 && !has.pair && !has.flush && !has.straight;
+  has.ultpair = !!ult;
+  const allIds = new Set(ranked.map((c) => `${c.r}-${c.s}`));
+  has.wholedeck = cards.length >= 52 && allIds.size >= 52;
+
+  const res = (type, scoring) => {
+    const sc = [...new Set([...scoring, ...stones])];       // les Pierres comptent toujours
+    return { type, scoring: sc, has };
+  };
+  if (has.wholedeck) return res("wholedeck", cards);
+  if (has.ultpair) return res("ultpair", ult);
+  if (has.cluster) return res("cluster", cards);
+  if (has.flushfive) return res("flushfive", groups[0]);
+  if (has.flushhouse) return res("flushhouse", fullCards);
+  if (has.five) return res("five", groups[0]);
+  if (sflush) return res("sflush", sflush);
+  if (has.bulwark) return res("bulwark", stones);
+  if (has.four) return res("four", groups[0]);
+  if (has.full) return res("full", fullCards);
+  if (flush) return res("flush", flush);
+  if (straight) return res("straight", straight);
+  if (has.three) return res("three", groups[0]);
+  if (has.two) return res("two", [...groups[0], ...groups[1]]);
+  if (has.pair) return res("pair", groups[0]);
+  const top = [...ranked].sort((a, b) => rk(run, b) - rk(run, a))[0];
+  return res("high", top ? [top] : []);
+}
+
+// Compatibilité : « la main contient … » à partir d'un type seul (utilisé par l'interface).
+const CONTAINS = {
+  pair: ["pair", "two", "three", "full", "four", "five", "flushhouse", "flushfive", "ultpair"],
+  two: ["two", "full", "flushhouse", "ultpair"],
+  three: ["three", "full", "four", "five", "flushhouse", "flushfive"],
+  four: ["four", "five", "flushfive"],
+  straight: ["straight", "sflush"],
+  flush: ["flush", "sflush", "flushhouse", "flushfive"]
+};
+export const contains = (type, what) => (CONTAINS[what] || [what]).includes(type);
+
+/* =====================================================================
+   Moteur partagé avec les implants (poker-implants.js)
+===================================================================== */
+
+export const RARITY = {
+  1: { name: "Commun", short: "commun" },
+  2: { name: "Peu commun", short: "peu commun" },
+  3: { name: "Rare", short: "rare" },
+  4: { name: "Légendaire", short: "légendaire" },
+  5: { name: "Épique", short: "épique" },
+  6: { name: "Exotique", short: "exotique" },
+  7: { name: "Bonbon", short: "bonbon" },
+  8: { name: "Maudit", short: "maudit" }
+};
+
+const E = {
+  rand, rint, pick, shuffle, clamp, rk, suitIs, isFace, isStone, isWild, cardChips, evaluate,
+  SUITS, ENH, EDITIONS, SEALS,
+  get IMPLANTS() { return IMPLANTS; },
+  d: (j) => implantById(j.id),
+  // Paramètre chiffré d'un implant (multiplié par ses « valeurs » : Gemini, Lampe à huile, Smoothie…).
+  p: (j, key) => (implantById(j.id)?.p?.[key] ?? 0) * (j.m || 1),
+  owned: (run, id) => run.jokers.filter((j) => j.id === id && !j.off),
+  has: (run, id) => run.jokers.some((j) => j.id === id && !j.off),
+  chance, grow, add: addImplant, kill: killImplant, addCons, levelUp, applyTag, mulValues,
+  randomImplant, randomCons, addCard, destroyCards, drawTo, sortHand,
+  roomJ: (r) => roomJ(r), roomC: (r) => roomC(r), handSizeOf: (r) => handSizeOf(r), selLimit: (r) => selLimit(r),
+  maxJokers: (r) => maxJokers(r), consSlots: (r) => consSlots(r),
+  mostPlayed, sellPrice, cardById: (r, id) => cardById(r, id), isJolly: (j) => j.id === "duo",
+  fmt: (v) => fmtNum(v), handName: (id) => handById(id).name, rankName: (r) => rankName(r),
+  rollRarity: (run) => rollRarity(run), rollTag: (run) => rollTag(run), usedSlots: (run) => usedSlots(run),
+  consName: (id) => consById(id)?.name || id, consKind: (id) => consById(id)?.kind,
+  isM: (j) => !!implantById(j.id)?.m || j.id === "duo",
+  get CONSUMABLES() { return CONSUMABLES; }
+};
+
+// Une probabilité « n chances sur d » (Boule de laine ajoute le niveau du Badge Chat ; Non Verisimile s'en nourrit).
+function chance(run, n, d) {
+  const yarn = run.jokers.some((j) => j.id === "cr_yarnball" && !j.off) ? (run.cat || 0) : 0;
+  const ok = rand(run) < (n + yarn) / d;
+  if (ok) for (const j of run.jokers) if (j.id === "cr_verisimile" && !j.off) j.v = clamp((j.v || 1) + d / Math.max(1, n));
+  return ok;
+}
+
+// Un implant « qui augmente » : Double Scale et Scalae accélèrent la croissance.
+function grow(run, j, amount, key = "v", base = 0) {
+  j.n = (j.n || 0) + 1;
+  let inc = amount;
+  if (run.jokers.some((o) => o.id === "cr_doublescale" && !o.off) && j.id !== "cr_doublescale") inc *= j.n;
+  const sc = run.jokers.find((o) => o.id === "cr_scalae" && !o.off);
+  if (sc && j.id !== "cr_scalae") inc *= j.n ** Math.min(6, sc.v || 1);
+  j[key] = clamp((j[key] ?? base) + inc);
+  return j[key];
+}
+
+// Multiplie toutes les valeurs d'un implant (Gemini, Lampe à huile, Smoothie tropical, Casse-dent).
+function mulValues(j, f) {
+  j.m = clamp((j.m || 1) * f);
+  for (const k of ["v", "v2"]) if (typeof j[k] === "number") j[k] = clamp(j[k] * f);
 }
 
 /* =====================================================================
-   Implants (les « jokers »)
-   Crochets : card(ctx, c, j) pour chaque carte comptée · held(ctx, c, j) pour chaque carte gardée en main ·
-   main(ctx, j) après les cartes · endRound(run, j) → €$ gagnés · passifs : hands, discards, handSize, slots, four.
+   Implants
 ===================================================================== */
 
-const J = (id, name, icon, rarity, price, text, hooks = {}) => ({ id, name, icon, rarity, price, text, ...hooks });
-
-export const IMPLANTS = [
-  J("chip", "Puce de base", "◆", 1, 2, "+4 multi", { main: (x) => x.addMult(4) }),
-  ...SUITS.map((s) => J(`s${s.id}`, ["Lame de pique", "Cœur artificiel", "Diamant de synthèse", "Trèfle électrique"][s.id], s.sym, 1, 5,
-    `Chaque ${s.sym} compté : +3 multi`, { card: (x, c) => { if (c.s === s.id) x.addMult(3); } })),
-  J("duo", "Duo", "⚇", 1, 4, "+8 multi si la main contient une paire", { main: (x) => { if (contains(x.type, "pair")) x.addMult(8); } }),
-  J("trio", "Trio", "⚈", 1, 5, "+12 multi si la main contient un brelan", { main: (x) => { if (contains(x.type, "three")) x.addMult(12); } }),
-  J("famille", "Famille", "⌘", 2, 7, "×3 multi si la main contient un carré", { main: (x) => { if (contains(x.type, "four")) x.xMult(3); } }),
-  J("ordre", "Ordonnanceur", "⇶", 1, 5, "+12 multi si la main contient une quinte", { main: (x) => { if (contains(x.type, "straight")) x.addMult(12); } }),
-  J("mono", "Monochrome", "▣", 1, 5, "+10 multi si la main contient une couleur", { main: (x) => { if (contains(x.type, "flush")) x.addMult(10); } }),
-  J("tribal", "Néon tribal", "✺", 3, 8, "×2 multi si la main contient une couleur", { main: (x) => { if (contains(x.type, "flush")) x.xMult(2); } }),
-  J("fanchips", "Compteur de jetons", "⛁", 1, 4, "+50 jetons si la main contient une paire", { main: (x) => { if (contains(x.type, "pair")) x.addChips(50); } }),
-  J("visage", "Reconnaissance faciale", "☺", 1, 5, "Chaque figure comptée : +30 jetons", { card: (x, c) => { if (isFace(c)) x.addChips(30); } }),
-  J("pair", "Parité", "②", 1, 5, "Chaque 10, 8, 6, 4 ou 2 compté : +4 multi", { card: (x, c) => { if (c.r <= 10 && c.r % 2 === 0) x.addMult(4); } }),
-  J("impair", "Imparité", "③", 1, 5, "Chaque As, 9, 7, 5 ou 3 compté : +31 jetons", { card: (x, c) => { if (c.r === 14 || (c.r <= 9 && c.r % 2 === 1)) x.addChips(31); } }),
-  J("as", "As dans la manche", "Ⓐ", 1, 5, "Chaque As compté : +20 jetons et +4 multi", { card: (x, c) => { if (c.r === 14) { x.addChips(20); x.addMult(4); } } }),
-  J("overclock", "Overclock", "⚡", 2, 7, "×1,5 multi", { main: (x) => x.xMult(1.5) }),
-  J("demi", "Demi-mesure", "◐", 1, 5, "+20 multi si tu joues 3 cartes ou moins", { main: (x) => { if (x.played.length <= 3) x.addMult(20); } }),
-  J("derniere", "Dernière chance", "⌛", 2, 6, "×3 multi sur la dernière main de la manche", { main: (x) => { if (x.run.hands === 0) x.xMult(3); } }),
-  J("glitch", "Glitch", "▒", 1, 4, "+0 à +23 multi (au hasard)", { main: (x) => x.addMult(rint(x.run, 0, 23)) }),
-  J("ventilo", "Ventilateur", "✣", 1, 5, "+30 jetons par défausse restante", { main: (x) => { if (x.run.discards) x.addChips(30 * x.run.discards); } }),
-  J("carto", "Cartographe", "⌖", 1, 5, "+2 jetons par carte restant dans la pioche", { main: (x) => { if (x.run.draw.length) x.addChips(2 * x.run.draw.length); } }),
-  J("fragile", "Cœur fragile", "♡", 1, 5, "+15 multi · fin de manche : 1 chance sur 6 de griller", {
-    main: (x) => x.addMult(15),
-    endRound: (run, j) => { if (rand(run) < 1 / 6) j.dead = true; return 0; }
-  }),
-  J("portefeuille", "Portefeuille", "€", 2, 7, "+2 multi par tranche de 5 €$ que tu possèdes", { main: (x) => { const n = Math.floor(Math.max(0, x.run.money) / 5); if (n) x.addMult(2 * n); } }),
-  J("dame", "Dame en réserve", "♛", 2, 6, "Chaque Dame gardée en main : +13 multi", { held: (x, c) => { if (c.r === 12) x.addMult(13); } }),
-  J("echo", "Écho", "↻", 1, 5, "La première carte comptée est déclenchée une fois de plus"),
-  J("ferrailleur", "Ferrailleur", "⚙", 1, 5, "Gagne +3 jetons pour chaque carte défaussée (définitif)", {
-    main: (x, j) => { if (j.v) x.addChips(j.v); }, value: (j) => `+${j.v || 0} jetons`
-  }),
-  J("compilateur", "Compilateur", "⎘", 1, 6, "Gagne +2 multi à chaque double paire jouée (définitif)", {
-    main: (x, j) => { if (j.v) x.addMult(j.v); }, value: (j) => `+${j.v || 0} multi`
-  }),
-  J("veteran", "Vétéran", "✠", 2, 7, "Gagne ×0,25 multi à chaque boss vaincu", {
-    main: (x, j) => { if (j.v) x.xMult(1 + 0.25 * j.v); }, value: (j) => `×${(1 + 0.25 * (j.v || 0)).toLocaleString("fr-FR")} multi`
-  }),
-  J("rubik", "Constellation", "✶", 2, 7, "Gagne ×0,1 multi à chaque Patch utilisé", {
-    main: (x, j) => { if (j.v) x.xMult(1 + 0.1 * j.v); }, value: (j) => `×${(1 + 0.1 * (j.v || 0)).toLocaleString("fr-FR")} multi`
-  }),
-  J("cristal", "Cristallier", "◇", 2, 7, "Gagne ×0,75 multi à chaque carte de verre brisée", {
-    main: (x, j) => { if (j.v) x.xMult(1 + 0.75 * j.v); }, value: (j) => `×${(1 + 0.75 * (j.v || 0)).toLocaleString("fr-FR")} multi`
-  }),
-  J("forge", "Forge", "⚒", 2, 7, "×0,25 multi par carte en acier dans ton deck", {
-    main: (x) => { const n = x.run.deck.filter((c) => c.e === "acier").length; if (n) x.xMult(1 + 0.25 * n); }
-  }),
-  J("revendeur", "Revendeur", "¤", 1, 5, "Chaque figure comptée : +1 €$", { card: (x, c) => { if (isFace(c)) x.addMoney(1); } }),
-  J("golden", "Ticket doré", "✪", 1, 5, "Chaque carte en or comptée : +3 €$", { card: (x, c) => { if (c.e === "or") x.addMoney(3); } }),
-  J("ponzi", "Schéma de Ponzi", "₿", 1, 6, "+4 €$ en fin de manche", { endRound: () => 4 }),
-  J("bras", "Bras mécanique", "✋", 2, 6, "+1 main par manche", { hands: 1 }),
-  J("poubelle", "Broyeur", "♻", 1, 5, "+1 défausse par manche", { discards: 1 }),
-  J("memoire", "Mémoire étendue", "▦", 2, 7, "+1 carte en main", { handSize: 1 }),
-  J("raccourci", "Raccourci", "⤳", 2, 7, "Quintes et couleurs possibles avec 4 cartes", { four: true }),
-  J("bouee", "Bouée de secours", "⊕", 2, 5, "Si tu perds avec au moins 25 % de l'objectif, tu survis (l'implant grille)"),
-  J("miroir", "Miroir", "⧉", 3, 10, "Copie l'effet de score de l'implant placé à sa droite"),
-  J("extension", "Extension", "⊞", 3, 10, "+1 emplacement d'implant", { slots: 1 })
-];
+export const IMPLANTS = buildImplants(E);
+const IMPLANT_MAP = new Map(IMPLANTS.map((d) => [d.id, d]));
 export const IMPLANT_IDS = IMPLANTS.map((x) => x.id);
-export const implantById = (id) => IMPLANTS.find((x) => x.id === id);
-export const sellPrice = (j) => Math.max(1, Math.floor((implantById(j.id)?.price || 2) / 2));
+export const implantById = (id) => IMPLANT_MAP.get(id);
+
+// Texte d'un implant avec ses chiffres ({a}, {b}…) multipliés par ses valeurs.
+export function implantText(def, j = null) {
+  const m = j?.m || 1;
+  return def.text.replace(/\{(\w+)\}/g, (_, k) => {
+    const v = (def.p?.[k] ?? 0) * m;
+    return fmtNum(v);
+  });
+}
+export function fmtNum(v) {
+  if (!Number.isFinite(v)) return "∞";
+  const a = Math.abs(v);
+  if (a >= 1e6) {
+    const e = Math.floor(Math.log10(a));
+    return `${(v / 10 ** e).toLocaleString("fr-FR", { maximumFractionDigits: 2 })}e${e}`;
+  }
+  return (Math.round(v * 100) / 100).toLocaleString("fr-FR");
+}
+
+export function sellPrice(j) {
+  const def = implantById(j.id);
+  if (j.sv0 !== undefined) return Math.max(0, Math.floor(j.sv0 + (j.sv || 0)));
+  const ed = j.ed ? EDITIONS[j.ed]?.price || 0 : 0;
+  return Math.max(def?.rarity === 8 ? 0 : 1, Math.floor(((def?.price || 2) + ed) / 2) + (j.sv || 0));
+}
+
+const passive = (run, key) => run.jokers.reduce((n, j) => {
+  if (j.off) return n;
+  const v = implantById(j.id)?.[key];
+  return n + (typeof v === "function" ? v(j, run) : v || 0);
+}, 0);
+
+export const usedSlots = (run) => run.jokers.filter((j) => j.ed !== "neg" && !implantById(j.id)?.free).length;
+export const maxJokers = (run) => Math.max(0, 5 + (deckById(run.deckId).slots || 0) + passive(run, "slots") + (run.slotBonus || 0));
+export const roomJ = (run) => usedSlots(run) < maxJokers(run);
+export const consSlots = (run) => Math.max(0, 2 + passive(run, "cons") + (run.consBonus || 0));
+export const usedCons = (run) => run.cons.filter((c) => !c.neg).length;
+export const roomC = (run) => usedCons(run) < consSlots(run);
+export const selLimit = (run) => Math.max(1, 5 + passive(run, "sel") + (run.selBonus || 0));
+export const hasFour = (run) => run.jokers.some((j) => !j.off && implantById(j.id)?.four);
+const pavedOf = (run) => (run.jokers.some((j) => j.id === "cr_paved" && !j.off) ? 1 : 0);
+export const canPlayNone = (run) => run.jokers.some((j) => !j.off && implantById(j.id)?.none);
+
+// Ajoute un implant. Renvoie l'implant créé, ou null s'il n'y a pas la place (sauf Négatif ou force).
+function addImplant(run, id, { ed = "", st = null, force = false, v } = {}) {
+  const def = implantById(id);
+  if (!def) return null;
+  if (!force && ed !== "neg" && !def.free && !roomJ(run)) return null;
+  // Formidiulosus détruit les implants maudits dès qu'ils arrivent.
+  if (def.rarity === 8 && run.jokers.some((o) => o.id === "cr_formidiulosus" && !o.off)) return null;
+  const j = { id };
+  if (ed) j.ed = ed;
+  if (st) j.st = st;
+  if (st?.p) j.pr = 5;
+  if (v !== undefined) j.v = v;
+  if (def.init) def.init(run, j);
+  if (run.rottenEgg) { j.sv0 = 1; }
+  run.jokers.push(j);
+  for (const o of [...run.jokers]) if (o !== j && !o.off) implantById(o.id)?.obtainOther?.(run, j, o);
+  return j;
+}
+
+// Détruit un implant (pas s'il est Éternel, sauf force). Citrouille → Citrouille sculptée.
+function killImplant(run, j, { force = false } = {}) {
+  const i = run.jokers.indexOf(j);
+  if (i < 0) return false;
+  if (j.st?.e && !force) return false;
+  run.jokers.splice(i, 1);
+  const def = implantById(j.id);
+  if (def?.onDestroy) def.onDestroy(run, j);
+  return true;
+}
+
+export function randomImplant(run, rarity, { exclude = [], filter = null } = {}) {
+  const owned = new Set([...run.jokers.map((j) => j.id), ...exclude]);
+  const ok = (x) => !x.hidden && (filter ? filter(x) : x.rarity === rarity);
+  let pool = IMPLANTS.filter((x) => ok(x) && !owned.has(x.id));
+  if (!pool.length) pool = IMPLANTS.filter(ok);
+  return pool.length ? pick(run, pool) : null;
+}
+
+function addCons(run, id, { neg = false, force = false } = {}) {
+  if (!consById(id)) return false;
+  if (!neg && !force && !roomC(run)) return false;
+  run.cons.push(neg ? { id, neg: true } : { id });
+  return true;
+}
+function randomCons(run, kind) {
+  if (kind === "patch") {
+    const hand = pick(run, HANDS.filter((h) => handVisible(run, h.id) && h.id !== "none"));
+    return `p_${hand.id}`;
+  }
+  const pool = CONSUMABLES.filter((c) => c.kind === kind && !c.rare);
+  return pick(run, pool).id;
+}
+export function levelUp(run, hand, n = 1) {
+  run.levels[hand] = Math.max(1, (run.levels[hand] || 1) + n);
+  for (const j of run.jokers) {
+    if (j.off) continue;
+    if (j.id === "cr_universum") {
+      const f = E.p(j, "a");
+      run.handX[hand] = run.handX[hand] || { c: 1, m: 1 };
+      run.handX[hand].c = clamp(run.handX[hand].c * f ** n);
+      run.handX[hand].m = clamp(run.handX[hand].m * f ** n);
+    }
+  }
+}
+
+export const cardById = (run, id) => run.deck.find((c) => c.id === id);
+function addCard(run, card, { toHand = false } = {}) {
+  const c = { id: run.nextId++, r: card.r, s: card.s, e: card.e || "", ...(card.ed ? { ed: card.ed } : {}), ...(card.sl ? { sl: card.sl } : {}), ...(card.pb ? { pb: card.pb } : {}) };
+  run.deck.push(c);
+  if (toHand) run.hand.push(c.id);
+  for (const j of run.jokers) if (!j.off) implantById(j.id)?.cardAdded?.(run, c, j);
+  return c;
+}
+function destroyCards(run, ids) {
+  const gone = new Set(ids);
+  if (!gone.size) return 0;
+  const cards = run.deck.filter((c) => gone.has(c.id));
+  run.deck = run.deck.filter((c) => !gone.has(c.id));
+  run.hand = run.hand.filter((id) => !gone.has(id));
+  run.draw = run.draw.filter((id) => !gone.has(id));
+  run.pile = run.pile.filter((id) => !gone.has(id));
+  for (const j of run.jokers) if (!j.off) implantById(j.id)?.cardsDestroyed?.(run, cards, j);
+  return cards.length;
+}
+
+export function mostPlayed(run) {
+  let best = "high";
+  let n = -1;
+  for (const [k, v] of Object.entries(run.played)) if (v > n) { n = v; best = k; }
+  return best;
+}
 
 /* =====================================================================
-   Consommables : Patchs (font monter une main de niveau) et Hacks (modifient les cartes)
+   Consommables : Patchs (planètes), Hacks (tarots), Spectres (spectrales), Codes (Cryptid)
 ===================================================================== */
 
 export const PATCHES = HANDS.map((x) => ({ id: `p_${x.id}`, kind: "patch", hand: x.id, name: `Patch ${x.name}`, icon: "⬆",
-  text: `+1 niveau pour ${x.name} (+${x.lc} jetons, +${x.lm} multi)`, price: 3 }));
+  text: `+1 niveau pour ${x.name} (+${fmtNum(x.lc)} jetons, +${fmtNum(x.lm)} multi)`, price: 3 }));
 
-// sel : nombre de cartes de la main à sélectionner [min, max] (0 = aucune).
+// sel : nombre de cartes de la main à sélectionner [min, max] (0 = aucune). hand : il faut avoir une main (manche ou paquet).
 export const HACKS = [
-  { id: "h_neon", name: "Hack Néon", icon: "✦", sel: [1, 2], text: "Rend jusqu'à 2 cartes Néon (+30 jetons)" },
-  { id: "h_chrome", name: "Hack Chrome", icon: "⬢", sel: [1, 2], text: "Rend jusqu'à 2 cartes Chrome (+4 multi)" },
-  { id: "h_verre", name: "Hack Verre", icon: "◈", sel: [1, 1], text: "Rend 1 carte en Verre (×2 multi, fragile)" },
-  { id: "h_acier", name: "Hack Acier", icon: "▩", sel: [1, 1], text: "Rend 1 carte en Acier (×1,5 multi gardée en main)" },
-  { id: "h_or", name: "Hack Or", icon: "●", sel: [1, 1], text: "Rend 1 carte en Or (+3 €$ gardée en fin de manche)" },
-  ...SUITS.map((s) => ({ id: `h_s${s.id}`, name: `Recodage ${s.sym}`, icon: s.sym, sel: [1, 3], suit: s.id, text: `Change jusqu'à 3 cartes en ${s.name.toLowerCase()}` })),
-  { id: "h_up", name: "Surcadençage", icon: "▲", sel: [1, 2], text: "+1 rang à jusqu'à 2 cartes (un As devient un 2)" },
-  { id: "h_purge", name: "Purge", icon: "✖", sel: [1, 2], text: "Détruit jusqu'à 2 cartes de ton deck" },
+  { id: "h_fou", name: "Le Fou", icon: "🃏", sel: [0, 0], text: "Recrée le dernier Hack ou Patch utilisé (pas Le Fou)" },
+  { id: "h_magicien", name: "Le Magicien", icon: "✧", sel: [1, 2], text: "Rend jusqu'à 2 cartes Chance" },
+  { id: "h_pretresse", name: "La Grande Prêtresse", icon: "☾", sel: [0, 0], text: "Crée jusqu'à 2 Patchs au hasard" },
+  { id: "h_chrome", name: "L'Impératrice", icon: "⬢", sel: [1, 2], text: "Rend jusqu'à 2 cartes Chrome (+4 multi)" },
+  { id: "h_empereur", name: "L'Empereur", icon: "♔", sel: [0, 0], text: "Crée jusqu'à 2 Hacks au hasard" },
+  { id: "h_neon", name: "Le Hiérophant", icon: "✦", sel: [1, 2], text: "Rend jusqu'à 2 cartes Néon (+30 jetons)" },
+  { id: "h_amoureux", name: "Les Amoureux", icon: "♡", sel: [1, 1], text: "Rend 1 carte Polymorphe (toutes les couleurs)" },
+  { id: "h_acier", name: "Le Chariot", icon: "▩", sel: [1, 1], text: "Rend 1 carte en Acier (×1,5 multi gardée en main)" },
+  { id: "h_verre", name: "La Justice", icon: "◈", sel: [1, 1], text: "Rend 1 carte en Verre (×2 multi, fragile)" },
+  { id: "h_double", name: "L'Ermite", icon: "×2", sel: [0, 0], text: "Double ton argent (+20 €$ au maximum)" },
+  { id: "h_roue", name: "La Roue de Fortune", icon: "☸", sel: [0, 0], text: "1 chance sur 4 : édition Brillant, Holo ou Polychrome sur un implant au hasard" },
+  { id: "h_up", name: "La Force", icon: "▲", sel: [1, 2], text: "+1 rang à jusqu'à 2 cartes (un As devient un 2)" },
+  { id: "h_purge", name: "Le Pendu", icon: "✖", sel: [1, 2], text: "Détruit jusqu'à 2 cartes de ton deck" },
+  { id: "h_mutation", name: "La Mort", icon: "⇄", sel: [2, 2], text: "Sélectionne 2 cartes : la première devient une copie de la seconde" },
+  { id: "h_temperance", name: "La Tempérance", icon: "⚖", sel: [0, 0], text: "Gagne la valeur de revente de tes implants (50 €$ max)" },
+  { id: "h_or", name: "Le Diable", icon: "●", sel: [1, 1], text: "Rend 1 carte en Or (+3 €$ gardée en fin de manche)" },
+  { id: "h_tour", name: "La Tour", icon: "▤", sel: [1, 1], text: "Rend 1 carte en Pierre (+50 jetons, toujours comptée)" },
+  ...SUITS.map((s, i) => ({ id: `h_s${s.id}`, name: ["L'Étoile", "Le Soleil", "La Lune", "Le Monde"][i] + ` (${s.sym})`, icon: s.sym, sel: [1, 3], suit: s.id, text: `Change jusqu'à 3 cartes en ${s.name.toLowerCase()}` })),
+  { id: "h_contrebande", name: "Le Jugement", icon: "⚑", sel: [0, 0], text: "Crée un implant au hasard (s'il reste de la place)" },
   { id: "h_clone", name: "Clonage", icon: "⎗", sel: [1, 1], text: "Ajoute à ta main une copie d'une carte" },
-  { id: "h_mutation", name: "Mutation", icon: "⇄", sel: [2, 2], text: "Sélectionne 2 cartes : la première devient une copie de la seconde" },
-  { id: "h_double", name: "Ermite", icon: "×2", sel: [0, 0], text: "Double ton argent (+20 €$ au maximum)" },
-  { id: "h_contrebande", name: "Contrebande", icon: "⚑", sel: [0, 0], text: "Crée un implant commun au hasard (s'il reste de la place)" }
+  { id: "h_eclipse", name: "L'Éclipse", icon: "◑", sel: [1, 1], text: "Rend 1 carte Écho (1 chance sur 2 : redéclenchée 2 fois)" }
 ].map((x) => ({ ...x, kind: "hack", price: 3 }));
 
-export const CONSUMABLES = [...PATCHES, ...HACKS];
-export const consById = (id) => CONSUMABLES.find((x) => x.id === id);
+export const SPECTRES = [
+  { id: "s_familier", name: "Familier", icon: "☥", needHand: true, text: "Détruit 1 carte au hasard de ta main, ajoute 3 figures améliorées" },
+  { id: "s_sinistre", name: "Sinistre", icon: "☠", needHand: true, text: "Détruit 1 carte au hasard de ta main, ajoute 2 As améliorés" },
+  { id: "s_incantation", name: "Incantation", icon: "✡", needHand: true, text: "Détruit 1 carte au hasard de ta main, ajoute 4 cartes numérotées améliorées" },
+  { id: "s_talisman", name: "Talisman", icon: "✪", sel: [1, 1], text: "Ajoute un Sceau doré à 1 carte" },
+  { id: "s_aura", name: "Aura", icon: "❂", sel: [1, 1], text: "Ajoute Brillant, Holo ou Polychrome à 1 carte" },
+  { id: "s_spectre", name: "Spectre", icon: "👻", text: "Crée un implant rare, ton argent tombe à 0 €$" },
+  { id: "s_sigil", name: "Sigil", icon: "⚶", needHand: true, text: "Toutes les cartes de ta main prennent une même couleur au hasard" },
+  { id: "s_ouija", name: "Ouija", icon: "☊", needHand: true, text: "Toutes les cartes de ta main prennent un même rang au hasard · -1 carte en main" },
+  { id: "s_ecto", name: "Ectoplasme", icon: "◌", text: "Rend Négatif un implant au hasard · -1 carte en main" },
+  { id: "s_immolation", name: "Immolation", icon: "🔥", needHand: true, text: "Détruit 5 cartes au hasard de ta main, +20 €$" },
+  { id: "s_ankh", name: "Ânkh", icon: "☥", text: "Copie un implant au hasard, détruit les autres" },
+  { id: "s_dejavu", name: "Déjà-vu", icon: "↺", sel: [1, 1], text: "Ajoute un Sceau rouge à 1 carte" },
+  { id: "s_hex", name: "Maléfice", icon: "⛧", text: "Rend Polychrome un implant au hasard, détruit les autres" },
+  { id: "s_transe", name: "Transe", icon: "◎", sel: [1, 1], text: "Ajoute un Sceau bleu à 1 carte" },
+  { id: "s_medium", name: "Médium", icon: "☯", sel: [1, 1], text: "Ajoute un Sceau violet à 1 carte" },
+  { id: "s_cryptide", name: "Cryptide", icon: "⧉", sel: [1, 1], text: "Ajoute 2 copies d'une carte à ton deck" },
+  { id: "s_ame", name: "L'Âme", icon: "✶", rare: true, text: "Crée un implant légendaire" },
+  { id: "s_trounoir", name: "Trou noir", icon: "●", rare: true, text: "+1 niveau pour toutes les mains" },
+  { id: "s_passerelle", name: "Passerelle", icon: "⛩", rare: true, text: "Crée un implant exotique, détruit les autres implants" }
+].map((x) => ({ ...x, kind: "spectre", price: 4, sel: x.sel || [0, 0] }));
+
+export const CODES = [
+  { id: "k_reboot", name: "://REBOOT", icon: "⟲", play: true, text: "Rends tes mains et défausses, remélange ta main et repioche" },
+  { id: "k_semicolon", name: "://SEMICOLON", icon: ";", play: true, text: "Termine la manche en cours (pas un boss), sans récompense" },
+  { id: "k_variable", name: "://VARIABLE", icon: "x=", sel: [2, 3], text: "Les cartes sélectionnées prennent le rang de la dernière" },
+  { id: "k_class", name: "://CLASS", icon: "{}", sel: [1, 3], text: "Les cartes sélectionnées prennent une même amélioration au hasard" },
+  { id: "k_malware", name: "://MALWARE", icon: "☣", needHand: true, text: "Toutes les cartes de ta main deviennent Brillantes" },
+  { id: "k_payload", name: "://PAYLOAD", icon: "⇊", text: "Les intérêts de la prochaine manche gagnée sont triplés" },
+  { id: "k_reroll", name: "://REROLL", icon: "⟳", shop: true, text: "Relance gratuitement les implants et les paquets de la boutique" },
+  { id: "k_commit", name: "://COMMIT", icon: "⎇", text: "Détruit l'implant le plus à gauche et en crée un de même rareté" },
+  { id: "k_ctrlv", name: "://CTRL+V", icon: "⎘", text: "Copie un autre consommable au hasard que tu possèdes" },
+  { id: "k_spaghetti", name: "://SPAGHETTI", icon: "🍝", text: "Crée un implant Bonbon (Négatif)" },
+  { id: "k_exploit", name: "://EXPLOIT", icon: "⚠", text: "La prochaine main jouée compte comme ta main la plus jouée" },
+  { id: "k_instantiate", name: "://INSTANTIATE", icon: "⊕", sel: [2, 2], text: "Ajoute à ta main une carte du rang de la 1re et de la couleur de la 2e" }
+].map((x) => ({ ...x, kind: "code", price: 4, sel: x.sel || [0, 0] }));
+
+export const CONSUMABLES = [...PATCHES, ...HACKS, ...SPECTRES, ...CODES];
+const CONS_MAP = new Map(CONSUMABLES.map((c) => [c.id, c]));
+export const consById = (id) => CONS_MAP.get(id);
 export const MAX_CONS = 2;
+export const CONS_KIND = { patch: "Patch", hack: "Hack", spectre: "Spectre", code: "Code" };
 
 /* =====================================================================
    Manches, boss et étiquettes (récompense quand on passe une manche)
 ===================================================================== */
 
-export const ANTE_BASE = [300, 700, 1600, 3500, 7000, 12000, 20000, 32000];   // un peu plus doux que Balatro (pas de paquets ni de bons ici)
+export const ANTE_BASE = [300, 700, 1600, 3500, 7000, 12000, 20000, 32000];
 export const FINAL_ANTE = 8;
-export const anteBase = (ante) => (ante <= 8 ? ANTE_BASE[ante - 1] : Math.round(32000 * 1.7 ** (ante - 8) / 1000) * 1000);
+export const anteBase = (ante) => (ante <= 0 ? 100 : ante <= 8 ? ANTE_BASE[ante - 1] : Math.min(BIG, Math.round(32000 * 1.7 ** (ante - 8) / 1000) * 1000));
 export const BLINDS = [
   { id: "small", name: "Petite mise", mult: 1, reward: 3 },
   { id: "big", name: "Grosse mise", mult: 1.5, reward: 4 },
@@ -249,8 +557,8 @@ export const BLINDS = [
 ];
 
 export const BOSSES = [
-  ...SUITS.map((s) => ({ id: `filtre${s.id}`, name: `Le Filtre ${s.sym}`, text: `Les cartes ${s.sym} sont désactivées`, debuff: (c) => c.s === s.id })),
-  { id: "masque", name: "Le Masque", text: "Les figures sont désactivées", debuff: (c) => isFace(c) },
+  ...SUITS.map((s) => ({ id: `filtre${s.id}`, name: `Le Filtre ${s.sym}`, text: `Les cartes ${s.sym} sont désactivées`, debuff: (c) => suitIs(c, s.id) })),
+  { id: "masque", name: "Le Masque", text: "Les figures sont désactivées", debuff: (c, run) => isFace(c, run) },
   { id: "mur", name: "Le Mur", text: "Objectif doublé", target: 2 },
   { id: "faille", name: "La Faille", text: "Une carte de moins en main", handSize: -1 },
   { id: "silence", name: "Le Silence", text: "Aucune défausse", noDiscard: true },
@@ -271,7 +579,14 @@ export const TAGS = [
   { id: "freeJoker", name: "Coupon", text: "Le premier implant de la prochaine boutique est gratuit" },
   { id: "level", name: "Mise à jour", text: "+1 niveau pour une main au hasard" },
   { id: "hack", name: "Paquet", text: "Un Hack gratuit (ou 3 €$ si tu n'as plus de place)" },
-  { id: "reroll", name: "Relance", text: "Relances gratuites dans la prochaine boutique (2)" }
+  { id: "reroll", name: "Relance", text: "Relances gratuites dans la prochaine boutique (2)" },
+  { id: "rare", name: "Badge rare", text: "Crée un implant rare (s'il reste de la place)" },
+  { id: "neg", name: "Badge négatif", text: "Le prochain implant de la boutique devient Négatif" },
+  { id: "poly", name: "Badge polychrome", text: "Le prochain implant de la boutique devient Polychrome" },
+  { id: "spectral", name: "Badge éthéré", text: "Un Spectre gratuit (ou 4 €$ si tu n'as plus de place)" },
+  { id: "invest", name: "Investissement", text: "+15 €$ après le prochain boss" },
+  { id: "cat", name: "Badge Chat", text: "Miaou. Son niveau monte à chaque Badge Chat obtenu", hidden: true },
+  { id: "doublem", name: "Badge Double M", text: "Crée un implant M (s'il reste de la place)", hidden: true }
 ];
 export const tagById = (id) => TAGS.find((x) => x.id === id);
 
@@ -286,7 +601,9 @@ export const DECKS = [
   { id: "dore", name: "Deck Doré", text: "Commence avec 14 €$ au lieu de 4.", unlock: 5, money: 10 },
   { id: "chrome", name: "Deck Chrome", text: "Toutes les figures sont chromées (+4 multi).", unlock: 8 },
   { id: "abysse", name: "Deck Abysse", text: "Sans les 2, 3, 4 et 5 (36 cartes) : plus de brelans et de carrés.", unlock: 8 },
-  { id: "fantome", name: "Deck Fantôme", text: "+2 emplacements d'implant, mais une main de moins.", unlock: 12, slots: 2, hands: -1 }
+  { id: "fantome", name: "Deck Fantôme", text: "+2 emplacements d'implant, mais une main de moins.", unlock: 12, slots: 2, hands: -1 },
+  { id: "spectral", name: "Deck Spectral", text: "Commence avec un Spectre Ectoplasme et un Spectre Ânkh.", unlock: 10, cons: ["s_ecto", "s_ankh"] },
+  { id: "crypte", name: "Deck Cryptide", text: "Commence avec l'implant Joker Code et 2 Codes au hasard.", unlock: 10, implant: "cr_codejoker", codes: 2 }
 ];
 export const DECK_IDS = DECKS.map((x) => x.id);
 export const deckById = (id) => DECKS.find((x) => x.id === id) || DECKS[0];
@@ -296,7 +613,7 @@ export const deckById = (id) => DECKS.find((x) => x.id === id) || DECKS[0];
 ===================================================================== */
 
 export function freshPokerSave() {
-  return { decks: ["neon"], run: null, stats: { runs: 0, wins: 0, bestAnte: 0, bestHand: 0, bosses: 0 } };
+  return { decks: ["neon"], run: null, stats: { runs: 0, wins: 0, bestAnte: 0, bestHand: 0, bosses: 0 }, seen: [] };
 }
 
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -305,7 +622,9 @@ export function sanitizePokerSave(raw) {
   const s = freshPokerSave();
   if (!raw || typeof raw !== "object") return s;
   if (Array.isArray(raw.decks)) for (const id of raw.decks) if (DECK_IDS.includes(id) && !s.decks.includes(id)) s.decks.push(id);
-  for (const k of Object.keys(s.stats)) s.stats[k] = Math.max(0, Math.floor(num(raw.stats?.[k])));
+  for (const k of Object.keys(s.stats)) s.stats[k] = Math.max(0, Math.min(BIG, num(raw.stats?.[k])));
+  s.stats.runs = Math.floor(s.stats.runs);
+  if (Array.isArray(raw.seen)) s.seen = raw.seen.filter((id) => IMPLANT_MAP.has(id));
   s.run = sanitizeRun(raw.run);
   return s;
 }
@@ -314,17 +633,27 @@ export function sanitizePokerSave(raw) {
 function sanitizeRun(r) {
   if (!r || typeof r !== "object") return null;
   try {
-    if (!Array.isArray(r.deck) || !r.deck.length || !["select", "play", "cash", "shop", "won", "over"].includes(r.phase)) return null;
+    if (!Array.isArray(r.deck) || !r.deck.length || !["select", "play", "cash", "shop", "pack", "won", "over"].includes(r.phase)) return null;
     const ids = new Set(r.deck.map((c) => c.id));
-    for (const c of r.deck) if (!(c.r >= 2 && c.r <= 14 && c.s >= 0 && c.s <= 3) || (c.e && !ENH[c.e])) return null;
+    for (const c of r.deck) {
+      if (!(c.r >= 2 && c.r <= 14 && c.s >= 0 && c.s <= 3) || (c.e && !ENH[c.e])) return null;
+      if (c.ed && !EDITIONS[c.ed]) delete c.ed;
+      if (c.sl && !SEALS[c.sl]) delete c.sl;
+    }
     for (const key of ["draw", "hand", "pile"]) if (!Array.isArray(r[key]) || r[key].some((id) => !ids.has(id))) return null;
-    r.jokers = (Array.isArray(r.jokers) ? r.jokers : []).filter((j) => j && IMPLANT_IDS.includes(j.id));
-    r.cons = (Array.isArray(r.cons) ? r.cons : []).filter((id) => consById(id)).slice(0, MAX_CONS);
+    r.jokers = (Array.isArray(r.jokers) ? r.jokers : []).filter((j) => j && IMPLANT_MAP.has(j.id));
+    for (const j of r.jokers) if (j.ed && !EDITIONS[j.ed]) delete j.ed;
+    // anciennes sauvegardes : les consommables étaient de simples identifiants
+    r.cons = (Array.isArray(r.cons) ? r.cons : []).map((c) => (typeof c === "string" ? { id: c } : c)).filter((c) => c && consById(c.id));
     r.levels = r.levels && typeof r.levels === "object" ? r.levels : {};
     r.played = r.played && typeof r.played === "object" ? r.played : {};
+    r.handX = r.handX && typeof r.handX === "object" ? r.handX : {};
     r.money = Math.floor(num(r.money));
     r.seed = num(r.seed, 1) >>> 0;
+    r.soldLog = Array.isArray(r.soldLog) ? r.soldLog.filter((id) => IMPLANT_MAP.has(id)) : [];
     if (!bossById(r.boss)) r.boss = BOSSES[0].id;
+    if (r.phase === "pack" && !r.pack) r.phase = "shop";
+    if (r.shop && !Array.isArray(r.shop.packs)) r.shop.packs = [];
     return r;
   } catch {
     return null;
@@ -335,16 +664,18 @@ function sanitizeRun(r) {
    Partie
 ===================================================================== */
 
-const passive = (run, key) => run.jokers.reduce((n, j) => n + (implantById(j.id)?.[key] || 0), 0);
-export const maxJokers = (run) => 5 + (deckById(run.deckId).slots || 0) + passive(run, "slots");
-export const handSizeOf = (run) => Math.max(1, 8 + passive(run, "handSize") + (run.blind === 2 ? bossById(run.boss).handSize || 0 : 0));
-export const hasFour = (run) => run.jokers.some((j) => implantById(j.id)?.four);
 export const currentBoss = (run) => bossById(run.boss);
+// Le boss est-il actif ? (Chicot, Citrouille sculptée et Bonbon stick le neutralisent.)
+export const bossActive = (run) => run.blind === 2 && !run.bossOff && !(run.bossDelay > 0);
+const activeBoss = (run) => (bossActive(run) ? currentBoss(run) : null);
+
+export const handSizeOf = (run) => Math.max(1, 8 + passive(run, "handSize") + (run.handBonus || 0) + (run.roundHand || 0) + (activeBoss(run)?.handSize || 0));
 export const targetOf = (run, blind = run.blind) => {
   const boss = blind === 2 ? currentBoss(run) : null;
-  return Math.floor(anteBase(run.ante) * BLINDS[blind].mult * (boss?.target ?? 1));
+  let t = anteBase(run.ante) * BLINDS[blind].mult * (boss?.target ?? 1);
+  if (blind === 2) for (const j of run.jokers) if (j.id === "cr_fleshpanopticon" && !j.off) t *= E.p(j, "a");
+  return Math.floor(clamp(t));
 };
-export const cardById = (run, id) => run.deck.find((c) => c.id === id);
 
 function rollBoss(run) {
   if (run.ante % FINAL_ANTE === 0) return pick(run, FINAL_BOSSES).id;
@@ -353,16 +684,16 @@ function rollBoss(run) {
   run.seenBosses.push(b.id);
   return b.id;
 }
-const rollTag = (run) => pick(run, TAGS).id;
+const rollTag = (run) => pick(run, TAGS.filter((t) => !t.hidden)).id;
 
 export function newRun(deckId = "neon", seed = (Math.random() * 2 ** 32) >>> 0) {
   const deckDef = deckById(deckId);
   const run = {
-    v: 1, seed: seed >>> 0, deckId: deckDef.id, ante: 1, blind: 0, phase: "select",
+    v: 2, seed: seed >>> 0, deckId: deckDef.id, ante: 1, blind: 0, phase: "select",
     money: 4 + (deckDef.money || 0), deck: [], draw: [], hand: [], pile: [], nextId: 1,
-    jokers: [], cons: [], levels: {}, played: {}, roundTypes: [],
+    jokers: [], cons: [], levels: {}, played: {}, roundTypes: [], handX: {},
     hands: 0, discards: 0, score: 0, target: 0, boss: "", seenBosses: [], tags: [], coupon: false, freeRerolls: 0,
-    shop: null, cash: null, endless: false, last: null,
+    shop: null, pack: null, cash: null, endless: false, last: null, soldLog: [], skips: 0, handsTotal: 0,
     stats: { hands: 0, bestHand: 0, bestType: "", bosses: 0, broken: 0 }
   };
   for (let s = 0; s < 4; s++) {
@@ -371,6 +702,9 @@ export function newRun(deckId = "neon", seed = (Math.random() * 2 ** 32) >>> 0) 
       run.deck.push({ id: run.nextId++, r, s, e: deckDef.id === "chrome" && r >= 11 && r <= 13 ? "chrome" : "" });
     }
   }
+  if (deckDef.cons) for (const id of deckDef.cons) addCons(run, id, { force: true });
+  if (deckDef.implant) addImplant(run, deckDef.implant);
+  for (let i = 0; i < (deckDef.codes || 0); i++) addCons(run, randomCons(run, "code"), { force: true });
   run.boss = rollBoss(run);
   run.tags = [rollTag(run), rollTag(run)];
   return run;
@@ -378,8 +712,8 @@ export function newRun(deckId = "neon", seed = (Math.random() * 2 ** 32) >>> 0) 
 
 function sortHand(run) {
   const by = run.sortBy === "suit"
-    ? (a, b) => a.s - b.s || b.r - a.r
-    : (a, b) => b.r - a.r || a.s - b.s;
+    ? (a, b) => (isStone(a) - isStone(b)) || a.s - b.s || b.r - a.r
+    : (a, b) => (isStone(a) - isStone(b)) || b.r - a.r || a.s - b.s;
   run.hand.sort((x, y) => by(cardById(run, x), cardById(run, y)));
 }
 export function setSort(run, mode) { run.sortBy = mode === "suit" ? "suit" : "rank"; sortHand(run); }
@@ -389,171 +723,331 @@ function drawTo(run, n) {
   sortHand(run);
 }
 
+// Appelle un crochet sur tous les implants actifs (dans l'ordre, sur une copie : un implant peut en détruire un autre).
+function hook(run, name, ...args) {
+  let total = 0;
+  for (const j of [...run.jokers]) {
+    if (j.off || !run.jokers.includes(j)) continue;
+    const def = implantById(j.id);
+    if (def?.[name]) total += Number(def[name](run, ...args, j)) || 0;
+  }
+  return total;
+}
+
 // Lance la manche choisie (petite, grosse ou boss).
 export function startBlind(run) {
   if (run.phase !== "select") return false;
   const deckDef = deckById(run.deckId);
-  const boss = run.blind === 2 ? currentBoss(run) : null;
+  run.bossOff = false;
+  run.bossDelay = 0;
+  if (run.blind === 2) {
+    if (E.has(run, "v_chicot")) run.bossOff = true;
+    else if (run.carved > 0) { run.carved -= 1; run.bossOff = true; }
+    const sticks = run.jokers.find((j) => j.id === "cr_candy_sticks" && !j.off);
+    if (sticks && !run.bossOff) { run.bossDelay = Math.max(1, Math.round(E.p(sticks, "a"))); killImplant(run, sticks, { force: true }); }
+  }
+  const boss = run.blind === 2 && !run.bossOff ? currentBoss(run) : null;
   run.hands = boss?.oneHand ? 1 : Math.max(1, 4 + passive(run, "hands") + (deckDef.hands || 0));
   run.discards = boss?.noDiscard ? 0 : Math.max(0, 3 + passive(run, "discards") + (deckDef.discards || 0));
+  run.startHands = run.hands;
+  run.startDiscards = run.discards;
   run.score = 0;
   run.target = targetOf(run);
   run.roundTypes = [];
+  run.roundHand = 0;
+  run.discardsUsed = 0;
+  run.roundSold = 0;
   run.draw = shuffle(run, run.deck.map((c) => c.id));
   run.hand = [];
   run.pile = [];
   run.last = null;
   run.phase = "play";
-  drawTo(run, handSizeOf(run));
+  hook(run, "blind");
+  drawTo(run, run.effarcire ? run.deck.length : handSizeOf(run));
+  run.effarcire = false;
   return true;
 }
 
 // Passe la petite ou la grosse mise : on gagne l'étiquette affichée, sans les €$ de la manche.
 export function skipBlind(run) {
   if (run.phase !== "select" || run.blind === 2) return null;
-  const tag = run.tags[run.blind];
+  let tag = run.tags[run.blind];
+  if (E.has(run, "cr_kittyprinter")) tag = "cat";
+  run.skips = (run.skips || 0) + 1;
+  hook(run, "skip");
   const result = applyTag(run, tag);
   run.blind += 1;
   return result;
 }
 
-function applyTag(run, tag) {
+// Applique un badge (Energia en crée des copies).
+function applyTag(run, tag, copy = false) {
+  const msg = applyTagOnce(run, tag);
+  if (!copy) {
+    hook(run, "tagGained", tag);
+    for (const j of run.jokers) {
+      if (j.id !== "cr_energia" || j.off) continue;
+      const n = Math.min(40, Math.round(j.v || E.p(j, "a")));
+      for (let i = 0; i < n; i++) applyTagOnce(run, tag);
+      j.v = (j.v || E.p(j, "a")) + E.p(j, "b");
+    }
+  }
+  return msg;
+}
+function applyTagOnce(run, tag) {
   if (tag === "money") { run.money += 8; return "+8 €$"; }
   if (tag === "freeJoker") { run.coupon = true; return "Coupon : premier implant gratuit à la prochaine boutique"; }
   if (tag === "reroll") { run.freeRerolls += 2; return "2 relances gratuites à la prochaine boutique"; }
   if (tag === "level") {
-    const hand = pick(run, HANDS.filter((x) => x.id !== "five"));
-    run.levels[hand.id] = (run.levels[hand.id] || 1) + 1;
+    const hand = pick(run, HANDS.filter((x) => !x.secret));
+    levelUp(run, hand.id);
     return `${hand.name} passe au niveau ${run.levels[hand.id]}`;
   }
-  if (run.cons.length < MAX_CONS) { const hk = pick(run, HACKS); run.cons.push(hk.id); return `Hack gratuit : ${hk.name}`; }
+  if (tag === "rare") { const d = randomImplant(run, 3); return d && addImplant(run, d.id) ? `Implant rare : ${d.name}` : "Plus de place pour l'implant rare"; }
+  if (tag === "neg") { run.nextEd = "neg"; return "Le prochain implant de la boutique sera Négatif"; }
+  if (tag === "poly") { run.nextEd = "poly"; return "Le prochain implant de la boutique sera Polychrome"; }
+  if (tag === "invest") { run.invest = (run.invest || 0) + 15; return "+15 €$ après le prochain boss"; }
+  if (tag === "cat") { run.cat = (run.cat || 0) + 1; return `Badge Chat niveau ${run.cat} : miaou`; }
+  if (tag === "doublem") { const d = randomImplant(run, 0, { filter: (x) => x.m }); return d && addImplant(run, d.id) ? `Implant M : ${d.name}` : "Plus de place pour l'implant M"; }
+  if (tag === "spectral") {
+    if (roomC(run)) { const id = randomCons(run, "spectre"); addCons(run, id); return `Spectre gratuit : ${consById(id).name}`; }
+    run.money += 4; return "+4 €$ (plus de place pour un Spectre)";
+  }
+  if (roomC(run)) { const hk = pick(run, HACKS); addCons(run, hk.id); return `Hack gratuit : ${hk.name}`; }
   run.money += 3;
   return "+3 €$ (plus de place pour un Hack)";
 }
 
 /* ---------- Score d'une main ---------- */
 
-// Calcule le score d'une main sans rien modifier (aperçu) ou en l'appliquant (apply = true).
-// Renvoie { type, scoring (ids), chips, mult, total, events, broken (ids), money }.
-export function scoreHand(run, ids, { apply = false } = {}) {
-  const boss = run.blind === 2 ? currentBoss(run) : null;
+// Joue la main sur la partie (la modifie : états des implants, argent, cartes…). L'aperçu l'appelle sur une copie.
+// run.hands est déjà décrémenté. Renvoie { type, scoring (ids), chips, mult, total, events, broken, destroyed, money… }.
+function score(run, ids) {
+  const boss = activeBoss(run);
   const played = ids.map((id) => cardById(run, id)).filter(Boolean);
-  const { type, scoring } = evaluate(played, { four: hasFour(run) });
+  let { type, scoring, has } = evaluate(played, { four: hasFour(run), paved: pavedOf(run), run });
+  if (run.exploit && played.length) {
+    type = run.exploit;
+    scoring = played;
+    has = { ...has, [type]: true };
+    run.exploit = "";
+  }
+  if (E.has(run, "v_splash")) scoring = [...played];
+  run.played[type] = (run.played[type] || 0) + 1;
+  run.handsTotal = (run.handsTotal || 0) + 1;
   const base = handBase(run, type);
   const events = [];
-  const saveSeed = run.seed;
   let chips = boss?.halve ? Math.floor(base.chips / 2) : base.chips;
   let mult = boss?.halve ? Math.max(1, Math.floor(base.mult / 2)) : base.mult;
   let money = 0;
   let where = null;
-  const ev = (e) => events.push({ ...where, ...e, chips, mult });
+  const ev = (e) => { if (events.length < 600) events.push({ ...where, ...e, chips, mult }); };
+  const heldCards = run.hand.filter((id) => !ids.includes(id)).map((id) => cardById(run, id)).filter(Boolean);
+  const hx = handById(type);
   const x = {
-    run, type, played, scoring,
-    addChips(n) { chips += n; ev({ text: `+${n}`, kind: "chips" }); },
-    addMult(n) { mult += n; ev({ text: `+${n} multi`, kind: "mult" }); },
-    xMult(n) { mult *= n; ev({ text: `×${(Math.round(n * 100) / 100).toLocaleString("fr-FR")} multi`, kind: "xmult" }); },
-    addMoney(n) { money += n; ev({ text: `+${n} €$`, kind: "money" }); }
+    run, E, type, has, played, scoring, held: heldCards, boss,
+    last: run.hands === 0 || E.has(run, "cr_panopticon"),
+    first: run.roundTypes.length === 0 || E.has(run, "cr_maze"),
+    destroy: new Set(), kill: [], cardTrig: 0, jTrig: 0, up: false, jk: -1,
+    get chips() { return chips; }, set chips(v) { chips = clamp(v); },
+    get mult() { return mult; }, set mult(v) { mult = clamp(v); },
+    addChips(n) { if (!n) return; if (x.up) { x.up = false; x.xChips(n); x.up = true; return; } chips = clamp(chips + n); ev({ text: `${n >= 0 ? "+" : ""}${fmtNum(n)}`, kind: "chips" }); },
+    addMult(n) { if (!n) return; mult = clamp(mult + n); ev({ text: `${n >= 0 ? "+" : ""}${fmtNum(n)} multi`, kind: "mult" }); },
+    xMult(n) {
+      if (n === 1) return;
+      mult = clamp(mult * n); ev({ text: `×${fmtNum(n)} multi`, kind: "xmult" });
+      for (const j of run.jokers) if (j.id === "cr_exponentia" && !j.off) grow(run, j, E.p(j, "b"), "v", 1);
+    },
+    xChips(n) { if (n === 1) return; if (x.up) return x.eChips(n); chips = clamp(chips * n); ev({ text: `×${fmtNum(n)} jetons`, kind: "xchips" }); },
+    eMult(n) { if (n === 1) return; mult = clamp(Math.sign(mult) * Math.abs(mult) ** n); ev({ text: `^${fmtNum(n)} multi`, kind: "emult" }); },
+    eChips(n) { if (n === 1) return; chips = clamp(Math.sign(chips) * Math.abs(chips) ** n); ev({ text: `^${fmtNum(n)} jetons`, kind: "emult" }); },
+    addMoney(n) { if (!n) return; money += n; ev({ text: `${n >= 0 ? "+" : ""}${n} €$`, kind: "money" }); },
+    info(text) { ev({ text, kind: "info" }); }
   };
-  events.push({ kind: "base", chips, mult, text: `${handById(type).name} niv. ${base.level}` });
+  events.push({ kind: "base", chips, mult, text: `${hx.name} niv. ${base.level}` });
 
+  // Cartes désactivées (boss, Masque, Exposé…).
   const dead = new Set();
-  if (boss?.debuff) for (const c of played) if (boss.debuff(c)) dead.add(c.id);
-  const heldCards = run.hand.filter((id) => !ids.includes(id)).map((id) => cardById(run, id));
-  if (boss?.debuff) for (const c of heldCards) if (boss.debuff(c)) dead.add(c.id);
+  const isDead = (c) => (boss?.debuff && boss.debuff(c, run)) || run.jokers.some((j) => !j.off && implantById(j.id)?.debuff?.(run, c, j));
+  for (const c of [...played, ...heldCards]) if (isDead(c)) dead.add(c.id);
 
   // Implant désactivé par le Noyau Corpo (tiré au hasard à chaque main).
   const jammed = boss?.jam && run.jokers.length ? (run.jam ?? -1) : -1;
-  const effOf = (k) => {
-    if (k === jammed) return null;
+  // Effet d'un implant : les copieurs (Miroir, Remue-méninges, Vieux modèle) prennent celui d'un autre.
+  const effOf = (k, depth = 0) => {
+    if (k === jammed || k < 0 || k >= run.jokers.length || depth > 6) return null;
     const j = run.jokers[k];
-    if (j.id !== "miroir") return { def: implantById(j.id), j };
-    const right = run.jokers[k + 1];
-    if (!right || right.id === "miroir" || k + 1 === jammed) return null;
-    return { def: implantById(right.id), j: right };
+    if (j.off) return null;
+    const def = implantById(j.id);
+    if (def.copy) {
+      const t = def.copy(run, k);
+      if (t === k || t < 0) return null;
+      return effOf(t, depth + 1);
+    }
+    return { def, j, k };
   };
+  const effs = (k) => {
+    const e = effOf(k);
+    if (!e) return [];
+    const list = [e];
+    const j = run.jokers[k];
+    if (j.abs) for (const id of j.abs) { const d = implantById(id); if (d && !d.copy) list.push({ def: d, j, k }); }
+    return list;
+  };
+  const caer = (k) => [k - 1, k + 1].some((i) => run.jokers[i]?.id === "cr_caeruleum" && !run.jokers[i].off && i !== jammed);
 
   const fail = (boss?.needFive && played.length < 5) || (boss?.noRepeat && run.roundTypes.includes(type));
   const broken = [];
   if (!fail) {
+    // 0) avant le score (implants qui grandissent selon la main, cartes transformées…)
+    for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.before) { where = { joker: k }; x.jk = k; e.def.before(x, e.j); }
+    x.jk = -1;
     // 1) cartes comptées, de gauche à droite
-    scoring.forEach((c, index) => {
-      if (dead.has(c.id)) { where = { card: c.id }; ev({ text: "désactivée", kind: "dead" }); return; }
-      const triggers = 1 + (index === 0 ? run.jokers.filter((j, k) => k !== jammed && (j.id === "echo" || (j.id === "miroir" && run.jokers[k + 1]?.id === "echo"))).length : 0);
+    const cardOnce = (c) => {
+      x.addChips(cardChips(run, c));
+      if (c.e === "neon") x.addChips(30);
+      if (c.e === "chrome") x.addMult(4);
+      if (c.e === "verre") x.xMult(2);
+      if (c.e === "chance" || (c.e === "echo" && E.has(run, "cr_cat_owl"))) {
+        let hit = false;
+        if (chance(run, 1, 5)) { x.addMult(20); hit = true; }
+        if (chance(run, 1, 15)) { x.addMoney(20); hit = true; }
+        if (hit) for (const j of run.jokers) if (!j.off) implantById(j.id)?.lucky?.(x, c, j);
+      }
+      if (c.ed === "foil") x.addChips(50);
+      if (c.ed === "holo") x.addMult(10);
+      if (c.ed === "poly") x.xMult(1.5);
+      if (c.ed === "astral") x.eMult(1.1);
+      if (c.sl === "or") x.addMoney(3);
+      for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.card) { where = { card: c.id, joker: k }; x.jk = k; x.up = caer(k); e.def.card(x, c, e.j); x.up = false; }
+      x.jk = -1;
+      x.cardTrig += 1;
+    };
+    for (const c of [...scoring]) {
+      if (dead.has(c.id)) { where = { card: c.id }; ev({ text: "désactivée", kind: "dead" }); continue; }
+      let triggers = 1;
+      if (c.sl === "rouge") triggers += 1;
+      if ((c.e === "echo" || (c.e === "chance" && E.has(run, "cr_cat_owl"))) && chance(run, 1, 2)) triggers += 2;
+      for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.retrig) triggers += Number(e.def.retrig(x, c, e.j)) || 0;
+      triggers = Math.min(41, triggers);
       for (let t = 0; t < triggers; t++) {
         where = { card: c.id };
-        x.addChips(cardChips(c));
-        if (c.e === "neon") x.addChips(30);
-        if (c.e === "chrome") x.addMult(4);
-        if (c.e === "verre") x.xMult(2);
-        for (let k = 0; k < run.jokers.length; k++) {
-          const eff = effOf(k);
-          if (eff?.def.card) { where = { card: c.id, joker: k }; eff.def.card(x, c, eff.j); }
-        }
-        if (t > 0) { where = { card: c.id }; ev({ text: "Écho !", kind: "info" }); }
+        if (t > 0) { ev({ text: "Encore !", kind: "info" }); for (const j of run.jokers) if (!j.off) implantById(j.id)?.retriggered?.(x, c, j); }
+        cardOnce(c);
       }
-      if (c.e === "verre" && rand(run) < 0.25) broken.push(c.id);
-    });
+      if (c.e === "verre" && chance(run, 1, 4)) broken.push(c.id);
+    }
     // 2) cartes gardées en main
     for (const c of heldCards) {
       if (dead.has(c.id)) continue;
-      where = { held: c.id };
-      if (c.e === "acier") x.xMult(1.5);
-      for (let k = 0; k < run.jokers.length; k++) {
-        const eff = effOf(k);
-        if (eff?.def.held) { where = { held: c.id, joker: k }; eff.def.held(x, c, eff.j); }
+      let triggers = 1 + (c.sl === "rouge" ? 1 : 0);
+      for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.heldRetrig) triggers += Number(e.def.heldRetrig(x, c, e.j)) || 0;
+      triggers = Math.min(41, triggers);
+      for (let t = 0; t < triggers; t++) {
+        where = { held: c.id };
+        if (c.e === "acier") x.xMult(1.5 + (run.steelBonus || 0));
+        for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.held) { where = { held: c.id, joker: k }; x.jk = k; e.def.held(x, c, e.j); }
+        x.jk = -1;
       }
     }
-    // 3) implants, de gauche à droite (les crochets lisent run.hands : on simule la main déjà jouée)
-    const handsBefore = run.hands;
-    run.hands = Math.max(0, handsBefore - 1);
+    // 3) implants, de gauche à droite (éditions, effet principal, effets « sur chaque implant »)
+    const jTrig = run.jokers.map(() => 1);
     for (let k = 0; k < run.jokers.length; k++) {
-      const eff = effOf(k);
-      if (eff?.def.main) { where = { joker: k }; eff.def.main(x, eff.j); }
+      const jj = run.jokers[k];
+      if (jj.off || k === jammed) continue;
+      const def = implantById(jj.id);
+      if (def.jRetrig) for (let t = 0; t < run.jokers.length; t++) jTrig[t] += Number(def.jRetrig(run, t, k, jj, x)) || 0;
     }
-    run.hands = handsBefore;
+    for (let k = 0; k < run.jokers.length; k++) {
+      const jj = run.jokers[k];
+      if (!jj || jj.off || k === jammed) continue;
+      const def = implantById(jj.id);
+      const n = Math.min(41, Math.max(1, jTrig[k] || 1));
+      for (let t = 0; t < n; t++) {
+        where = { joker: k };
+        x.jk = k;
+        if (t > 0) ev({ text: "Encore !", kind: "info" });
+        if (jj.ed === "foil") x.addChips(50);
+        if (jj.ed === "holo") x.addMult(10);
+        x.up = caer(k);
+        for (const e of effs(k)) if (e.def.main) { where = { joker: k }; e.def.main(x, e.j); }
+        x.up = false;
+        for (let o = 0; o < run.jokers.length; o++) {
+          const oj = run.jokers[o];
+          if (o === k || oj.off || o === jammed) continue;
+          const od = implantById(oj.id);
+          if (od.other) { where = { joker: o }; od.other(x, jj, oj, def); }
+        }
+        if (jj.ed === "poly") x.xMult(1.5);
+        if (jj.ed === "astral") x.eMult(1.1);
+        x.jTrig += 1;
+      }
+    }
+    x.jk = -1;
+    // 4) après le score : implants qui grandissent, cartes détruites…
+    for (let k = 0; k < run.jokers.length; k++) for (const e of effs(k)) if (e.def.after) { where = { joker: k }; x.jk = k; e.def.after(x, e.j); }
+    x.jk = -1;
   } else {
     where = null;
     ev({ text: boss.needFive ? "Il faut jouer 5 cartes !" : "Main déjà jouée !", kind: "dead" });
   }
-  const total = fail ? 0 : Math.floor(chips * mult);
-  if (!apply) run.seed = saveSeed;     // l'aperçu ne doit pas consommer le hasard
-  return { type, scoring: scoring.map((c) => c.id), chips, mult, total, events, broken, money, dead: [...dead], jammed, failed: !!fail };
+  for (const j of x.kill) killImplant(run, j, { force: true });
+  const total = fail ? 0 : Math.max(0, Math.floor(clamp(chips * mult)));
+  const destroyed = [...new Set([...broken, ...x.destroy])];
+  return { type, scoring: scoring.map((c) => c.id), chips, mult, total, events, broken, destroyed, money, dead: [...dead], jammed, failed: !!fail };
 }
 
-// Joue les cartes sélectionnées (1 à 5). Renvoie le résultat (et run.phase passe à "cash" ou "over" si la manche se termine).
+// Aperçu d'une main : on la joue sur une copie de la partie (rien n'est modifié).
+export function scoreHand(run, ids) {
+  const copy = structuredClone(run);
+  copy.hands = Math.max(0, copy.hands - 1);
+  return score(copy, ids);
+}
+
+// Joue les cartes sélectionnées. Renvoie le résultat (et run.phase passe à "cash" ou "over" si la manche se termine).
 export function playHand(run, ids) {
   if (run.phase !== "play" || run.hands <= 0) return null;
-  ids = ids.filter((id) => run.hand.includes(id)).slice(0, 5);
-  if (!ids.length) return null;
-  const boss = run.blind === 2 ? currentBoss(run) : null;
+  ids = ids.filter((id) => run.hand.includes(id)).slice(0, selLimit(run));
+  if (!ids.length && !canPlayNone(run)) return null;
+  const boss = activeBoss(run);
   if (boss?.jam && run.jokers.length) run.jam = Math.floor(rand(run) * run.jokers.length); else run.jam = -1;
   if (boss?.tax) run.money -= boss.tax * ids.length;
-  const res = scoreHand(run, ids, { apply: true });
   run.hands -= 1;
-  run.score += res.total;
+  const res = score(run, ids);
+  if (run.bossDelay > 0) run.bossDelay -= 1;
+  run.score = clamp(run.score + res.total);
   run.money += res.money;
   run.roundTypes.push(res.type);
-  run.played[res.type] = (run.played[res.type] || 0) + 1;
   run.stats.hands += 1;
   if (res.total > run.stats.bestHand) { run.stats.bestHand = res.total; run.stats.bestType = res.type; }
-  if (contains(res.type, "two")) for (const j of run.jokers) if (j.id === "compilateur") j.v = (j.v || 0) + 2;
 
-  // cartes jouées → défausse ; verre brisé → détruit
+  // cartes jouées → défausse ; cartes détruites (verre brisé, Pyromane…) → retirées du deck
   run.hand = run.hand.filter((id) => !ids.includes(id));
   if (res.broken.length) {
-    run.deck = run.deck.filter((c) => !res.broken.includes(c.id));
     run.stats.broken += res.broken.length;
     for (const j of run.jokers) if (j.id === "cristal") j.v = (j.v || 0) + res.broken.length;
   }
-  run.pile.push(...ids.filter((id) => !res.broken.includes(id)));
+  const gone = new Set(res.destroyed);
+  run.pile.push(...ids.filter((id) => !gone.has(id)));
+  if (gone.size) destroyCards(run, [...gone]);
   run.last = { type: res.type, total: res.total };
+  checkEnd(run, res);
+  return res;
+}
 
+// Fin de main : manche gagnée, perdue (Bouée, Citrouille) ou on repioche.
+function checkEnd(run, res = {}) {
   if (run.score >= run.target) {
     winRound(run);
   } else if (run.hands <= 0) {
-    const buoy = run.jokers.findIndex((j) => j.id === "bouee");
+    const buoy = run.jokers.findIndex((j) => j.id === "bouee" && !j.off);
+    const pumpkin = run.jokers.find((j) => j.id === "cr_pumpkin" && !j.off);
     if (buoy >= 0 && run.score >= run.target * 0.25) {
       run.jokers.splice(buoy, 1);
+      res.saved = true;
+      winRound(run, true);
+    } else if (pumpkin && run.score >= run.target * 0.5) {
+      killImplant(run, pumpkin, { force: true });
       res.saved = true;
       winRound(run, true);
     } else {
@@ -562,17 +1056,20 @@ export function playHand(run, ids) {
   } else {
     drawTo(run, handSizeOf(run));
   }
-  return res;
 }
 
 export function discard(run, ids) {
   if (run.phase !== "play" || run.discards <= 0) return false;
-  ids = ids.filter((id) => run.hand.includes(id)).slice(0, 5);
+  ids = ids.filter((id) => run.hand.includes(id)).slice(0, selLimit(run));
   if (!ids.length) return false;
   run.discards -= 1;
+  run.discardsUsed = (run.discardsUsed || 0) + 1;
+  const cards = ids.map((id) => cardById(run, id));
   run.hand = run.hand.filter((id) => !ids.includes(id));
   run.pile.push(...ids);
-  for (const j of run.jokers) if (j.id === "ferrailleur") j.v = (j.v || 0) + 3 * ids.length;
+  for (const c of cards) if (c.sl === "violet") addCons(run, pick(run, HACKS).id);
+  for (const j of run.jokers) if (j.id === "ferrailleur" && !j.off) j.v = (j.v || 0) + 3 * ids.length;
+  hook(run, "discard", cards);
   drawTo(run, handSizeOf(run));
   return true;
 }
@@ -583,24 +1080,40 @@ function winRound(run, saved = false) {
   const blind = BLINDS[run.blind];
   lines.push({ label: `${blind.name} battue`, n: blind.reward });
   if (run.hands > 0) lines.push({ label: `Mains restantes (${run.hands})`, n: run.hands });
-  const interest = Math.min(5, Math.floor(Math.max(0, run.money) / 5));
+  let interest = Math.min(5, Math.floor(Math.max(0, run.money) / 5));
+  if (run.payload) { interest *= 3; run.payload = false; }
   if (interest) lines.push({ label: "Intérêts (1 €$ par tranche de 5, 5 max)", n: interest });
-  const gold = run.hand.map((id) => cardById(run, id)).filter((c) => c?.e === "or").length;
+  const heldCards = run.hand.map((id) => cardById(run, id)).filter(Boolean);
+  const gold = heldCards.filter((c) => c.e === "or").length;
   if (gold) lines.push({ label: `Cartes en or en main (${gold})`, n: 3 * gold });
+  for (const c of heldCards) if (c.sl === "bleu" && run.last) addCons(run, `p_${run.last.type}`);
   const lost = [];
-  for (const j of run.jokers) {
+  const names = new Map(run.jokers.map((j) => [j, implantById(j.id).name]));
+  for (const j of [...run.jokers]) {
+    if (!run.jokers.includes(j)) continue;
     const def = implantById(j.id);
+    // autocollants
+    if (j.st?.r) { lines.push({ label: `Location : ${def.name}`, n: -3 }); for (const o of run.jokers) if (o.id === "cr_poor_joker" && !o.off) grow(run, o, E.p(o, "a")); }
+    if (j.st?.p && !j.off) {
+      j.pr = (j.pr ?? 5) - 1;
+      if (j.pr <= 0) { j.off = true; for (const o of run.jokers) if (o.id === "cr_fading_joker" && !o.off) grow(run, o, E.p(o, "a"), "v", 1); }
+    }
+    if (j.st?.b && chance(run, 1, 10)) { killImplant(run, j, { force: true }); continue; }
+    if (j.off) continue;
     if (def.endRound) {
       const n = def.endRound(run, j);
-      if (n) lines.push({ label: def.name, n });
-      if (j.dead) lost.push(def.name);
+      if (n) lines.push({ label: def.name, n: Math.round(n) });
     }
   }
-  run.jokers = run.jokers.filter((j) => !j.dead);
+  for (const [j, name] of names) if (!run.jokers.includes(j)) lost.push(name);
   if (run.blind === 2) {
     run.stats.bosses += 1;
-    for (const j of run.jokers) if (j.id === "veteran") j.v = (j.v || 0) + 1;
+    for (const j of run.jokers) if (j.id === "veteran" && !j.off) j.v = (j.v || 0) + 1;
+    if (run.invest) { lines.push({ label: "Investissement", n: run.invest }); run.invest = 0; }
+    hook(run, "bossBeaten");
+    for (const [j, name] of names) if (!run.jokers.includes(j) && !lost.includes(name)) lost.push(name);
   }
+  run.roundHand = 0;
   run.cash = { lines, total: lines.reduce((a, l) => a + l.n, 0), lost, saved };
   run.phase = "cash";
 }
@@ -618,10 +1131,11 @@ export function collect(run) {
     run.blind = 0;
     run.boss = rollBoss(run);
     run.tags = [rollTag(run), rollTag(run)];
+    hook(run, "anteUp");
   } else {
     run.blind += 1;
   }
-  if (finalWin) { run.phase = "won"; return true; }
+  if (finalWin) { run.phase = "won"; run.wonOnce = true; return true; }
   openShop(run);
   return true;
 }
@@ -635,93 +1149,263 @@ export function continueEndless(run) {
 
 /* ---------- Boutique ---------- */
 
-function rollImplant(run, exclude) {
+// Carte de crédit : on peut s'endetter jusqu'à -20 €$.
+export const debtLimit = (run) => (E.has(run, "v_credit") ? 20 : 0);
+export const canAfford = (run, n) => run.money + debtLimit(run) >= n;
+
+function rollRarity(run) {
   const roll = rand(run);
-  const rarity = roll < 0.7 ? 1 : roll < 0.95 ? 2 : 3;
-  const owned = new Set([...run.jokers.map((j) => j.id), ...exclude]);
-  let pool = IMPLANTS.filter((x) => x.rarity === rarity && !owned.has(x.id));
-  if (!pool.length) pool = IMPLANTS.filter((x) => !owned.has(x.id));
-  return pool.length ? pick(run, pool) : null;
+  if (roll < 0.03) return 7;                 // bonbons (Cryptid)
+  if (roll < 0.62) return 1;
+  if (roll < 0.87) return 2;
+  if (roll < 0.975) return 3;
+  return 5;                                  // épiques (Cryptid)
+}
+function rollEdition(run) {
+  const r = rand(run);
+  if (r < 0.006) return "neg";
+  if (r < 0.018) return "poly";
+  if (r < 0.048) return "holo";
+  if (r < 0.088) return "foil";
+  return "";
+}
+function rollStickers(run, def) {
+  if (run.ante < 4 || def.rarity >= 7 || rand(run) > 0.15) return null;
+  const r = rand(run);
+  return r < 0.3 ? { e: 1 } : r < 0.6 ? { p: 1 } : { r: 1 };
+}
+export function implantPrice(def, ed, st) {
+  if (st?.r) return 1;
+  return Math.max(0, def.price + (ed ? EDITIONS[ed].price : 0));
 }
 
 function rollItem(run, taken) {
   const roll = rand(run);
-  if (roll < 0.6) {
-    const imp = rollImplant(run, taken);
-    if (imp) { taken.push(imp.id); return { kind: "implant", id: imp.id, price: imp.price }; }
+  if (roll < 0.55) {
+    const imp = randomImplant(run, rollRarity(run), { exclude: taken });
+    if (imp) {
+      taken.push(imp.id);
+      let ed = rollEdition(run);
+      if (run.nextEd) { ed = run.nextEd; run.nextEd = ""; }
+      const st = rollStickers(run, imp);
+      return { kind: "implant", id: imp.id, ed, st, price: implantPrice(imp, ed, st) };
+    }
   }
-  if (roll < 0.85) {
+  if (roll < 0.75) {
     // Patchs : on favorise un peu les mains les plus jouées
-    const favs = Object.entries(run.played).sort((a, b) => b[1] - a[1]).map(([k]) => k);
-    const hand = favs.length && rand(run) < 0.4 ? favs[0] : pick(run, HAND_IDS.filter((h) => h !== "five" || run.played.five)).toString();
+    const favs = Object.entries(run.played).filter(([k]) => k !== "none").sort((a, b) => b[1] - a[1]).map(([k]) => k);
+    const hand = favs.length && rand(run) < 0.4 ? favs[0] : randomCons(run, "patch").slice(2);
     return { kind: "patch", id: `p_${hand}`, price: 3 };
   }
-  return { kind: "hack", id: pick(run, HACKS).id, price: 3 };
+  if (roll < 0.95) return { kind: "hack", id: randomCons(run, "hack"), price: 3 };
+  return { kind: "code", id: randomCons(run, "code"), price: 4 };
+}
+
+export const PACKS = {
+  hack: { name: "Paquet Arcane", text: "Choisis {p} Hack parmi {n}", icon: "✧" },
+  celeste: { name: "Paquet Céleste", text: "Choisis {p} Patch parmi {n}", icon: "⬆" },
+  standard: { name: "Paquet Standard", text: "Ajoute {p} carte parmi {n} à ton deck", icon: "▦" },
+  fixer: { name: "Paquet Fixer", text: "Choisis {p} implant parmi {n}", icon: "◆" },
+  spectre: { name: "Paquet Spectral", text: "Choisis {p} Spectre parmi {n}", icon: "👻" },
+  code: { name: "Paquet Code", text: "Choisis {p} Code parmi {n}", icon: "</>" }
+};
+export const packText = (p) => PACKS[p.kind].text.replace("{p}", p.picks).replace("{n}", p.size);
+function rollPack(run) {
+  const r = rand(run) * 100;
+  const kind = r < 30 ? "hack" : r < 60 ? "celeste" : r < 80 ? "standard" : r < 90 ? "fixer" : r < 96 ? "spectre" : "code";
+  const mega = rand(run) < 0.2;
+  const small = kind === "fixer" || kind === "spectre" || kind === "code";
+  const size = mega ? 5 : small ? 2 : 3;
+  return { kind, size, picks: mega ? 2 : 1, price: (mega ? 8 : 4) + (kind === "fixer" ? 1 : 0), mega };
 }
 
 function openShop(run) {
   run.phase = "shop";
-  run.shop = { items: [], reroll: 5 };
+  run.shop = { items: [], packs: [], reroll: 5 };
   fillShop(run);
+  const nPacks = 2 + passive(run, "packs");
+  run.shop.packs = Array.from({ length: Math.min(6, nPacks) }, () => rollPack(run));
   if (run.coupon) {
     const first = run.shop.items.find((it) => it.kind === "implant");
     if (first) { first.price = 0; run.coupon = false; }
   }
+  if (run.stored?.length) { run.shop.items.push(...run.stored.map((it) => ({ ...it, sold: false }))); run.stored = []; }
 }
 
 function fillShop(run) {
   const taken = [];
-  run.shop.items = [0, 1, 2].map(() => rollItem(run, taken));
-  // une carte améliorée à vendre (on l'ajoute au deck)
-  const enh = pick(run, Object.keys(ENH));
-  run.shop.card = { r: rint(run, 2, 14), s: rint(run, 0, 3), e: enh, price: 3 + (enh === "verre" || enh === "acier" ? 2 : 1), sold: false };
+  const n = Math.min(8, 3 + passive(run, "shopSlots"));
+  run.shop.items = Array.from({ length: n }, () => rollItem(run, taken));
+  run.shop.card = randomPlayingCard(run, { enh: 1, ed: 0.15, sl: 0.15 });
+  run.shop.card.price = 3 + (run.shop.card.e === "verre" || run.shop.card.e === "acier" ? 2 : 1) + (run.shop.card.ed ? 2 : 0) + (run.shop.card.sl ? 2 : 0);
+  run.shop.card.sold = false;
 }
 
+function randomPlayingCard(run, { enh = 0.4, ed = 0.1, sl = 0.15 } = {}) {
+  const c = { r: rint(run, 2, 14), s: rint(run, 0, 3), e: "" };
+  if (rand(run) < enh) c.e = pick(run, ENH_IDS);
+  if (rand(run) < ed) c.ed = pick(run, ["foil", "foil", "holo", "holo", "poly"]);
+  if (rand(run) < sl) c.sl = pick(run, Object.keys(SEALS));
+  return c;
+}
+
+export function rerollCost(run) {
+  if (E.has(run, "cr_crustulum")) return 0;
+  if (run.candyRerolls > 0) return 1;
+  return run.shop.reroll;
+}
 export function reroll(run) {
   if (run.phase !== "shop") return false;
   if (run.freeRerolls > 0) run.freeRerolls -= 1;
   else {
-    if (run.money < run.shop.reroll) return false;
-    run.money -= run.shop.reroll;
-    run.shop.reroll += 1;
+    const cost = rerollCost(run);
+    if (!canAfford(run, cost)) return false;
+    spend(run, cost);
+    if (cost === 1 && run.candyRerolls > 0) run.candyRerolls -= 1;
+    else if (cost) run.shop.reroll += 1;
   }
+  const stored = run.shop.items.filter((it) => it.keep);
   fillShop(run);
+  run.shop.items.push(...stored);
+  hook(run, "reroll");
   return true;
 }
 
-// Achète l'objet n° index de la boutique ("card" pour la carte). Renvoie un message d'erreur ou null.
+// Dépenser de l'argent (Redeo compte ce qui est dépensé).
+function spend(run, n) {
+  run.money -= n;
+  if (n > 0) { run.spent = (run.spent || 0) + n; hook(run, "spent", n); }
+}
+
+// Achète l'objet n° index de la boutique ("card" pour la carte, "pack:i" pour un paquet). Renvoie un message d'erreur ou null.
 export function buy(run, index) {
   if (run.phase !== "shop") return "La boutique est fermée.";
   if (index === "card") {
     const c = run.shop.card;
     if (!c || c.sold) return "Déjà vendue.";
-    if (run.money < c.price) return "Pas assez d'€$.";
-    run.money -= c.price;
-    run.deck.push({ id: run.nextId++, r: c.r, s: c.s, e: c.e });
+    if (!canAfford(run, c.price)) return "Pas assez d'€$.";
+    spend(run, c.price);
     c.sold = true;
+    if (monopolyEats(run)) return "Le Billet de Monopoly a détruit ton achat !";
+    addCard(run, c);
+    hook(run, "bought", { kind: "card" });
     return null;
   }
+  if (typeof index === "string" && index.startsWith("pack:")) return buyPack(run, Number(index.slice(5)));
   const it = run.shop.items[index];
   if (!it || it.sold) return "Déjà vendu.";
-  if (run.money < it.price) return "Pas assez d'€$.";
+  if (!canAfford(run, it.price)) return "Pas assez d'€$.";
   if (it.kind === "implant") {
-    if (run.jokers.length >= maxJokers(run)) return "Plus d'emplacement d'implant (revends-en un).";
-    run.jokers.push({ id: it.id });
-  } else {
-    if (run.cons.length >= MAX_CONS) return "Plus de place pour un consommable (utilise-en un).";
-    run.cons.push(it.id);
-  }
-  run.money -= it.price;
+    const def = implantById(it.id);
+    if (it.ed !== "neg" && !def.free && !roomJ(run)) return "Plus d'emplacement d'implant (revends-en un).";
+  } else if (!roomC(run)) return "Plus de place pour un consommable (utilise-en un).";
+  spend(run, it.price);
   it.sold = true;
+  if (monopolyEats(run)) return "Le Billet de Monopoly a détruit ton achat !";
+  if (it.kind === "implant") addImplant(run, it.id, { ed: it.ed, st: it.st });
+  else addCons(run, it.id);
+  hook(run, "bought", it);
+  return null;
+}
+function monopolyEats(run) {
+  const mm = run.jokers.find((j) => j.id === "cr_monopoly_money" && !j.off);
+  return !!mm && chance(run, 1, 4);
+}
+
+// Buttercup (Potimarron) : garde un objet de la boutique pour la prochaine.
+export function storeItem(run, index) {
+  const bc = run.jokers.find((j) => j.id === "cr_buttercup" && !j.off);
+  const it = run.shop?.items[index];
+  if (!bc || !it || it.sold || (bc.store || []).length >= 1) return false;
+  bc.store = [{ ...it }];
+  it.sold = true;
+  return true;
+}
+
+function buyPack(run, i) {
+  const p = run.shop.packs[i];
+  if (!p || p.sold) return "Déjà acheté.";
+  if (!canAfford(run, p.price)) return "Pas assez d'€$.";
+  spend(run, p.price);
+  p.sold = true;
+  openPack(run, p);
   return null;
 }
 
+function openPack(run, p) {
+  const opts = [];
+  const taken = [];
+  for (let i = 0; i < p.size; i++) {
+    if (p.kind === "celeste") opts.push({ kind: "patch", id: randomCons(run, "patch") });
+    else if (p.kind === "hack") opts.push(rand(run) < 0.003 ? { kind: "spectre", id: "s_ame" } : { kind: "hack", id: randomCons(run, "hack") });
+    else if (p.kind === "spectre") {
+      const r = rand(run);
+      opts.push({ kind: "spectre", id: r < 0.006 ? "s_ame" : r < 0.012 ? "s_trounoir" : r < 0.016 ? "s_passerelle" : randomCons(run, "spectre") });
+    } else if (p.kind === "code") opts.push({ kind: "code", id: randomCons(run, "code") });
+    else if (p.kind === "standard") opts.push({ kind: "card", card: randomPlayingCard(run) });
+    else {
+      const imp = randomImplant(run, rollRarity(run), { exclude: taken });
+      if (imp) { taken.push(imp.id); opts.push({ kind: "implant", id: imp.id, ed: rollEdition(run) }); }
+    }
+  }
+  run.pack = { kind: p.kind, opts, picks: p.picks, size: p.size };
+  run.phase = "pack";
+  run.hand = [];
+  if (p.kind === "hack" || p.kind === "spectre" || p.kind === "code") {
+    run.draw = shuffle(run, run.deck.map((c) => c.id));
+    drawTo(run, handSizeOf(run));
+  }
+  hook(run, "packOpened", p);
+}
+
+// Choisit l'option i du paquet ouvert (selected : cartes sélectionnées pour un Hack ou un Spectre). Renvoie un message.
+export function choosePack(run, i, selected = []) {
+  if (run.phase !== "pack") return { err: "Aucun paquet ouvert." };
+  const o = run.pack.opts[i];
+  if (!o || o.taken) return { err: "Déjà pris." };
+  let msg = "";
+  if (o.kind === "implant") {
+    if (!addImplant(run, o.id, { ed: o.ed })) return { err: "Plus d'emplacement d'implant." };
+    msg = `${implantById(o.id).name} obtenu`;
+  } else if (o.kind === "card") {
+    addCard(run, o.card);
+    msg = `${cardName(o.card)} ajoutée au deck`;
+  } else {
+    if (!canUse(run, o.id, selected)) return { err: needText(consById(o.id)) || "Impossible pour l'instant." };
+    msg = useDef(run, o.id, selected);
+  }
+  o.taken = true;
+  run.pack.picks -= 1;
+  if (run.pack.picks <= 0 || run.pack.opts.every((x) => x.taken)) closePack(run);
+  return { msg };
+}
+export function skipPack(run) {
+  if (run.phase !== "pack") return false;
+  hook(run, "packSkipped");
+  closePack(run);
+  return true;
+}
+function closePack(run) {
+  run.pack = null;
+  run.hand = [];
+  run.draw = [];
+  run.phase = "shop";
+}
+
+// Vend un implant (Éternel : impossible). Renvoie l'argent gagné (ou -1).
 export function sellImplant(run, k) {
   const j = run.jokers[k];
-  if (!j || run.phase === "over") return 0;
+  if (!j || run.phase === "over" || run.phase === "won") return -1;
+  if (j.st?.e) return -1;
+  const def = implantById(j.id);
   const n = sellPrice(j);
   run.jokers.splice(k, 1);
   run.money += n;
+  run.soldLog.push(j.id);
+  run.roundSold = (run.roundSold || 0) + 1;
+  if (!j.off && def.sell) def.sell(run, j, k);
+  for (const o of [...run.jokers]) if (!o.off && run.jokers.includes(o)) implantById(o.id)?.sold?.(run, j, o, n);
+  if (run.phase === "play" && run.score >= run.target) winRound(run);
   return n;
 }
 
@@ -732,15 +1416,20 @@ export function moveImplant(run, k, dir) {
   return true;
 }
 
+export const consSellPrice = (c) => Math.max(1, Math.floor((consById(c.id)?.price || 2) / 2) * (c.sm || 1));
 export function sellCons(run, k) {
-  if (!run.cons[k]) return 0;
+  const c = run.cons[k];
+  if (!c) return 0;
+  const n = consSellPrice(c);
   run.cons.splice(k, 1);
-  run.money += 1;
-  return 1;
+  run.money += n;
+  for (const o of [...run.jokers]) if (!o.off) implantById(o.id)?.consSold?.(run, c, o, n);
+  return n;
 }
 
 export function leaveShop(run) {
   if (run.phase !== "shop") return false;
+  hook(run, "shopEnd");
   run.shop = null;
   run.phase = "select";
   return true;
@@ -748,70 +1437,163 @@ export function leaveShop(run) {
 
 /* ---------- Consommables ---------- */
 
-// Les Hacks qui ciblent des cartes ne s'utilisent que pendant une manche (il faut une main).
+export function needText(def) {
+  if (!def || def.kind === "patch") return "";
+  if (def.sel && def.sel[0] > 0) return `Sélectionne ${def.sel[0] === def.sel[1] ? def.sel[0] : `${def.sel[0]} à ${def.sel[1]}`} carte${def.sel[1] > 1 ? "s" : ""} de ta main`;
+  if (def.needHand) return "S'utilise avec une main (manche ou paquet)";
+  if (def.play) return "S'utilise pendant une manche";
+  if (def.shop) return "S'utilise dans la boutique";
+  return "";
+}
+
 export function canUse(run, consId, selected = []) {
   const def = consById(consId);
   if (!def) return false;
   if (def.kind === "patch") return true;
-  const [lo, hi] = def.sel;
-  if (lo === 0) return def.id !== "h_contrebande" || run.jokers.length < maxJokers(run);
-  return run.phase === "play" && selected.length >= lo && selected.length <= hi;
+  const handPhase = (run.phase === "play" || run.phase === "pack") && run.hand.length > 0;
+  if (def.sel && def.sel[0] > 0) return handPhase && selected.length >= def.sel[0] && selected.length <= def.sel[1];
+  if (def.needHand) return handPhase;
+  if (def.play) return run.phase === "play" && !(def.id === "k_semicolon" && run.blind === 2);
+  if (def.shop) return run.phase === "shop";
+  if (def.id === "h_contrebande" || def.id === "s_spectre" || def.id === "s_ame") return roomJ(run);
+  if (def.id === "h_fou") return !!run.lastCons && run.lastCons !== "h_fou";
+  if (def.id === "k_commit") return run.jokers.some((j) => !j.st?.e);
+  if (def.id === "k_ctrlv") return run.cons.length > 1 || run.phase === "pack";
+  if (def.id === "s_ecto" || def.id === "s_hex") return run.jokers.some((j) => !j.ed);
+  if (def.id === "s_ankh") return run.jokers.length > 0;
+  return true;
 }
 
 export function useCons(run, k, selected = []) {
-  const id = run.cons[k];
-  const def = consById(id);
-  if (!def || !canUse(run, id, selected)) return null;
+  const c = run.cons[k];
+  if (!c || !canUse(run, c.id, selected)) return null;
   run.cons.splice(k, 1);
+  return useDef(run, c.id, selected);
+}
+
+const ENHANCED_FACE = () => ["neon", "chrome", "verre", "acier", "or", "joker", "chance", "echo"];
+function useDef(run, id, selected = []) {
+  const def = consById(id);
   const cards = selected.map((cid) => cardById(run, cid)).filter(Boolean);
   let msg = def.name;
-  if (def.kind === "patch") {
-    run.levels[def.hand] = (run.levels[def.hand] || 1) + 1;
-    for (const j of run.jokers) if (j.id === "rubik") j.v = (j.v || 0) + 1;
-    msg = `${handById(def.hand).name} passe au niveau ${run.levels[def.hand]}`;
-  } else if (["h_neon", "h_chrome", "h_verre", "h_acier", "h_or"].includes(id)) {
-    const e = id.slice(2);
-    for (const c of cards) c.e = e;
-    msg = `${cards.length} carte${cards.length > 1 ? "s" : ""} en ${ENH[e].name}`;
-  } else if (def.suit !== undefined) {
-    for (const c of cards) c.s = def.suit;
-    msg = `${cards.length} carte${cards.length > 1 ? "s" : ""} en ${SUITS[def.suit].name.toLowerCase()}`;
-  } else if (id === "h_up") {
-    for (const c of cards) c.r = c.r === 14 ? 2 : c.r + 1;
-  } else if (id === "h_purge") {
-    const gone = new Set(cards.map((c) => c.id));
-    run.deck = run.deck.filter((c) => !gone.has(c.id));
-    run.hand = run.hand.filter((cid) => !gone.has(cid));
-    msg = `${gone.size} carte${gone.size > 1 ? "s" : ""} détruite${gone.size > 1 ? "s" : ""}`;
-  } else if (id === "h_clone") {
-    const c = cards[0];
-    const copy = { id: run.nextId++, r: c.r, s: c.s, e: c.e };
-    run.deck.push(copy);
-    run.hand.push(copy.id);
-    msg = `Copie : ${cardName(c)}`;
-  } else if (id === "h_mutation") {
-    const [a, b] = cards;
-    a.r = b.r; a.s = b.s; a.e = b.e;
-    msg = `Mutation : ${cardName(a)}`;
-  } else if (id === "h_double") {
-    const gain = Math.min(20, Math.max(0, run.money));
-    run.money += gain;
-    msg = `+${gain} €$`;
-  } else if (id === "h_contrebande") {
-    const pool = IMPLANTS.filter((x) => x.rarity === 1 && !run.jokers.some((j) => j.id === x.id));
-    const imp = pool.length ? pick(run, pool) : null;
-    if (imp) { run.jokers.push({ id: imp.id }); msg = `Implant obtenu : ${imp.name}`; } else msg = "Aucun implant disponible";
+  const say = (m) => { msg = m; };
+  const randomHand = (n) => shuffle(run, [...run.hand]).slice(0, n);
+  switch (id) {
+    case "h_fou": { const last = run.lastCons; if (addCons(run, last, { force: true })) say(`Copie : ${consById(last).name}`); break; }
+    case "h_magicien": case "h_chrome": case "h_neon": case "h_amoureux": case "h_acier": case "h_verre": case "h_or": case "h_tour": case "h_eclipse": {
+      const e = { h_magicien: "chance", h_chrome: "chrome", h_neon: "neon", h_amoureux: "joker", h_acier: "acier", h_verre: "verre", h_or: "or", h_tour: "pierre", h_eclipse: "echo" }[id];
+      for (const c of cards) c.e = e;
+      say(`${cards.length} carte${cards.length > 1 ? "s" : ""} en ${ENH[e].name}`);
+      break;
+    }
+    case "h_pretresse": { let n = 0; for (let i = 0; i < 2; i++) if (addCons(run, randomCons(run, "patch"))) n++; say(`${n} Patch${n > 1 ? "s" : ""} créé${n > 1 ? "s" : ""}`); break; }
+    case "h_empereur": { let n = 0; for (let i = 0; i < 2; i++) if (addCons(run, randomCons(run, "hack"))) n++; say(`${n} Hack${n > 1 ? "s" : ""} créé${n > 1 ? "s" : ""}`); break; }
+    case "h_double": { const gain = Math.min(20, Math.max(0, run.money)); run.money += gain; say(`+${gain} €$`); break; }
+    case "h_roue": {
+      const pool = run.jokers.filter((j) => !j.ed);
+      if (pool.length && chance(run, 1, 4)) { const j = pick(run, pool); j.ed = pick(run, ["foil", "holo", "poly"]); say(`${implantById(j.id).name} devient ${EDITIONS[j.ed].name}`); }
+      else { say("Raté !"); for (const j of run.jokers) if (j.id === "cr_wheelhope" && !j.off) grow(run, j, E.p(j, "a"), "v", 1); }
+      break;
+    }
+    case "h_up": for (const c of cards) c.r = c.r === 14 ? 2 : c.r + 1; break;
+    case "h_purge": say(`${destroyCards(run, cards.map((c) => c.id))} carte(s) détruite(s)`); break;
+    case "h_mutation": { const [a, b] = cards; a.r = b.r; a.s = b.s; a.e = b.e; a.ed = b.ed; a.sl = b.sl; say(`Mutation : ${cardName(a)}`); break; }
+    case "h_temperance": { const n = Math.min(50, run.jokers.reduce((s, j) => s + sellPrice(j), 0)); run.money += n; say(`+${n} €$`); break; }
+    case "h_contrebande": { const rr = rollRarity(run); const d = randomImplant(run, rr === 7 ? 1 : rr); if (d && addImplant(run, d.id)) say(`Implant obtenu : ${d.name}`); else say("Aucune place"); break; }
+    case "h_clone": { const c = cards[0]; addCard(run, c, { toHand: true }); say(`Copie : ${cardName(c)}`); break; }
+    case "s_familier": case "s_sinistre": case "s_incantation": {
+      destroyCards(run, randomHand(1));
+      const n = { s_familier: 3, s_sinistre: 2, s_incantation: 4 }[id];
+      for (let i = 0; i < n; i++) {
+        const r = id === "s_familier" ? rint(run, 11, 13) : id === "s_sinistre" ? 14 : rint(run, 2, 10);
+        addCard(run, { r, s: rint(run, 0, 3), e: pick(run, ENHANCED_FACE()) }, { toHand: true });
+      }
+      say(`${n} cartes améliorées ajoutées`);
+      break;
+    }
+    case "s_talisman": cards[0].sl = "or"; break;
+    case "s_dejavu": cards[0].sl = "rouge"; break;
+    case "s_transe": cards[0].sl = "bleu"; break;
+    case "s_medium": cards[0].sl = "violet"; break;
+    case "s_aura": cards[0].ed = pick(run, ["foil", "holo", "poly"]); say(`${cardName(cards[0])} : ${EDITIONS[cards[0].ed].name}`); break;
+    case "s_spectre": { const d = randomImplant(run, 3); if (d) addImplant(run, d.id); run.money = Math.min(run.money, 0); say(`Implant rare : ${d?.name}`); break; }
+    case "s_sigil": { const s = rint(run, 0, 3); for (const cid of run.hand) cardById(run, cid).s = s; say(`Main en ${SUITS[s].name.toLowerCase()}`); break; }
+    case "s_ouija": { const r = rint(run, 2, 14); for (const cid of run.hand) cardById(run, cid).r = r; run.handBonus = (run.handBonus || 0) - 1; say(`Main en ${rankName(r)}`); break; }
+    case "s_ecto": { const pool = run.jokers.filter((j) => !j.ed); if (pool.length) { const j = pick(run, pool); j.ed = "neg"; say(`${implantById(j.id).name} devient Négatif`); } run.handBonus = (run.handBonus || 0) - 1; break; }
+    case "s_immolation": { const n = destroyCards(run, randomHand(5)); run.money += 20; say(`${n} cartes détruites, +20 €$`); break; }
+    case "s_ankh": {
+      const j = pick(run, run.jokers);
+      for (const o of [...run.jokers]) if (o !== j) killImplant(run, o);
+      const copy = structuredClone(j); if (copy.ed === "neg") delete copy.ed;
+      run.jokers.push(copy);
+      say(`${implantById(j.id).name} copié`);
+      break;
+    }
+    case "s_hex": { const pool = run.jokers.filter((j) => !j.ed); const j = pick(run, pool); j.ed = "poly"; for (const o of [...run.jokers]) if (o !== j) killImplant(run, o); say(`${implantById(j.id).name} devient Polychrome`); break; }
+    case "s_cryptide": { for (let i = 0; i < 2; i++) addCard(run, cards[0], { toHand: run.phase === "play" }); say("2 copies ajoutées"); break; }
+    case "s_ame": { const d = randomImplant(run, 4); if (d && addImplant(run, d.id, { force: true })) say(`Légendaire : ${d.name}`); break; }
+    case "s_trounoir": for (const h of HANDS) levelUp(run, h.id); say("Toutes les mains +1 niveau"); break;
+    case "s_passerelle": {
+      for (const o of [...run.jokers]) killImplant(run, o);
+      const d = randomImplant(run, 6); if (d) addImplant(run, d.id, { force: true }); say(`Exotique : ${d?.name}`);
+      break;
+    }
+    case "k_reboot": {
+      run.hands = Math.max(run.hands, run.startHands || run.hands);
+      run.discards = Math.max(run.discards, run.startDiscards || run.discards);
+      run.draw = shuffle(run, [...run.draw, ...run.hand]);
+      run.hand = [];
+      drawTo(run, handSizeOf(run));
+      say("Redémarrage !");
+      break;
+    }
+    case "k_semicolon": {
+      run.cash = { lines: [{ label: "://SEMICOLON — manche terminée", n: 0 }], total: 0, lost: [], saved: false };
+      run.phase = "cash";
+      say("Manche terminée");
+      break;
+    }
+    case "k_variable": { const last = cards[cards.length - 1]; for (const c of cards) c.r = last.r; say(`Cartes en ${rankName(last.r)}`); break; }
+    case "k_class": { const e = pick(run, ENH_IDS); for (const c of cards) c.e = e; say(`Cartes en ${ENH[e].name}`); break; }
+    case "k_malware": for (const cid of run.hand) cardById(run, cid).ed = "foil"; say("Main Brillante"); break;
+    case "k_payload": run.payload = true; say("Intérêts triplés à la prochaine victoire"); break;
+    case "k_reroll": { const stored = run.shop.items.filter((it) => it.keep); fillShop(run); run.shop.items.push(...stored); run.shop.packs = run.shop.packs.map(() => rollPack(run)); say("Boutique relancée"); break; }
+    case "k_commit": {
+      const j = run.jokers.find((o) => !o.st?.e);
+      const r = implantById(j.id).rarity;
+      killImplant(run, j);
+      const d = randomImplant(run, r);
+      if (d) addImplant(run, d.id, { force: true });
+      say(`${implantById(j.id).name} → ${d?.name}`);
+      break;
+    }
+    case "k_ctrlv": { const pool = run.cons.filter((c) => c.id !== "k_ctrlv"); if (pool.length) { const c = pick(run, pool); addCons(run, c.id, { force: true }); say(`Copie : ${consById(c.id).name}`); } break; }
+    case "k_spaghetti": { const d = randomImplant(run, 7); if (d) addImplant(run, d.id, { ed: "neg" }); say(`Bonbon : ${d?.name}`); break; }
+    case "k_exploit": run.exploit = mostPlayed(run); say(`Prochaine main : ${handById(run.exploit).name}`); break;
+    case "k_instantiate": { const [a, b] = cards; addCard(run, { r: a.r, s: b.s }, { toHand: true }); say("Carte instanciée"); break; }
+    default:
+      if (def.kind === "patch") { levelUp(run, def.hand); for (const j of run.jokers) if (j.id === "rubik" && !j.off) j.v = (j.v || 0) + 1; say(`${handById(def.hand).name} passe au niveau ${run.levels[def.hand]}`); }
+      else if (def.suit !== undefined) { for (const c of cards) c.s = def.suit; say(`${cards.length} carte${cards.length > 1 ? "s" : ""} en ${SUITS[def.suit].name.toLowerCase()}`); }
   }
+  if (id !== "h_fou" && (def.kind === "hack" || def.kind === "patch")) run.lastCons = id;
+  hook(run, "used", def);
   if (run.phase === "play") sortHand(run);
   return msg;
+}
+
+/* ---------- Divers (interface) ---------- */
+
+// Cookie cliqué : chaque clic sur une carte lui fait perdre des jetons.
+export function cookieClick(run) {
+  for (const j of run.jokers) if (j.id === "cr_clicked_cookie" && !j.off) j.v = Math.max(0, (j.v ?? E.p(j, "a")) - E.p(j, "b"));
 }
 
 /* ---------- Fin de partie : récompenses pour l'arcade ---------- */
 
 // Crédits : base selon la mise atteinte + un pourcentage de la fortune (0,5 % par mise, 5 % max) ; pièces bleues si victoire.
 export function runRewards(run) {
-  const ante = run.phase === "won" ? run.ante - 1 : run.ante;     // mise atteinte
-  const won = run.ante > FINAL_ANTE;                                  // boss de la mise 8 battu
+  const ante = Math.max(1, run.phase === "won" ? run.ante - 1 : run.ante);     // mise atteinte
+  const won = run.ante > FINAL_ANTE || !!run.wonOnce;                         // boss de la mise 8 battu
   return {
     ante,
     won,

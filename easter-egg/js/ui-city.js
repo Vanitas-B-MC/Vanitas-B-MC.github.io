@@ -9,6 +9,7 @@ import * as C from "./city.js";
 import * as A from "./city-art.js";
 import { h, fmt, fmtShort, prefersReducedMotion } from "./ui.js";
 import { wealthBonus } from "./rewards.js";
+import { networkName } from "./city-feed.js";
 
 const { N } = C;
 const HW = A.TW / 2, HH = A.TH / 2;
@@ -38,9 +39,10 @@ export function createCityUI(root, wallet) {
   W._for = wallet.data.city;
   let active = false, rafId = 0, lastFrame = 0, acc = 0;
   let speed = 1;
-  let tool = "inspect";             // inspect | road | bulldoze | build
+  let tool = "inspect";             // inspect | road | avenue | bulldoze | build | zone | trees
+  let zoneType = 1;                 // 0 dézoner, 1 résidentiel, 2 commercial, 3 industriel
   let buildId = null;
-  let cat = "house";
+  let cat = "zoning";
   let tab = "era";
   let selected = -1;                // index du bâtiment inspecté
   let overlay = "none";
@@ -56,7 +58,7 @@ export function createCityUI(root, wallet) {
   let needSave = false, lastSave = 0, lastHud = 0, lastSide = 0, lastMini = 0;
   let objects = [], objVersion = -1, objEra = -1;
   let agents = [], flyers = [], particles = [];
-  let rain = 0, rainTarget = 0, weatherTimer = 0;
+  let rain = 0, rainTarget = 0, weatherTimer = 0, shake = 0;
   let clouds = [];
   let log = [];
   const cache = new Map();
@@ -80,7 +82,16 @@ export function createCityUI(root, wallet) {
   fsButton.hidden = !document.fullscreenEnabled;
   const stageBar = h("div", { class: "cb-stagebar" }, h("div", { class: "cb-speed" }, speedButtons), lightButton, fsButton);
 
-  const stage = h("div", { class: "game-stage cb-stage" }, board, stageBar, miniWrap, toast, tip, modalEl);
+  const chirp = h("div", { class: "cb-chirp", hidden: true });
+  const stage = h("div", { class: "game-stage cb-stage" }, board, stageBar, miniWrap, toast, tip, chirp, modalEl);
+  let chirpTimer = 0;
+  function showChirp(post) {
+    chirp.replaceChildren(h("span", { class: "cb-chirp-net" }, networkName(S().era)), h("strong", {}, post.w), h("span", {}, post.t));
+    chirp.hidden = false;
+    chirp.classList.remove("is-on"); void chirp.offsetWidth; chirp.classList.add("is-on");
+    window.clearTimeout(chirpTimer);
+    chirpTimer = window.setTimeout(() => { chirp.hidden = true; }, 7000);
+  }
 
   // barre du haut : ère + ressources
   const eraEl = h("strong", { class: "cb-era-name" });
@@ -96,7 +107,13 @@ export function createCityUI(root, wallet) {
     food: stat("food", "Nourriture"), wood: stat("wood", "Bois"), stone: stat("stone", "Pierre"), metal: stat("metal", "Métal"),
     gold: stat("gold", "Or"), know: stat("know", "Savoir"), energy: stat("energy", "Énergie (produite / demandée)")
   };
-  const hud = h("div", { class: "cb-hud" }, h("div", { class: "cb-era" }, eraEl, yearEl), h("div", { class: "cb-resbar" }, Object.values(hudStats).map((s) => s.el)));
+  hudStats.trash = stat("trash", "Déchets stockés / capacité");
+  hudStats.trash.el.querySelector(".cb-res-icon").textContent = "🗑";
+  const rciBars = ["r", "c", "i"].map((k) => h("span", { class: `cb-rci-bar cb-rci-${k}` }, h("span", { class: "cb-rci-fill" })));
+  const rci = h("div", { class: "cb-rci", title: "Demande : Résidentiel, Commercial, Industriel (comme dans SimCity). Zone ce qui est demandé !" },
+    h("div", { class: "cb-rci-bars" }, rciBars), h("div", { class: "cb-rci-labels" }, h("span", {}, "R"), h("span", {}, "C"), h("span", {}, "I")));
+  const alerts = h("div", { class: "cb-alerts", "aria-live": "polite" });
+  const hud = h("div", { class: "cb-hud" }, h("div", { class: "cb-era" }, eraEl, yearEl), rci, h("div", { class: "cb-resbar" }, Object.values(hudStats).map((s) => s.el)), alerts);
 
   // outils + palette
   const toolButtons = {};
@@ -105,13 +122,13 @@ export function createCityUI(root, wallet) {
     mkTool("inspect", "🔍 Inspecter", "Inspecter un bâtiment, ou glisser pour déplacer la vue (Échap)"),
     mkTool("road", "🛣 Route", "Tracer des routes (glisser)"),
     mkTool("bulldoze", "💥 Démolir", "Démolir (glisser pour une zone). Rembourse 25 %. Rase aussi forêts et rochers."));
-  const catTabs = h("div", { class: "cb-cats", role: "tablist" }, C.CATS.map(([id, label]) =>
+  const catTabs = h("div", { class: "cb-cats", role: "tablist" }, [["zoning", "Zonage"], ...C.CATS].map(([id, label]) =>
     h("button", { class: "cb-cat", type: "button", role: "tab", "data-cat": id, onclick: () => { cat = id; renderPalette(); } }, label)));
   const palette = h("div", { class: "cb-palette" });
   const buildCard = h("div", { class: "cb-buildcard" });
   const toolbar = h("div", { class: "cb-toolbar" }, h("div", { class: "cb-toolrow" }, tools, catTabs), palette, buildCard);
 
-  const sideTabs = [["era", "Ère"], ["city", "Ville"], ["info", "Infos"], ["help", "Aide"]];
+  const sideTabs = [["era", "Ère"], ["city", "Ville"], ["budget", "Budget"], ["laws", "Décrets"], ["market", "Marché"], ["feed", "Piaf"], ["info", "Infos"], ["help", "Aide"]];
   const sideTabBar = h("div", { class: "td-maps cb-sidetabs", role: "tablist" }, sideTabs.map(([id, label]) =>
     h("button", { class: "map-button", type: "button", role: "tab", "data-tab": id, onclick: () => { tab = id; renderSide(true); } }, label)));
   const sideBody = h("div", { class: "cb-side-body" });
@@ -265,7 +282,7 @@ export function createCityUI(root, wallet) {
 
   /* ================= Habitants et véhicules ================= */
 
-  const roadAt = (x, y) => C.inside(x, y) && W.road[C.idx(x, y)] === 1;
+  const roadAt = (x, y) => C.inside(x, y) && W.road[C.idx(x, y)] > 0;
   const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   function randomRoad() {
     for (let i = 0; i < 40; i++) { const x = Math.floor(Math.random() * N), y = Math.floor(Math.random() * N); if (roadAt(x, y)) return [x, y]; }
@@ -284,7 +301,7 @@ export function createCityUI(root, wallet) {
     const st = S();
     let roads = 0; for (let i = 0; i < N * N; i++) roads += W.road[i];
     const wantWalk = Math.min(160, Math.floor(roads * 0.45), 4 + Math.floor(W.pop / 5));
-    const wantCars = st.era >= 4 ? Math.min(70, Math.floor(roads * 0.18), Math.floor(W.pop / 25)) : st.era >= 1 ? Math.min(10, Math.floor(roads * 0.05)) : 0;
+    const wantCars = st.era >= 4 ? Math.min(110, Math.floor(roads * (0.18 + W.jam * 0.4)), Math.floor(W.pop / 25 * (1 + W.jam * 1.5))) : st.era >= 1 ? Math.min(14, Math.floor(roads * 0.05)) : 0;
     const count = (kind) => agents.reduce((n, a) => n + (a.kind === kind), 0);
     const spawn = (kind) => {
       const r = randomRoad(); if (!r) return;
@@ -449,17 +466,22 @@ export function createCityUI(root, wallet) {
 
     const n = nightFactor();
     const era = st.era;
-    const lightA = era === 7 ? Math.max(n, 0.35) : n;
+    let lightA = era === 7 ? Math.max(n, 0.35) : n;
+    if (st.blackout > 0) lightA *= Math.random() < 0.08 ? 1 : 0.15;
 
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.globalCompositeOperation = "source-over";
     g.globalAlpha = 1;
     drawSky(n, era);
-    g.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, dpr * (vw / 2 - cam.x * cam.z), dpr * (vh / 2 - cam.y * cam.z));
+    let sx0 = 0, sy0 = 0;
+    if (shake > 0) { shake = Math.max(0, shake - dt * 0.8); sx0 = (Math.random() - 0.5) * 12 * shake; sy0 = (Math.random() - 0.5) * 8 * shake; }
+    g.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, dpr * (vw / 2 - cam.x * cam.z + sx0), dpr * (vh / 2 - cam.y * cam.z + sy0));
     g.imageSmoothingEnabled = true;
     drawIslandSides(era);
 
     // --- sol
+    const biome = st.biome || "plaine";
+    const snowy = isSnowy();
     const R = visibleRange();
     const time = now / 1000;
     for (let y = R.y0; y <= R.y1; y++) for (let x = R.x0; x <= R.x1; x++) {
@@ -471,17 +493,29 @@ export function createCityUI(root, wallet) {
         let mask = 0;
         if (roadAt(x + 1, y)) mask |= 1; if (roadAt(x, y + 1)) mask |= 2; if (roadAt(x - 1, y)) mask |= 4; if (roadAt(x, y - 1)) mask |= 8;
         const v = hash(x, y) % 4;
-        sp = sprite(`r|${era}|${mask}|${v}`, (sc) => A.roadSprite(era, mask, v, sc));
+        const kind = W.road[k], bridge = W.terr[k] === C.T.WATER;
+        if (bridge) {
+          const wsp = sprite(`g|1|${v}|${era}|0|${biome}|false`, (sc) => A.groundSprite(1, v, era, 0, sc, biome, false));
+          if (wsp) blit(wsp, "c", wx, wy);
+          drawWaterFx(x, y, wx, wy, time, n);
+        }
+        sp = sprite(`r|${era}|${mask}|${v}|${biome}|${snowy}|${kind}|${bridge}`, (sc) => A.roadSprite(era, mask, v, sc, biome, snowy, kind, bridge));
       } else {
         const t = W.terr[k];
         const type = t === C.T.WATER ? 1 : t === C.T.SAND ? 5 : 0;
         let mask = 0;
         if (type !== 1) { if (x + 1 < N && W.terr[C.idx(x + 1, y)] === C.T.WATER) mask |= 1; if (y + 1 < N && W.terr[C.idx(x, y + 1)] === C.T.WATER) mask |= 2; }
         const v = hash(x, y) % 4;
-        sp = sprite(`g|${type}|${v}|${era}|${mask}`, (sc) => A.groundSprite(type, v, era, mask, sc));
+        sp = sprite(`g|${type}|${v}|${era}|${mask}|${biome}|${snowy}`, (sc) => A.groundSprite(type, v, era, mask, sc, biome, snowy));
       }
       if (sp) blit(sp, "c", wx, wy);
-      if (W.terr[k] === C.T.WATER) drawWaterFx(x, y, wx, wy, time, n);
+      if (W.terr[k] === C.T.WATER && !W.road[k]) drawWaterFx(x, y, wx, wy, time, n);
+      const z = W.zone[k];
+      if (z && !W.road[k]) {
+        const zc = C.ZONES[z].color;
+        if (W.occ[k] < 0) drawFootprint(x, y, 1, A.rgba(zc, tool === "zone" ? 0.32 : 0.16), A.rgba(zc, tool === "zone" ? 0.9 : 0.45));
+        else if (tool === "zone") drawFootprint(x, y, 1, null, A.rgba(zc, 0.7));
+      }
     }
     if (overlay !== "none") drawOverlay(R);
     drawCloudShadows(n);
@@ -533,7 +567,7 @@ export function createCityUI(root, wallet) {
           else if (!rate) lights.push({ kind: e.kind, wx: ex, wy: ey, seed: o.i });
         }
         if (b.f) { const cx = wx + (def.size - def.size) * HW, cy = wy + def.size * HH; for (let i = 0; i < 3; i++) if (Math.random() < 0.9) spawnParticle("fire", cx + (Math.random() - 0.5) * 20 * def.size, cy - 10 - Math.random() * 20); if (Math.random() < 0.3) spawnParticle("smokeBig", cx, cy - 30); lights.push({ kind: "burn", wx: cx, wy: cy - 10 }); }
-        if (!W.access[o.i] && !C.ROAD_FREE.has(def.cat) && Math.floor(time * 2) % 2 === 0) drawAlert(wx, wy - Math.min(def.h, 60) - 10, "🛣");
+        if (!W.access[o.i] && C.needsRoad(def) && Math.floor(time * 2) % 2 === 0) drawAlert(wx, wy - Math.min(def.h, 60) - 10, "🛣");
       }
     }
     drawDyn(Infinity);
@@ -619,6 +653,9 @@ export function createCityUI(root, wallet) {
       let col = null;
       if (overlay === "pol") { const p = W.pol[k]; if (p > 0.05) col = `rgba(160,60,20,${Math.min(0.7, p * 0.15)})`; }
       else if (overlay === "happy") { const bi = W.occ[k]; if (bi >= 0 && C.BY_ID[S().b[bi].t].cat === "house") { const hh = C.houseHappiness(S(), W, S().b[bi]).total; col = `hsla(${hh * 1.2},80%,50%,.55)`; } }
+      else if (overlay === "land") col = `hsla(${W.land[k] * 1.25},75%,48%,.45)`;
+      else if (overlay === "traffic") { if (W.road[k]) { const c = W.traffic[k] / C.roadCapacity(S(), W.road[k]); col = `hsla(${Math.max(0, 120 - c * 120)},90%,50%,.75)`; } }
+      else if (overlay === "crime") { const bi = W.occ[k]; if (S().era >= 2 && bi >= 0 && C.BY_ID[S().b[bi].t].cat === "house" && !W.cover.ordre[k]) col = `rgba(255,42,60,${Math.min(0.7, 0.15 + S().b[bi].p / 120)})`; }
       else if (W.cover[overlay]?.[k]) col = "rgba(5,217,232,.32)";
       if (col) drawFootprint(x, y, 1, col, null);
     }
@@ -734,8 +771,23 @@ export function createCityUI(root, wallet) {
     if (!clouds.length) for (let i = 0; i < 7; i++) clouds.push({ x: Math.random() * N * A.TW * 1.6, y: Math.random() * N * A.TH, r: 40 + Math.random() * 60, v: 6 + Math.random() * 6 });
   }
   const drops = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), s: 0.7 + Math.random() * 0.6 }));
+  function isSnowy() { const st = S(); return C.seasonOf(st) === 0 && st.era < 7 && st.biome !== "desert"; }
   function drawRain(dt, era, n) {
-    if (rain < 0.03 || prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return;
+    if (isSnowy()) {
+      const count = Math.floor(drops.length * Math.max(0.35, rain));
+      g.fillStyle = "rgba(255,255,255,.85)";
+      const t = performance.now() / 1000;
+      for (let i = 0; i < count; i++) {
+        const d = drops[i];
+        d.y += dt * 0.18 * d.s; d.x += dt * 0.02 * Math.sin(t + i);
+        if (d.y > 1) { d.y -= 1; d.x = Math.random(); }
+        if (d.x < 0) d.x += 1; if (d.x > 1) d.x -= 1;
+        g.fillRect(d.x * vw, d.y * vh, 1.6 * d.s + 0.6, 1.6 * d.s + 0.6);
+      }
+      return;
+    }
+    if (rain < 0.03) return;
     const count = Math.floor(drops.length * rain);
     g.strokeStyle = era === 7 ? `rgba(170,220,255,${0.35 + n * 0.2})` : `rgba(200,215,235,${0.4})`;
     g.lineWidth = 1;
@@ -780,6 +832,18 @@ export function createCityUI(root, wallet) {
 
   function drawToolPreview(st) {
     if (!hover) return;
+    if (tool === "zone" || tool === "trees") {
+      const cells = drag?.kind === "rect" ? rectCells(drag.start, hover) : [[hover.x, hover.y]];
+      const col = tool === "trees" ? "#39ff88" : C.ZONES[zoneType].color;
+      for (const [x, y] of cells) if (C.inside(x, y)) drawFootprint(x, y, 1, A.rgba(col, 0.3), col);
+      if (drag?.kind === "rect") showTip(tool === "trees" ? `${cells.length} arbre${cells.length > 1 ? "s" : ""} max · ${costText(C.treeCost(st))} l'arbre` : `${cells.length} case${cells.length > 1 ? "s" : ""} · ${C.ZONES[zoneType].name}`);
+      return;
+    }
+    if (tool === "avenue") {
+      const cells = drag?.kind === "road" ? lineCells(drag.start, hover) : [[hover.x, hover.y]];
+      for (const [x, y] of cells) { const err = C.roadError(st, W, x, y, 2); drawFootprint(x, y, 1, err ? "rgba(255,42,109,.35)" : "rgba(252,238,10,.4)", err ? null : "#fcee0a"); }
+      return;
+    }
     if (tool === "road") {
       const cells = drag?.kind === "road" ? lineCells(drag.start, hover) : [[hover.x, hover.y]];
       let cost = 0;
@@ -822,7 +886,8 @@ export function createCityUI(root, wallet) {
       let c = cols[W.terr[k]];
       if (W.road[k]) c = st.era >= 7 ? [5, 217, 232] : [90, 88, 86];
       const bi = W.occ[k];
-      if (bi >= 0) { const def = C.BY_ID[st.b[bi].t]; c = def.cat === "house" ? [240, 200, 90] : def.cat === "wonder" || def.fixed ? [255, 42, 109] : [230, 230, 240]; if (st.b[bi].f) c = [255, 90, 20]; }
+      if (bi < 0 && !W.road[k] && W.zone[k]) c = [[0, 0, 0], [90, 200, 120], [90, 150, 230], [220, 200, 60]][W.zone[k]];
+      if (bi >= 0) { const def = C.BY_ID[st.b[bi].t]; c = def.cat === "house" ? [240, 200, 90] : def.id === "shop" ? [90, 160, 255] : def.id === "industry" ? [230, 210, 70] : def.cat === "wonder" || def.fixed ? [255, 42, 109] : [230, 230, 240]; if (st.b[bi].f) c = [255, 90, 20]; }
       const i = k * 4; img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
     }
     mg.putImageData(img, 0, 0);
@@ -845,7 +910,28 @@ export function createCityUI(root, wallet) {
     for (const ev of events) {
       if (ev.type === "ach") award(ev.id);
       else if (ev.type === "victory") showVictory();
-      else if (ev.text) { say(ev.text, ev.tone); addLog(ev.text, ev.tone); if (ev.type === "burned" && selected >= 0) selected = -1; }
+      else if (ev.type === "feed") { showChirp(ev.post); if (tab === "feed") renderSide(true); }
+      else if (ev.type === "challenge") {
+        const rew = Object.entries(ev.reward).map(([k, v]) => `+${fmtShort(v)} ${C.RES_ICONS[k]}`).join(" ");
+        if (ev.blue) wallet.addBlue(ev.blue);
+        say(`${ev.text} ${rew} +${ev.blue} 🔵`, "win");
+        addLog(`${ev.text} (${rew}, +${ev.blue} pièces bleues)`, "win");
+        renderSide(true);
+      }
+      else if (ev.type === "quest") {
+        const rew = Object.entries(ev.reward).map(([k, v]) => `+${fmtShort(v)} ${C.RES_ICONS[k]}`).join(" ");
+        if (ev.blue) wallet.addBlue(ev.blue);
+        say(`${ev.text} ${rew}${ev.blue ? ` +${ev.blue} 🔵` : ""}`, "win");
+        addLog(`${ev.text} (${rew}${ev.blue ? `, +${ev.blue} pièces bleues` : ""})`, "win");
+        renderSide(true);
+      }
+      else if (ev.text) {
+        say(ev.text, ev.tone); addLog(ev.text, ev.tone);
+        if (ev.type === "burned" && selected >= 0) selected = -1;
+        if (ev.storm) { rainTarget = 1; weatherTimer = 30; }
+        if (ev.quake) shake = 1;
+        if (ev.type === "quake" && ev.x !== undefined) { selected = -1; W.dirty = true; }
+      }
     }
   }
 
@@ -886,6 +972,7 @@ export function createCityUI(root, wallet) {
   function setTool(id, bid = null) {
     tool = id;
     buildId = bid;
+    if (id === "zone") zoneType = bid ?? zoneType;
     for (const [k, b] of Object.entries(toolButtons)) b.classList.toggle("is-active", k === id);
     drag = null;
     showTip("");
@@ -909,11 +996,27 @@ export function createCityUI(root, wallet) {
       if (bi >= 0) { tab = "info"; renderSide(true); }
       return;
     }
-    if (tool === "road") {
+    if (tool === "road" || tool === "avenue") {
+      const kind = tool === "avenue" ? 2 : 1;
       const cells = endDrag ? lineCells(endDrag, t) : [[t.x, t.y]];
-      const nRoads = C.placeRoads(st, W, cells);
-      if (!nRoads && cells.length === 1) say(C.roadError(st, W, t.x, t.y), "bad");
+      const nRoads = C.placeRoads(st, W, cells, kind);
+      if (!nRoads && cells.length === 1) say(C.roadError(st, W, t.x, t.y, kind), "bad");
       if (nRoads) touched();
+      return;
+    }
+    if (tool === "zone") {
+      const cells = endDrag ? rectCells(endDrag, t) : [[t.x, t.y]];
+      const err = C.zoneError(st, W, t.x, t.y, zoneType);
+      const n = C.setZone(st, W, cells, zoneType);
+      if (n) { touched(); if (zoneType && !cells.some(([x, y]) => C.inside(x, y) && C.touchesRoad(W, x, y, 1))) say("Les zones ne se construisent qu'au bord d'une route.", "bad"); }
+      else if (err && cells.length === 1) say(err, "bad");
+      return;
+    }
+    if (tool === "trees") {
+      const cells = endDrag ? rectCells(endDrag, t) : [[t.x, t.y]];
+      const n = C.plantTrees(st, W, cells);
+      if (n) { touched(); say(`${n} arbre${n > 1 ? "s" : ""} planté${n > 1 ? "s" : ""}.`); }
+      else say(C.canAfford(st, C.treeCost(st)) ? "On plante sur l'herbe ou le sable libres." : "Pas assez de ressources.", "bad");
       return;
     }
     if (tool === "bulldoze") {
@@ -941,7 +1044,7 @@ export function createCityUI(root, wallet) {
         const [px, py] = tileTop(at.x + def.size / 2, at.y + def.size / 2);
         for (let i = 0; i < 10; i++) spawnParticle("steam", px + (Math.random() - 0.5) * 30 * def.size, py);
         if (def.wonder) { say(`Merveille construite : ${def.name} !`, "win"); addLog(`Merveille : ${def.name}`, "win"); }
-        if (!C.ROAD_FREE.has(def.cat) && !C.touchesRoad(W, at.x, at.y, def.size)) say("Pense à relier ce bâtiment à une route !", "bad");
+        if (C.needsRoad(def) && !C.touchesRoad(W, at.x, at.y, def.size)) say("Pense à relier ce bâtiment à une route !", "bad");
         if (!C.canAfford(st, def.cost)) renderPalette();
       }
     }
@@ -966,8 +1069,8 @@ export function createCityUI(root, wallet) {
     hover = t;
     const panning = e.button === 1 || e.button === 2 || tool === "inspect";
     if (panning) drag = { kind: "pan", sx, sy, cx: cam.x, cy: cam.y, moved: false, tile: t, button: e.button };
-    else if (tool === "road") drag = { kind: "road", start: t, moved: false };
-    else if (tool === "bulldoze" || (tool === "build" && buildId === "house")) drag = { kind: "rect", start: t, moved: false };
+    else if (tool === "road" || tool === "avenue") drag = { kind: "road", start: t, moved: false };
+    else if (tool === "bulldoze" || tool === "zone" || tool === "trees" || (tool === "build" && buildId === "house")) drag = { kind: "rect", start: t, moved: false };
     else drag = { kind: "tap", start: t, sx, sy, moved: false };
   });
   board.addEventListener("pointermove", (e) => {
@@ -1018,7 +1121,11 @@ export function createCityUI(root, wallet) {
     if (bi >= 0) {
       const b = S().b[bi], def = C.BY_ID[b.t];
       showTip(def.cat === "house" ? `${def.name} niv. ${b.l} · ${b.p}/${C.houseCap(S().era, b.l, def)} hab.` : def.name);
-    } else if (W.road[k]) showTip(C.ROAD_NAMES[S().era]);
+    } else if (W.road[k]) {
+      const st = S();
+      const name = W.terr[k] === C.T.WATER ? "Pont" : W.road[k] === 2 ? "Avenue" : C.ROAD_NAMES[st.era];
+      showTip(`${name} · trafic ${Math.round(100 * W.traffic[k] / C.roadCapacity(st, W.road[k]))} %`);
+    } else if (W.zone[k]) showTip(`Zone ${C.ZONES[W.zone[k]].name.toLowerCase()} · valeur foncière ${Math.round(W.land[k])}`);
     else showTip(C.TERRAIN_NAMES[W.terr[k]]);
   }
 
@@ -1043,12 +1150,12 @@ export function createCityUI(root, wallet) {
 
   /* ================= Barre du haut ================= */
 
-  function rate(v) { const r = Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v); return `${r >= 0 ? "+" : "−"}${fmtShort(Math.abs(r), 1)}`; }
+  function rate(v) { const r = Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v); return r === 0 ? "0" : `${r > 0 ? "+" : "−"}${fmtShort(Math.abs(r), 1)}`; }
   function renderHud() {
     const st = S();
     eraEl.textContent = C.ERAS[st.era].name;
     const y = C.yearOf(st);
-    yearEl.textContent = y < 0 ? `${fmt(-y)} av. J.-C.` : `An ${y}`;
+    yearEl.textContent = `${y < 0 ? `${fmt(-y)} av. J.-C.` : `An ${y}`} · ${C.SEASONS[C.seasonOf(st)]}${st.boom > 0 ? " · Âge d'or" : ""}${st.blackout > 0 ? " · Panne !" : ""}`;
     let cap = 0;
     for (const b of st.b) { const def = C.BY_ID[b.t]; if (def.cat === "house") cap += C.houseCap(st.era, b.l, def); }
     hudStats.pop.v.textContent = fmtShort(W.pop);
@@ -1069,6 +1176,40 @@ export function createCityUI(root, wallet) {
     en.r.textContent = `/ ${fmtShort(Math.round(W.energy.need))}`;
     en.el.dataset.tone = W.energy.ratio < 0.99 ? "bad" : "";
     hudStats.food.el.dataset.tone = st.res.food <= 0 ? "bad" : "";
+    const tr = hudStats.trash;
+    tr.el.hidden = st.era < 1;
+    tr.v.textContent = fmtShort(Math.round(st.trash || 0));
+    tr.r.textContent = `/ ${fmtShort(Math.round(W.trashCap || 0))}`;
+    tr.el.dataset.tone = W.trashOver > 0 ? "bad" : "";
+    // demande RCI
+    const d = W.demand || { r: 0, c: 0, i: 0 };
+    ["r", "c", "i"].forEach((k, j) => {
+      const v = d[k], fill = rciBars[j].firstChild;
+      const locked = C.ZONES[j + 1].era > st.era;
+      rciBars[j].classList.toggle("is-locked", locked);
+      fill.style.height = `${Math.abs(v) / 2}%`;
+      fill.style.bottom = v >= 0 ? "50%" : `${50 - Math.abs(v) / 2}%`;
+      fill.classList.toggle("is-neg", v < 0);
+    });
+    rci.title = `Demande — Résidentiel : ${d.r} · Commercial : ${st.era >= 1 ? d.c : "ère suivante"} · Industriel : ${st.era >= 2 ? d.i : "Moyen Âge"}`;
+    // conseiller : alertes cliquables
+    const list = [];
+    if (st.res.food <= 0) list.push(["🍞 Famine", "bad", () => { cat = "food"; renderPalette(); }]);
+    if (st.era >= 4 && W.energy.ratio < 0.99) list.push(["⚡ Manque d'énergie", "bad", () => { cat = "energy"; renderPalette(); }]);
+    if (W.trashOver > 0) list.push(["🗑 Les déchets débordent", "bad", () => { cat = "public"; renderPalette(); }]);
+    if (W.jam > 0.25) list.push([`🚗 Embouteillages (${Math.round(W.jam * 100)} %)`, "bad", () => { overlay = "traffic"; tab = "city"; renderSide(true); }]);
+    if (W.crime > 0.25) list.push(["🚨 Criminalité", "bad", () => { overlay = "crime"; tab = "city"; renderSide(true); }]);
+    if (W.unemp > 0.15 && W.workers > 30) list.push(["💼 Chômage", "", () => { cat = "zoning"; renderPalette(); }]);
+    if (W.happy < 40 && W.pop > 20) list.push(["😠 Mécontentement", "bad", () => { overlay = "happy"; tab = "city"; renderSide(true); }]);
+    if (d.r > 60) list.push(["🏠 Demande de logements", "", () => { cat = "zoning"; setTool("zone", 1); }]);
+    if (st.era >= 1 && d.c > 60) list.push(["🛍 Demande de commerces", "", () => { cat = "zoning"; setTool("zone", 2); }]);
+    if (st.era >= 2 && d.i > 60) list.push(["🏭 Demande d'industries", "", () => { cat = "zoning"; setTool("zone", 3); }]);
+    if ((W.rates.gold || 0) < 0 && st.res.gold < 50) list.push(["🪙 Caisses vides", "bad", () => { tab = "budget"; renderSide(true); }]);
+    const key = list.map((x) => x[0]).join("|");
+    if (alerts.dataset.key !== key) {
+      alerts.dataset.key = key;
+      alerts.replaceChildren(...list.map(([label, tone, fn]) => h("button", { class: "cb-alert", type: "button", "data-tone": tone, onclick: fn }, label)));
+    }
   }
 
   /* ================= Palette de construction ================= */
@@ -1082,10 +1223,46 @@ export function createCityUI(root, wallet) {
     }
   }
 
+  function zoneIcon(kind, col, letter) {
+    const cv = document.createElement("canvas"); cv.width = 64; cv.height = 64;
+    const g2 = cv.getContext("2d");
+    if (kind === "zone") {
+      g2.beginPath(); g2.moveTo(32, 14); g2.lineTo(60, 30); g2.lineTo(32, 46); g2.lineTo(4, 30); g2.closePath();
+      g2.fillStyle = A.rgba(col, 0.35); g2.fill(); g2.strokeStyle = col; g2.lineWidth = 2; g2.stroke();
+      g2.fillStyle = "#fff"; g2.font = "bold 18px sans-serif"; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(letter, 32, 31);
+    } else if (kind === "avenue") {
+      const sp = A.roadSprite(Math.max(4, S().era), 5, 0, 1, S().biome, false, 2, false);
+      g2.drawImage(sp.c, (64 - sp.w * 0.62) / 2, 30 - sp.ay * 0.62, sp.w * 0.62, sp.h * 0.62);
+    } else {
+      const sp = A.natureSprite(2, 1, 0, 1);
+      g2.drawImage(sp.c, (64 - sp.w * 0.7) / 2, 52 - (sp.ay + A.TH) * 0.7, sp.w * 0.7, sp.h * 0.7);
+    }
+    return cv.toDataURL();
+  }
+  const zoneIcons = {};
+  function zoningPalette(st) {
+    const items = [
+      ...C.ZONES.slice(1).map((z) => ({ id: `z${z.id}`, name: `Zone ${z.name.toLowerCase()}`, era: z.era, sub: z.id === 1 ? "Maisons et immeubles" : z.id === 2 ? "Boutiques" : "Ateliers et usines", act: () => setTool("zone", z.id), on: tool === "zone" && zoneType === z.id, icon: ["zone", z.color, z.short] })),
+      { id: "z0", name: "Dézoner", era: 0, sub: "Retire le zonage", act: () => setTool("zone", 0), on: tool === "zone" && zoneType === 0, icon: ["zone", "#9a9aa8", "×"] },
+      { id: "avenue", name: "Avenue", era: C.AVENUE_ERA, sub: "2,5× plus de trafic", act: () => setTool("avenue"), on: tool === "avenue", icon: ["avenue"] },
+      { id: "trees", name: "Planter des arbres", era: 0, sub: costText(C.treeCost(st)), act: () => setTool("trees"), on: tool === "trees", icon: ["trees"] }
+    ];
+    palette.replaceChildren(...items.map((it) => {
+      const locked = it.era > st.era;
+      const key = it.icon.join("|") + (it.id === "avenue" ? st.era : "");
+      if (!zoneIcons[key]) zoneIcons[key] = zoneIcon(...it.icon);
+      return h("button", { class: `cb-pal${it.on ? " is-active" : ""}${locked ? " is-locked" : ""}`, type: "button", title: it.name,
+        onclick: () => { if (locked) { say(`${it.name} : disponible à l'ère « ${C.ERAS[it.era].name} ».`); return; } it.act(); } },
+      locked ? h("span", { class: "cb-pal-lock" }, "🔒") : h("img", { src: zoneIcons[key], alt: "", width: "48", height: "48" }),
+      h("span", { class: "cb-pal-name" }, it.name), h("span", { class: "cb-pal-cost" }, locked ? C.ERAS[it.era].short : it.sub));
+    }));
+  }
+
   function renderPalette() {
     const st = S();
     for (const b of catTabs.children) b.classList.toggle("is-active", b.dataset.cat === cat);
-    const list = C.BUILDINGS.filter((b) => b.cat === cat && !b.fixed);
+    if (cat === "zoning") { zoningPalette(st); renderCard(st); return; }
+    const list = C.BUILDINGS.filter((b) => b.cat === cat && !b.fixed).sort((a, b) => a.era - b.era);
     palette.replaceChildren(...list.map((def) => {
       const locked = def.era > st.era;
       const done = def.wonder && st.b.some((b) => b.t === def.id);
@@ -1100,7 +1277,25 @@ export function createCityUI(root, wallet) {
       h("span", { class: "cb-pal-cost" }, locked ? C.ERAS[def.era].short : done ? "Construite" : costText(def.cost)));
       return btn;
     }));
-    // carte de détails du bâtiment choisi
+    renderCard(st);
+  }
+
+  function renderCard(st) {
+    // carte de détails du bâtiment ou de l'outil choisi
+    if (tool === "zone") {
+      const z = C.ZONES[zoneType];
+      const text = { 0: "Glisse pour retirer le zonage. Les bâtiments déjà construits restent.", 1: "Les habitants construisent eux-mêmes des maisons sur les zones résidentielles au bord des routes, quand la demande R est positive. Gratuit !", 2: "Des marchands ouvrent des boutiques au bord des routes : emplois, or et commerce. Elles grandissent avec la valeur foncière et ont besoin de marchandises des industries.", 3: "Des ateliers puis des usines : beaucoup d'emplois, des marchandises pour les commerces, un peu de métal… et de la pollution. Ils grandissent avec l'éducation." }[zoneType];
+      buildCard.replaceChildren(h("strong", {}, zoneType ? `Zone ${z.name.toLowerCase()}` : "Dézoner"), h("span", {}, text), h("span", { class: "cb-card-fx" }, `Demande actuelle — R : ${W.demand.r} · C : ${st.era >= 1 ? W.demand.c : "—"} · I : ${st.era >= 2 ? W.demand.i : "—"}`));
+      buildCard.hidden = false; return;
+    }
+    if (tool === "avenue") {
+      buildCard.replaceChildren(h("strong", {}, "Avenue"), h("span", {}, "Une grande route à deux voies avec terre-plein : 2,5 fois plus de trafic qu'une rue. Glisse sur une route existante pour l'élargir."), h("span", { class: "cb-card-cost" }, `Coût par case : ${costText(Object.fromEntries(Object.entries(C.ROAD_COST[st.era]).map(([k, v]) => [k, v * 3])))} (×4 sur l'eau)`));
+      buildCard.hidden = false; return;
+    }
+    if (tool === "trees") {
+      buildCard.replaceChildren(h("strong", {}, "Planter des arbres"), h("span", {}, "Les arbres absorbent la pollution, embellissent le quartier et font monter la valeur foncière. Les bûcherons et chasseurs en profitent aussi."), h("span", { class: "cb-card-cost" }, `Coût : ${costText(C.treeCost(st))} par arbre · glisse pour planter une forêt`));
+      buildCard.hidden = false; return;
+    }
     if (tool === "build" && buildId) {
       const def = C.BY_ID[buildId];
       const fx = [];
@@ -1112,11 +1307,15 @@ export function createCityUI(root, wallet) {
       if (def.happy) fx.push(`+${def.happy} bonheur autour`);
       if (def.pol > 0) fx.push(`pollution ${def.pol}`);
       if (def.wonder) fx.push(`+${def.wonder} bonheur partout`);
+      if (def.tourism) fx.push(`tourisme ${def.tourism}`);
+      if (def.transit) fx.push(`−${Math.round(def.transit * 100)} % de trafic (rayon ${def.tr})`);
+      if (def.trashProc > 1) fx.push(`traite ${def.trashProc} déchets / mois`);
+      if (def.trashCap) fx.push(`stocke ${fmt(def.trashCap)} déchets`);
       if (def.cat === "house") fx.push(`${fmt(C.houseCap(st.era, 1, def))} à ${fmt(C.houseCap(st.era, 3, def))} habitants`);
       buildCard.replaceChildren(h("strong", {}, def.name), h("span", {}, def.desc), h("span", { class: "cb-card-fx" }, fx.join(" · ")), h("span", { class: "cb-card-cost" }, `Coût : ${costText(def.cost)}${def.size > 1 ? ` · ${def.size}×${def.size} cases` : ""}${def.id === "house" ? " · glisse pour en poser plusieurs" : ""}`));
       buildCard.hidden = false;
     } else if (tool === "road") {
-      buildCard.replaceChildren(h("strong", {}, C.ROAD_NAMES[st.era]), h("span", {}, "Glisse pour tracer une route. Presque tous les bâtiments doivent toucher une route pour fonctionner."), h("span", { class: "cb-card-cost" }, `Coût par case : ${costText(C.ROAD_COST[st.era])}`));
+      buildCard.replaceChildren(h("strong", {}, C.ROAD_NAMES[st.era]), h("span", {}, "Glisse pour tracer une route. Presque tous les bâtiments (et toutes les zones) doivent toucher une route. Dès l'Antiquité, une route sur l'eau devient un pont."), h("span", { class: "cb-card-cost" }, `Coût par case : ${costText(C.ROAD_COST[st.era])} (×4 pour un pont)`));
       buildCard.hidden = false;
     } else if (tool === "bulldoze") {
       buildCard.replaceChildren(h("strong", {}, "Démolir"), h("span", {}, "Clique ou glisse sur une zone. Les bâtiments rendent 25 % de leur coût ; raser une forêt donne du bois, une roche de la pierre (les filons ne se rasent pas)."));
@@ -1133,10 +1332,10 @@ export function createCityUI(root, wallet) {
     const st = S();
     for (const b of sideTabBar.children) b.classList.toggle("is-active", b.dataset.tab === tab);
     const sb = selected >= 0 ? st.b[selected] : null;
-    const key = [tab, st.era, selected, sb ? `${sb.t}${sb.f ? "f" : ""}${W.access[selected] ? "a" : ""}` : "", overlay, log.length ? log[0].text + log.length : "", st.ach.length, st.won, !!C.advanceInfo(st, W)?.ok].join("|");
+    const key = [tab, st.era, selected, sb ? `${sb.t}${sb.f ? "f" : ""}${W.access[selected] ? "a" : ""}` : "", overlay, log.length ? log[0].text + log.length : "", st.ach.length, st.won, !!C.advanceInfo(st, W)?.ok, (st.laws || []).join(","), st.q || 0, W.hasCommerce, (st.ch || []).length, (st.loans || []).length, tab === "feed" ? (st.feed || []).length + (st.feed?.[0]?.m || 0) : 0].join("|");
     if (force || key !== sideKey) {
       sideKey = key;
-      const panel = tab === "era" ? eraPanel(st) : tab === "city" ? cityPanel(st) : tab === "info" ? infoPanel(st) : { nodes: helpPanel() };
+      const panel = tab === "era" ? eraPanel(st) : tab === "city" ? cityPanel(st) : tab === "budget" ? budgetPanel(st) : tab === "laws" ? lawsPanel(st) : tab === "market" ? marketPanel(st) : tab === "feed" ? feedPanel(st) : tab === "info" ? infoPanel(st) : { nodes: helpPanel() };
       sideBody.replaceChildren(...panel.nodes);
       sideUpdate = panel.update || null;
     }
@@ -1153,6 +1352,30 @@ export function createCityUI(root, wallet) {
     const nodes = [];
     nodes.push(h("div", { class: "cb-timeline" }, C.ERAS.map((e, i) => h("span", { class: `cb-dot${i < st.era ? " is-past" : i === st.era ? " is-now" : ""}`, title: e.name }))));
     nodes.push(h("p", { class: "cb-side-title" }, C.ERAS[st.era].name));
+    const qBox = h("div", { class: "cb-quest" });
+    nodes.push(qBox);
+    const chDone = st.ch || [];
+    const chList = h("ul", { class: "cb-ch" });
+    nodes.push(h("details", { class: "cb-ch-wrap" }, h("summary", {}, `Défis urbains (${chDone.length} / ${C.CHALLENGES.length})`), chList));
+    const updCh = () => {
+      const s2 = S();
+      chList.replaceChildren(...C.CHALLENGES.map((c) => {
+        const done = (s2.ch || []).includes(c.id);
+        const [have, need] = done ? [1, 1] : c.check(s2, W);
+        return h("li", { class: done ? "is-ok" : "" }, h("strong", {}, `${done ? "✓" : "○"} ${c.name}`), h("small", {}, `${c.text} · ${c.blue} 🔵`), done || need <= 1 ? "" : bar(Math.min(have, need), need));
+      }));
+    };
+    const updQuest = () => {
+      updCh();
+      const q = C.questInfo(S(), W);
+      if (!q) { qBox.replaceChildren(h("p", { class: "cb-side-sub" }, "Objectifs"), h("p", {}, "Tous les objectifs sont accomplis. Bravo, maître urbaniste !")); return; }
+      const rew = Object.entries(q.reward).map(([k, v]) => `${fmtShort(v)} ${C.RES_ICONS[k]}`).join(" · ") + (q.blue ? ` · ${q.blue} 🔵` : "");
+      qBox.replaceChildren(
+        h("p", { class: "cb-side-sub" }, `Objectif ${q.index + 1} / ${C.QUESTS.length}`),
+        h("p", { class: "cb-quest-text" }, q.text),
+        h("span", { class: "cb-quest-prog" }, `${fmtShort(Math.min(q.have, q.need))} / ${fmtShort(q.need)}`), bar(Math.min(q.have, q.need), q.need),
+        h("small", { class: "cb-muted" }, `Récompense : ${rew}`));
+    };
     const info = C.advanceInfo(st, W);
     let update = null;
     if (info) {
@@ -1162,6 +1385,7 @@ export function createCityUI(root, wallet) {
       const unlocks = C.BUILDINGS.filter((b) => b.era === info.era).map((b) => b.name);
       nodes.push(h("p", { class: "cb-muted cb-small" }, `Débloque : ${unlocks.join(", ")}.`));
       update = () => {
+        updQuest();
         const inf = C.advanceInfo(S(), W);
         if (!inf) return;
         list.replaceChildren(...inf.rows.map((r) => h("li", { class: r.ok ? "is-ok" : "" },
@@ -1171,6 +1395,7 @@ export function createCityUI(root, wallet) {
         if (btn.textContent !== label) btn.textContent = label;
       };
     } else {
+      update = updQuest;
       nodes.push(h("p", {}, st.won ? "Ta cité a atteint son apogée. Tu peux continuer à construire !" : "Dernière ère atteinte ! Construis la Méga-tour Néon pour terminer la partie."));
     }
     if (log.length) {
@@ -1183,7 +1408,7 @@ export function createCityUI(root, wallet) {
   function cityPanel(st) {
     const nodes = [];
     const stats = h("dl", { class: "cb-stats" });
-    const update = () => {
+    let update = () => {
       const s2 = S();
       let cap = 0, houses = 0;
       const levels = [0, 0, 0];
@@ -1193,35 +1418,46 @@ export function createCityUI(root, wallet) {
         ["Habitations", `${houses} (niv. 1 : ${levels[0]} · 2 : ${levels[1]} · 3 : ${levels[2]})`],
         ["Travailleurs", `${fmt(W.workers)} pour ${fmt(W.jobs)} emplois`],
         ["Bonheur moyen", `${Math.round(W.happy)} / 100`],
-        ["Impôts", `${rate(W.pop * (s2.tax / 100) * C.ERAS[s2.era].tax)} or / mois`],
-        ["Entretien", `−${fmtShort(W.upkeep || 0, 1)} or / mois`]
+
+        ["Touristes", `${fmt(Math.round(W.tourists || 0))} / mois`],
+        ["Trafic", `${Math.round((W.jam || 0) * 100)} % d'embouteillages`],
+        ["Criminalité", s2.era >= 2 ? `${Math.round((W.crime || 0) * 100)} %` : "—"],
+        ["Déchets", s2.era >= 1 ? `${fmtShort(Math.round(s2.trash || 0))} / ${fmtShort(Math.round(W.trashCap || 0))} (+${fmtShort(W.trashProd || 0, 1)} −${fmtShort(W.trashProc || 0, 1)} / mois)` : "—"],
+        ["Valeur foncière", `${Math.round(W.landAvg || 0)} / 100`],
+        ["Demande R · C · I", `${W.demand.r} · ${s2.era >= 1 ? W.demand.c : "—"} · ${s2.era >= 2 ? W.demand.i : "—"}`],
+        ["Chômage", `${Math.round((W.unemp || 0) * 100)} %`],
+        ["Saison", C.SEASONS[C.seasonOf(s2)] + (C.seasonOf(s2) === 0 && s2.era < 5 ? " (récoltes −25 %)" : C.seasonOf(s2) === 3 && s2.era < 5 ? " (récoltes +15 %)" : "")],
+        ["Carte", (C.BIOMES.find((b) => b.id === s2.biome) || C.BIOMES[0]).name]
       ];
       if (s2.era >= 4) rows.push(["Énergie", `${fmtShort(Math.round(W.energy.prod))} produite / ${fmtShort(Math.round(W.energy.need))} demandée`]);
       rows.push(["Record", `${fmt(s2.best)} habitants`]);
       stats.replaceChildren(...statRows(rows));
     };
     nodes.push(stats);
-    const taxVal = h("strong", {}, `${st.tax} %`);
-    const slider = h("input", { type: "range", min: "0", max: "20", value: String(st.tax), class: "cb-range", "aria-label": "Taux d'imposition" });
-    slider.addEventListener("input", () => { S().tax = Number(slider.value); taxVal.textContent = `${S().tax} %`; touched(); });
-    nodes.push(h("label", { class: "cb-tax" }, h("span", {}, "Taux d'imposition "), taxVal, slider, h("small", { class: "cb-muted" }, "Au-dessus de 8 %, les habitants sont moins heureux ; en dessous, ils le sont plus.")));
+    const graph = h("canvas", { class: "cb-graph", width: "540", height: "160", "aria-label": "Évolution de la population" });
+    nodes.push(h("p", { class: "cb-side-sub" }, "Population (une barre par an)"), graph);
+    const drawGraph = () => {
+      const gg = graph.getContext("2d");
+      const hist = S().hist || [];
+      gg.clearRect(0, 0, 540, 160);
+      gg.fillStyle = "rgba(255,255,255,.04)"; gg.fillRect(0, 0, 540, 160);
+      if (hist.length < 2) { gg.fillStyle = "#8a8aa0"; gg.font = "22px monospace"; gg.fillText("Pas encore assez d'années…", 20, 90); return; }
+      const max = Math.max(...hist, 1);
+      const w = 540 / hist.length;
+      const gr = gg.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, "#fcee0a"); gr.addColorStop(1, "#05d9e8");
+      gg.fillStyle = gr;
+      hist.forEach((v, i) => { const hgt = (v / max) * 140; gg.fillRect(i * w + 1, 155 - hgt, Math.max(1, w - 2), hgt); });
+      gg.fillStyle = "#e8e8f0"; gg.font = "20px monospace"; gg.fillText(fmtShort(max), 8, 24);
+    };
+    const updStats = update;
+    update = () => { updStats(); drawGraph(); };
+
     nodes.push(h("p", { class: "cb-side-sub" }, "Calques de la carte"));
-    const layers = [["none", "Aucun"], ...C.NEEDS.map((n) => [n, C.NEED_NAMES[n]]), ["pol", "Pollution"], ["happy", "Bonheur"]];
+    const layers = [["none", "Aucun"], ["land", "Valeur foncière"], ["traffic", "Trafic"], ["crime", "Criminalité"], ["pol", "Pollution"], ["happy", "Bonheur"], ...C.NEEDS.map((n) => [n, C.NEED_NAMES[n]]), ["pompiers", "Pompiers"]];
     nodes.push(h("div", { class: "cb-layers" }, layers.map(([id, label]) => h("button", { class: `map-button${overlay === id ? " is-active" : ""}`, type: "button", onclick: () => { overlay = id; renderSide(true); } }, label))));
     nodes.push(h("p", { class: "cb-side-sub" }, `Succès (${st.ach.length} / ${C.ACHIEVEMENTS.length})`));
     nodes.push(h("ul", { class: "cb-ach" }, C.ACHIEVEMENTS.map((a) => h("li", { class: st.ach.includes(a.id) ? "is-ok" : "" }, h("span", {}, `${st.ach.includes(a.id) ? "✓" : "○"} ${a.name}`), h("small", {}, `${a.text} · ${a.blue} pièce${a.blue > 1 ? "s" : ""} bleue${a.blue > 1 ? "s" : ""}`)))));
-    nodes.push(h("button", { class: "button button-secondary cb-reset", type: "button", onclick: () => {
-      if (!window.confirm("Raser la ville et recommencer une nouvelle partie sur une nouvelle carte ? (Les pièces bleues et succès déjà gagnés restent acquis.)")) return;
-      const ach = S().ach.slice();
-      wallet.data.city = C.freshCity();
-      wallet.data.city.ach = ach;
-      W = C.makeWorld(S());
-      W._for = wallet.data.city;
-      selected = -1; agents = []; particles = []; flyers = []; log = [];
-      cam = { x: 0, y: 0, z: 1.3 }; centerOn(C.CENTER.x + 1, C.CENTER.y + 1);
-      iconCache.clear();
-      save(true); renderPalette(); renderSide(true);
-    } }, "Nouvelle ville"));
+    nodes.push(h("button", { class: "button button-secondary cb-reset", type: "button", onclick: () => newCityDialog() }, "Nouvelle ville"));
     return { nodes, update };
   }
 
@@ -1243,7 +1479,7 @@ export function createCityUI(root, wallet) {
         const hh = C.houseHappiness(s2, W, b);
         const cap = C.houseCap(s2.era, b.l, def);
         const next = b.l === 1 ? "Niveau 2 : 2 services et 40 de bonheur." : b.l === 2 ? "Niveau 3 : 5 services, 55 de bonheur et peu de pollution." : "Niveau maximum !";
-        const labels = { base: "Base", services: "Services", decor: "Décor", wonders: "Merveilles", pollution: "Pollution", tax: "Impôts", food: "Famine", energy: "Manque d'énergie", jobs: "Chômage", festival: "Fête" };
+        const labels = { base: "Base", services: "Services", decor: "Décor", wonders: "Merveilles", pollution: "Pollution", tax: "Impôts", food: "Famine", energy: "Manque d'énergie", jobs: "Chômage", festival: "Fête", laws: "Décrets", boom: "Âge d'or", traffic: "Trafic", trash: "Déchets", crime: "Criminalité", land: "Valeur foncière" };
         live.replaceChildren(
           h("dl", { class: "cb-stats" }, statRows([["Niveau", `${b.l} / 3`], ["Habitants", `${fmt(b.p)} / ${fmt(cap)}`], ["Bonheur", `${Math.round(hh.total)} / 100`]])),
           h("p", { class: "cb-side-sub" }, "Services"),
@@ -1256,7 +1492,15 @@ export function createCityUI(root, wallet) {
         for (const [k, v] of Object.entries(def.prod)) rows.push([C.RES_NAMES[k], `+${fmtShort(v * eff, 1)} / mois`]);
         for (const [k, v] of Object.entries(def.use)) rows.push([`${C.RES_NAMES[k]} consommé`, `−${fmtShort(v * (def.jobs ? W.emp : 1), 1)} / mois`]);
         if (def.energy) rows.push(["Énergie", `${def.energy > 0 ? "+" : "−"}${fmtShort(Math.abs(def.energy))}`]);
-        if (def.jobs) rows.push(["Emplois", `${def.jobs} (occupés à ${Math.round(W.emp * 100)} %)`]);
+        if (def.cat === "zone") {
+          rows.unshift(["Niveau", `${b.l} / 3`], ["Valeur foncière", `${Math.round(W.land[C.idx(b.x, b.y)])}`]);
+          if (def.id === "shop") rows.push(["Marchandises", `${Math.round(W.goodsEff * 100)} %`], ["Prochain niveau", b.l === 1 ? "valeur foncière 32" : b.l === 2 ? "valeur foncière 60" : "maximum"]);
+          else rows.push(["Prochain niveau", b.l === 1 ? "être couvert par l'éducation" : b.l === 2 ? "éducation + plein emploi (+ énergie)" : "maximum"]);
+        }
+        if (def.jobs) rows.push(["Emplois", `${C.jobsOf(def, b)} (occupés à ${Math.round(W.emp * 100)} %)`]);
+        if (def.tourism) rows.push(["Tourisme", `${def.tourism}`]);
+        if (def.transit) rows.push(["Trafic autour", `−${Math.round(def.transit * 100)} % (rayon ${def.tr})`]);
+        if (def.trashProc > 1 || def.trashCap) rows.push(["Déchets", `${def.trashCap ? `stocke ${fmt(def.trashCap)}` : ""}${def.trashProc > 1 ? ` traite ${def.trashProc} / mois` : ""}`]);
         if (def.site) rows.push(["Site", `${Math.round(W.site[i] * 100)} %`]);
         if (def.cover.length) rows.push(["Services", `${def.cover.map((n) => C.NEED_NAMES[n]).join(", ")} · rayon ${def.r}`]);
         if (def.happy) rows.push(["Bonheur autour", `+${def.happy} (rayon ${def.hr})`]);
@@ -1267,6 +1511,145 @@ export function createCityUI(root, wallet) {
     };
     if (!def.fixed) nodes.push(h("button", { class: "button button-secondary", type: "button", onclick: () => { const m = C.bulldoze(S(), W, b.x, b.y); selected = -1; touched(); say(m); renderSide(true); } }, "Démolir"));
     return { nodes, update };
+  }
+
+  const neg = (v) => (v > 0.05 ? `−${fmtShort(v, 1)}` : "0");
+  const pos = (v) => (v > 0.05 ? `+${fmtShort(v, 1)}` : "0");
+  function budgetPanel(st) {
+    const nodes = [h("p", { class: "cb-side-title" }, "Budget")];
+    const fin = h("dl", { class: "cb-stats cb-fin" });
+    nodes.push(fin);
+    // impôts
+    const taxVal = h("strong", {}, `${st.tax} %`);
+    const slider = h("input", { type: "range", min: "0", max: "20", value: String(st.tax), class: "cb-range", "aria-label": "Taux d'imposition" });
+    slider.addEventListener("input", () => { S().tax = Number(slider.value); taxVal.textContent = `${S().tax} %`; touched(); });
+    nodes.push(h("label", { class: "cb-tax" }, h("span", {}, "Taux d'imposition "), taxVal, slider, h("small", { class: "cb-muted" }, "Au-dessus de 8 %, les habitants sont moins heureux ; en dessous, ils le sont plus.")));
+    // budget des services
+    const budVal = h("strong", {}, `${st.budget ?? 100} %`);
+    const bud = h("input", { type: "range", min: "50", max: "150", step: "5", value: String(st.budget ?? 100), class: "cb-range", "aria-label": "Budget des services" });
+    bud.addEventListener("input", () => { S().budget = Number(bud.value); budVal.textContent = `${S().budget} %`; W.dirty = true; touched(); });
+    nodes.push(h("label", { class: "cb-tax" }, h("span", {}, "Budget des services "), budVal, bud, h("small", { class: "cb-muted" }, "Plus de budget : services, transports et pompiers couvrent un plus grand rayon, mais l'entretien coûte plus cher.")));
+    // emprunts
+    nodes.push(h("p", { class: "cb-side-sub" }, "Emprunts"));
+    const loans = st.loans || [];
+    if (loans.length) nodes.push(h("ul", { class: "cb-loans" }, loans.map((l, i) => h("li", {}, h("span", {}, `${l.id === "big" ? "Gros" : "Petit"} emprunt : reste ${fmtShort(Math.ceil(l.left))} or (${fmtShort(l.pay, 1)} / mois)`),
+      h("button", { class: "map-button", type: "button", onclick: () => { say(C.repayLoan(S(), i)); touched(); renderSide(true); } }, "Tout rembourser")))));
+    nodes.push(h("div", { class: "cb-loan-offers" }, C.loanOffers(st).map((o) => h("button", { class: "map-button", type: "button", disabled: loans.length >= 2, onclick: () => { say(C.takeLoan(S(), o.id)); touched(); renderSide(true); } },
+      `${o.name} : +${fmtShort(o.amount)} or`, h("small", {}, `${Math.round(o.rate * 100)} % d'intérêts · ${o.months} mois`)))));
+    const graph = h("canvas", { class: "cb-graph", width: "540", height: "160", "aria-label": "Évolution du trésor" });
+    nodes.push(h("p", { class: "cb-side-sub" }, "Trésor (une barre par an)"), graph);
+    const update = () => {
+      const s2 = S();
+      const m = C.lawMods(s2);
+      const tax = W.pop * (s2.tax / 100) * C.ERAS[s2.era].tax * m.tax;
+      const rows = [
+        ["Impôts", pos(tax)], ["Tourisme", pos(W.tourGold)],
+        ["Entretien", neg((W.upkeep || 0) * (s2.budget ?? 100) / 100)], ["Décrets", neg(W.lawGold)],
+        ["Emprunts", neg(W.loanPay)], ["Vols (criminalité)", neg(W.theft)],
+        ["Bilan total (avec bâtiments)", `${rate(W.rates.gold || 0)} or / mois`]
+      ];
+      fin.replaceChildren(...statRows(rows));
+      drawBars(graph, s2.gold || [], "#fcee0a", "#ff8a00");
+    };
+    return { nodes, update };
+  }
+
+  function drawBars(cv, data, c0, c1) {
+    const gg = cv.getContext("2d");
+    gg.clearRect(0, 0, 540, 160);
+    gg.fillStyle = "rgba(255,255,255,.04)"; gg.fillRect(0, 0, 540, 160);
+    if (data.length < 2) { gg.fillStyle = "#8a8aa0"; gg.font = "22px monospace"; gg.fillText("Pas encore assez d'années…", 20, 90); return; }
+    const max = Math.max(...data, 1), w = 540 / data.length;
+    const gr = gg.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+    gg.fillStyle = gr;
+    data.forEach((v, i) => { const hgt = (v / max) * 140; gg.fillRect(i * w + 1, 155 - hgt, Math.max(1, w - 2), hgt); });
+    gg.fillStyle = "#e8e8f0"; gg.font = "20px monospace"; gg.fillText(fmtShort(max), 8, 24);
+  }
+
+  function feedPanel(st) {
+    const feed = st.feed || [];
+    const nodes = [h("p", { class: "cb-side-title" }, networkName(st.era)), h("p", { class: "cb-muted cb-small" }, "Ce que racontent tes habitants. Lis-les : ils disent souvent ce qui ne va pas !")];
+    if (!feed.length) nodes.push(h("p", { class: "cb-muted" }, "Personne n'a encore rien dit… Il faut des habitants !"));
+    nodes.push(h("ul", { class: "cb-feed" }, feed.map((f) => {
+      return h("li", { "data-k": f.k || "" }, h("div", { class: "cb-feed-head" }, h("strong", {}, f.w), h("small", {}, `${C.ERAS[f.e].short} · ${f.y < 0 ? `${-f.y} av. J.-C.` : `an ${f.y}`}`)), h("p", {}, f.t));
+    })));
+    return { nodes };
+  }
+
+  function lawsPanel(st) {
+    const slots = C.lawSlots(st.era);
+    const active = st.laws || [];
+    const nodes = [
+      h("p", { class: "cb-side-title" }, "Décrets"),
+      h("p", { class: "cb-muted cb-small" }, `Des lois qui changent la vie de la cité. ${active.length} / ${slots} actif${slots > 1 ? "s" : ""} (une place de plus toutes les deux ères). Tu peux les abroger à tout moment.`)
+    ];
+    const cost = h("p", { class: "cb-small" });
+    nodes.push(cost);
+    nodes.push(h("ul", { class: "cb-laws" }, C.LAWS.map((law) => {
+      const on = active.includes(law.id), locked = law.era > st.era;
+      return h("li", { class: `cb-law${on ? " is-on" : ""}${locked ? " is-locked" : ""}` },
+        h("div", {}, h("strong", {}, law.name), h("small", { class: "cb-muted" }, locked ? `${C.ERAS[law.era].name}` : law.desc)),
+        locked ? h("span", { class: "cb-pal-lock" }, "🔒") : h("button", { class: `map-button${on ? " is-active" : ""}`, type: "button", onclick: () => { say(C.toggleLaw(S(), W, law.id)); touched(); renderSide(true); } }, on ? "Abroger" : "Promulguer"));
+    })));
+    const update = () => { cost.textContent = `Coût des décrets : ${fmtShort(W.lawGold || 0, 1)} or par mois.`; };
+    return { nodes, update };
+  }
+
+  function marketPanel(st) {
+    const nodes = [h("p", { class: "cb-side-title" }, "Marché")];
+    if (!C.canTrade(W)) {
+      nodes.push(h("p", { class: "cb-muted" }, "Construis un bâtiment de commerce relié à une route (marché, port, halle, gare…) pour échanger tes ressources contre de l'or. Disponible dès l'Antiquité."));
+      return { nodes };
+    }
+    const step = C.tradeStep(st);
+    nodes.push(h("p", { class: "cb-muted cb-small" }, `Les marchands achètent tes surplus et vendent ce qui te manque. Les prix suivent l'ère. Lots de ${fmt(step)} ou ×10.`));
+    const rows = [];
+    const list = h("div", { class: "cb-market" }, C.TRADE_RES.map((r) => {
+      const price = h("small", { class: "cb-muted" });
+      const have = h("span", { class: "cb-mk-have" });
+      rows.push({ r, price, have });
+      const act = (q) => () => { say(C.trade(S(), W, r, q)); touched(); update(); renderHud(); };
+      return h("div", { class: "cb-mk-row" },
+        h("div", { class: "cb-mk-name" }, h("strong", {}, `${C.RES_ICONS[r]} ${C.RES_NAMES[r]}`), have, price),
+        h("div", { class: "cb-mk-btns" },
+          h("button", { class: "map-button", type: "button", onclick: act(-step) }, `Vendre ${fmtShort(step)}`),
+          h("button", { class: "map-button", type: "button", onclick: act(-step * 10) }, "×10"),
+          h("button", { class: "map-button", type: "button", onclick: act(step) }, `Acheter ${fmtShort(step)}`),
+          h("button", { class: "map-button", type: "button", onclick: act(step * 10) }, "×10")));
+    }));
+    nodes.push(list);
+    const update = () => {
+      const s2 = S();
+      for (const { r, price, have } of rows) {
+        const p = C.tradePrices(s2, r);
+        have.textContent = ` ${fmtShort(Math.floor(s2.res[r]))}`;
+        price.textContent = `Vente ${fmtShort(p.sell, 1)} · Achat ${fmtShort(p.buy, 1)} or l'unité`;
+      }
+    };
+    return { nodes, update };
+  }
+
+  function newCityDialog() {
+    modalEl.hidden = false;
+    const choose = (biome) => {
+      const ach = S().ach.slice();
+      wallet.data.city = C.freshCity(undefined, biome);
+      wallet.data.city.ach = ach;
+      W = C.makeWorld(S());
+      W._for = wallet.data.city;
+      selected = -1; agents = []; particles = []; flyers = []; log = [];
+      cam = { x: 0, y: 0, z: 1.3 }; centerOn(C.CENTER.x + 1, C.CENTER.y + 1);
+      iconCache.clear(); objVersion = -1;
+      modalEl.hidden = true;
+      save(true); renderPalette(); renderSide(true); renderMini();
+      say(`Nouvelle ville : ${C.BIOMES.find((b) => b.id === biome).name}. Bonne chance !`);
+    };
+    modalEl.replaceChildren(h("div", { class: "cb-modal-inner chamfer cb-newcity" },
+      h("p", { class: "cb-flash-kicker" }, "Nouvelle ville"),
+      h("p", { class: "cb-newcity-title" }, "Choisis ta carte"),
+      h("p", { class: "cb-muted cb-small" }, "La ville actuelle sera rasée. Les pièces bleues et les succès déjà gagnés restent acquis."),
+      h("div", { class: "cb-biomes" }, C.BIOMES.map((b) => h("button", { class: "cb-biome", type: "button", "data-biome": b.id, onclick: () => choose(b.id) }, h("strong", {}, b.name), h("small", {}, b.desc)))),
+      h("button", { class: "button button-secondary", type: "button", onclick: () => { modalEl.hidden = true; } }, "Annuler")));
   }
 
   function helpPanel() {
@@ -1289,7 +1672,19 @@ export function createCityUI(root, wallet) {
         h("li", {}, "À partir de l'ère industrielle, il faut de l'énergie : sans elle, usines et maisons souffrent."),
         h("li", {}, "La pollution empêche le niveau 3 : éloigne les usines, plante des jardins et des parcs."),
         h("li", {}, "L'eau (puits, fontaine, château d'eau) éteint les incendies plus vite. La sécurité les rend plus rares."),
-        h("li", {}, "Les calques (onglet Ville) montrent la couverture de chaque service."))
+        h("li", {}, "Les calques (onglet Ville) montrent la couverture de chaque service."),
+        h("li", {}, "Les décrets donnent de gros bonus (avec une contrepartie). Une place de plus toutes les deux ères."),
+        h("li", {}, "Le marché échange tes surplus contre de l'or (ou l'inverse) dès que tu as un bâtiment de commerce."),
+        h("li", {}, "En hiver, les récoltes baissent de 25 % (jusqu'à l'ère moderne) : garde des réserves de nourriture."),
+        h("li", {}, "Une caserne de pompiers empêche tout incendie dans son rayon. Garde 20 % d'énergie en trop pour éviter les pannes."),
+        h("li", {}, "Suis les objectifs de l'onglet Ère : ils rapportent des ressources et des pièces bleues."),
+        h("li", {}, "Zonage (comme SimCity) : peins des zones résidentielles, commerciales et industrielles au bord des routes. Les habitants y construisent gratuitement quand la demande R, C ou I (les trois barres en haut) est positive."),
+        h("li", {}, "Les commerces ont besoin de marchandises : il faut des industries. Les industries montent de niveau avec l'éducation, les commerces avec la valeur foncière."),
+        h("li", {}, "Trafic : chaque bâtiment envoie des trajets sur les routes voisines. Élargis en avenues, ajoute des transports en commun (onglet Réseaux) et regarde le calque « Trafic »."),
+        h("li", {}, "Déchets : dès l'Antiquité, construis des décharges, puis des incinérateurs. Sinon la ville devient sale et malheureuse."),
+        h("li", {}, "Tourisme : merveilles, hôtels, zoo, parc d'attractions… les visiteurs dépensent de l'or chaque mois."),
+        h("li", {}, "Budget : règle les impôts et le budget des services, et emprunte de l'or si besoin (remboursé chaque mois)."),
+        h("li", {}, "Le fil Piaf donne la parole aux habitants : c'est le meilleur des conseillers."))
     ];
   }
 
