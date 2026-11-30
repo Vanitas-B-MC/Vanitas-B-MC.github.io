@@ -49,3 +49,14 @@
 .uf-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
 .uf-stage:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
 .uf-stage:fullscreen .uf-canvas { width: min(100vw, calc((100vh - 70px) * 16 / 9)); }
+
+/* Extension Krastorio 2 + Space Exploration */
+.uf-mod { margin-left: 6px; padding: 0 5px; font: 700 11px var(--font-mono, monospace); border-radius: 4px; vertical-align: middle; }
+.uf-mod-k2 { color: #000; background: #b06aff; }
+.uf-mod-se { color: #000; background: #00f0ff; }
+.uf-dests { display: grid; gap: 4px; margin: 8px 0; }
+.uf-dest { display: flex; align-items: center; gap: 6px; padding: 5px 8px; text-align: left; font: 13px var(--font-mono, monospace); color: var(--text, #e0e0f0); background: #15131f; border: 1px solid #2c2840; border-radius: 6px; cursor: pointer; }
+.uf-dest.is-on { border-color: #fcee0a; background: #2a2610; }
+.uf-dest.is-final { border-style: dashed; }
+.uf-dest:disabled { opacity: .45; cursor: default; }
+.uf-dest small { color: #a3a3bb; }

@@ -110,6 +110,29 @@ export function createFactoryUI(root, wallet) {
       case "furnace": x.fillStyle = "#3a3440"; x.fillRect(5, 5, 22, 22); x.fillStyle = c; x.fillRect(10, 15, 12, 8); break;
       case "assembler": x.fillStyle = "#1c2a3a"; x.fillRect(4, 4, 24, 24); x.strokeStyle = c; x.lineWidth = 2; x.strokeRect(5, 5, 22, 22); x.fillStyle = c; x.beginPath(); x.arc(16, 16, 5, 0, Math.PI * 2); x.fill(); break;
       case "chest": x.fillStyle = c; x.fillRect(5, 9, 22, 17); x.fillStyle = "#5a4028"; x.fillRect(5, 15, 22, 2); x.fillStyle = "#fcee0a"; x.fillRect(14, 13, 4, 6); break;
+      // extensions K2 / SE
+      case "ore_rm": case "vulcanite": case "cryonite": case "iridium": rock(c); if (id !== "ore_rm") { x.fillStyle = "rgba(255,255,255,.6)"; x.fillRect(19, 12, 3, 3); } break;
+      case "naquium": rock(c); x.fillStyle = "#c0a0ff"; x.fillRect(11, 17, 4, 4); x.fillRect(20, 10, 3, 3); break;
+      case "ore_im": case "imersite":
+        x.fillStyle = c;
+        for (const [px, py, hh] of [[10, 26, 16], [17, 27, 22], [24, 26, 13]]) { x.beginPath(); x.moveTo(px - 4, py); x.lineTo(px, py - hh); x.lineTo(px + 4, py); x.closePath(); x.fill(); }
+        if (id === "ore_im") { x.fillStyle = "#3a2a3a"; x.fillRect(4, 25, 24, 4); }
+        break;
+      case "steel": case "plate_rm": plate(c); if (id === "steel") { x.fillStyle = "rgba(0,0,0,.3)"; x.fillRect(5, 15, 22, 2); } break;
+      case "adv": x.fillStyle = c; x.fillRect(5, 7, 22, 18); x.strokeStyle = "#00f0ff"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(8, 11); x.lineTo(16, 11); x.lineTo(16, 21); x.lineTo(24, 21); x.moveTo(8, 18); x.lineTo(12, 18); x.stroke(); x.fillStyle = "#111"; x.fillRect(18, 9, 7, 7); x.fillStyle = "#fcee0a"; x.fillRect(20, 11, 3, 3); break;
+      case "sci_c": case "sci_s": vial(c); if (id === "sci_s") { x.fillStyle = "#ff2a6d"; x.fillRect(14, 16, 4, 4); } break;
+      case "fuel": x.fillStyle = "#444"; x.fillRect(9, 6, 14, 22); x.fillStyle = c; x.fillRect(10, 12, 12, 14); x.fillStyle = "#222"; x.fillRect(13, 3, 6, 4); break;
+      case "rocket_part": x.fillStyle = c; x.fillRect(9, 6, 14, 20); x.fillStyle = "#ff2a6d"; x.fillRect(9, 12, 14, 3); x.fillStyle = "#555"; x.fillRect(7, 24, 18, 4); break;
+      case "satellite": x.fillStyle = "#2a6dff"; x.fillRect(2, 12, 9, 8); x.fillRect(21, 12, 9, 8); x.fillStyle = "#ccc"; x.fillRect(11, 10, 10, 12); x.strokeStyle = c; x.lineWidth = 2; x.beginPath(); x.moveTo(16, 10); x.lineTo(16, 4); x.stroke(); break;
+      case "capsule": x.fillStyle = "#aaa"; x.beginPath(); x.moveTo(16, 4); x.lineTo(26, 26); x.lineTo(6, 26); x.closePath(); x.fill(); x.fillStyle = c; x.fillRect(9, 18, 14, 4); break;
+      case "hull": x.fillStyle = c; x.beginPath(); x.moveTo(3, 20); x.lineTo(10, 9); x.lineTo(29, 9); x.lineTo(24, 23); x.closePath(); x.fill(); x.fillStyle = "rgba(0,0,0,.3)"; x.fillRect(10, 15, 14, 2); break;
+      case "thruster": x.fillStyle = "#555"; x.fillRect(10, 4, 12, 14); x.fillStyle = "#333"; x.beginPath(); x.moveTo(8, 18); x.lineTo(24, 18); x.lineTo(27, 24); x.lineTo(5, 24); x.closePath(); x.fill(); x.fillStyle = c; x.fillRect(10, 24, 12, 5); break;
+      case "core": x.fillStyle = "#222"; x.beginPath(); x.arc(16, 16, 12, 0, Math.PI * 2); x.fill(); x.fillStyle = c; x.beginPath(); x.arc(16, 16, 8, 0, Math.PI * 2); x.fill(); x.fillStyle = "#e0d0ff"; x.beginPath(); x.arc(16, 16, 3, 0, Math.PI * 2); x.fill(); break;
+      case "ship": x.fillStyle = "#c8d0e0"; x.beginPath(); x.moveTo(29, 16); x.lineTo(8, 6); x.lineTo(12, 16); x.lineTo(8, 26); x.closePath(); x.fill(); x.fillStyle = c; x.fillRect(3, 14, 8, 4); x.fillStyle = "#00f0ff"; x.fillRect(17, 14, 5, 4); break;
+      case "belt3": x.fillStyle = "#222"; x.fillRect(3, 9, 26, 14); x.strokeStyle = c; x.lineWidth = 2.5; for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(7 + i * 7, 11); x.lineTo(12 + i * 7, 16); x.lineTo(7 + i * 7, 21); x.stroke(); } break;
+      case "furnace2": x.fillStyle = "#2a2240"; x.fillRect(5, 5, 22, 22); x.fillStyle = c; x.fillRect(10, 15, 12, 8); x.strokeStyle = c; x.strokeRect(5.5, 5.5, 21, 21); break;
+      case "assembler2": x.fillStyle = "#24163a"; x.fillRect(4, 4, 24, 24); x.strokeStyle = c; x.lineWidth = 2; x.strokeRect(5, 5, 22, 22); x.strokeRect(9, 9, 14, 14); x.fillStyle = c; x.beginPath(); x.arc(16, 16, 4, 0, Math.PI * 2); x.fill(); break;
+      case "silo": x.fillStyle = "#2a2d38"; x.fillRect(3, 3, 26, 26); x.fillStyle = "#111"; x.beginPath(); x.arc(16, 16, 9, 0, Math.PI * 2); x.fill(); x.fillStyle = "#e0e8ff"; x.fillRect(14, 8, 4, 14); x.fillStyle = "#ff2a6d"; x.fillRect(14, 8, 4, 3); break;
       default: x.fillStyle = c; x.fillRect(8, 8, 16, 16);
     }
     x.restore();
@@ -188,7 +211,7 @@ export function createFactoryUI(root, wallet) {
         ctx.fillStyle = "#24222c"; ctx.fillRect(x + 1, y + 1, z - 2, z - 2);
         ctx.save(); ctx.translate(x + z / 2, y + z / 2); ctx.rotate((e.dir * Math.PI) / 2);
         ctx.beginPath(); ctx.rect(-z / 2 + 1, -z / 2 + 2, z - 2, z - 4); ctx.clip();
-        ctx.strokeStyle = e.type === "belt2" ? "#ff7a3d" : "#c9b800"; ctx.lineWidth = Math.max(1, z / 14);
+        ctx.strokeStyle = e.type === "belt3" ? "#00f0ff" : e.type === "belt2" ? "#ff7a3d" : "#c9b800"; ctx.lineWidth = Math.max(1, z / 14);
         const off = ((t * F.BUILD[e.type].speed) % 1) * z / 2;
         for (let k = -2; k < 3; k++) {
           const cx = k * z / 2 + off;
@@ -226,7 +249,8 @@ export function createFactoryUI(root, wallet) {
         break;
       }
       case "furnace": {
-        ctx.fillStyle = "#2e2a36"; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+        ctx.fillStyle = e.type === "furnace2" ? "#2a2240" : "#2e2a36"; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+        if (e.type === "furnace2") { ctx.strokeStyle = "#b06aff"; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, s - 6, s - 6); }
         ctx.fillStyle = e.on ? `rgba(255,${120 + Math.sin(t * 9) * 30},40,.9)` : "#1a1820";
         ctx.fillRect(x + s * 0.25, y + s * 0.45, s * 0.5, s * 0.35);
         if (e.on) { ctx.shadowColor = "#ff7a3d"; ctx.shadowBlur = 14; ctx.fillRect(x + s * 0.3, y + s * 0.5, s * 0.4, s * 0.2); ctx.shadowBlur = 0; }
@@ -236,8 +260,8 @@ export function createFactoryUI(root, wallet) {
         break;
       }
       case "assembler": {
-        ctx.fillStyle = "#172230"; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
-        ctx.strokeStyle = "#00f0ff"; ctx.globalAlpha = e.on ? 1 : 0.4; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, s - 6, s - 6); ctx.globalAlpha = 1;
+        ctx.fillStyle = e.type === "assembler2" ? "#24163a" : "#172230"; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+        ctx.strokeStyle = e.type === "assembler2" ? "#d02aff" : "#00f0ff"; ctx.globalAlpha = e.on ? 1 : 0.4; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, s - 6, s - 6); ctx.globalAlpha = 1;
         if (e.recipe) {
           const out = Object.keys(F.RECIPES[e.recipe].out)[0];
           drawItem(out, x + s / 2, y + s / 2, z * 1.3);
@@ -250,6 +274,33 @@ export function createFactoryUI(root, wallet) {
         ctx.fillStyle = "#6a4a2a"; ctx.fillRect(x + z * 0.12, y + z * 0.2, z * 0.76, z * 0.66);
         ctx.fillStyle = "#3a2818"; ctx.fillRect(x + z * 0.12, y + z * 0.42, z * 0.76, z * 0.06);
         ctx.fillStyle = "#fcee0a"; ctx.fillRect(x + z * 0.45, y + z * 0.36, z * 0.1, z * 0.16);
+        break;
+      }
+      case "silo": {
+        ctx.fillStyle = "#1c1e28"; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+        ctx.strokeStyle = "#fcee0a"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.strokeRect(x + 4, y + 4, s - 8, s - 8); ctx.setLineDash([]);
+        const cx = x + s / 2, cy = y + s / 2;
+        ctx.fillStyle = "#0a0a10"; ctx.beginPath(); ctx.arc(cx, cy, s * 0.32, 0, Math.PI * 2); ctx.fill();
+        // anneau : avancement des pièces de fusée
+        ctx.strokeStyle = "#5dffb0"; ctx.lineWidth = Math.max(2, z * 0.14);
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.36, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * e.parts) / F.ROCKET_PARTS); ctx.stroke();
+        if (e.payload) drawItem(e.payload, x + s - z * 0.6, y + z * 0.6, z * 0.7);
+        // fusée (monte pendant le lancement)
+        if (e.parts > 0 || e.launchT > 0) {
+          const k = e.launchT > 0 ? (F.LAUNCH_TIME - e.launchT) / F.LAUNCH_TIME : 0;
+          const lift = k * k * H * 1.2;
+          const rh = s * 0.55 * (e.launchT > 0 ? 1 : 0.35 + 0.65 * (e.parts / F.ROCKET_PARTS));
+          const rw = s * 0.14;
+          const by = cy + s * 0.25 - lift;
+          if (e.launchT > 0) {
+            ctx.fillStyle = `rgba(255,${150 + Math.random() * 80},60,.9)`; ctx.shadowColor = "#ff9a3c"; ctx.shadowBlur = 20;
+            ctx.beginPath(); ctx.moveTo(cx - rw * 0.6, by); ctx.lineTo(cx + rw * 0.6, by); ctx.lineTo(cx, by + rw * (3 + Math.random() * 2)); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+          }
+          ctx.fillStyle = "#e0e8ff"; ctx.fillRect(cx - rw / 2, by - rh, rw, rh);
+          ctx.fillStyle = "#ff2a6d"; ctx.beginPath(); ctx.moveTo(cx - rw / 2, by - rh); ctx.lineTo(cx + rw / 2, by - rh); ctx.lineTo(cx, by - rh - rw); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = "#fff"; ctx.font = `${Math.max(9, z * 0.38)}px 'Share Tech Mono', monospace`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        ctx.fillText(`${e.parts}/${F.ROCKET_PARTS}`, x + 6, y + s - 4);
         break;
       }
       case "hq": {
@@ -319,11 +370,20 @@ export function createFactoryUI(root, wallet) {
 
   function drawHud() {
     ctx.textBaseline = "top"; ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(8,7,12,.75)"; ctx.fillRect(10, 10, 300, 52);
+    const space = f.won && f.techs.has("neuro");
+    ctx.fillStyle = "rgba(8,7,12,.75)"; ctx.fillRect(10, 10, 330, space ? 76 : 52);
     ctx.font = "700 18px Rajdhani, sans-serif"; ctx.fillStyle = "#ff5cc8";
     ctx.fillText(f.won ? "OBJECTIF ATTEINT : projet Neural terminé !" : `Implants livrés au QG : ${f.delivered} / ${F.GOAL}`, 18, 14);
-    ctx.fillStyle = "#222"; ctx.fillRect(18, 40, 284, 8);
-    ctx.fillStyle = "#ff5cc8"; ctx.fillRect(18, 40, 284 * Math.min(1, f.delivered / F.GOAL), 8);
+    ctx.fillStyle = "#222"; ctx.fillRect(18, 40, 314, 8);
+    ctx.fillStyle = "#ff5cc8"; ctx.fillRect(18, 40, 314 * Math.min(1, f.delivered / F.GOAL), 8);
+    if (space) {
+      // extension K2 + SE : étapes vers le vaisseau à distorsion
+      const steps = ["k2_metal", "k2_elec", "se_rocket", "se_astro", "se_deep"].filter((t) => f.techs.has(t)).length + (f.spaceWon ? 1 : 0);
+      ctx.fillStyle = "#00f0ff"; ctx.font = "700 15px Rajdhani, sans-serif";
+      ctx.fillText(f.spaceWon ? "EXTENSION : le vaisseau à distorsion a quitté le système !" : `Extension K2 + SE : ${steps} / 6 · vise l'étoile lointaine`, 18, 56);
+      ctx.fillStyle = "#222"; ctx.fillRect(18, 74, 314, 5);
+      ctx.fillStyle = "#00f0ff"; ctx.fillRect(18, 74, (314 * steps) / 6, 5);
+    }
     // file de fabrication
     if (f.queue.length) {
       const q = f.queue[0];
@@ -513,18 +573,34 @@ export function createFactoryUI(root, wallet) {
       } else kids.push(h("p", { class: "uf-line" }, "Choisis ce que cet assembleur fabrique."));
     }
     if (e.kind === "chest") kids.push(contents("Contenu", Object.entries(e.inv)));
+    if (e.kind === "furnace") kids.push(h("p", { class: "uf-line" }, `Vitesse ×${F.BUILD[e.type].speed}. `, f.techs.has("k2_metal") ? "Accepte aussi les plaques de fer (5 → 1 acier), les métaux rares et l'imersite." : ""));
+    if (e.kind === "silo") {
+      const d = F.destById(e.dest);
+      kids.push(h("p", { class: "uf-line" }, `Pièces de fusée : ${e.parts} / ${F.ROCKET_PARTS} · charge utile : ${e.payload ? F.ITEMS[e.payload].name : `aucune (il faut : ${F.ITEMS[d.payload].name.toLowerCase()})`}`));
+      kids.push(h("p", { class: "uf-line" }, e.launchT > 0 ? `🚀 Lancement en cours… ${Math.ceil(e.launchT)} s` : "La fusée décolle toute seule dès qu'elle est complète et chargée. Des bras peuvent la remplir."));
+      kids.push(h("div", { class: "uf-dests" }, ...F.DESTS.map((dd) => {
+        const open = F.destOpen(f, dd);
+        return h("button", { class: `uf-dest${e.dest === dd.id ? " is-on" : ""}${dd.final ? " is-final" : ""}`, type: "button", disabled: !open || e.launchT > 0,
+          title: open ? dd.text : `Nécessite : ${F.TECHS.find((t) => t.id === dd.tech).name}`,
+          onclick: () => { F.setDest(f, e, dd.id); refreshSide(true); } },
+          iconImg(dd.payload, "uf-icon-s"), h("span", {}, dd.name), f.launches[dd.id] ? h("small", {}, ` ×${f.launches[dd.id]}`) : null,
+          open ? null : h("small", {}, " 🔒"));
+      })));
+      kids.push(h("p", { class: "uf-line" }, d.text));
+    }
     if (e.kind === "inserter") kids.push(h("p", { class: "uf-line" }, `Prend derrière, pose devant (${ARROWS[e.dir]}). Un cycle toutes les ${F.BUILD[e.type].period} s.`));
     if (e.kind === "belt") kids.push(h("p", { class: "uf-line" }, `Vers ${ARROWS[e.dir]} · ${F.BUILD[e.type].speed} cases/s.`));
     const actions = [];
+    if (e.kind === "silo") actions.push(h("button", { class: "button button-primary", type: "button", disabled: e.launchT > 0, onclick: () => { const n = F.loadSilo(f, e); if (n) sfx("pickup"); else say("Rien à charger : fabrique des pièces de fusée et la charge utile.", "#ff2a6d"); refreshSide(true); } }, "Charger depuis le stock"));
     if (["furnace", "assembler", "chest", "drill"].includes(e.kind)) actions.push(h("button", { class: "button button-secondary", type: "button", onclick: () => { F.collect(f, e); sfx("pickup"); refreshSide(true); } }, "Tout récupérer"));
-    if (e.kind !== "hq" && e.kind !== "chest") actions.push(h("button", { class: "button button-secondary", type: "button", onclick: () => { F.rotateAt(f, e.x, e.y); refreshSide(true); } }, "Tourner (R)"));
+    if (e.kind !== "hq" && e.kind !== "chest" && e.kind !== "silo") actions.push(h("button", { class: "button button-secondary", type: "button", onclick: () => { F.rotateAt(f, e.x, e.y); refreshSide(true); } }, "Tourner (R)"));
     if (e.kind !== "hq") actions.push(h("button", { class: "button button-secondary", type: "button", onclick: () => { removeAt(e.x, e.y); } }, "Démonter"));
     kids.push(h("div", { class: "uf-actions" }, ...actions));
     return h("section", { class: "uf-box chamfer" }, ...kids);
   }
 
   function sideSignature() {
-    const sel = selected && f.ents.has(selected.id) ? JSON.stringify([selected.id, selected.recipe, selected.inv, selected.outN, selected.inN, selected.dir, selected.oreType]) : "";
+    const sel = selected && f.ents.has(selected.id) ? JSON.stringify([selected.id, selected.recipe, selected.inv, selected.outN, selected.inN, selected.dir, selected.oreType, selected.parts, selected.payload, selected.dest, Math.ceil(selected.launchT || 0)]) : "";
     return JSON.stringify([f.inv, [...f.techs], f.queue.length, sel, tool]);
   }
 
@@ -536,7 +612,7 @@ export function createFactoryUI(root, wallet) {
     renderToolbar();
     const stock = Object.entries(f.inv).filter(([, v]) => v > 0).sort((a, b) => Object.keys(F.ITEMS).indexOf(a[0]) - Object.keys(F.ITEMS).indexOf(b[0]));
     const craftable = Object.keys(F.RECIPES).filter((r) => F.unlocked(f, r));
-    side.replaceChildren(
+    side.replaceChildren(...[
       selectedBox(),
       h("section", { class: "uf-box chamfer" },
         h("h3", { class: "uf-h" }, "Stock"),
@@ -559,12 +635,12 @@ export function createFactoryUI(root, wallet) {
           const done = f.techs.has(T.id);
           const avail = T.req.every((r) => f.techs.has(r));
           return h("div", { class: `uf-tech${done ? " is-done" : avail ? "" : " is-locked"}` },
-            h("div", { class: "uf-tech-head" }, h("strong", {}, T.name), done ? h("span", { class: "uf-ok" }, "✓") : null),
+            h("div", { class: "uf-tech-head" }, h("strong", {}, T.name), T.mod ? h("span", { class: `uf-mod uf-mod-${T.mod.toLowerCase()}` }, T.mod) : null, done ? h("span", { class: "uf-ok" }, "✓") : null),
             h("p", { class: "uf-line" }, avail ? T.text : `Nécessite : ${T.req.map((r) => F.TECHS.find((x) => x.id === r).name).join(", ")}`),
             done ? null : h("div", { class: "uf-tech-foot" }, costLine(T.cost),
               h("button", { class: "uf-mini", type: "button", disabled: !F.canResearch(f, T.id), onclick: () => { if (F.research(f, T.id)) refreshSide(true); } }, "Rechercher")));
         })),
-    );
+    ].filter(Boolean));
   }
 
   function renderFooter() {
@@ -578,8 +654,9 @@ export function createFactoryUI(root, wallet) {
         h("button", { class: "button button-secondary", type: "button", onclick: () => { st.sfx = st.sfx === false; wallet.saveFactory(); renderFooter(); } }, `Son : ${st.sfx === false ? "off" : "on"}`),
         h("button", { class: "button button-secondary", type: "button", onclick: toggleFullscreen }, "Plein écran")),
       h("p", { class: "uf-note" },
-        `Recherches terminées : ${st.techsDone} · objectif atteint ${st.wins} fois · record : ${st.best} implants. `,
-        "Chaque recherche rapporte des crédits et 1 ● la première fois ; finir le projet Neural rapporte 5 ●. L'usine continue de tourner seulement quand l'onglet est ouvert."));
+        `Recherches terminées : ${st.techsDone} · objectif atteint ${st.wins} fois · record : ${st.best} implants · fusées lancées : ${st.launches}${st.spaceWins ? ` · vaisseaux partis : ${st.spaceWins}` : ""}. `,
+        "Chaque recherche rapporte des crédits et 1 ● la première fois ; finir le projet Neural rapporte 5 ●. ",
+        "Ensuite, l'extension façon Krastorio 2 + Space Exploration s'ouvre dans la recherche : acier, métaux rares, imersite, silo à fusée et expéditions spatiales, jusqu'au vaisseau à distorsion (10 ●). L'usine continue de tourner seulement quand l'onglet est ouvert."));
   }
 
   function say(text, color) { toast = { text, t: 2.5, color }; }
@@ -639,6 +716,28 @@ export function createFactoryUI(root, wallet) {
         wallet.addCredits(credits);
         wallet.addBlue(first ? 5 : 1);
         say(`Projet Neural terminé ! +${fmtShort(credits)} crédits · +${first ? 5 : 1} ●${first ? " · carte « L'Ingénieure en chef » débloquée" : ""}`, "#ff5cc8");
+        sfx("super");
+        save();
+        renderFooter();
+      } else if (e.type === "liftoff") {
+        sfx("bomb");
+        say(`🚀 Décollage vers ${F.destById(e.dest).name} !`, "#fcee0a");
+      } else if (e.type === "launch") {
+        const st = sv();
+        st.launches++;
+        const d = F.destById(e.dest);
+        if (!d.final) say(`Capsule de retour (${d.name}) : ${Object.entries(d.loot).map(([k, v]) => `+${v} ${F.ITEMS[k].name.toLowerCase()}`).join(", ")}`, "#00f0ff");
+        sfx("power");
+        save();
+        renderFooter();
+      } else if (e.type === "spacewin") {
+        const st = sv();
+        const first = !st.spaceWins;
+        st.spaceWins++;
+        const credits = wealthBonus(wallet.credits, 0.06) + 100000;
+        wallet.addCredits(credits);
+        wallet.addBlue(first ? 10 : 2);
+        say(`Le vaisseau à distorsion a quitté le système ! +${fmtShort(credits)} crédits · +${first ? 10 : 2} ●`, "#ff2a6d");
         sfx("super");
         save();
         renderFooter();

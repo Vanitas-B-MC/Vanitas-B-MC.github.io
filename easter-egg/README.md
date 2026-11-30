@@ -364,6 +364,12 @@ Un jeu d'automatisation façon *Factorio* (`js/factory.js` pour la logique, `js/
 - **Sauvegarde** : la graine, la liste des bâtiments (avec leur contenu), le stock et les recherches, toutes les 20 s et en quittant.
 - **Commandes** : clic gauche pour poser, piocher ou sélectionner ; clic droit pour démonter ; R pour tourner ; molette pour le zoom ; ZQSD / flèches pour la vue ; 1-9 ou & é " ' ( pour les bâtiments.
 - **Récompenses** : crédits et 1 pièce bleue à chaque recherche terminée la première fois, 5 pièces bleues pour le projet Neural et la carte héros « L'Ingénieure en chef » dans Duel Néon.
+- **Extension façon Krastorio 2 + Space Exploration** (s'ouvre après la Neurotechnologie, 5 recherches marquées K2 / SE) :
+  - *Métallurgie avancée (K2)* : l'acier (5 plaques de fer au four), deux nouveaux filons lointains (métaux rares, imersite), la **fonderie** (four ×2) et le **tapis express** (×3). Les filons sont générés à part : les cartes déjà commencées gardent leurs filons, les nouveaux n'apparaissent que sur des cases vides.
+  - *Électronique avancée (K2)* : électronique avancée, données C et **assembleur avancé** (×2).
+  - *Fuséologie (SE)* : le **silo à fusée** (4 × 4). Il faut 10 pièces de fusée (acier, électronique avancée, carburant) et une charge utile ; la fusée décolle toute seule (animation), on peut la remplir avec des bras ou depuis le stock. Un satellite en orbite rapporte 60 données spatiales.
+  - *Astronomie (SE)* : des capsules cargo vers Vulcanis, Frigus et la ceinture d'astéroïdes rapportent vulcanite, cryonite et iridium, pour les coques et les propulseurs.
+  - *Espace profond (SE)* : le nuage de naquium, puis le **vaisseau à distorsion** (20 coques, 10 propulseurs, 5 noyaux de naquium) à envoyer vers l'étoile lointaine : 10 ● et beaucoup de crédits la première fois.
 
 ### Lunette (en détail)
 
@@ -474,6 +480,13 @@ Taper `supersecret` ouvre **`easter-egg/supersecret.html`** : un **jeu d'action 
 - **Les déplacements** : course, double saut, saut mural, escalade, roulade, descente à travers les plateformes.
 - **Le combat** : 2 armes équipées (on change avec R), un arc à flèches limitées (récupérées sur les ennemis tués), un bouclier avec parade parfaite qui étourdit, et des compétences tactiques.
 - **La progression permanente** : des **cellules** pour les améliorations (vitalité, brutalité, tactique, fioles de soin), des **runes** qui ouvrent de nouvelles zones (dont la rune d'araignée) et des **plans** d'armes trouvés en jeu puis débloqués.
+- **La Cour Pâle** (mode à part, inspiré des combats du mod *Pale Court* de Hollow Knight, avec des personnages et des designs originaux) : un enchaînement de 5 combats contre des chevaliers chromés, ouvert quand on a atteint l'étage 4. On part avec un équipement renforcé (arme rare, arc ou bouclier, compétence, +60 PV, une fiole de plus), PV remis au maximum et une mutation à choisir entre deux combats.
+  - **Vesper la Féroce** : combos de 3 ou 4 coups, estocade, plongeon qui crée des ondes, croissants lancés puis « élégie » de lames qui tombent en diagonale.
+  - **Iris la Bienveillante** : colonnes de ronces annoncées, gouttes d'acide, graines chercheuses, fouet de ronces au ras du sol (il faut sauter) ; elle recule d'un bond si on la colle.
+  - **Zélia la Mystérieuse** : fentes, lames-rubans qui reviennent comme des boomerangs, anneaux de croissants. En garde (arc lumineux), la frapper déclenche un contre : elle réapparaît dans ton dos.
+  - **Bastion le Puissant** : géant à la masse, bonds sismiques, coup de masse qui fait tomber des éboulis, masse lancée qui explose, charge qui l'assomme contre le mur.
+  - **Ogre le Loyal et Iris** : duo final. Ogre s'enterre (intouchable) et jaillit sous toi, roule en boule et rebondit, lance des mottes. Quand l'un tombe, l'autre entre en fureur (soin, attaques plus rapides).
+  - Chaque chevalier a 3 phases. Récompense : 200 cellules la première fois, 60 ensuite. Le menu affiche le meilleur temps et le nombre de chevaliers vaincus.
 
 **Commandes**
 

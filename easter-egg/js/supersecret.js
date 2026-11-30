@@ -38,10 +38,18 @@ const BIOMES = {
   citadelle: { tstyle: "marble", name: "La Citadelle écarlate", bg: ["#17060e", "#08030a"], far: "#2a0d1b", near: "#3a1224", accent: "#ff2e97", tile: "#2c1420", tile2: "#351a27", edge: "#7a2448", moss: "#c0305a", back: "#170810", sky: "spires", amb: .58, mote: "ember", plat: "wood", style: "net", nx: 6, ny: 4, diff: 3, fog: "#ff2e97", mix: { brute: .18, shield: .22, charger: .18, mage: .14, bomber: .1, archer: .08, grenadier: .1 }, bat: .3, pit: .14, traps: .4, secret: .45, reward: "skill",  rewardTxt: "Autel de compétence", cellMul: 1 },
   bossArch:  { tstyle: "panel", name: "La Grande Bibliothèque", bg: ["#140a26", "#06030e"], far: "#20123a", near: "#2c1a4c", accent: "#c08bff", tile: "#261b40", tile2: "#2e2150", edge: "#6a44b8", moss: "#9a6ae0", back: "#150d28", sky: "shelves", amb: .5, mote: "pages", plat: "wood", cols: 46, diff: 3, fog: "#b58bff", boss: "archi", rewardTxt: "Boss · L'Archiviste" },
   bossSlime: { tstyle: "rock", name: "Le Bassin putride", bg: ["#071a10", "#020805"], far: "#0c2a1a", near: "#123822", accent: "#5aff7a", tile: "#16301f", tile2: "#1b3a26", edge: "#2a7a48", moss: "#6adf3a", back: "#0a1a10", sky: "pipes", amb: .52, mote: "drip", plat: "metal", cols: 56, diff: 3, fog: "#3dff9a", boss: "matri", rewardTxt: "Boss · La Matriarche" },
+  // La Cour Pâle (mode à part) : cinq arènes de marbre blanc
+  paleVesper:  { tstyle: "marble", name: "Cour Pâle · Salle de la Féroce", bg: ["#16141c", "#07060a"], far: "#22202c", near: "#2c2a38", accent: "#ff4a6a", tile: "#2c2a36", tile2: "#353342", edge: "#9a98b8", moss: "#d8d6ec", back: "#17151e", sky: "spires", amb: .5, mote: "dust", plat: "metal", cols: 50, diff: 4, fog: "#e8e6ff", boss: "vesper", pale: true, rewardTxt: "Cour Pâle · 1/5" },
+  paleIris:    { tstyle: "marble", name: "Cour Pâle · Jardin de la Bienveillante", bg: ["#121a16", "#050806"], far: "#1c2a22", near: "#24362c", accent: "#5aff9a", tile: "#26302c", tile2: "#2e3a34", edge: "#90b8a0", moss: "#5aff9a", back: "#121a16", sky: "spires", amb: .5, mote: "dust", plat: "metal", cols: 50, diff: 4, fog: "#c8ffe0", boss: "iris", pale: true, rewardTxt: "Cour Pâle · 2/5" },
+  paleZelia:   { tstyle: "marble", name: "Cour Pâle · Galerie de la Mystérieuse", bg: ["#10141e", "#04060a"], far: "#1a2032", near: "#222a40", accent: "#7ab8ff", tile: "#262c3a", tile2: "#2e3546", edge: "#a0b4d8", moss: "#c8dcff", back: "#121624", sky: "spires", amb: .5, mote: "dust", plat: "metal", cols: 50, diff: 4, fog: "#d8e8ff", boss: "zelia", pale: true, rewardTxt: "Cour Pâle · 3/5" },
+  paleBastion: { tstyle: "marble", name: "Cour Pâle · Forteresse du Puissant", bg: ["#1a140c", "#080604"], far: "#2a2216", near: "#362c1c", accent: "#ff9a3c", tile: "#30281e", tile2: "#3a3024", edge: "#c0a080", moss: "#ffd8a0", back: "#1a140c", sky: "spires", amb: .5, mote: "ember", plat: "metal", cols: 56, diff: 4, fog: "#ffe8c8", boss: "bastion", pale: true, rewardTxt: "Cour Pâle · 4/5" },
+  paleDuo:     { tstyle: "marble", name: "Cour Pâle · Le Serment des Loyaux", bg: ["#181610", "#070604"], far: "#262218", near: "#322c20", accent: "#ffd060", tile: "#2e2a20", tile2: "#383226", edge: "#c8b890", moss: "#5aff9a", back: "#181610", sky: "spires", amb: .48, mote: "dust", plat: "metal", cols: 56, diff: 5, fog: "#fff0c8", boss: "ogre", pale: true, final: true, rewardTxt: "Cour Pâle · 5/5" },
   boss:      { tstyle: "block", name: "La Salle du Concierge", bg: ["#1a1206", "#0a0703"], far: "#2a1d0a", near: "#38270e", accent: "#ffb020", tile: "#2a2016", tile2: "#33271b", edge: "#7a5a22", moss: "#a07a2a", back: "#1c140b", sky: "spires", amb: .45, mote: "ember", plat: "metal", cols: 52, diff: 4, fog: "#ffb020", boss: "boss", final: true, rewardTxt: "Boss final · Le Concierge" },
 };
 const POOLS = { 1: ["egouts", "archives", "abysses"], 3: ["archives", "abysses", "citadelle", "egouts"], 4: ["citadelle", "abysses", "archives"] };
 const MID_BOSSES = ["bossArch", "bossSlime"];
+const PALE_SEQ = ["paleVesper", "paleIris", "paleZelia", "paleBastion", "paleDuo"];
+const PALE_UNLOCK = 4;                                     // atteindre l'étage 4 (donc vaincre un boss intermédiaire)
 
 const ENEMY = {
   zombie: { w: 22, h: 30, hp: 32, dmg: 10 },
@@ -59,14 +67,27 @@ const ENEMY = {
   boss:   { w: 56, h: 76, hp: 760, dmg: 18, armor: true, contact: 9 },
   archi:  { w: 40, h: 58, hp: 560, dmg: 15, armor: true, contact: 8, fly: true },
   matri:  { w: 92, h: 62, hp: 640, dmg: 17, armor: true, contact: 10 },
+  vesper: { w: 26, h: 54, hp: 620, dmg: 15, armor: true, contact: 7 },
+  iris:   { w: 26, h: 54, hp: 580, dmg: 14, armor: true, contact: 6 },
+  iris2:  { w: 26, h: 54, hp: 430, dmg: 13, armor: true, contact: 6 },
+  zelia:  { w: 26, h: 58, hp: 660, dmg: 16, armor: true, contact: 7 },
+  bastion:{ w: 62, h: 86, hp: 1050, dmg: 21, armor: true, contact: 11 },
+  ogre:   { w: 52, h: 58, hp: 620, dmg: 17, armor: true, contact: 10 },
 };
-const BOSS_T = { boss: 1, archi: 1, matri: 1 };
+const BOSS_T = { boss: 1, archi: 1, matri: 1, vesper: 1, iris: 1, iris2: 1, zelia: 1, bastion: 1, ogre: 1 };
+const KNIGHT_T = { vesper: 1, iris: 1, iris2: 1, zelia: 1, bastion: 1, ogre: 1 };
 const BOSSINFO = {
   boss:  { name: "LE CONCIERGE", sub: "gardien des clés de la Crypte", col: "#ffb020", c3: "#ff2e97" },
   archi: { name: "L'ARCHIVISTE", sub: "celle qui a lu tous les livres interdits", col: "#c08bff", c3: "#ff4dd8" },
   matri: { name: "LA MATRIARCHE", sub: "mère de toutes les gelées", col: "#5aff7a", c3: "#d8ff3a" },
+  vesper: { name: "VESPER LA FÉROCE", sub: "première lame de la Cour Pâle", col: "#ff4a6a", c3: "#ffd0dc" },
+  iris:   { name: "IRIS LA BIENVEILLANTE", sub: "jardinière des ronces de néon", col: "#5aff9a", c3: "#ffe14a" },
+  iris2:  { name: "IRIS", sub: "fidèle jusqu'au bout", col: "#5aff9a", c3: "#ffe14a" },
+  zelia:  { name: "ZÉLIA LA MYSTÉRIEUSE", sub: "danseuse aux lames-rubans", col: "#7ab8ff", c3: "#e0f0ff" },
+  bastion:{ name: "BASTION LE PUISSANT", sub: "rempart vivant de la Cour", col: "#ff9a3c", c3: "#ffe0a0" },
+  ogre:   { name: "OGRE LE LOYAL & IRIS", sub: "le serment des deux derniers chevaliers", col: "#ffd060", c3: "#fff0b0" },
 };
-const ECOL = { archi: "#c08bff", matri: "#5aff7a", zombie: "#6f8f6f", archer: "#d6dcec", bat: "#7a3aaa", brute: "#8a3a3a", bomber: "#c23b2e", shield: "#7d8cab", mage: "#6a4aaa", leaper: "#a07a4a", slime: "#3dff9a", slimeS: "#3dff9a", charger: "#7d5a3a", grenadier: "#9a7a40", boss: "#ffb020" };
+const ECOL = { vesper: "#ff4a6a", iris: "#5aff9a", iris2: "#5aff9a", zelia: "#7ab8ff", bastion: "#ff9a3c", ogre: "#ffd060", archi: "#c08bff", matri: "#5aff7a", zombie: "#6f8f6f", archer: "#d6dcec", bat: "#7a3aaa", brute: "#8a3a3a", bomber: "#c23b2e", shield: "#7d8cab", mage: "#6a4aaa", leaper: "#a07a4a", slime: "#3dff9a", slimeS: "#3dff9a", charger: "#7d5a3a", grenadier: "#9a7a40", boss: "#ffb020" };
 const ENAME = { zombie: "Zombie", archer: "Archer", bat: "Chauve-souris", brute: "Brute", bomber: "Kamikaze", shield: "Garde", mage: "Mage", leaper: "Bondisseur", slime: "Gelée", charger: "Taureau", grenadier: "Grenadier" };
 
 // statistiques à la Dead Cells : chaque arme est liée à une couleur, les parchemins augmentent ces couleurs
@@ -183,7 +204,7 @@ const RUNES = [
 
 // ================================================================== sauvegarde
 const SAVE_KEY = "mc-supersecret-v1";
-let save = { cells: 0, up: { vit: 0, brut: 0, tact: 0, flask: 0 }, runes: { spider: false, breaker: false }, best: { stage: 0, loop: 0, kills: 0 }, found: {}, unl: {} };
+let save = { cells: 0, up: { vit: 0, brut: 0, tact: 0, flask: 0 }, runes: { spider: false, breaker: false }, best: { stage: 0, loop: 0, kills: 0 }, found: {}, unl: {}, pale: { clears: 0, best: 0, far: 0, beaten: {} } };
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
   if (s && typeof s === "object") {
@@ -193,6 +214,12 @@ try {
     Object.assign(save.best, s.best || {});
     Object.assign(save.found, s.found || {});
     Object.assign(save.unl, s.unl || {});
+    if (s.pale && typeof s.pale === "object") {
+      save.pale.clears = Math.max(0, Number(s.pale.clears) || 0);
+      save.pale.best = Math.max(0, Number(s.pale.best) || 0);
+      save.pale.far = Math.max(0, Math.min(5, Number(s.pale.far) || 0));
+      Object.assign(save.pale.beaten, s.pale.beaten || {});
+    }
   }
 } catch (e) { /* stockage indisponible : la partie fonctionne quand même */ }
 const PLAN_COST = { balanced: 65, broadsword: 80, frantic: 70, kicks: 60, gauntlets: 75, nutcracker: 70, icebow: 70, quickbow: 60, multibow: 80, riposte: 65, rampart: 75, thunder: 85, icegren: 70, magnet: 75, phaser: 90, tornado: 80, katana: 70, scythe: 80, rapier: 60, fireblade: 75, whip: 70, flail: 80, crossbow: 70, knives: 55, frost: 85, firebomb: 65 };
@@ -486,6 +513,7 @@ function weightedPick(mix, R) {
   return "zombie";
 }
 function pickNext(cur, d) {
+  if (run && run.pale) { const i = PALE_SEQ.indexOf(cur); return [PALE_SEQ[Math.min(PALE_SEQ.length - 1, i + 1)]]; }
   if (d + 1 >= LAST) return ["boss"];
   if (d + 1 === MIDB) return [MID_BOSSES[Math.floor(Math.random() * MID_BOSSES.length)]];
   const pool = POOLS[d + 1].filter((k) => k !== cur);
@@ -937,6 +965,10 @@ function genArena(R, d, bk, withEnemies) {
   } else if (type === "matri") {
     for (const [a, b, r] of [[9, 14, 30], [COLS - 15, COLS - 10, 30], [24, 31, 28]]) for (let c = a; c <= b; c++) put(r, c, 2);
     for (const c of [20, 36]) { put(FL - 1, c, 1); put(FL - 1, c + 1, 1); put(FL - 1, c + 2, 1); }
+  } else if (S.pale) {                                                // Cour Pâle : sol dégagé, deux balcons et un pont central
+    const mid = Math.floor(COLS / 2);
+    for (const [a, b, r] of [[7, 12, 29], [COLS - 13, COLS - 8, 29]]) for (let c = a; c <= b; c++) put(r, c, 2);
+    if (type !== "bastion") for (let c = mid - 4; c <= mid + 4; c++) put(25, c, 2);
   } else {
     for (const [a, b, r] of [[8, 13, 30], [COLS - 14, COLS - 9, 30], [17, 34, 27]]) for (let c = a; c <= b; c++) put(r, c, 2);
   }
@@ -950,6 +982,11 @@ function genArena(R, d, bk, withEnemies) {
   if (withEnemies) {
     const e = ENEMY[type];
     bossRef = spawn(type, (COLS - 16) * T, (type === "archi" ? 26 : FL) * T - e.h);
+    if (S.pale) {
+      const pal = (b) => { b.knight = true; b.dmg = ENEMY[b.type].dmg * 1.25 * (1 + 0.15 * loop); b.contact = (ENEMY[b.type].contact || 0) * (1 + 0.15 * loop); b.face = -1; };
+      pal(bossRef);
+      if (type === "ogre") pal(spawn("iris2", (COLS - 9) * T, FL * T - ENEMY.iris2.h));   // duo : Iris revient aux côtés d'Ogre
+    }
   }
   for (let c = 6; c < COLS - 2; c += 9) torches.push({ x: c * T + 16, y: 28 * T + 8, s: R() * 10 });
   const wr = top + 5;
@@ -999,7 +1036,7 @@ function startLevel(bk) {
   P.x = startPos.x; P.y = startPos.y - P.h; P.vx = P.vy = 0; P.atk = null; P.roll = 0; P.inv = 0.5;
   P.guard = false; P.drawing = false; P.pound = false; P.clinging = false;
   P.safeX = P.x; P.safeY = P.y; P.flasks = U.flasks; pGR = Math.floor((P.y + P.h + 2) / T);
-  P.hp = Math.min(U.maxHp, P.hp + U.maxHp * 0.3); P.rally = 0;
+  P.hp = run && run.pale ? U.maxHp : Math.min(U.maxHp, P.hp + U.maxHp * 0.3); P.rally = 0;
   P.cape = null; P.scarf = null; P.sq = 1; P.wasGround = true;
   cam.x = clamp(P.x - VW / 2, 0, COLS * T - VW); cam.y = clamp(P.y - VH / 2, 0, ROWS * T - VH);
   card = { t: 3.2, text: S.name, sub: S.boss ? "Boss" : "Niveau " + (depth + 1) + " · " + "☠".repeat(S.diff) };
@@ -1630,6 +1667,8 @@ function stunEnemy(e, t) {
 
 function damageEnemy(e, d, kx, hs, opt) {
   opt = opt || {};
+  if (e.under) return;                                                  // Ogre sous terre : intouchable
+  if (e.type === "zelia" && e.state === "guard") { zeliaCounter(e); hitstop = Math.max(hitstop, 0.08); return; }
   if (e.type === "shield" && e.stun <= 0 && !opt.stun && kx !== 0 && Math.sign(kx) === -e.face && e.state !== "strike") {
     d = Math.max(1, Math.round(d * 0.12)); e.hp -= d; e.flash = 0.05;
     hitstop = Math.max(hitstop, 0.03); shake = Math.max(shake, 2);
@@ -1744,7 +1783,7 @@ function tickStatus(e, dt) {
 function killEnemy(e) {
   e.dead = true; run.kills++;
   const ex = e.x + e.w / 2, ey = e.y + e.h / 2;
-  const n = Math.round(({ zombie: 1, archer: 1, bat: 1, brute: 3, boss: 30, archi: 22, matri: 22, bomber: 1, shield: 2, mage: 2, leaper: 1, slime: 1, slimeS: 0, charger: 2, grenadier: 1 }[e.type] + (e.elite ? 8 : 0)) * (S.cellMul || 1));
+  const n = Math.round(({ vesper: 25, iris: 25, iris2: 15, zelia: 25, bastion: 30, ogre: 20, zombie: 1, archer: 1, bat: 1, brute: 3, boss: 30, archi: 22, matri: 22, bomber: 1, shield: 2, mage: 2, leaper: 1, slime: 1, slimeS: 0, charger: 2, grenadier: 1 }[e.type] + (e.elite ? 8 : 0)) * (S.cellMul || 1));
   dropCells(ex, ey, n);
   dropCoins(ex, ey, e.type === "slimeS" ? 0 : (e.elite ? 14 : e.boss ? 30 : Math.random() < 0.6 ? 1 + Math.floor(Math.random() * 2) : 0));
   if (!e.boss && Math.random() < 0.12) pickups.push({ x: ex, y: ey, w: 10, h: 10, vx: rnd(-60, 60), vy: -200, kind: "orb", t: 0, wall: 0 });
@@ -1782,6 +1821,18 @@ function killEnemy(e) {
   burst(ex, ey, e.boss ? 60 : 16, e.boss ? BOSSINFO[e.type].col : "#ff2e97", e.boss ? 360 : 220, 0.7, 3);
   SFX.boom();
   shake = Math.max(shake, e.boss ? 16 : 5);
+  if (e.boss && e.knight) {
+    save.pale.beaten[e.type === "iris2" ? "iris" : e.type] = true;
+    const mate = enemies.find((o) => o.boss && !o.dead && o !== e);
+    if (mate) {                                                         // duo : le survivant entre en fureur
+      mate.rage = true; mate.hp = Math.min(mate.maxHp, mate.hp + mate.maxHp * 0.25); mate.state = "roar"; mate.t = 1.2; mate.roarT = 1.2; mate.under = false; mate.ball = false;
+      toast((mate.type === "iris2" ? "Iris" : "Ogre") + " entre dans une fureur loyale !"); slowmo = 0.9; SFX.roar(); shake = Math.max(shake, 14);
+      bossRef = mate;
+      return;
+    }
+    if (run.pale) save.pale.far = Math.max(save.pale.far, PALE_SEQ.indexOf(Object.keys(BIOMES).find((k) => BIOMES[k] === S)) + 1);
+    persist();
+  }
   if (e.boss) {
     bossDead = true; for (const d of doors) d.open = true; hitstop = 0.3;
     for (const o of enemies) if (!o.dead && o !== e) { o.dead = true; burst(o.x, o.y, 8, "#b58bff", 160, 0.5); }
@@ -2062,13 +2113,15 @@ function updateEnemy(e, dt) {
     matriAI(e, dt, dx, ad, ex);
   } else if (e.type === "boss") {
     bossAI(e, dt, dx, ad, ex);
+  } else if (KNIGHT_AI[e.type]) {
+    if (!bossCommon(e, dt, ex, null)) KNIGHT_AI[e.type](e, dt, dx, ad, ex);
   }
 
   moveBody(e, dt, !e.fly);
 
-  const charging = ((e.boss || e.type === "charger") && e.state === "charge") || (e.type === "archi" && e.state === "dive");
+  const charging = ((e.boss || e.type === "charger") && e.state === "charge") || ((e.type === "archi" || e.knight) && e.state === "dive") || (e.knight && e.state === "erupt");
   const cdm = (charging || (e.type === "leaper" && e.state === "leap")) ? e.dmg : e.contact;
-  if (cdm > 0 && e.state !== "sleep" && overlap(e, P)) hurtPlayer(cdm, ex, { e, kind: charging ? "heavy" : "contact" });
+  if (cdm > 0 && e.state !== "sleep" && !e.under && overlap(e, P)) hurtPlayer(cdm, ex, { e, kind: charging ? "heavy" : "contact" });
 }
 
 // ---------- tronc commun des boss : réveil + changement de phase
@@ -2080,8 +2133,8 @@ function bossCommon(e, dt, ex, onPhase) {
     if (Math.abs(P.x - ex) < 560) { e.state = "roar"; e.t = 1.6; e.roarT = 1.6; e.cd = 1; bossIntro = 2.6; music("boss"); SFX.roar(); shake = Math.max(shake, 14); }
     return true;
   }
-  if (ph > e.phase && !["air", "charge", "dive"].includes(e.state)) {
-    e.phase = ph; e.state = "roar"; e.t = 1.3; e.roarT = 1.3; e.vx = 0; e.vy = 0;
+  if (ph > e.phase && !["air", "charge", "dive", "under", "erupt", "combo", "cslash"].includes(e.state)) {
+    e.phase = ph; e.state = "roar"; e.t = 1.3; e.roarT = 1.3; e.vx = 0; e.vy = 0; e.under = false; e.ball = false;
     SFX.roar(); shake = Math.max(shake, 16); flashRed = 0.15;
     parts.push({ x: ex, y: e.y + e.h / 2, ring: 1, rr: 260, life: 0.5, max: 0.5, col: ph === 3 ? bi.c3 : bi.col, vx: 0, vy: 0, grav: 0 });
     if (Math.abs(P.x - ex) < 220) { P.vx = Math.sign(P.x - ex || 1) * 420; P.vy = -280; }
@@ -2364,9 +2417,304 @@ function bossAI(e, dt, dx, ad, ex) {
   }
 }
 
+
+// ================================================================== La Cour Pâle (mode boss rush)
+// Cinq chevaliers chromés, inspirés des combats du mod « Pale Court » de Hollow Knight (designs et noms originaux).
+const KFL = ARENA_FLOOR;
+const kFast = (e) => (e.phase === 1 ? 1 : e.phase === 2 ? 0.85 : 0.7) * (e.rage ? 0.75 : 1);
+const kShot = (o) => { shots.push(Object.assign({ from: "e", life: 3, owner: null }, o)); };
+function kTurn(e, dx) { e.face = dx > 0 ? 1 : -1; }
+function kWave(e, ex, n, sp) {
+  const col = BOSSINFO[e.type].col;
+  for (const dir of [-1, 1]) for (let k = 0; k < n; k++) kShot({ x: ex + dir * 30 - 13, y: e.y + e.h - 16, vx: dir * sp * (1 - k * 0.4), vy: 0, w: 26, h: 16, dmg: e.dmg * 0.8, life: 2.6, kind: "wave", owner: e, col });
+  shake = Math.max(shake, 14); SFX.boom(); SFX.smash(); dust(ex, e.y + e.h, 14);
+  parts.push({ x: ex, y: e.y + e.h, ring: 1, rr: 150, flat: 1, life: 0.35, max: 0.35, col, vx: 0, vy: 0, grav: 0 });
+}
+function kSlash(e, ex, reach, h, delay) {                     // coup d'arme : zone devant le chevalier
+  const x = e.face > 0 ? ex : ex - reach;
+  kShot({ x, y: e.y + e.h - h, vx: 0, vy: 0, w: reach, h, dmg: e.dmg, life: 0.14, delay: delay || 0, kind: "beam", col: BOSSINFO[e.type].col, owner: e });
+  SFX.swing();
+}
+function kRec(e, t) { e.state = "rec"; e.t = t * kFast(e); e.vx = 0; }
+function kPick(e, list) {                                     // list : [état, poids, condition]
+  const ok = list.filter((a) => a[2] !== false);
+  let tot = 0; for (const a of ok) tot += a[1];
+  let r = Math.random() * tot;
+  for (const a of ok) { r -= a[1]; if (r <= 0) return a[0]; }
+  return ok[0][0];
+}
+
+// ---------- Vesper la Féroce : duelliste ultra-rapide (estocades, plongeons, croissants, élégie)
+function vesperAI(e, dt, dx, ad, ex) {
+  const ph = e.phase, fast = kFast(e);
+  switch (e.state) {
+    case "idle":
+      kTurn(e, dx);
+      e.vx = approach(e.vx, ad > 110 ? e.face * (170 + 30 * ph) : 0, 900 * dt);
+      if (e.cd <= 0) {
+        e.state = kPick(e, [["windK", 3, ad < 150], ["windD", 3], ["windJ", 2], ["windX", 2, ph >= 2], ["windE", 2, ph >= 3]]);
+        e.t = { windK: 0.3, windD: 0.42, windJ: 0.35, windX: 0.45, windE: 0.6 }[e.state] * fast; e.vx = 0; SFX.alert();
+      }
+      break;
+    case "windK": if (e.t <= 0) { e.state = "combo"; e.combo = 0; e.t = 0; } break;
+    case "combo":                                                       // trois coups enchaînés en avançant
+      e.vx = e.face * 140;
+      if (e.t <= 0) { kSlash(e, ex, 74, 46); e.combo++; e.t = 0.2; if (e.combo >= 3 + (ph === 3 ? 1 : 0)) kRec(e, 0.55); }
+      break;
+    case "windD": if (e.t <= 0) { kTurn(e, dx); e.state = "charge"; e.t = 0.42; e.vx = e.face * (720 + 60 * ph); SFX.boom(); } break;
+    case "charge":
+      if (Math.random() < 0.8) parts.push({ x: ex - e.face * 14, y: e.y + 20, vx: -e.face * 60, vy: 0, life: 0.25, max: 0.25, col: BOSSINFO.vesper.col, size: 3, grav: 0 });
+      if (e.wall || e.t <= 0) { if (e.wall) { shake = Math.max(shake, 8); SFX.smash(); } kRec(e, 0.5); }
+      break;
+    case "windJ": if (e.t <= 0) { e.state = "air"; e.vy = -860; e.vx = clamp(dx * 1.6, -460, 460); e.t = 0.2; sfx(300, 700, 0.2, "sine", 0.06); } break;
+    case "air":
+      if (e.t <= 0 && e.vy > -80) { e.state = "dive"; e.vx = 0; e.vy = 1150; SFX.swing(); }
+      break;
+    case "dive":
+      if (e.onGround) { kWave(e, ex, ph === 3 ? 2 : 1, 340 + 40 * ph); kRec(e, 0.6); }
+      break;
+    case "windX":                                                       // croissants lancés vers le joueur
+      if (e.t <= 0) {
+        const n = ph === 3 ? 4 : 3, a0 = Math.atan2(P.y + P.h / 2 - (e.y + 24), P.x + P.w / 2 - ex);
+        for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * 0.16; kShot({ x: ex - 15, y: e.y + 14, vx: Math.cos(a) * 440, vy: Math.sin(a) * 440, w: 30, h: 22, dmg: e.dmg * 0.8, kind: "crescent", col: BOSSINFO.vesper.col, owner: e }); }
+        SFX.shoot(); kRec(e, 0.6);
+      }
+      break;
+    case "windE":                                                       // élégie : lames qui tombent en diagonale
+      if (e.t <= 0) {
+        const n = 7, dir = Math.random() < 0.5 ? -1 : 1;
+        for (let i = 0; i < n; i++) {
+          const x = clamp(P.x + P.w / 2 + (i - (n - 1) / 2) * 86 - dir * 60, 2 * T, (COLS - 3) * T);
+          kShot({ x: x - 15, y: 19 * T, vx: dir * 150, vy: 560, w: 30, h: 22, dmg: e.dmg * 0.85, life: 3, delay: 0.55 + i * 0.09, kind: "crescent", col: BOSSINFO.vesper.c3, owner: null });
+        }
+        sfx(500, 1400, 0.6, "triangle", 0.05); kRec(e, 1.1);
+      }
+      break;
+    case "rec":
+      e.vx = approach(e.vx, 0, 1600 * dt);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.55 * fast; }
+      break;
+  }
+}
+
+// ---------- Iris la Bienveillante : jardinière d'épines (colonnes de ronces, acide, graines chercheuses)
+function irisAI(e, dt, dx, ad, ex) {
+  const ph = e.phase, duo = e.type === "iris2", fast = kFast(e) * (duo && !e.rage ? 1.35 : 1), col = BOSSINFO.iris.col;
+  switch (e.state) {
+    case "idle":
+      kTurn(e, dx);
+      e.vx = approach(e.vx, ad < 200 ? -e.face * 110 : ad > 340 ? e.face * 90 : 0, 600 * dt);
+      if (ad < 110 && e.cd < 0.6 && e.onGround) { e.state = "hop"; e.vy = -620; e.vx = -e.face * 400; e.t = 0.2; break; }
+      if (e.cd <= 0) {
+        e.state = kPick(e, [["windV", 3], ["windA", 2], ["windS", 2], ["windW", 2, ph >= 3 && !duo]]);
+        e.t = { windV: 0.55, windA: 0.6, windS: 0.5, windW: 0.6 }[e.state] * fast; e.vx = 0; SFX.alert();
+      }
+      break;
+    case "hop": if (e.onGround && e.t <= 0) { e.state = "idle"; e.vx = 0; } break;
+    case "windV":                                                       // colonnes de ronces qui jaillissent du sol
+      if (e.t <= 0) {
+        const n = 2 + ph + (e.rage ? 1 : 0);
+        for (let i = 0; i < n; i++) {
+          const x = clamp(P.x + P.w / 2 + (i - (n - 1) / 2) * 118 + rnd(-10, 10), 2 * T, (COLS - 3) * T);
+          kShot({ x: x - 15, y: KFL * T - 170, vx: 0, vy: 0, w: 30, h: 170, dmg: e.dmg, life: 0.3, delay: 0.85, kind: "beam", vert: 1, thorn: 1, col, owner: e });
+        }
+        sfx(200, 600, 0.5, "sawtooth", 0.04); kRec(e, 0.9);
+      }
+      break;
+    case "windA":                                                       // gouttes d'acide en cloche
+      if (e.t <= 0) {
+        const n = ph === 3 ? 5 : 3;
+        for (let i = 0; i < n; i++) {
+          const tt = 0.85 + i * 0.07, g = 1500, tx = P.x + P.w / 2 + (i - (n - 1) / 2) * 80;
+          kShot({ x: ex - 6, y: e.y + 6, vx: (tx - ex) / tt, vy: (P.y + P.h - 10 - e.y - 0.5 * g * tt * tt) / tt, w: 14, h: 14, dmg: e.dmg * 0.7, kind: "lob", acid: 1, grav: g, owner: e });
+        }
+        sfx(300, 120, 0.3, "sawtooth", 0.06); kRec(e, 0.8);
+      }
+      break;
+    case "windS":                                                       // graines lumineuses qui suivent le joueur
+      if (e.t <= 0) {
+        const n = 1 + ph;
+        for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * 0.6; kShot({ x: ex - 7, y: e.y + 4, vx: Math.cos(a) * 170, vy: Math.sin(a) * 170, w: 14, h: 14, dmg: e.dmg * 0.7, life: 4.5, kind: "orb", home: 1, col: BOSSINFO.iris.c3, owner: e }); }
+        sfx(900, 400, 0.3, "sine", 0.05); kRec(e, 0.7);
+      }
+      break;
+    case "windW":                                                       // fouet de ronces au ras du sol : il faut sauter
+      if (e.t <= 0) {
+        kShot({ x: 2 * T, y: KFL * T - 26, vx: 0, vy: 0, w: (COLS - 4) * T, h: 26, dmg: e.dmg, life: 0.25, delay: 0.75, kind: "beam", thorn: 1, col, owner: e });
+        sfx(160, 400, 0.7, "sawtooth", 0.05); kRec(e, 1.2);
+      }
+      break;
+    case "rec":
+      e.vx = approach(e.vx, 0, 1200 * dt);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.8 * fast; }
+      break;
+  }
+}
+
+// ---------- Zélia la Mystérieuse : lames-rubans qui reviennent, fentes, garde avec contre-attaque
+function zeliaAI(e, dt, dx, ad, ex) {
+  const ph = e.phase, fast = kFast(e), col = BOSSINFO.zelia.col;
+  switch (e.state) {
+    case "idle":
+      kTurn(e, dx);
+      e.vx = approach(e.vx, ad > 160 ? e.face * (130 + 20 * ph) : 0, 700 * dt);
+      if (e.cd <= 0) {
+        e.state = kPick(e, [["windL", 3], ["windR", 3], ["windG", 2], ["windO", 2, ph >= 3]]);
+        e.t = { windL: 0.45, windR: 0.5, windG: 0.25, windO: 0.7 }[e.state] * fast; e.vx = 0; SFX.alert();
+      }
+      break;
+    case "windL": if (e.t <= 0) { kTurn(e, dx); e.state = "charge"; e.t = 0.34; e.vx = e.face * (820 + 50 * ph); SFX.swing(); } break;
+    case "charge":
+      if (Math.random() < 0.8) parts.push({ x: ex - e.face * 12, y: e.y + 24 + rnd(-8, 8), vx: -e.face * 40, vy: 0, life: 0.35, max: 0.35, col, size: 3, grav: 0 });
+      if (e.wall || e.t <= 0) { kSlash(e, ex, 80, 50); kRec(e, 0.55); }
+      break;
+    case "windR":                                                       // lames-rubans : partent et reviennent
+      if (e.t <= 0) {
+        const n = ph >= 2 ? 3 : 2, a0 = Math.atan2(P.y + P.h / 2 - (e.y + 26), P.x + P.w / 2 - ex);
+        for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * 0.32; kShot({ x: ex - 9, y: e.y + 22, vx: Math.cos(a) * 470, vy: Math.sin(a) * 470, w: 18, h: 18, dmg: e.dmg * 0.75, life: 2.2, ret: 0.75, kind: "ribbon", col, owner: e }); }
+        SFX.shoot(); kRec(e, 0.7);
+      }
+      break;
+    case "windG": if (e.t <= 0) { e.state = "guard"; e.t = 1.3; } break;
+    case "guard":                                                       // garde : la frapper déclenche une contre-attaque
+      e.vx = 0; kTurn(e, dx);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.4 * fast; }
+      break;
+    case "cslash":
+      if (e.t <= 0) { kSlash(e, ex, 130, 54); kRec(e, 0.7); }
+      break;
+    case "windO":                                                       // ronde : anneau de croissants, deux fois
+      if (e.t <= 0) {
+        const n = 10, off = (e.ring || 0) * 0.31;
+        for (let i = 0; i < n; i++) { const a = off + (i / n) * Math.PI * 2; kShot({ x: ex - 15, y: e.y + e.h / 2 - 11, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, w: 30, h: 22, dmg: e.dmg * 0.75, kind: "crescent", col: BOSSINFO.zelia.c3, owner: e }); }
+        sfx(700, 1500, 0.4, "triangle", 0.05);
+        e.ring = (e.ring || 0) + 1;
+        if (e.ring % 2) { e.t = 0.45; } else kRec(e, 0.8);
+      }
+      break;
+    case "rec":
+      e.vx = approach(e.vx, 0, 1400 * dt);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.65 * fast; }
+      break;
+  }
+}
+function zeliaCounter(e) {                                     // appelée quand on frappe Zélia en garde
+  addText(e.x + e.w / 2, e.y - 10, "CONTRE !", BOSSINFO.zelia.col);
+  SFX.parry(); warpFx(e.x + e.w / 2, e.y + e.h / 2);
+  const side = P.face;                                         // elle réapparaît dans le dos du joueur
+  e.x = clamp(P.x + P.w / 2 - side * 74 - e.w / 2, 2 * T, (COLS - 3) * T - e.w); e.y = KFL * T - e.h; e.vx = 0; e.vy = 0;
+  e.face = P.x + P.w / 2 > e.x + e.w / 2 ? 1 : -1;
+  warpFx(e.x + e.w / 2, e.y + e.h / 2);
+  e.state = "cslash"; e.t = 0.28;
+}
+
+// ---------- Bastion le Puissant : géant à la masse (bonds sismiques, éboulis, masse lancée, charge)
+function bastionAI(e, dt, dx, ad, ex) {
+  const ph = e.phase, fast = kFast(e), col = BOSSINFO.bastion.col;
+  switch (e.state) {
+    case "idle":
+      kTurn(e, dx);
+      e.vx = approach(e.vx, ad > 130 ? e.face * (60 + 18 * ph) : 0, 400 * dt);
+      if (e.cd <= 0) {
+        e.state = kPick(e, [["windS", 3], ["windM", 3, ad < 260], ["windT", 2], ["windC", 2, ph >= 2]]);
+        e.t = { windS: 0.6, windM: 0.7, windT: 0.65, windC: 0.7 }[e.state] * fast; e.vx = 0; SFX.alert();
+      }
+      break;
+    case "windS": if (e.t <= 0) { e.state = "air"; e.vy = -920; e.vx = clamp(dx * 1.05, -330, 330); e.t = 0.25; } break;
+    case "air":
+      if (e.onGround && e.t <= 0) {
+        kWave(e, ex, ph === 3 ? 2 : 1, 330 + 30 * ph);
+        if (ph >= 2) for (let i = 0; i < 4; i++) kShot({ x: clamp(P.x + rnd(-200, 200), 2 * T, (COLS - 3) * T) - 9, y: 19 * T, vx: 0, vy: 0, w: 18, h: 26, dmg: e.dmg * 0.8, delay: 0.6 + i * 0.12, kind: "rock", grav: 2200 });
+        kRec(e, 0.8);
+      }
+      break;
+    case "windM":                                                       // coup de masse au sol + éboulis du plafond
+      if (e.t <= 0) {
+        kSlash(e, ex, 160, 70);
+        shake = Math.max(shake, 12); SFX.smash(); dust(ex + e.face * 90, e.y + e.h, 14);
+        const n = 3 + ph;
+        for (let i = 0; i < n; i++) kShot({ x: clamp(P.x + P.w / 2 + (i - (n - 1) / 2) * 90 + rnd(-15, 15), 2 * T, (COLS - 3) * T) - 9, y: 19 * T, vx: 0, vy: 0, w: 18, h: 26, dmg: e.dmg * 0.8, delay: 0.65 + i * 0.08, kind: "rock", grav: 2200 });
+        kRec(e, 0.9);
+      }
+      break;
+    case "windT":                                                       // la masse lancée en cloche explose
+      if (e.t <= 0) {
+        const tt = 1, g = 1500, tx = P.x + P.w / 2 + P.vx * 0.3;
+        kShot({ x: ex - 11, y: e.y + 10, vx: (tx - ex) / tt, vy: (P.y + P.h - 14 - e.y - 0.5 * g * tt * tt) / tt, w: 22, h: 22, dmg: e.dmg * 1.1, kind: "lob", mace: 1, grav: g, owner: e });
+        SFX.swing(); kRec(e, 1);
+      }
+      break;
+    case "windC": if (e.t <= 0) { e.state = "charge"; e.t = 1.1; e.vx = e.face * (420 + 40 * ph); SFX.boom(); } break;
+    case "charge":
+      if (Math.random() < dt * 40) dust(ex - e.face * 30, e.y + e.h, 1);
+      if (e.wall) { shake = Math.max(shake, 16); SFX.smash(); e.state = "rest"; e.t = 1.3; e.vx = 0; for (let i = 0; i < 5; i++) kShot({ x: clamp(ex + rnd(-260, 260), 2 * T, (COLS - 3) * T) - 9, y: 19 * T, vx: 0, vy: 0, w: 18, h: 26, dmg: e.dmg * 0.7, delay: 0.4 + i * 0.1, kind: "rock", grav: 2200 }); }
+      else if (e.t <= 0) kRec(e, 0.6);
+      break;
+    case "rest":                                                        // sonné contre le mur : vulnérable
+      e.vx = 0;
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.5 * fast; }
+      break;
+    case "rec":
+      e.vx = approach(e.vx, 0, 1400 * dt);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.9 * fast; }
+      break;
+  }
+}
+
+// ---------- Ogre le Loyal : s'enterre et jaillit sous le joueur, roule en boule, lance des mottes
+function ogreAI(e, dt, dx, ad, ex) {
+  const ph = e.phase, fast = kFast(e), col = BOSSINFO.ogre.col;
+  switch (e.state) {
+    case "idle":
+      kTurn(e, dx);
+      e.vx = approach(e.vx, ad > 120 ? e.face * (100 + 20 * ph) : 0, 600 * dt);
+      if (e.cd <= 0) {
+        e.state = kPick(e, [["windU", 3], ["windR", 3], ["windL", 2]]);
+        e.t = { windU: 0.5, windR: 0.55, windL: 0.5 }[e.state] * fast; e.vx = 0; SFX.alert();
+      }
+      break;
+    case "windU": if (e.t <= 0) { e.state = "under"; e.under = true; e.t = 1.7; dust(ex, e.y + e.h, 20); SFX.smash(); } break;
+    case "under":                                                       // sous terre : intouchable, file vers le joueur
+      e.vx = approach(e.vx, Math.sign(dx) * (280 + 30 * ph), 1400 * dt);
+      if (Math.random() < dt * 30) dust(ex, e.y + e.h, 1);
+      if (ad < 18 || e.t <= 0) {
+        e.under = false; e.state = "erupt"; e.vy = -760; e.vx = 0; e.t = 0.2;
+        shake = Math.max(shake, 12); SFX.boom(); dust(ex, e.y + e.h, 20);
+        for (let i = 0; i < 4 + ph; i++) kShot({ x: ex - 7, y: e.y + e.h - 20, vx: rnd(-320, 320), vy: rnd(-700, -420), w: 14, h: 14, dmg: e.dmg * 0.6, life: 2.5, kind: "lob", dirt: 1, grav: 1500 });
+      }
+      break;
+    case "erupt": if (e.onGround && e.t <= 0) { kWave(e, ex, 1, 300); kRec(e, 0.7); } break;
+    case "windR": if (e.t <= 0) { kTurn(e, dx); e.state = "charge"; e.ball = true; e.bounce = ph >= 2 ? 1 : 0; e.t = 1.6; e.vx = e.face * (560 + 50 * ph); SFX.boom(); } break;
+    case "charge":                                                      // roule en boule et rebondit sur les murs
+      if (e.wall) {
+        shake = Math.max(shake, 9); SFX.smash();
+        if (e.bounce > 0) { e.bounce--; e.face = -e.face; e.vx = e.face * Math.abs(e.vx); e.vy = -300; }
+        else { e.ball = false; kRec(e, 0.7); }
+      } else if (e.t <= 0) { e.ball = false; kRec(e, 0.6); }
+      break;
+    case "windL":                                                       // mottes de terre en cloche
+      if (e.t <= 0) {
+        const n = ph >= 2 ? 3 : 2;
+        for (let i = 0; i < n; i++) { const tt = 0.8 + i * 0.12, g = 1500, tx = P.x + P.w / 2 + (i - (n - 1) / 2) * 70; kShot({ x: ex - 8, y: e.y, vx: (tx - ex) / tt, vy: (P.y + P.h - 10 - e.y - 0.5 * g * tt * tt) / tt, w: 16, h: 16, dmg: e.dmg * 0.8, kind: "lob", dirt: 1, grav: g, owner: e }); }
+        SFX.swing(); kRec(e, 0.7);
+      }
+      break;
+    case "rec":
+      e.vx = approach(e.vx, 0, 1400 * dt);
+      if (e.t <= 0) { e.state = "idle"; e.cd = 0.75 * fast; }
+      break;
+  }
+}
+const KNIGHT_AI = { vesper: vesperAI, iris: irisAI, iris2: irisAI, zelia: zeliaAI, bastion: bastionAI, ogre: ogreAI };
+
 // ================================================================== projectiles, objets, compétences
 function lobBlast(s) {
   const x = s.x + s.w / 2, y = s.y + s.h / 2;
+  if (s.dirt) {                                                         // motte de terre : petit impact
+    burst(x, y, 12, "#8a6a3a", 180, 0.5, 4); dust(x, y, 4); SFX.smash();
+    if (Math.hypot(P.x + P.w / 2 - x, P.y + P.h / 2 - y) < 36) hurtPlayer(s.dmg, x, { kind: "proj" });
+    return;
+  }
   if (s.acid) {                                                         // flaque d'acide
     burst(x, y, 16, "#5aff7a", 200, 0.5, 4); sfx(260, 90, 0.2, "sawtooth", 0.05);
     if (Math.hypot(P.x + P.w / 2 - x, P.y + P.h / 2 - y) < 40) hurtPlayer(s.dmg, x, { kind: "proj" });
@@ -2391,6 +2739,7 @@ function updateShots(dt) {
       let da = ta - a; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
       const na = a + clamp(da, -1.5 * dt, 1.5 * dt); s.vx = Math.cos(na) * sp; s.vy = Math.sin(na) * sp;
     }
+    if (s.ret !== undefined && !s.back) { s.ret -= dt; if (s.ret <= 0) { s.back = 1; s.vx = -s.vx * 1.1; s.vy = -s.vy * 1.1; } }
     if (s.grav) s.vy += s.grav * dt;
     s.x += s.vx * dt; s.y += s.vy * dt;
     if (s.trail && Math.random() < 0.6) parts.push({ x: s.x + s.w / 2, y: s.y + s.h / 2, vx: 0, vy: 0, life: 0.18, max: 0.18, col: s.kind === "bolt2" ? "#b0ffd0" : "#e8d9a0", size: 2, grav: 0 });
@@ -2603,6 +2952,7 @@ function bank() {
   if (banked) return;
   banked = true;
   save.cells += run.cells;
+  if (run.pale) { persist(); return; }                                  // la Cour Pâle ne compte pas dans les records d'étage
   save.best.stage = Math.max(save.best.stage, depth + 1);
   save.best.loop = Math.max(save.best.loop, loop);
   save.best.kills = Math.max(save.best.kills, run.kills);
@@ -2623,8 +2973,19 @@ function die() {
   setTimeout(() => { if (scene === "dead") showEnd(false); }, 1100);
 }
 function win() {
+  if (run.pale) { paleWin(); return; }
   scene = "win";
   save.best.stage = Math.max(save.best.stage, LAST + 1);
+  bank(); showEnd(true);
+}
+function paleWin() {
+  scene = "win";
+  const first = !save.pale.clears;
+  save.pale.clears++;
+  save.pale.far = 5;
+  save.pale.best = save.pale.best ? Math.min(save.pale.best, run.time) : run.time;
+  const bonus = first ? 200 : 60;
+  run.cells += bonus; run.paleBonus = bonus;
   bank(); showEnd(true);
 }
 function pauseGame() {
@@ -2636,7 +2997,7 @@ function togglePause() { if (scene === "play") pauseGame(); else if (scene === "
 function resumeGame() { if (scene === "pause") { scene = "play"; hideOv(); } }
 function enterKey() {
   if (scene === "menu") act("play");
-  else if (scene === "dead") act("play");
+  else if (scene === "dead") act(run && run.pale ? "pale" : "play");
   else if (scene === "pause") resumeGame();
 }
 
@@ -3940,7 +4301,7 @@ function limb(x1, y1, x2, y2, w, c) { ctx.strokeStyle = c; ctx.lineWidth = w; ct
 function drawEnemy(e) {
   const cx = e.x + e.w / 2, x = Math.round(e.x), y = Math.round(e.y), f = e.face;
   const fl = e.flash > 0;
-  const wind = e.state === "wind" || e.state === "windC" || e.state === "windS" || e.state === "windM" || e.state === "windR" || e.state === "windW" || e.state === "fuse";
+  const wind = e.state === "wind" || e.state === "windC" || e.state === "windS" || e.state === "windM" || e.state === "windR" || e.state === "windW" || e.state === "fuse" || (e.knight && e.state.startsWith("wind"));
   const frozen = e.st.freeze > 0;
   const col = (c) => (fl ? "#ffffff" : frozen ? mixc(c, "#9fd8ff", 0.55) : c);
   const walk = Math.abs(e.vx) > 15 && !frozen ? Math.sin(time * 12 + e.bob) : 0;
@@ -4087,6 +4448,8 @@ function drawEnemy(e) {
     ctx.fillStyle = col("#2a2a32"); ctx.beginPath(); ctx.arc(0, 12, 5, 0, 7); ctx.fill();
     if (up && Math.floor(time * 20) % 2) { ctx.fillStyle = "#ffd23f"; ctx.fillRect(-1, 15, 3, 3); }
     ctx.restore();
+  } else if (e.knight) {
+    drawKnight(e, cx, col, wind);
   } else if (e.type === "archi") {
     const bi = BOSSINFO.archi, acc = e.phase === 3 ? bi.c3 : bi.col, b = Math.sin(time * 2.4) * 2, rest = e.state === "rest";
     addLight(cx, y + 24, 240, 0.7);
@@ -4249,6 +4612,87 @@ function drawEnemy(e) {
 }
 
 
+// ---------- La Cour Pâle : chevaliers chromés (dessin vectoriel, pieds à l'origine, 54 unités de haut)
+function drawKnight(e, cx, col, wind) {
+  const bi = BOSSINFO[e.type], acc = e.phase === 3 ? bi.c3 : bi.col, f = e.face, fy = e.y + e.h;
+  const t = e.type, s = e.h / 54, walk = Math.abs(e.vx) > 15 ? Math.sin(time * 12 + e.bob) : 0;
+  addLight(cx, e.y + e.h * 0.4, 200, 0.6);
+  ctx.globalCompositeOperation = "lighter"; glow(cx, e.y + e.h * 0.45, e.h * 1.3, acc, 0.14 + (wind ? 0.22 : 0)); ctx.globalCompositeOperation = "source-over";
+  if (t === "ogre" && e.under) {                                     // sous terre : seulement un monticule qui avance
+    ctx.fillStyle = "#3a2a1a"; ctx.beginPath(); ctx.ellipse(cx, fy, 34, 12 + Math.sin(time * 20) * 2, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = acc; ctx.fillRect(cx - 8, fy - 12, 4, 4); ctx.fillRect(cx + 4, fy - 12, 4, 4);
+    return;
+  }
+  ctx.save(); ctx.translate(cx, fy); ctx.scale(s * f, s);
+  const P2 = { vesper: ["#2a1620", "#c8ccd8", "#7a1a2a"], iris: ["#14281e", "#b8d0c0", "#2a6a3a"], iris2: ["#14281e", "#b8d0c0", "#2a6a3a"], zelia: ["#141a2c", "#d8e0f0", "#2a4a8a"], bastion: ["#2a2016", "#9aa0b0", "#6a4a2a"], ogre: ["#2a2216", "#a8a090", "#5a4a2a"] }[t];
+  const [dark, metal, cloth] = P2.map(col);
+  const rest = e.state === "rest", up = wind || e.state === "combo" || e.state === "cslash";
+  if (e.ball) {                                                      // Ogre roulé en boule
+    ctx.rotate(time * 18); ctx.fillStyle = metal; ctx.beginPath(); ctx.arc(0, -26, 26, 0, 7); ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = 4; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(0, -26, 26, k * 1.57, k * 1.57 + 0.9); ctx.stroke(); }
+    ctx.fillStyle = acc; ctx.fillRect(-3, -29, 6, 6); ctx.restore(); return;
+  }
+  const big = t === "bastion" || t === "ogre";
+  const tw = big ? 17 : 9;                                            // demi-largeur du torse
+  // cape (derrière)
+  if (t !== "ogre") {
+    const fl = Math.sin(time * 5 + e.bob) * 3 + (Math.abs(e.vx) > 100 ? -6 : 0);
+    ctx.fillStyle = cloth; ctx.beginPath(); ctx.moveTo(-tw + 2, -40);
+    ctx.lineTo(-tw - 10 + fl, -4); ctx.lineTo(-tw - 2, -8 + fl * 0.5); ctx.lineTo(-4, -2); ctx.lineTo(4, -8); ctx.lineTo(tw - 4, -36); ctx.fill();
+    if (t === "zelia") {                                              // long ruban lumineux
+      ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-tw, -38);
+      for (let k = 1; k <= 6; k++) ctx.lineTo(-tw - k * 6, -38 + k * 5 + Math.sin(time * 6 + k) * 4); ctx.stroke();
+    }
+  }
+  // jambes
+  limb(-3, -20, -4 + walk * 5, 0, big ? 7 : 4, dark); limb(3, -20, 4 - walk * 5, 0, big ? 7 : 4, dark);
+  // torse en armure
+  ctx.fillStyle = metal; ctx.beginPath(); ctx.moveTo(-tw, -42); ctx.lineTo(tw, -42); ctx.lineTo(tw - 3, -18); ctx.lineTo(-tw + 3, -18); ctx.fill();
+  ctx.fillStyle = dark; ctx.fillRect(-tw + 2, -30, tw * 2 - 4, 3);
+  ctx.fillStyle = acc; ctx.fillRect(-2, -40, 4, 8);                  // cœur néon
+  // épaulières
+  ctx.fillStyle = metal; ctx.beginPath(); ctx.ellipse(-tw, -40, big ? 8 : 4, big ? 6 : 3, 0, 0, 7); ctx.ellipse(tw, -40, big ? 8 : 4, big ? 6 : 3, 0, 0, 7); ctx.fill();
+  // casque
+  const hy = -48 - (big ? 2 : 0);
+  ctx.fillStyle = metal; ctx.beginPath(); ctx.ellipse(1, hy, big ? 9 : 7, 8, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = rest ? "#444" : acc; ctx.shadowColor = acc; ctx.shadowBlur = rest ? 0 : 8;
+  ctx.fillRect(1, hy - 1, big ? 8 : 6, 2); ctx.shadowBlur = 0;      // visière (regarde vers l'avant)
+  if (t === "vesper") { ctx.fillStyle = col(acc); ctx.beginPath(); ctx.moveTo(-2, hy - 7); ctx.quadraticCurveTo(-14, hy - 16, -18, hy - 4); ctx.lineTo(-4, hy - 4); ctx.fill(); }   // plumet
+  if (t === "iris" || t === "iris2") { ctx.fillStyle = cloth; ctx.beginPath(); ctx.arc(0, hy - 1, 10, Math.PI * 0.9, Math.PI * 2.1); ctx.fill(); for (let k = 0; k < 3; k++) { ctx.fillStyle = col(bi.col); ctx.beginPath(); ctx.ellipse(-6 + k * 6, hy - 10, 2.5, 5, -0.4 + k * 0.4, 0, 7); ctx.fill(); } }   // capuche et feuilles
+  if (t === "zelia") { ctx.strokeStyle = metal; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-3, hy - 5); ctx.quadraticCurveTo(-12, hy - 20, -22, hy - 18); ctx.moveTo(1, hy - 6); ctx.quadraticCurveTo(-6, hy - 22, -14, hy - 24); ctx.stroke(); }   // antennes-lames
+  if (t === "bastion") { ctx.fillStyle = metal; ctx.fillRect(-9, hy - 10, 19, 6); ctx.fillStyle = col(acc); ctx.fillRect(-1, hy - 16, 3, 7); }   // heaume carré et crête
+  if (t === "ogre") { ctx.strokeStyle = metal; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-6, hy - 4); ctx.quadraticCurveTo(-16, hy - 10, -14, hy - 20); ctx.moveTo(8, hy - 4); ctx.quadraticCurveTo(18, hy - 10, 16, hy - 20); ctx.stroke(); }   // cornes
+  // bras et arme
+  const sh = { x: tw - 2, y: -38 };
+  const aa = up ? -1.9 : e.state === "charge" ? -0.1 : e.state === "guard" ? -0.6 : 0.6 + Math.sin(time * 3 + e.bob) * 0.1;
+  const hx = sh.x + Math.cos(aa) * 13, hy2 = sh.y + Math.sin(aa) * 13;
+  limb(sh.x, sh.y, hx, hy2, big ? 6 : 3.5, metal);
+  limb(-tw + 2, -38, -tw - 2, -24, big ? 6 : 3.5, metal);
+  ctx.lineCap = "round";
+  if (t === "vesper" || t === "zelia") {                             // lame fine (Zélia : lame courbe)
+    const ba = up ? -1.2 : e.state === "charge" ? 0 : e.state === "guard" ? -1.57 : 0.9, L = t === "zelia" ? 34 : 30;
+    ctx.strokeStyle = col("#e8eef8"); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(hx, hy2);
+    if (t === "zelia") ctx.quadraticCurveTo(hx + Math.cos(ba - 0.4) * L * 0.6, hy2 + Math.sin(ba - 0.4) * L * 0.6, hx + Math.cos(ba) * L, hy2 + Math.sin(ba) * L);
+    else ctx.lineTo(hx + Math.cos(ba) * L, hy2 + Math.sin(ba) * L);
+    ctx.stroke();
+    ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = rgba(acc, 0.5); ctx.lineWidth = 5; ctx.stroke(); ctx.globalCompositeOperation = "source-over";
+  } else if (t === "bastion") {                                      // masse géante
+    const ba = up ? -2.2 : e.state === "charge" ? -0.3 : 1.1, mx = hx + Math.cos(ba) * 26, my = hy2 + Math.sin(ba) * 26;
+    limb(hx, hy2, mx, my, 4, "#5a4a3a");
+    ctx.fillStyle = col("#6a6e7a"); ctx.beginPath(); ctx.arc(mx, my, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = col(acc); for (let k = 0; k < 6; k++) { const a = k * 1.05 + time; ctx.fillRect(mx + Math.cos(a) * 11 - 2, my + Math.sin(a) * 11 - 2, 4, 4); }
+  } else if (t === "iris" || t === "iris2") {                        // orbe d'épines dans la main
+    ctx.globalCompositeOperation = "lighter"; glow(hx, hy2, 16, acc, 0.8); ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = col(bi.col); ctx.lineWidth = 1.5; for (let k = 0; k < 5; k++) { const a = k * 1.26 + time * 2; ctx.beginPath(); ctx.moveTo(hx, hy2); ctx.lineTo(hx + Math.cos(a) * 9, hy2 + Math.sin(a) * 9); ctx.stroke(); }
+  } else {                                                           // Ogre : gros poings
+    ctx.fillStyle = col(metal); ctx.beginPath(); ctx.arc(hx, hy2, 7, 0, 7); ctx.arc(-tw - 2, -24, 7, 0, 7); ctx.fill();
+  }
+  if (e.state === "guard") { ctx.strokeStyle = rgba(acc, 0.6 + 0.3 * Math.sin(time * 20)); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, -28, 30, -1.3, 1.3); ctx.stroke(); }
+  ctx.restore();
+  if (rest) { ctx.fillStyle = "#ffd23f"; for (let i = 0; i < 3; i++) { const a = time * 7 + i * 2.1; ctx.fillRect(cx + Math.cos(a) * 16 - 2, e.y - 14 + Math.sin(a) * 4, 4, 4); } }
+  if (e.rage) { ctx.fillStyle = "#ff4d4d"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("FUREUR", cx, e.y - 22); }
+}
+
 function floorBelow(x, y) {
   const c = Math.floor(x / T);
   for (let r = Math.floor(y / T); r < ROWS; r++) if (FLOOR(tileAt(c, r))) return r * T;
@@ -4259,7 +4703,13 @@ function drawShots() {
     if (s.delay > 0) {                                                  // zone d'impact annoncée
       if (!s.fy) s.fy = floorBelow(s.x + s.w / 2, s.y + s.h);
       const a = 0.5 + 0.5 * Math.sin(time * 24);
-      if (s.kind === "beam") { ctx.fillStyle = `rgba(255,80,220,${0.08 + 0.1 * a})`; ctx.fillRect(s.x, s.y, s.w, s.h); ctx.fillStyle = `rgba(255,120,230,${0.4 + 0.4 * a})`; ctx.fillRect(s.x + s.w / 2 - 1, s.y, 2, s.h); continue; }
+      if (s.kind === "beam") {
+        const bc = s.col || "#ff50dc";
+        ctx.fillStyle = rgba(bc, 0.08 + 0.1 * a); ctx.fillRect(s.x, s.y, s.w, s.h);
+        ctx.fillStyle = rgba(bc, 0.4 + 0.4 * a);
+        if (s.w > s.h) ctx.fillRect(s.x, s.y + s.h / 2 - 1, s.w, 2); else ctx.fillRect(s.x + s.w / 2 - 1, s.y, 2, s.h);
+        continue;
+      }
       ctx.fillStyle = `rgba(255,60,90,${0.25 + 0.35 * a})`; ctx.fillRect(s.x - 6, s.fy - 4, s.w + 12, 4);
       ctx.globalAlpha = 0.18; ctx.fillStyle = "#ff2e97"; ctx.fillRect(s.x + s.w / 2 - 1, s.y, 2, s.fy - s.y); ctx.globalAlpha = 1;
       ctx.fillStyle = "#ff4d6d"; ctx.beginPath(); ctx.moveTo(s.x + s.w / 2 - 6, s.fy - 16); ctx.lineTo(s.x + s.w / 2 + 6, s.fy - 16); ctx.lineTo(s.x + s.w / 2, s.fy - 8); ctx.fill();
@@ -4274,10 +4724,24 @@ function drawShots() {
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(s.x + 6, s.y + s.h); ctx.lineTo(s.x + s.w / 2, s.y + 4); ctx.lineTo(s.x + s.w - 6, s.y + s.h); ctx.fill();
       addLight(s.x + s.w / 2, s.y, 110, 0.7);
       if (Math.random() < 0.5) dust(s.x + s.w / 2, s.y + s.h, 1);
+    } else if (s.kind === "beam" && s.thorn) {                          // ronces de néon
+      const a = clamp(s.life / 0.25, 0, 1);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = rgba(s.col, 0.45 * a); ctx.fillRect(s.x, s.y, s.w, s.h);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = rgba("#ffffff", 0.8 * a);
+      const vert = s.h > s.w, n = Math.max(3, Math.floor((vert ? s.h : s.w) / 16));
+      for (let k = 0; k < n; k++) {
+        ctx.beginPath();
+        if (vert) { const yy = s.y + k * 16; ctx.moveTo(s.x + s.w / 2, yy); ctx.lineTo(s.x + (k % 2 ? s.w : 0), yy + 8); ctx.lineTo(s.x + s.w / 2, yy + 14); }
+        else { const xx = s.x + k * 16; ctx.moveTo(xx, s.y + s.h); ctx.lineTo(xx + 8, s.y + (k % 2 ? 0 : 6)); ctx.lineTo(xx + 14, s.y + s.h); }
+        ctx.fill();
+      }
+      addLight(s.x + s.w / 2, s.y + s.h / 2, 160, 0.7 * a);
     } else if (s.kind === "beam") {
       const a = clamp(s.life / 0.22, 0, 1);
       ctx.globalCompositeOperation = "lighter";
-      ctx.fillStyle = rgba("#ff2e97", 0.6 * a); ctx.fillRect(s.x, s.y - 6, s.w, s.h + 12);
+      ctx.fillStyle = rgba(s.col || "#ff2e97", 0.6 * a); ctx.fillRect(s.x, s.y - 6, s.w, s.h + 12);
       ctx.fillStyle = rgba("#ffffff", 0.9 * a); ctx.fillRect(s.x, s.y + 5, s.w, s.h - 10);
       ctx.globalCompositeOperation = "source-over";
       for (let k = 0; k < 8; k++) addLight(s.x + (k + 0.5) * s.w / 8, s.y + 9, 140, 0.8 * a);
@@ -4291,10 +4755,28 @@ function drawShots() {
       ctx.beginPath(); ctx.arc(0, -6, 6, 0, 7); ctx.stroke(); ctx.fillRect(-2, -1, 4, 14); ctx.fillRect(2, 8, 5, 3); ctx.fillRect(2, 3, 4, 3);
       ctx.restore();
       addLight(s.x + s.w / 2, s.y + s.h / 2, 60, 0.5);
+    } else if (s.kind === "crescent") {                                 // croissant tranchant (Cour Pâle)
+      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(Math.atan2(s.vy, s.vx));
+      ctx.globalCompositeOperation = "lighter"; glow(0, 0, 26, s.col, 0.7); ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(-4, 0, 13, -1.3, 1.3); ctx.arc(-10, 0, 10, 1.1, -1.1, true); ctx.fill();
+      ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(-4, 0, 11, -1.2, 1.2); ctx.arc(-9, 0, 9, 1.0, -1.0, true); ctx.fill();
+      ctx.restore(); addLight(s.x + s.w / 2, s.y + s.h / 2, 70, 0.6);
+    } else if (s.kind === "ribbon") {                                   // lame-ruban qui tournoie
+      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(time * 22);
+      ctx.strokeStyle = s.col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.moveTo(0, -10); ctx.lineTo(0, 10); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, 3, 0, 7); ctx.fill();
+      ctx.restore();
+      if (Math.random() < 0.6) parts.push({ x: s.x + s.w / 2, y: s.y + s.h / 2, vx: 0, vy: 0, life: 0.25, max: 0.25, col: s.col, size: 2, grav: 0 });
+      addLight(s.x + s.w / 2, s.y + s.h / 2, 60, 0.5);
     } else if (s.kind === "orb") {
-      ctx.globalCompositeOperation = "lighter"; glow(s.x + 7, s.y + 7, 28, "#b58bff", 0.8); ctx.globalCompositeOperation = "source-over";
+      ctx.globalCompositeOperation = "lighter"; glow(s.x + 7, s.y + 7, 28, s.col || "#b58bff", 0.8); ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#e6d4ff"; ctx.beginPath(); ctx.arc(s.x + 7, s.y + 7, 5 + Math.sin(time * 20) * 1, 0, 7); ctx.fill();
       addLight(s.x + 7, s.y + 7, 80, 0.6);
+    } else if (s.kind === "lob" && (s.dirt || s.mace)) {
+      ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h / 2); ctx.rotate(time * 9);
+      ctx.fillStyle = s.mace ? "#6a6e7a" : "#6a4a2a"; ctx.beginPath(); ctx.arc(0, 0, s.w / 2, 0, 7); ctx.fill();
+      ctx.fillStyle = s.mace ? "#ff9a3c" : "#3a2a1a"; for (let k = 0; k < 5; k++) { const a = k * 1.26; ctx.fillRect(Math.cos(a) * s.w / 2 - 2, Math.sin(a) * s.w / 2 - 2, 4, 4); }
+      ctx.restore();
     } else if (s.kind === "lob") {
       ctx.fillStyle = "#2a2a32"; ctx.beginPath(); ctx.arc(s.x + 6, s.y + 6, 6, 0, 7); ctx.fill();
       ctx.fillStyle = Math.floor(time * 20) % 2 ? "#ffd23f" : "#ff4d4d"; ctx.fillRect(s.x + 4, s.y - 3, 4, 4);
@@ -4457,7 +4939,7 @@ function drawHUD() {
   ctx.textAlign = "right"; ctx.fillStyle = "#00f0ff"; ctx.font = "bold 18px 'Share Tech Mono', monospace";
   ctx.fillText("◆ " + run.cells, W - 14, ty);
   ctx.fillStyle = "#7f8fb5"; ctx.font = "12px 'Share Tech Mono', monospace";
-  ctx.fillText("ÉTAGE " + (depth + 1) + "/" + (LAST + 1) + (loop ? " · BOUCLE " + (loop + 1) : ""), W - 14, ty + 18);
+  ctx.fillText(run && run.pale ? "COUR PÂLE " + (PALE_SEQ.indexOf(Object.keys(BIOMES).find((k) => BIOMES[k] === S)) + 1) + "/5" : "ÉTAGE " + (depth + 1) + "/" + (LAST + 1) + (loop ? " · BOUCLE " + (loop + 1) : ""), W - 14, ty + 18);
 
   // armes (bas gauche)
   for (let i = 0; i < 2; i++) {
@@ -4502,9 +4984,10 @@ function drawHUD() {
     ctx.fillStyle = "#7f8fb5"; ctx.textAlign = "center"; ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillText(i ? "I" : "U", x + 8, y + 12);
   }
 
-  const boss = enemies.find((o) => o.boss && !o.dead && o.state !== "sleep");
-  if (boss) {
-    const bw2 = 380, bx = (W - bw2) / 2, by = 30;
+  const bossList = enemies.filter((o) => o.boss && !o.dead && o.state !== "sleep");
+  const boss = bossList[0];
+  bossList.slice(0, 2).forEach((boss, bi0) => {
+    const bw2 = bossList.length > 1 ? 300 : 380, bx = bossList.length > 1 ? (bi0 ? W / 2 + 14 : W / 2 - 14 - bw2) : (W - bw2) / 2, by = 30;
     hudPanel(bx - 6, by - 22, bw2 + 12, 44);
     rect(bx, by, bw2, 14, "#2a1a08");
     const ph = boss.phase, bi = BOSSINFO[boss.type], bc = ph === 3 ? bi.c3 : ph === 2 ? mixc(bi.col, bi.c3, 0.5) : bi.col;
@@ -4512,8 +4995,8 @@ function drawHUD() {
     rect(bx, by, bw2 * clamp(boss.hp / boss.maxHp, 0, 1), 3, "rgba(255,255,255,.35)");
     for (const q of [0.33, 0.66]) rect(bx + bw2 * q - 1, by - 3, 2, 20, "#fff");
     ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "bold 13px 'Share Tech Mono', monospace";
-    ctx.fillText(bi.name + " · PHASE " + ph, W / 2, by - 7);
-  }
+    ctx.fillText((bossList.length > 1 ? (boss.type === "iris2" ? "IRIS" : "OGRE") : bi.name) + " · PHASE " + ph + (boss.rage ? " · FUREUR" : ""), bx + bw2 / 2, by - 7);
+  });
 
   const tch = props.find((q) => q.kind === "tchest" && !q.open);
   if (tch && levelT <= tch.limit && scene === "play" && !boss) {
@@ -4613,8 +5096,10 @@ function showMenu() {
     <div class="btns">
       <button class="btn primary" data-act="play">Descendre</button>
       <button class="btn" data-act="forge">Forge (${save.cells} ◆)</button>
+      <button class="btn${save.best.stage >= PALE_UNLOCK ? " pale" : ""}" data-act="pale" ${save.best.stage >= PALE_UNLOCK ? "" : "disabled"} title="${save.best.stage >= PALE_UNLOCK ? "Cinq chevaliers chromés, l'un après l'autre" : "Atteins l'étage " + PALE_UNLOCK + " pour ouvrir la Cour"}">${save.best.stage >= PALE_UNLOCK ? "La Cour Pâle" : "🔒 La Cour Pâle"}</button>
       <button class="btn" data-act="help">Commandes</button>
     </div>
+    <p class="small">${save.best.stage >= PALE_UNLOCK ? `Cour Pâle : ${save.pale.clears ? `conquise ${save.pale.clears} fois · meilleur temps ${Math.floor(save.pale.best / 60)}:${String(Math.floor(save.pale.best % 60)).padStart(2, "0")}` : `chevaliers vaincus : ${save.pale.far}/5`}` : `La Cour Pâle s'ouvre quand tu atteins l'étage ${PALE_UNLOCK}.`}</p>
     <p class="small">Record : étage ${save.best.stage || 0}/${LAST + 1} · boucle ${save.best.loop + 1} · ${save.best.kills} ennemis vaincus en une partie</p>
   </div>`);
 }
@@ -4674,11 +5159,11 @@ function showChoice(picks) {
 function showEnd(won) {
   const m = Math.floor(run.time / 60), s = Math.floor(run.time % 60);
   setOv(`<div class="card">
-    <h2 class="${won ? "good" : "bad"}">${won ? "Le Concierge est vaincu" : "Vous êtes mort"}</h2>
-    <p class="lead">${won ? "La Crypte est à toi. Mais elle se referme et recommence, plus coriace… (tu gardes ton équipement)" : (deathMsg ? deathMsg + " " : "") + "Les cellules récoltées sont conservées pour la Forge."}</p>
-    <div class="stats"><span>Étage <b>${depth + 1}</b></span><span>Ennemis <b>${run.kills}</b></span><span>Cellules <b>${run.cells} ◆</b></span><span>Or <b>${run.gold}</b></span><span>Build <b style="color:#ff4d4d">${U.st.brut}</b>/<b style="color:#c06bff">${U.st.tact}</b>/<b style="color:#3dff7a">${U.st.surv}</b></span><span>Temps <b>${m}:${String(s).padStart(2, "0")}</b></span></div>
+    <h2 class="${won ? "good" : "bad"}">${won ? (run.pale ? "La Cour Pâle est conquise" : "Le Concierge est vaincu") : "Vous êtes mort"}</h2>
+    <p class="lead">${won ? (run.pale ? `Les cinq chevaliers chromés s'inclinent. +${run.paleBonus} ◆ de récompense.` : "La Crypte est à toi. Mais elle se referme et recommence, plus coriace… (tu gardes ton équipement)") : (deathMsg ? deathMsg + " " : "") + "Les cellules récoltées sont conservées pour la Forge."}</p>
+    <div class="stats"><span>${run.pale ? "Chevalier" : "Étage"} <b>${run.pale ? Math.min(5, PALE_SEQ.indexOf(Object.keys(BIOMES).find((k) => BIOMES[k] === S)) + 1) + "/5" : depth + 1}</b></span><span>Ennemis <b>${run.kills}</b></span><span>Cellules <b>${run.cells} ◆</b></span><span>Or <b>${run.gold}</b></span><span>Build <b style="color:#ff4d4d">${U.st.brut}</b>/<b style="color:#c06bff">${U.st.tact}</b>/<b style="color:#3dff7a">${U.st.surv}</b></span><span>Temps <b>${m}:${String(s).padStart(2, "0")}</b></span></div>
     <div class="btns">
-      ${won ? `<button class="btn primary" data-act="loop">Boucle suivante</button>` : `<button class="btn primary" data-act="play">Rejouer</button>`}
+      ${run.pale ? `<button class="btn primary" data-act="pale">${won ? "Rejouer la Cour" : "Réessayer la Cour"}</button>` : won ? `<button class="btn primary" data-act="loop">Boucle suivante</button>` : `<button class="btn primary" data-act="play">Rejouer</button>`}
       <button class="btn" data-act="forge">Forge (${save.cells} ◆)</button>
       <button class="btn" data-act="menu">Menu</button>
     </div></div>`);
@@ -4691,6 +5176,17 @@ function act(a, arg) {
       freshRun = true; startLevel("cachots"); freshRun = false; scene = "play"; hideOv(); break;
     case "loop":
       loop++; depth = 0; banked = false; run.cells = 0; run.kills = 0; run.time = 0; startLevel("cachots"); scene = "play"; hideOv(); break;
+    case "pale": {                                                     // La Cour Pâle : cinq chevaliers à la suite, équipement de départ renforcé
+      if (save.best.stage < PALE_UNLOCK) break;
+      newRunState(); run.pale = true; loop = 0; depth = 2; deathMsg = ""; slowmo = 0;
+      U.st = { brut: 2, tact: 2, surv: 2 }; U.maxHp += 60; U.flasks += 1;
+      createPlayer(null);
+      P.wp = [randWeapon(1), mkWeapon(Math.random() < 0.5 ? "bow" : "shield", 1)];
+      P.sk[0] = randSkill();
+      P.hp = U.maxHp;
+      startLevel(PALE_SEQ[0]); scene = "play"; hideOv();
+      toast("La Cour Pâle : vaincs les cinq chevaliers"); break;
+    }
     case "menu": showMenu(); break;
     case "help": showHelp(); break;
     case "forge": showForge(); break;
