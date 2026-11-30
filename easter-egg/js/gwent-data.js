@@ -73,7 +73,9 @@ export const CARDS = [
   U("ronin", "Le Ronin", "agile", 10, { hero: true, rarity: 3, text: "Héros. Agile. Cinq étages, un katana, aucun témoin." }),
   U("reine", "La Reine de l'Essaim", 2, 12, { hero: true, ab: "draw", rarity: 3, text: "Héros. Pioche 1 carte. Elle a vidé le ciel de Kagemori de ses balles." }),
   U("colosse", "Le Colosse", 0, 13, { hero: true, rarity: 3, text: "Héros. Le garde du corps de la tour, mis K.O. en deux rounds." }),
-  U("ingenieure", "L'Ingénieure en chef", 2, 9, { hero: true, ab: "horn", rarity: 3, text: "Héros. Double la force des autres unités de sa rangée. Cent implants livrés, pas un de moins." })
+  U("ingenieure", "L'Ingénieure en chef", 2, 9, { hero: true, ab: "horn", rarity: 3, text: "Héros. Double la force des autres unités de sa rangée. Cent implants livrés, pas un de moins." }),
+  U("tireuse", "La Tireuse", 1, 11, { hero: true, rarity: 3, text: "Héros. Huit contrats, huit fléchettes, aucun civil touché." }),
+  U("noyau", "Le Noyau", 2, 13, { hero: true, rarity: 3, text: "Héros. Il dormait au fond du Puits. Tu l'as éteint." })
 ];
 export const CARD_IDS = CARDS.map((c) => c.id);
 export const cardById = (id) => CARDS.find((c) => c.id === id);
@@ -104,7 +106,9 @@ export const UNLOCKS = [
   { id: "ronin", how: "Terminer le dernier étage de Ronin Néon", test: (d) => (d.ronin?.finished || 0) >= 1 },
   { id: "reine", how: "Vaincre la Reine de l'Essaim (partie complète d'Essaim)", test: (d) => (d.shmup?.clears || 0) >= 1 },
   { id: "colosse", how: "Terminer le mode arcade de Mode Combat", test: (d) => (d.fight?.arcade || 0) >= 1 },
-  { id: "ingenieure", how: "Livrer 100 implants neuraux dans Usine Néon", test: (d) => (d.factory?.wins || 0) >= 1 }
+  { id: "ingenieure", how: "Livrer 100 implants neuraux dans Usine Néon", test: (d) => (d.factory?.wins || 0) >= 1 },
+  { id: "tireuse", how: "Remplir le dernier contrat de Lunette", test: (d) => !!d.sniper?.done?.[7] },
+  { id: "noyau", how: "Détruire le Noyau au fond du Puits", test: (d) => (d.rogue?.wins || 0) >= 1 }
 ];
 
 // Collection de départ (et deck de départ).

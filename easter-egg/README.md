@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 35 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 37 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -83,7 +83,7 @@ Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant envir
 
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **35 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **37 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -106,7 +106,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **35 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 35 jeux
+### Les 37 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -145,6 +145,8 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 33 | **Essaim** | Shoot'em up | Façon *Touhou* : voir le détail plus bas. |
 | 34 | **Mode Combat** | Combat | Façon *Street Fighter* : voir le détail plus bas. |
 | 35 | **Usine Néon** | Automatisation | Façon *Factorio* : voir le détail plus bas. |
+| 36 | **Lunette** | Tir de précision | Voir le détail plus bas. |
+| 37 | **Le Puits** | Roguelike ASCII | Façon *NetHack* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -257,9 +259,9 @@ Un parcours de 9 trous, par 27 (`js/golf.js` pour les trous et la physique, `js/
 Un jeu de cartes façon *Gwent* (`js/gwent-data.js` pour les cartes et les adversaires, `js/gwent.js` pour les règles et l'IA, `js/ui-gwent.js`, `css/gwent.css`).
 
 - **Règles** : 3 rangées (Mêlée, Distance, Hack), 10 cartes en main pour tout le match (2 peuvent être échangées au début), 2 vies. On pose une carte ou on passe ; quand les deux ont passé, la plus grosse force gagne la manche.
-- **50 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
+- **52 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
 - **6 adversaires** à battre dans l'ordre (Pixel, Vasco, Nyx, la Dre Sato, Brick, puis Jun), chacun avec son deck. Chaque victoire rapporte des crédits et une carte de son deck (+ des pièces bleues la première fois).
-- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon, Néon Drive, Profondeurs, Ronin Néon, Essaim, Mode Combat, Usine Néon).
+- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon, Néon Drive, Profondeurs, Ronin Néon, Essaim, Mode Combat, Usine Néon, Lunette, Le Puits).
 - Construction du deck (22 à 40 cartes, 10 spéciales au plus) et **paquets** de 3 cartes contre 2 pièces bleues.
 
 ### Ascension (en détail)
@@ -352,6 +354,32 @@ Un jeu d'automatisation façon *Factorio* (`js/factory.js` pour la logique, `js/
 - **Sauvegarde** : la graine, la liste des bâtiments (avec leur contenu), le stock et les recherches, toutes les 20 s et en quittant.
 - **Commandes** : clic gauche pour poser, piocher ou sélectionner ; clic droit pour démonter ; R pour tourner ; molette pour le zoom ; ZQSD / flèches pour la vue ; 1-9 ou & é " ' ( pour les bâtiments.
 - **Récompenses** : crédits et 1 pièce bleue à chaque recherche terminée la première fois, 5 pièces bleues pour le projet Neural et la carte héros « L'Ingénieure en chef » dans Duel Néon.
+
+### Lunette (en détail)
+
+Du tir de précision depuis un toit de Night City (`js/sniper.js` pour la logique et la balistique, `js/ui-sniper.js` pour le rendu et l'interface, `css/sniper.css`). Le fusil tire des fléchettes neurales : la cible s'endort, rien de sanglant.
+
+- **Identifier la cible** : les indices (manteau, chapeau, sac, zone) décrivent une seule personne dans la foule, avec des sosies partiels sur le même plan. Endormir un civil annule le contrat.
+- **4 plans** à 220, 360, 520 et 720 m. Avec la perspective, 1 m à la distance d mesure K / d pixels, donc un mil (1 m à 1 000 m) a toujours la même taille à l'écran : le réticule est gradué en mils, comme une vraie lunette.
+- **Balistique** : temps de vol, chute (½·g·t²) et dérive due au vent, calculés pour chaque plan au moment où la fléchette l'atteint (le plus proche d'abord, ce qui gère les passants devant la cible). Il faut aussi viser devant une cible qui marche. Une table de tir est affichée.
+- **Respiration** : la visée tremble ; retenir son souffle (Maj ou Espace) la stabilise quelques secondes, puis il faut reprendre son souffle.
+- Un tir raté affole la foule et la cible s'enfuit vers le bord de l'écran.
+- La scène est dessinée en formes vectorielles, deux fois par image (vue normale, puis agrandie dans le cercle de la lunette) pour rester nette quel que soit le zoom.
+- **8 contrats** (vent, pluie, rafales, cibles en mouvement, 2 fléchettes seulement…) puis des contrats libres.
+- **Récompenses** : 1 pièce bleue par contrat rempli la première fois (3 pour le dernier) et la carte héros « La Tireuse » dans Duel Néon.
+
+### Le Puits (en détail)
+
+Un roguelike au tour par tour en ASCII, façon *NetHack* / *Rogue* (`js/roguelike.js` pour la logique, `js/ui-roguelike.js` pour l'affichage en caractères, `css/puits.css`).
+
+- **10 niveaux** générés au hasard : salles qui ne se chevauchent pas, reliées par des couloirs en L, portes, escalier.
+- **Champ de vision** par lancer de rayons (lignes de Bresenham) : ce qui a déjà été vu reste affiché en sombre.
+- **Tour par tour avec énergie** : chaque monstre gagne de l'énergie selon sa vitesse et agit quand il en a assez (les drones jouent plus souvent, le méca moins). Les monstres suivent une carte des distances (parcours en largeur depuis le joueur) ; les tireurs gardent leurs distances.
+- **Combat** : jet de d20 + attaque contre la défense, dégâts en dés (1d4, 2d5…), expérience et niveaux.
+- **Objets non identifiés** : la couleur des stims et le code des puces changent à chaque partie ; on découvre leur effet en les essayant (soin, régénération, adrénaline, poison, vision, téléportation, surcharge, terreur…).
+- **Mort définitive**, avec un tableau des 5 meilleures parties. La partie en cours est sauvegardée (on peut fermer la page et revenir).
+- **Commandes** lues par position physique des touches (e.code) : ZQSD en AZERTY et WASD en QWERTY tombent sur les mêmes touches, avec les diagonales autour.
+- **Récompenses** : 1 pièce bleue la première fois qu'on atteint les niveaux 4, 7 et 10, 5 pour la première victoire contre le Noyau (puis 2), et la carte héros « Le Noyau » dans Duel Néon.
 
 ### Cité des Âges (en détail)
 
@@ -475,6 +503,7 @@ Les protections mises en place :
 - **Export / import** : le même menu permet de **télécharger sa sauvegarde** dans un fichier `.json` et de la réimporter, même dans un autre navigateur.
 - **Un seul onglet sauvegarde à la fois** (`mc-arcade-owner`) : si l'arcade est ouverte deux fois, l'onglet le plus ancien se met en pause avec un bouton « Jouer dans cet onglet ». Avant, le gain passif du Clicker d'un vieil onglet pouvait écraser la progression faite dans un autre.
 - **Protection contre les vieilles versions** : la sauvegarde retient la version du code qui l'a écrite (`BUILD` dans `js/wallet.js`). Un onglet resté sur une ancienne version (souvent à cause du cache après une mise à jour) arrête de sauvegarder et demande de recharger.
+- **Réparation automatique du cache** : si le navigateur a gardé un ancien `arcade.js` alors que `arcade.html` est neuf, les nouvelles cartes s'affichent mais ne s'ouvrent pas (l'ancien code ne les connaît pas). `arcade.js` publie donc sa version (`window.ARCADE_BUILD`) ; un petit script dans `arcade.html` la compare à celle attendue et, si elles diffèrent, retélécharge tous les modules et leurs imports (`fetch` avec `cache: "reload"`), puis recharge la page une seule fois par session.
 - **Rien n'est jeté** : ce que le code ne reconnaît pas dans une sauvegarde (une tour, une carte ou un jeu d'une autre version) est gardé tel quel.
 - **« Tout remettre à zéro »** fait d'abord une copie, ce qui permet de revenir en arrière.
 
@@ -520,6 +549,8 @@ easter-egg/
     ├── shmup.js, ui-shmup.js   Essaim : vagues, motifs de balles, boss ; rendu et interface
     ├── fight.js, ui-fight.js   Mode Combat : coups, manipulations, IA ; combattants en squelette et interface
     ├── factory.js, ui-factory.js   Usine Néon : carte, bâtiments, tapis, recettes, recherche ; rendu et interface
+    ├── sniper.js, ui-sniper.js   Lunette : contrats, foule, balistique ; scène vectorielle et lunette
+    ├── roguelike.js, ui-roguelike.js   Le Puits : génération, vision, monstres, objets ; affichage en caractères
     ├── sfx.js             petits bruitages synthétisés partagés par les trois jeux ci-dessus
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
@@ -544,4 +575,4 @@ Quelques principes suivis dans le code :
   1. Créer `<jeu>.js` pour la logique et `ui-<jeu>.js` pour l'affichage (qui renvoie `activate()` / `deactivate()`).
   2. Ajouter une carte et une section dans `arcade.html`, puis l'enregistrer dans `arcade.js`.
   3. Si le jeu a une progression, l'ajouter dans `freshData()` et `sanitize()` de `wallet.js`.
-- **À chaque mise à jour qui ajoute du contenu** : augmenter `BUILD` dans `easter-egg/js/wallet.js`, puis recharger avec **Ctrl + F5** après le push.
+- **À chaque mise à jour qui ajoute du contenu** : augmenter `BUILD` dans `easter-egg/js/wallet.js` **et** `EXPECTED` dans le petit script en haut de `easter-egg/arcade.html` (même nombre), puis recharger avec **Ctrl + F5** après le push.

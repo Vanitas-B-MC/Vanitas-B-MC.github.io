@@ -1,0 +1,18 @@
+/* css/puits.css — « Le Puits » (roguelike en ASCII). Préfixe pu- (rl- est déjà pris par la Roulette). */
+
+.pu-stage { background: #06050a; padding: 6px; }
+.pu-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; }
+.pu-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.pu-inv, .pu-scores { display: grid; gap: 6px; margin-top: 12px; padding: 12px 14px; background: var(--surface); }
+.pu-h { margin: 0; font: 700 14px var(--font-mono); color: var(--yellow); text-transform: uppercase; letter-spacing: .06em; }
+.pu-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-family: var(--font-mono); font-size: 14px; }
+.pu-item { display: grid; grid-template-columns: 22px 22px 1fr auto auto; gap: 8px; align-items: center; }
+.pu-key { color: var(--muted); font-size: 12px; }
+.pu-glyph { font: 700 18px 'DejaVu Sans Mono', Consolas, monospace; text-align: center; }
+.pu-btn { font: 700 12px var(--font-mono); color: var(--text); background: #1b1930; border: 1px solid var(--line-strong); padding: 4px 8px; cursor: pointer; }
+.pu-btn:hover:not(:disabled) { border-color: var(--cyan); }
+.pu-btn:disabled { opacity: .4; cursor: not-allowed; }
+.pu-empty { margin: 0; color: var(--muted); font-size: 13px; }
+.pu-footer { display: grid; gap: 10px; margin-top: 12px; }
+.pu-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pu-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }

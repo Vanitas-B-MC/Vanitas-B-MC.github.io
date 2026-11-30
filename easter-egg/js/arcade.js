@@ -1,7 +1,7 @@
 // js/arcade.js — page arcade.html : choix du jeu, portefeuille, gain passif du Clicker.
 // Chaque jeu a son fichier (ui-*.js) et sa logique pure (snake.js, blackjack.js…).
 
-import { createWallet } from "./wallet.js";
+import { createWallet, BUILD } from "./wallet.js";
 import { perSecond, tick as clickerTick, offlineGain } from "./clicker.js";
 import { createSnakeUI } from "./ui-snake.js";
 import { createBlackjackUI } from "./ui-blackjack.js";
@@ -40,6 +40,8 @@ import { createRoninUI } from "./ui-ronin.js";
 import { createShmupUI } from "./ui-shmup.js";
 import { createFightUI } from "./ui-fight.js";
 import { createFactoryUI } from "./ui-factory.js";
+import { createSniperUI } from "./ui-sniper.js";
+import { createRogueUI } from "./ui-roguelike.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -47,7 +49,11 @@ import { totalStars as gardenStars } from "./garden.js";
 import { ERAS as CITY_ERAS } from "./city.js";
 import { createMusic } from "./music.js";
 import { fmt, fmtShort, fmtRate } from "./ui.js";
+
 import { FISH } from "./fishing.js";
+
+// Version du code réellement chargée : arcade.html la compare à celle qu'il attend (voir le garde-fou du cache).
+window.ARCADE_BUILD = BUILD;
 
 const HUNT_SPECIES = SPECIES_IDS.length;
 
@@ -105,6 +111,8 @@ const GAMES = {
   shmup: { title: "Essaim", ui: mount(createShmupUI, "#shmup-root") },
   fight: { title: "Mode Combat", ui: mount(createFightUI, "#fight-root") },
   factory: { title: "Usine Néon", ui: mount(createFactoryUI, "#factory-root") },
+  sniper: { title: "Lunette", ui: mount(createSniperUI, "#sniper-root") },
+  rogue: { title: "Le Puits", ui: mount(createRogueUI, "#rogue-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -219,6 +227,12 @@ function renderWallet() {
   const uf = wallet.data.factory;
   const metaUf = $("#meta-factory");
   if (metaUf && uf) metaUf.textContent = uf.save ? `Implants livrés : ${uf.save.delivered || 0} / 100 · recherches : ${(uf.save.techs || []).length} / 5` : "Aucune usine";
+  const snp = wallet.data.sniper;
+  const metaSn = $("#meta-sniper");
+  if (metaSn && snp) { const n = Object.keys(snp.done).length; metaSn.textContent = n ? `Contrats remplis : ${n} / 8` : "Aucun contrat rempli"; }
+  const pu = wallet.data.rogue;
+  const metaPu = $("#meta-rogue");
+  if (metaPu && pu) metaPu.textContent = pu.run ? `Partie en cours · niveau ${pu.run.depth}` : pu.bestDepth ? `Plus profond : niveau ${pu.bestDepth}${pu.wins ? ` · ${pu.wins} victoire${pu.wins > 1 ? "s" : ""}` : ""}` : "Aucune descente";
   if (metaFc && fc) metaFc.textContent = fc.wins + fc.losses ? `Victoires : ${fc.wins}${fc.arcade ? ` · arcade terminée ${fc.arcade}×` : ""}` : "Aucun combat";
   // Personnage : vignette sur la carte du hub (redessinée seulement quand l'apparence change).
   const avatar = wallet.data.avatar;
@@ -276,6 +290,8 @@ const sections = {
   shmup: $("#game-shmup"),
   fight: $("#game-fight"),
   factory: $("#game-factory"),
+  sniper: $("#game-sniper"),
+  rogue: $("#game-rogue"),
   avatar: $("#game-avatar")
 };
 let current = null;

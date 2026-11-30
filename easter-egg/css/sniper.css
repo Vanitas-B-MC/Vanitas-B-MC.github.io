@@ -1,0 +1,25 @@
+/* css/sniper.css — « Lunette » (tir de précision). Préfixe sn-. */
+
+.sn-stage { background: #000; padding: 6px; position: relative; }
+.sn-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; touch-action: none; cursor: crosshair; }
+.sn-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.sn-panel { display: grid; gap: 10px; margin-top: 12px; }
+.sn-contracts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.sn-contract { display: grid; gap: 3px; padding: 10px 12px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); cursor: pointer; font: inherit; }
+.sn-contract:hover:not(:disabled) { border-color: var(--magenta, #ff2a6d); }
+.sn-contract:disabled { opacity: .45; cursor: not-allowed; }
+.sn-contract.is-done { border-color: rgba(93, 255, 176, .5); }
+.sn-c-n { font: 700 12px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sn-c-name { font: 700 16px var(--font-display); }
+.sn-c-text { font-size: 13px; color: var(--muted); }
+.sn-c-best { font: 12px var(--font-mono); color: var(--yellow, #fcee0a); }
+.sn-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sn-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.sn-end { display: grid; gap: 8px; max-width: 640px; width: 100%; margin: 0 auto; padding: 16px; background: var(--surface); }
+.sn-end .subhead, .sn-end p { margin: 0; }
+.sn-end p { font-family: var(--font-mono); }
+.sn-touch { display: none; justify-content: center; gap: 10px; margin-top: 8px; user-select: none; -webkit-user-select: none; }
+@media (pointer: coarse) { .sn-touch { display: flex; } }
+.sn-tbtn { min-width: 100px; min-height: 48px; font: 700 15px var(--font-display); color: var(--text); background: #1b1930; border: 2px solid var(--line-strong); border-radius: 10px; touch-action: none; }
+.sn-stage:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.sn-stage:fullscreen .sn-canvas { width: min(100vw, calc(100vh * 16 / 9)); }

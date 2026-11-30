@@ -35,6 +35,8 @@
   <link rel="stylesheet" href="css/shmup.css">
   <link rel="stylesheet" href="css/fight.css">
   <link rel="stylesheet" href="css/factory.css">
+  <link rel="stylesheet" href="css/sniper.css">
+  <link rel="stylesheet" href="css/puits.css">
   <link rel="stylesheet" href="css/profondeurs.css">
   <link rel="stylesheet" href="../css/neon.css">
   <link rel="stylesheet" href="../css/edgerunners.css">
@@ -46,6 +48,38 @@
   <link rel="stylesheet" href="../css/dogtown.css">
   <link rel="stylesheet" href="../css/chatquipue.css">
   <script>try { var t = localStorage.getItem("mc-theme"); if (t && ["edgerunners", "neon", "blackwall", "arasaka", "militech", "afterlife", "braindance", "dogtown", "chatquipue"].indexOf(t) > -1) document.documentElement.classList.add(t); } catch (e) {}</script>
+  <script>
+    // Garde-fou contre un cache trop vieux. Si le navigateur a gardé l'ancien arcade.js alors que cette page est neuve,
+    // les nouvelles cartes s'affichent mais ne s'ouvrent pas. On compare donc la version du code chargé
+    // (window.ARCADE_BUILD, posée par arcade.js) avec celle qu'attend cette page. Si elles diffèrent, on force le
+    // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
+    // À garder égal à BUILD dans js/wallet.js.
+    (function () {
+      var EXPECTED = 18;
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          if (window.ARCADE_BUILD === EXPECTED) return;
+          var key = "mc-arcade-refresh-" + EXPECTED;
+          try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) { return; }
+          var seen = {};
+          var start = Array.prototype.map.call(document.querySelectorAll('script[src], link[rel="stylesheet"]'), function (el) {
+            return new URL(el.getAttribute("src") || el.getAttribute("href"), location.href).href;
+          });
+          function grab(url) {
+            if (seen[url] || url.indexOf(location.origin) !== 0) return Promise.resolve();
+            seen[url] = true;
+            return fetch(url, { cache: "reload" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (txt) {
+              if (!/\.js$/.test(url)) return;
+              var re = /(?:\bfrom|\bimport)\s*\(?\s*["'](\.{1,2}\/[^"']+\.js)["']/g, m, next = [];
+              while ((m = re.exec(txt))) next.push(new URL(m[1], url).href);
+              return Promise.all(next.map(grab));
+            }).catch(function () {});
+          }
+          Promise.all(start.map(grab)).then(function () { location.reload(); });
+        }, 400);
+      });
+    })();
+  </script>
   <script type="module" src="js/arcade.js"></script>
   <script type="module" src="js/secret-code.js"></script>
   <script type="module" src="js/secret-badapple.js"></script>
@@ -324,7 +358,7 @@
           <a class="game-card chamfer" href="#gwent">
             <span class="card-index">// 27</span>
             <span class="card-name">Duel Néon</span>
-            <span class="card-desc">Jeu de cartes façon Gwent : 6 adversaires, 50 cartes, deck à construire. Les héros (Brick, Nyx, le Dieu-Machine…) se gagnent dans les autres jeux de l'arcade.</span>
+            <span class="card-desc">Jeu de cartes façon Gwent : 6 adversaires, 52 cartes, deck à construire. Les héros (Brick, Nyx, le Dieu-Machine…) se gagnent dans les autres jeux de l'arcade.</span>
             <span class="card-meta" id="meta-gwent">Adversaires battus : 0 / 6</span>
           </a>
         </li>
@@ -390,6 +424,22 @@
             <span class="card-name">Usine Néon</span>
             <span class="card-desc">Automatisation façon Factorio : foreuses, tapis roulants, bras, fours et assembleurs, arbre de recherche, jusqu'à livrer 100 implants neuraux au QG.</span>
             <span class="card-meta" id="meta-factory">Aucune usine</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#sniper">
+            <span class="card-index">// 36</span>
+            <span class="card-name">Lunette</span>
+            <span class="card-desc">Tir de précision depuis un toit : trouve la cible dans la foule grâce aux indices, compense la chute, le vent et la marche, retiens ton souffle. 8 contrats.</span>
+            <span class="card-meta" id="meta-sniper">Aucun contrat rempli</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#rogue">
+            <span class="card-index">// 37</span>
+            <span class="card-name">Le Puits</span>
+            <span class="card-desc">Roguelike au tour par tour en ASCII façon NetHack : 10 niveaux générés au hasard, stims et puces à identifier, mort définitive, et le Noyau au fond.</span>
+            <span class="card-meta" id="meta-rogue">Aucune descente</span>
           </a>
         </li>
       </ul>
@@ -686,6 +736,20 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-factory" data-text="Usine Néon" tabindex="-1">Usine Néon</h2>
       <div class="game-body" id="factory-root"></div>
+    </section>
+
+    <!-- ============ LUNETTE (TIR DE PRÉCISION) ============ -->
+    <section id="game-sniper" class="game-view" aria-labelledby="title-sniper" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-sniper" data-text="Lunette" tabindex="-1">Lunette</h2>
+      <div class="game-body" id="sniper-root"></div>
+    </section>
+
+    <!-- ============ LE PUITS (ROGUELIKE ASCII) ============ -->
+    <section id="game-rogue" class="game-view" aria-labelledby="title-rogue" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-rogue" data-text="Le Puits" tabindex="-1">Le Puits</h2>
+      <div class="game-body" id="rogue-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->
