@@ -117,12 +117,12 @@ export function createPokerUI(root, wallet) {
     const r = run();
     const blind = P.BLINDS[r.blind];
     const boss = r.blind === 2 ? P.currentBoss(r) : null;
-    const inRound = r.phase === "play";
+    const inRound = r.phase === "play" || !!anim;      // pendant l'animation, on reste sur la manche
     return h("div", { class: "pk-hud chamfer" },
       h("p", {}, "Mise ", h("strong", {}, `${r.ante}${r.endless ? "" : ` / ${P.FINAL_ANTE}`}`)),
       h("p", {}, inRound ? (boss ? boss.name : blind.name) : "—"),
       h("p", {}, "Objectif ", h("strong", {}, inRound ? big(r.target) : "—")),
-      h("p", { class: "pk-hud-score" }, "Score ", h("strong", {}, inRound ? big(r.score) : "—")),
+      h("p", { class: "pk-hud-score" }, "Score ", h("strong", {}, inRound ? big(shownScore()) : "—")),
       h("p", { class: "pk-hud-hands" }, "Mains ", h("strong", {}, inRound ? r.hands : "—")),
       h("p", { class: "pk-hud-disc" }, "Défausses ", h("strong", {}, inRound ? r.discards : "—")),
       h("p", { class: "pk-hud-money" }, h("strong", {}, `${r.money} €$`))
@@ -300,7 +300,8 @@ export function createPokerUI(root, wallet) {
       : preview
         ? { name: `${P.handById(preview.type).name} · niv. ${base.level}`, chips: base.chips, mult: base.mult }
         : { name: "Sélectionne des cartes", chips: 0, mult: 0 };
-    const progress = Math.min(100, (r.score / Math.max(1, r.target)) * 100);
+    const score = shownScore();
+    const progress = Math.min(100, (score / Math.max(1, r.target)) * 100);
     const limit = P.selLimit(r);
 
     const scorePanel = h("div", { class: "pk-scorebox chamfer" },
@@ -308,9 +309,9 @@ export function createPokerUI(root, wallet) {
       h("p", { class: "pk-cm" },
         h("span", { class: "pk-chips" }, big(Math.floor(disp.chips))), h("span", { class: "pk-x" }, "×"),
         h("span", { class: "pk-mult" }, P.fmtNum(disp.mult))),
-      h("div", { class: "pk-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(r.target), "aria-valuenow": String(r.score) },
+      h("div", { class: `pk-bar${score >= r.target ? " is-done" : ""}`, role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(r.target), "aria-valuenow": String(score) },
         h("span", { style: `width:${progress}%` })),
-      h("p", { class: "pk-note" }, `${big(r.score)} / ${big(r.target)}${r.last && !anim ? ` · dernière main : ${big(r.last.total)}` : ""}`)
+      h("p", { class: "pk-note" }, `${big(score)} / ${big(r.target)}${r.last && !anim ? ` · dernière main : ${big(r.last.total)}` : ""}`)
     );
 
     const table = h("div", { class: "pk-table-zone", onclick: () => { if (busy) fast = true; } },
@@ -495,6 +496,9 @@ export function createPokerUI(root, wallet) {
 
   /* ---------- Jouer une main (animée) ---------- */
 
+  // Score affiché : pendant l'animation, celui d'avant la main ; le total de la main s'ajoute à la fin.
+  const shownScore = () => (anim ? anim.score : run().score);
+
   async function play() {
     const r = run();
     if (busy || (!selected.length && !P.canPlayNone(r))) return;
@@ -505,12 +509,14 @@ export function createPokerUI(root, wallet) {
     const pos = (c) => (order.includes(c.id) ? order.indexOf(c.id) : 99);
     cards.sort((a, b) => pos(a) - pos(b));        // cartes comptées d'abord, dans l'ordre du score
     selected = [];
+    const scoreBefore = r.score;
     const res = P.playHand(r, ids);
     if (!res) return;
     save();
     busy = true;
     fast = prefersReducedMotion() || res.events.length > 160;
-    anim = { cards, scoring: res.scoring, dead: res.dead, jam: res.jammed, chips: 0, mult: 0, text: "" };
+    // La manche peut déjà être gagnée (ou perdue) côté logique : l'écran reste sur la table jusqu'à la fin de l'animation.
+    anim = { cards, scoring: res.scoring, dead: res.dead, jam: res.jammed, chips: 0, mult: 0, text: "", score: scoreBefore };
     for (const e of res.events) {
       anim.chips = e.chips;
       anim.mult = e.mult;
@@ -525,8 +531,15 @@ export function createPokerUI(root, wallet) {
     anim.chips = res.chips; anim.mult = res.mult;
     anim.hi = null; anim.held = null; anim.joker = null;
     anim.float = { kind: "total", text: big(res.total) };
+    anim.score = scoreBefore + res.total;
     if (active) render();
     if (!fast) await sleep(700);
+    // Objectif atteint (ou manche perdue) : on le montre un instant avant de passer à l'écran suivant.
+    if (r.phase !== "play") {
+      anim.float = r.phase === "cash" ? { kind: "total", text: res.saved ? "Sauvé de justesse !" : "Objectif atteint !" } : { kind: "dead", text: "Plus de mains…" };
+      if (active) render();
+      await sleep(fast && prefersReducedMotion() ? 400 : 1000);
+    }
     if (res.broken.length) say(`${res.broken.length} carte${res.broken.length > 1 ? "s" : ""} de verre brisée${res.broken.length > 1 ? "s" : ""} !`);
     else if (res.destroyed.length) say(`${res.destroyed.length} carte${res.destroyed.length > 1 ? "s" : ""} détruite${res.destroyed.length > 1 ? "s" : ""}.`);
     else if (res.money) say(`${res.money > 0 ? "+" : ""}${res.money} €$`);
@@ -544,9 +557,11 @@ export function createPokerUI(root, wallet) {
     const r = run();
     let body;
     if (!r) body = summary ? overView() : menuView();
-    else if (r.phase === "over" || r.phase === "won") body = overView();
+    else if (!anim && (r.phase === "over" || r.phase === "won")) body = overView();
     else {
-      const view = { select: selectView, play: playView, cash: cashView, shop: shopView, pack: packView }[r.phase]();
+      // pendant l'animation d'une main, on garde la table affichée même si la manche est déjà finie
+      const phase = anim ? "play" : r.phase;
+      const view = { select: selectView, play: playView, cash: cashView, shop: shopView, pack: packView }[phase]();
       body = h("div", { class: "pk-game" }, hud(), implantsRow(), view, toolsRow());
     }
     root.replaceChildren(

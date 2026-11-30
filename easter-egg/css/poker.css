@@ -102,6 +102,7 @@ button.pk-card:hover, button.pk-card:focus-visible { transform: translateY(-6px)
 .pk-x { color: var(--muted); }
 .pk-bar { height: 10px; border-radius: 5px; background: #1b1930; overflow: hidden; }
 .pk-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--yellow)); transition: width .35s ease; }
+.pk-bar.is-done span { background: linear-gradient(90deg, #5dffb0, var(--yellow)); box-shadow: 0 0 10px #5dffb0; }
 .pk-table-zone { position: relative; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; min-height: 140px; padding: 14px;
   border-radius: 10px; background: radial-gradient(ellipse at 50% 40%, #12302a, #08130f 75%); border: 1px solid #1d4a3e; }
 .pk-float { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-weight: 700; font-size: 22px; pointer-events: none; text-shadow: 0 2px 4px #000; animation: pk-pop .3s ease-out; }
