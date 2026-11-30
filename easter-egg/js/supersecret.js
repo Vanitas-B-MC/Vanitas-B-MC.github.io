@@ -17,8 +17,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const approach = (v, t, d) => (v < t ? Math.min(v + d, t) : Math.max(v - d, t));
 const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-const SOL = (t) => t === 1 || t === 4 || t === 5 || t === 6;          // tuiles pleines (4 = mur fissuré, 5 = sol fissuré)
-const FLOOR = (t) => t === 1 || t === 2 || t === 4 || t === 5 || t === 6;
+const SOL = (t) => t === 1 || t === 4 || t === 5 || t === 6 || t === 8;   // 8 = porte en bois (se brise d'un coup)          // tuiles pleines (4 = mur fissuré, 5 = sol fissuré)
+const FLOOR = (t) => t === 1 || t === 2 || t === 4 || t === 5 || t === 6 || t === 8;
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6D2B79F5) | 0;
@@ -116,13 +116,31 @@ const WEAPONS = {
             steps: [{ dur: .19, dmg: 9, reach: 54, lunge: 120, kb: 110, hs: .04 }, { dur: .19, dmg: 10, reach: 54, lunge: 120, kb: 110, hs: .04 }, { dur: .34, dmg: 20, reach: 72, lunge: 420, kb: 260, hs: .1, dash: 1 }] },
   scythe: { name: "Faux sanglante", type: "melee", stat: "surv", col: "#d0c0e0", desc: "Grands arcs lents qui font saigner", aff0: ["bleed"], a0: .3, a1: .8, atkSlow: .3, locked: 1,
             steps: [{ dur: .42, dmg: 18, reach: 74, lunge: 60, kb: 220, hs: .08 }, { dur: .5, dmg: 27, reach: 82, lunge: 90, kb: 300, hs: .11 }] },
+  balanced: { name: "Lame équilibrée", type: "melee", stat: "brut", col: "#ffe08a", desc: "Chaque coup enchaîné : +10 % de dégâts (jusqu'à +100 %)", balanced: 1, locked: 1,
+            steps: [{ dur: .22, dmg: 8, reach: 50, lunge: 100, kb: 120, hs: .04 }, { dur: .22, dmg: 9, reach: 50, lunge: 100, kb: 120, hs: .04 }, { dur: .32, dmg: 14, reach: 58, lunge: 180, kb: 220, hs: .07 }] },
+  broadsword: { name: "Espadon", type: "melee", stat: "surv", col: "#c8d2e8", desc: "Immense et lent · le 3e coup est toujours critique", a0: .4, a1: .85, atkSlow: .2, locked: 1,
+            steps: [{ dur: .5, dmg: 22, reach: 72, lunge: 60, kb: 300, hs: .1 }, { dur: .5, dmg: 24, reach: 72, lunge: 60, kb: 300, hs: .1 }, { dur: .62, dmg: 30, reach: 80, lunge: 120, kb: 420, hs: .14, crit: 1 }] },
+  frantic: { name: "Lame frénétique", type: "melee", stat: "brut", col: "#ff5a5a", desc: "Coups critiques tant que tes PV sont sous 50 %", lowCrit: 1, locked: 1,
+            steps: [{ dur: .2, dmg: 8, reach: 46, lunge: 100, kb: 110, hs: .04 }, { dur: .2, dmg: 8, reach: 46, lunge: 100, kb: 110, hs: .04 }, { dur: .3, dmg: 13, reach: 54, lunge: 170, kb: 200, hs: .07 }] },
+  kicks:  { name: "Bottes de combat", type: "melee", stat: "brut", col: "#e0a060", desc: "Coups de pied qui projettent · critique si l'ennemi percute un mur", wallCrit: 1, locked: 1,
+            steps: [{ dur: .26, dmg: 7, reach: 42, lunge: 80, kb: 560, hs: .06 }, { dur: .32, dmg: 9, reach: 46, lunge: 110, kb: 680, hs: .08 }] },
+  gauntlets: { name: "Gantelets éclair", type: "melee", stat: "tact", col: "#7af0ff", desc: "Rafale de 5 coups de poing · le 5e est critique", atkSlow: .85, locked: 1,
+            steps: [{ dur: .12, dmg: 5, reach: 34, lunge: 60, kb: 40, hs: .02 }, { dur: .12, dmg: 5, reach: 34, lunge: 60, kb: 40, hs: .02 }, { dur: .12, dmg: 5, reach: 34, lunge: 60, kb: 40, hs: .02 }, { dur: .12, dmg: 5, reach: 34, lunge: 60, kb: 40, hs: .02 }, { dur: .24, dmg: 11, reach: 42, lunge: 150, kb: 280, hs: .08, crit: 1 }] },
+  nutcracker: { name: "Casse-crâne", type: "melee", stat: "surv", col: "#d08a4a", desc: "Masse lourde qui étourdit · +60 % contre les cibles étourdies", aff0: ["stunDmg"], a0: .4, a1: .8, atkSlow: .2, locked: 1,
+            steps: [{ dur: .45, dmg: 20, reach: 54, lunge: 60, kb: 260, hs: .1, stun: .5 }, { dur: .5, dmg: 25, reach: 56, lunge: 70, kb: 300, hs: .12, stun: .6 }] },
   bow:    { name: "Arc court", type: "bow", stat: "tact", col: "#d9b45a", desc: "Tir rapide, 10 flèches", dmg: 12, max: 10, pierce: 0, chargeT: .5 },
   longbow:{ name: "Arc long", type: "bow", stat: "tact", col: "#e8c36a", desc: "Puissant, transperce, 6 flèches", dmg: 28, max: 6, pierce: 1, chargeT: .8 },
   crossbow:{ name: "Arbalète lourde", type: "bow", stat: "tact", col: "#b0ffd0", desc: "Carreaux perforants (×3), 5 tirs", dmg: 34, max: 5, pierce: 2, chargeT: .35, locked: 1 },
+  icebow: { name: "Arc de givre", type: "bow", stat: "tact", col: "#9fd8ff", desc: "Chaque flèche gèle la cible 1,5 s · 8 flèches", dmg: 9, max: 8, pierce: 0, chargeT: .5, frz: 1, locked: 1 },
+  quickbow: { name: "Arc rapide", type: "bow", stat: "tact", col: "#ffe08a", desc: "Tir presque instantané · 16 flèches", dmg: 7, max: 16, pierce: 0, chargeT: .12, locked: 1 },
+  multibow: { name: "Arc à flèches multiples", type: "bow", stat: "tact", col: "#d27bff", desc: "Tire 3 flèches en éventail · 8 salves", dmg: 9, max: 8, pierce: 0, chargeT: .6, multi: 3, locked: 1 },
   shield: { name: "Bouclier en bois", type: "shield", stat: "surv", col: "#ffd23f", desc: "Bloque 60 % · parade parfaite = étourdit", block: .6, parry: .22 },
+  riposte:{ name: "Bouclier de riposte", type: "shield", stat: "surv", col: "#ffb020", desc: "Parade très permissive · le coup suivant est critique", block: .5, parry: .32, riposte: 1, locked: 1 },
+  rampart:{ name: "Rempart", type: "shield", stat: "surv", col: "#9aa3b8", desc: "Bloque 100 % des coups, mais ralentit beaucoup", block: 1, parry: .12, heavy: 1, locked: 1 },
+  thunder:{ name: "Bouclier tonnerre", type: "shield", stat: "tact", col: "#7af0ff", desc: "Une parade parfaite déclenche la foudre", block: .6, parry: .22, thunder: 1, locked: 1 },
   tower:  { name: "Bouclier-tour", type: "shield", stat: "surv", col: "#8fd0ff", desc: "Bloque 80 % · parade plus stricte", block: .8, parry: .16 },
 };
-const WLIST = [["sword", .16], ["dagger", .13], ["hammer", .1], ["spear", .11], ["rapier", .1], ["fireblade", .09], ["whip", .08], ["flail", .07], ["katana", .07], ["scythe", .06], ["bow", .11], ["longbow", .07], ["crossbow", .06], ["shield", .08], ["tower", .05]];
+const WLIST = [["sword", .16], ["dagger", .13], ["hammer", .1], ["spear", .11], ["rapier", .1], ["fireblade", .09], ["whip", .08], ["flail", .07], ["katana", .07], ["scythe", .06], ["balanced", .08], ["broadsword", .06], ["frantic", .06], ["kicks", .05], ["gauntlets", .06], ["nutcracker", .06], ["bow", .11], ["icebow", .06], ["quickbow", .06], ["multibow", .05], ["riposte", .05], ["rampart", .04], ["thunder", .04], ["longbow", .07], ["crossbow", .06], ["shield", .08], ["tower", .05]];
 
 const SKILLS = {
   grenade:  { name: "Grenade", cd: 7, stat: "tact", col: "#ff8a5a", desc: "Explose : dégâts de zone, brise murs et sols fissurés" },
@@ -131,6 +149,10 @@ const SKILLS = {
   pulse:    { name: "Onde de choc", cd: 12, stat: "surv", col: "#b58bff", desc: "Repousse, étourdit et efface les projectiles" },
   knives:   { name: "Couteaux de lancer", cd: 5, stat: "brut", col: "#ff6a8a", desc: "3 couteaux en éventail qui font saigner", locked: 1 },
   frost:    { name: "Souffle de givre", cd: 14, stat: "tact", col: "#9fd8ff", desc: "Gèle tous les ennemis proches pendant 3 s", locked: 1 },
+  icegren:  { name: "Grenade de glace", cd: 11, stat: "tact", col: "#9fd8ff", desc: "Gèle tous les ennemis de la zone pendant 3 s", locked: 1 },
+  magnet:   { name: "Grenade magnétique", cd: 9, stat: "tact", col: "#c06bff", desc: "Aspire les ennemis vers elle, puis explose", locked: 1 },
+  phaser:   { name: "Phaseur", cd: 7, stat: "brut", col: "#7af0ff", desc: "Téléporte dans le dos de l'ennemi le plus proche : il est étourdi, ton coup suivant est critique", locked: 1 },
+  tornado:  { name: "Tornade", cd: 12, stat: "tact", col: "#c8f0ff", desc: "Une tornade avance lentement et soulève les ennemis", locked: 1 },
   firebomb: { name: "Grenade incendiaire", cd: 10, stat: "tact", col: "#ffb040", desc: "Explosion qui embrase le sol pendant 4 s", locked: 1 },
 };
 
@@ -173,7 +195,7 @@ try {
     Object.assign(save.unl, s.unl || {});
   }
 } catch (e) { /* stockage indisponible : la partie fonctionne quand même */ }
-const PLAN_COST = { katana: 70, scythe: 80, rapier: 60, fireblade: 75, whip: 70, flail: 80, crossbow: 70, knives: 55, frost: 85, firebomb: 65 };
+const PLAN_COST = { balanced: 65, broadsword: 80, frantic: 70, kicks: 60, gauntlets: 75, nutcracker: 70, icebow: 70, quickbow: 60, multibow: 80, riposte: 65, rampart: 75, thunder: 85, icegren: 70, magnet: 75, phaser: 90, tornado: 80, katana: 70, scythe: 80, rapier: 60, fireblade: 75, whip: 70, flail: 80, crossbow: 70, knives: 55, frost: 85, firebomb: 65 };
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
 // ================================================================== son
@@ -373,8 +395,8 @@ let depth = 0, loop = 0, S = BIOMES.cachots, nextKeys = [];
 let COLS = 0, grid = [], cracks = new Map();
 let enemies = [], shots = [], pickups = [], parts = [], torches = [], layers = [], motes = [];
 let props = [], bombs = [], traps = [], turrets = [], doors = [], route = [], secrets = [];
-let decos = [], rays = [], fgs = [], lights = [], ghosts = [], fires = [], pools = [], crackList = [];
-let fade = 0, transT = 0, transDoor = null, slowmo = 0, kick = { x: 0, y: 0 }, bossIntro = 0;
+let decos = [], rays = [], fgs = [], lights = [], ghosts = [], fires = [], pools = [], tornados = [], crackList = [];
+let levelT = 0, fade = 0, transT = 0, transDoor = null, slowmo = 0, kick = { x: 0, y: 0 }, bossIntro = 0;
 let startPos = { x: 96, y: 960 }, seen = null, mmDirty = true, mmCanvas = null, hidMap = new Uint8Array(1), seenStamp = null, seenN = 0, lastSC = -1, lastSR = -1;
 let P = null, U = null, run = null;
 let pGR = 0;
@@ -444,7 +466,7 @@ function createPlayer() {
     guard: false, guardT: 0, guardCd: 0, drawing: false, draw: 0,
     wallDir: 0, wallVine: false, wallLast: 0, wallCoy: 0, wjLock: 0, clinging: false, pound: false,
     rune: { spider: !!save.runes.spider, breaker: !!save.runes.breaker },
-    rally: 0, rallyT: 0, curse: 0, critRollT: 0, shockN: 0,
+    rally: 0, rallyT: 0, curse: 0, critRollT: 0, shockN: 0, balN: 0, balT: 0, riposte: 0,
     sq: 1, runPh: 0, wasGround: true, dustT: 0, ghostT: 0, cape: null, scarf: null,
   };
   P.wp = [mkWeapon("sword", 0), null];                 // pas de classe : tout le monde part avec l'épée rouillée
@@ -529,7 +551,7 @@ function propFits(x, y, w, h) {
 function settleProps() {
   const keep = [];
   for (const p of props) {
-    if (!["chest", "item", "vase", "totem", "merchant"].includes(p.kind) || p.drop) { keep.push(p); continue; }
+    if (!["chest", "item", "vase", "totem", "merchant", "tchest"].includes(p.kind) || p.drop) { keep.push(p); continue; }
     if (propFits(p.x, p.y, p.w, p.h)) { keep.push(p); continue; }
     const bc = Math.floor((p.x + p.w / 2) / T), br = Math.floor((p.y + p.h - 1) / T), off = (p.x + p.w / 2) - (bc * T + 16);
     let ok = false;
@@ -636,9 +658,12 @@ function genCaves(R, d, bk, withEnemies) {
         const h = 6 + ri(4);
         carve(fr - h, lo.right - 2, fr - 1, hi.left + 2);
         if (R() < 0.5) for (let r = fr - h; r < fr - h + 2; r++) put(r, hi.X0, 1);   // linteau
-      } else if (R() < 0.5) {                                                         // arche
+      } else if (R() < 0.4) {                                                         // arche
         carve(fr - 6, lo.right, fr - 5, hi.left);
         put(fr - 6, lo.right, 1); put(fr - 6, hi.left, 1);
+      } else if (R() < 0.55 && lo.kind !== "start") {                                 // porte en bois à défoncer
+        for (let r = fr - 4; r <= fr - 1; r++) put(r, hi.X0, 8);
+        put(fr - 5, hi.X0, 1);
       }
     } else {
       const up = l.up, lw = l.lw, hc = l.hc, br = lw.Y0;
@@ -834,6 +859,10 @@ function genCaves(R, d, bk, withEnemies) {
     const mc = Math.floor(((shopC.left + shopC.right) / 2 * T - 120) / T), g = gAt(shopC, mc);
     if (g > 0) { props.push({ kind: "merchant", x: mc * T, y: (g + 1) * T - 40, w: 26, h: 40, face: 1 }); torches.push({ x: mc * T + 20, y: (g - 2) * T, s: R() * 10, warm: 1 }); }
   }
+  {                                                                                   // trésor chronométré : il se scelle si tu traînes
+    const c = exitA, col = c.left + 6, g = gAt(c, col);
+    if (g > 0) props.push({ kind: "tchest", limit: Math.round((75 + 20 * d + 8 * nx * ny / 6) / 5) * 5, x: col * T, y: (g + 1) * T - 30, w: 34, h: 30, open: false });
+  }
   if (S.reward && mids.length) {
     const item = S.reward === "weapon" ? randWeapon(1, R) : S.reward === "skill" ? randSkill(R) : null;
     if (item) altar(mids[0], item, 0);
@@ -932,7 +961,7 @@ function genArena(R, d, bk, withEnemies) {
 function genLevel(bk, d, withEnemies) {
   S = BIOMES[bk];
   enemies = []; shots = []; pickups = []; parts = []; torches = []; layers = []; props = []; bombs = []; traps = []; turrets = []; route = []; doors = []; secrets = [];
-  decos = []; rays = []; fgs = []; ghosts = []; fires = []; pools = [];
+  decos = []; rays = []; fgs = []; ghosts = []; fires = []; pools = []; tornados = [];
   cracks = new Map(); bossDead = false; bossRef = null; bossIntro = 0;
   const R = mulberry32(((Math.random() * 1e9) | 0) + d * 7919);
   const ri = (n) => Math.floor(R() * n);
@@ -974,7 +1003,7 @@ function startLevel(bk) {
   P.cape = null; P.scarf = null; P.sq = 1; P.wasGround = true;
   cam.x = clamp(P.x - VW / 2, 0, COLS * T - VW); cam.y = clamp(P.y - VH / 2, 0, ROWS * T - VH);
   card = { t: 3.2, text: S.name, sub: S.boss ? "Boss" : "Niveau " + (depth + 1) + " · " + "☠".repeat(S.diff) };
-  fade = 1; music(S.boss ? "menu" : Object.keys(BIOMES).find((k) => BIOMES[k] === S));
+  fade = 1; levelT = 0; music(S.boss ? "menu" : Object.keys(BIOMES).find((k) => BIOMES[k] === S));
 }
 
 // ================================================================== physique
@@ -1039,6 +1068,22 @@ function breakTile(c, r) {
   }
   shake = Math.max(shake, 6); SFX.boom(); SFX.smash();
 }
+function breakDoor(c, r, dir) {
+  let r0 = r, r1 = r;
+  while (tileAt(c, r0 - 1) === 8) r0--;
+  while (tileAt(c, r1 + 1) === 8) r1++;
+  for (let rr = r0; rr <= r1; rr++) {
+    setTile(c, rr, 0);
+    for (let i = 0; i < 4; i++) parts.push({ x: c * T + rnd(4, 28), y: rr * T + rnd(2, 30), vx: dir * rnd(150, 420), vy: rnd(-300, -60), life: 1.5, max: 1.5, col: i % 2 ? "#6a4422" : "#8a5a2e", size: rnd(4, 9), grav: 1300, gib: 1, rot: rnd(0, 6), vr: rnd(-14, 14) });
+  }
+  const cx = c * T + 16, cy = (r0 + r1 + 1) / 2 * T;
+  for (const e of enemies) {                                             // la porte projetée assomme ceux de l'autre côté
+    if (e.dead || e.state === "sleep") continue;
+    const ex = e.x + e.w / 2, ey = e.y + e.h / 2;
+    if ((ex - cx) * dir > -10 && Math.abs(ex - cx) < 170 && Math.abs(ey - cy) < 90) { damageEnemy(e, 18 * statMul("brut") * (1 + 0.15 * depth), dir * 420, 0.08, { stun: 1.6 }); addText(ex, e.y - 22, "BAM !", "#ffb060"); }
+  }
+  shake = Math.max(shake, 10); hitstop = Math.max(hitstop, 0.08); SFX.smash(); SFX.boom(); sfx(160, 60, 0.25, "square", 0.08);
+}
 function debris(c, r) {
   for (let i = 0; i < 4; i++) parts.push({ x: c * T + rnd(4, 28), y: r * T + rnd(4, 28), vx: rnd(-160, 160), vy: rnd(-300, -60), life: 1.4, max: 1.4, col: i % 2 ? PAL.base : PAL.cap, size: rnd(4, 8), grav: 1200, gib: 1, rot: rnd(0, 6), vr: rnd(-12, 12) });
 }
@@ -1060,6 +1105,7 @@ function explode(x, y, r, dmg, stun) {
     for (let rr = Math.floor((y - r) / T); rr <= Math.floor((y + r) / T); rr++) {
       const t = tileAt(c, rr);
       if ((t === 4 || t === 5) && Math.hypot(c * T + 16 - x, rr * T + 16 - y) < r + 16) breakTile(c, rr);
+      else if (t === 8 && Math.hypot(c * T + 16 - x, rr * T + 16 - y) < r + 16) breakDoor(c, rr, c * T + 16 > x ? 1 : -1);
     }
   }
   for (const p of props) if (p.kind === "vase" && !p.broken && Math.hypot(p.x + p.w / 2 - x, p.y + p.h / 2 - y) < r + 10) breakVase(p);
@@ -1122,13 +1168,16 @@ function applyMelee() {
     if (overlap(box, e)) {
       a.hit.add(e);
       let dmg = s.dmg * a.mul * U.melee;
+      if (wd.balanced) { dmg *= 1 + 0.1 * P.balN; P.balN = Math.min(10, P.balN + 1); P.balT = 2.5; }
+      const fc = !!s.dash || !!s.crit || (wd.lowCrit && P.hp < U.maxHp * 0.5);
+      if (wd.wallCrit && !e.boss) e.kicked = { t: 0.55, dmg: dmg * 0.9 };
       if (wd.backstab && e.face === P.face && !e.boss) { dmg *= wd.backstab; addText(e.x + e.w / 2, e.y - 22, "DANS LE DOS !", "#7dffb0"); }
       const dir = s.around ? (e.x + e.w / 2 < P.x + P.w / 2 ? -1 : 1) : P.face;
-      playerHit(e, dmg, a.it, dir * s.kb, s.hs, { stun: s.stun, shock: s.shock, forceCrit: !!s.dash });
+      playerHit(e, dmg, a.it, dir * s.kb, s.hs, { stun: s.stun, shock: s.shock, forceCrit: fc });
     }
   }
   for (const p of props) if (p.kind === "vase" && !p.broken && overlap(box, p)) breakVase(p);
-  for (const sh of shots) {
+  if (s.bash) for (const sh of shots) {                 // seul le coup de bouclier renvoie les projectiles
     if (sh.from === "e" && sh.kind !== "wave" && sh.life > 0 && overlap(box, sh)) {
       sh.life = 0; burst(sh.x, sh.y, 6, "#ffd23f", 140, 0.3);
       addText(sh.x, sh.y - 10, "PARADE", "#ffd23f"); SFX.hit();
@@ -1139,6 +1188,7 @@ function applyMelee() {
   for (let c = Math.floor(box.x / T); c <= Math.floor((box.x + box.w) / T); c++) {
     for (let r = rows[0]; r <= rows[1]; r++) {
       const t = tileAt(c, r), key = r * COLS + c;
+      if (t === 8) { breakDoor(c, r, P.face); continue; }
       if (t === 4 && !a.tiles.has(key)) { a.tiles.add(key); hitTile(c, r, s.smash ? 2 : 1); }
       else if (t === 5 && s.smash && !a.tiles.has(key)) { a.tiles.add(key); breakTile(c, r); }
     }
@@ -1150,7 +1200,8 @@ function fireBow(w, wd) {
   const pw = 0.4 + 0.6 * clamp(P.draw / wd.chargeT, 0, 1);
   w.ammo--;
   const sp = 430 + 380 * pw;
-  shots.push({ x: P.x + P.w / 2 - 8, y: P.y + 11, vx: P.face * sp, vy: -15, w: 16, h: 5, dmg: wd.dmg * itemMul(w) * U.ranged * (0.45 + 0.55 * pw), life: 1.6, from: "p", kind: w.id === "crossbow" ? "bolt2" : "arrow", bow: w, it: w, pierce: wd.pierce, hitSet: new Set(), grav: 420 * (1.15 - pw), trail: 1 });
+  const angs = wd.multi ? [-0.13, 0, 0.13] : [0];
+  for (const ag of angs) shots.push({ x: P.x + P.w / 2 - 8, y: P.y + 11, vx: P.face * sp * Math.cos(ag), vy: -15 + sp * Math.sin(ag), w: 16, h: 5, dmg: wd.dmg * itemMul(w) * U.ranged * (0.45 + 0.55 * pw), life: 1.6, from: "p", kind: w.id === "crossbow" ? "bolt2" : "arrow", bow: ag === 0 ? w : null, it: w, pierce: wd.pierce, hitSet: new Set(), grav: 420 * (1.15 - pw), trail: 1, frz: wd.frz, tint: wd.frz ? "#9fd8ff" : null });
   P.vx -= P.face * 30;
   muzzle(P.x + P.w / 2 + P.face * 14, P.y + 13, wd.col);
   SFX.shoot();
@@ -1164,9 +1215,22 @@ function useSkill(i) {
   if (!s || s.t > 0 || P.hurtT > 0 || scene !== "play") return;
   const d = SKILLS[s.id], cx = P.x + P.w / 2, sm = itemMul(s) * U.ranged;
   s.t = d.cd * U.cdMul;
-  if (s.id === "grenade" || s.id === "firebomb") {
-    bombs.push({ x: cx - 5, y: P.y + 6, w: 10, h: 10, vx: P.face * 330 + P.vx * 0.4, vy: -380, t: 1.2, wall: 0, onGround: false, fire: s.id === "firebomb", m: sm });
+  if (s.id === "grenade" || s.id === "firebomb" || s.id === "icegren" || s.id === "magnet") {
+    bombs.push({ x: cx - 5, y: P.y + 6, w: 10, h: 10, vx: P.face * 330 + P.vx * 0.4, vy: -380, t: s.id === "magnet" ? 1.5 : 1.2, wall: 0, onGround: false, fire: s.id === "firebomb", ice: s.id === "icegren", mag: s.id === "magnet", m: sm });
     SFX.swing();
+  } else if (s.id === "phaser") {
+    let best = null, bd = 340;
+    for (const e of enemies) { if (e.dead || e.state === "sleep") continue; const dd = Math.hypot(e.x + e.w / 2 - cx, e.y + e.h / 2 - (P.y + 15)); if (dd < bd) { bd = dd; best = e; } }
+    if (!best) { s.t = 0.5; toast("Aucun ennemi à portée"); return; }
+    warpFx(cx, P.y + 15);
+    const side = best.face > 0 ? -1 : 1, nx = best.x + best.w / 2 + side * (best.w / 2 + 14) - P.w / 2;
+    if (!solidPx(nx + P.w / 2, best.y + best.h - 10) && !solidPx(nx + P.w / 2, best.y + best.h - P.h + 4)) { P.x = nx; P.y = best.y + best.h - P.h; }
+    P.face = -side; P.vx = 0; P.vy = 0; P.inv = Math.max(P.inv, 0.3);
+    warpFx(P.x + P.w / 2, P.y + 15); stunEnemy(best, 1.2); P.riposte = 1.5;
+    addText(P.x + P.w / 2, P.y - 10, "DANS LE DOS", "#7af0ff"); sfx(1600, 400, 0.25, "sine", 0.06);
+  } else if (s.id === "tornado") {
+    tornados.push({ x: cx - 18, y: P.y + P.h - 70, w: 36, h: 70, vx: P.face * 120, t: 3, tick: 0, dmg: 6 * sm });
+    sfx(300, 900, 0.5, "sawtooth", 0.04); noise(0.8, 0.1, 900, 0.5);
   } else if (s.id === "knives") {
     for (const a of [-0.12, 0, 0.12]) shots.push({ x: cx - 6, y: P.y + 12, vx: P.face * 620 * Math.cos(a), vy: 620 * Math.sin(a), w: 12, h: 4, dmg: 9 * sm, life: 0.8, from: "p", kind: "knife", hitSet: new Set(), pierce: 0, bleed: 1 });
     muzzle(cx + P.face * 10, P.y + 12, d.col); SFX.shoot();
@@ -1204,8 +1268,8 @@ function nearestProp() {
   let best = null, bd = 56;
   for (const p of props) {
     if (hidMap[Math.floor((p.y + p.h / 2) / T) * COLS + Math.floor((p.x + p.w / 2) / T)]) continue;
-    if (p.kind !== "chest" && p.kind !== "item") continue;
-    if (p.kind === "chest" && p.open) continue;
+    if (p.kind !== "chest" && p.kind !== "item" && p.kind !== "tchest") continue;
+    if ((p.kind === "chest" || p.kind === "tchest") && p.open) continue;
     const d = Math.hypot(p.x + p.w / 2 - (P.x + P.w / 2), p.y + p.h / 2 - (P.y + P.h / 2));
     if (d < bd) { bd = d; best = p; }
   }
@@ -1234,6 +1298,16 @@ function breakVase(p) {
 function interact() {
   const p = nearestProp();
   if (!p) { const d = nearDoor(); if (d) enterDoor(d); return; }
+  if (p.kind === "tchest") {
+    if (levelT > p.limit) { toast("Trop tard… le trésor est scellé"); sfx(150, 80, 0.3, "square", 0.05); return; }
+    p.open = true; SFX.scroll(); SFX.cell();
+    toast("Trésor chronométré ouvert !");
+    burst(p.x + 17, p.y + 8, 30, "#ffd23f", 240, 0.8, 3);
+    dropItem(Math.random() < 0.5 ? randWeapon(2) : randSkill(), p.x + 10, p.y);
+    if (Math.random() < 0.5) dropItem({ kind: "scroll" }, p.x + 26, p.y);
+    dropCells(p.x + 17, p.y, 10); dropCoins(p.x + 17, p.y, 10);
+    return;
+  }
   if (p.kind === "chest") {
     p.open = true; SFX.cell();
     burst(p.x + 15, p.y, 16, p.cursed ? "#b58bff" : "#ffd23f", 180, 0.6, 3);
@@ -1310,6 +1384,8 @@ function updatePlayer(dt) {
   P.inv = Math.max(0, P.inv - dt);
   P.rollCd -= dt; P.comboT -= dt; P.coyote -= dt; P.buf -= dt; P.atkBuf -= dt;
   P.dropT -= dt; P.hurtT -= dt; P.guardCd -= dt; P.wjLock -= dt; P.wallCoy -= dt; P.critRollT -= dt;
+  if (P.riposte > 0) P.riposte -= dt;
+  if (P.balT > 0) { P.balT -= dt; if (P.balT <= 0) P.balN = 0; }
   for (const s of P.sk) if (s && s.t > 0) s.t -= dt;
   if (P.rally > 0) { P.rallyT -= dt; if (P.rallyT <= 0) P.rally = Math.max(0, P.rally - 28 * dt); }
   if (P.onGround) { P.coyote = 0.09; P.air = 1; }
@@ -1384,7 +1460,7 @@ function updatePlayer(dt) {
   } else {
     let tv = dirIn * 225 * U.speed;
     if (P.atk && P.onGround) tv *= (wd && wd.atkSlow !== undefined ? wd.atkSlow : 0.35);
-    if (P.guard) tv *= 0.5;
+    if (P.guard) tv *= aw() && WEAPONS[aw().id].heavy ? 0.22 : 0.5;
     if (P.drawing) tv *= 0.6;
     P.vx = approach(P.vx, tv, (P.onGround ? 2800 : 1700) * dt);
     if (dirIn && !P.atk && !P.guard && !P.drawing) P.face = dirIn;
@@ -1509,10 +1585,12 @@ function hurtPlayer(d, srcX, o) {
       addText(P.x + P.w / 2, P.y - 10, "PARADE !", "#ffd23f");
       SFX.parry();
       if (o.e && !o.e.dead) stunEnemy(o.e, 1.4);
+      if (sd.riposte) { P.riposte = 2; addText(P.x + P.w / 2, P.y - 26, "RIPOSTE !", "#ffb020"); }
+      if (sd.thunder) { const tg = o.e && !o.e.dead ? o.e : enemies.find((q) => !q.dead && Math.hypot(q.x - P.x, q.y - P.y) < 220); if (tg) { parts.push({ x: P.x + P.w / 2, y: P.y + 10, x2: tg.x + tg.w / 2, y2: tg.y + tg.h / 2, bolt: 1, life: 0.2, max: 0.2, col: "#7af0ff", vx: 0, vy: 0, grav: 0 }); damageEnemy(tg, 22 * itemMul(it), P.face * 200, 0.06, { stun: 1 }); chainShock(tg, 14 * itemMul(it)); } }
       if (o.s) { o.s.from = "p"; o.s.vx = -o.s.vx * 1.2; o.s.dmg *= 2; o.s.life = 1.6; o.s.hitSet = new Set(); o.s.owner = null; o.s.bow = null; o.s.pierce = 0; }
       return 2;
     }
-    const blk = Math.min(0.92, sd.block + 0.1 * it.rar);
+    const blk = Math.min(sd.heavy ? 1 : 0.92, sd.block + 0.1 * it.rar);
     d = d * (1 - (o.kind === "heavy" ? blk * 0.6 : blk));
     P.inv = 0.35; P.vx = -P.face * 130;
     burst(P.x + P.w / 2 + P.face * 12, P.y + 14, 8, "#9ffcff", 140, 0.3, 2);
@@ -1526,6 +1604,7 @@ function hurtPlayer(d, srcX, o) {
   const cursedHit = P.curse > 0;
   if (cursedHit) { d = P.hp + 999; deathMsg = "La malédiction t'a emporté…"; }
   P.rally = P.hp - d <= 0 ? 0 : Math.min(P.rally + d * 0.85, U.maxHp - (P.hp - d)); P.rallyT = 1.3;
+  P.balN = 0;
   P.hp -= d; P.inv = 0.9; P.hurtT = 0.22; kick.x += (P.x + P.w / 2 < srcX ? -1 : 1) * 6;
   P.vx = (P.x + P.w / 2 < srcX ? -1 : 1) * 230; P.vy = -230;
   P.atk = null; P.roll = 0; P.drawing = false; P.draw = 0; P.pound = false; P.guard = false; P.clinging = false;
@@ -1593,6 +1672,7 @@ function playerHit(e, d, it, kx, hs, opt) {
   if (aff.includes("burnDmg") && e.st.burn > 0) d *= 1.5;
   if (aff.includes("crit")) opt.critAdd = 0.2;
   if (P.critRollT > 0 && wd && wd.critRoll) opt.forceCrit = true;
+  if (P.riposte > 0 && it) { opt.forceCrit = true; P.riposte = 0; }
   const before = e.hp;
   damageEnemy(e, d, kx, hs, opt);
   const dealt = Math.max(0, before - Math.max(0, e.hp));
@@ -1758,6 +1838,15 @@ function updateEnemy(e, dt) {
   const px = P.x + P.w / 2, py = P.y + P.h / 2, ex = e.x + e.w / 2, ey = e.y + e.h / 2;
   const dx = px - ex, dy = py - ey, ad = Math.abs(dx), ady = Math.abs(dy);
   e.sq += (1 - e.sq) * Math.min(1, dt * 12);
+  if (e.kicked) {
+    e.kicked.t -= dt;
+    if (e.wall && e.kicked.t > 0) {
+      const k = e.kicked; e.kicked = null;
+      shake = Math.max(shake, 8); SFX.smash(); dust(e.x + e.w / 2 + e.wall * e.w / 2, e.y + e.h / 2, 8);
+      addText(e.x + e.w / 2, e.y - 24, "MUR !", "#e0a060");
+      damageEnemy(e, k.dmg, 0, 0.1, { forceCrit: true, stun: 1 });
+    } else if (e.kicked.t <= 0) e.kicked = null;
+  }
   tickStatus(e, dt);
   if (e.dead) return;
 
@@ -2323,6 +2412,7 @@ function updateShots(dt) {
         if (s.it) playerHit(e, s.dmg, s.it, kx, 0.03, {});
         else if (s.bleed) playerHit(e, s.dmg, null, kx, 0.03, { bleed: 1 });
         else damageEnemy(e, s.dmg, kx, 0.03);
+        if (s.frz && !e.dead) freezeEnemy(e, 1.5);
         if (s.bow && !e.dead) e.stuck.push(s.bow);
         else if (s.bow && e.dead) s.bow.ammo = Math.min(bowMax(s.bow), s.bow.ammo + 1);
         if (s.pierce > 0) s.pierce--; else s.life = 0;
@@ -2364,6 +2454,20 @@ function updateProps(dt) {
     if (p.kind === "item" && p.drop) {
       p.t -= dt; moveBody(p, dt, true);
       if (p.onGround) { p.vx *= 0.85; if (p.t <= 0) p.drop = false; }
+    } else if (p.kind === "tchest") {
+      const cx = p.x + p.w / 2, late = levelT > p.limit, col = p.open ? "#555a70" : late ? "#ff4d6d" : "#ffd23f";
+      ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(cx, p.y + p.h, p.w * 0.6, 4, 0, 0, 7); ctx.fill();
+      rect(p.x, p.y + 10, p.w, p.h - 10, "#2a2a3a"); rect(p.x, p.y + 10, p.w, 3, "#4a4a5a");
+      if (!p.open) { ctx.fillStyle = "#3a3a4a"; ctx.beginPath(); ctx.moveTo(p.x, p.y + 11); ctx.quadraticCurveTo(cx, p.y - 6, p.x + p.w, p.y + 11); ctx.fill(); }
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, p.y + 19, 6, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, p.y + 19); ctx.lineTo(cx, p.y + 15); ctx.moveTo(cx, p.y + 19); ctx.lineTo(cx + 3, p.y + 20); ctx.stroke();
+      if (late && !p.open) { ctx.strokeStyle = "#ff4d6d"; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(p.x - 2, p.y + 12 + k * 6); ctx.lineTo(p.x + p.w + 2, p.y + 14 + k * 6); ctx.stroke(); } }
+      if (!p.open) {
+        ctx.globalCompositeOperation = "lighter"; glow(cx, p.y + 14, 44, col, 0.3); ctx.globalCompositeOperation = "source-over"; addLight(cx, p.y + 14, 90, 0.5);
+        const rem = Math.max(0, p.limit - levelT);
+        ctx.textAlign = "center"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.fillStyle = col;
+        ctx.fillText(late ? "SCELLÉ" : Math.floor(rem / 60) + ":" + String(Math.floor(rem % 60)).padStart(2, "0"), cx, p.y - 8);
+      }
     } else if (p.kind === "totem") {
       p.cd -= dt; p.flash -= dt;
       if (p.cd <= 0 && Math.abs(P.x - p.x) < 440 && P.x < p.x && Math.abs(P.y + P.h / 2 - (p.y + 14)) < 90) {
@@ -2378,11 +2482,20 @@ function updateFx(dt) {
   for (const b of bombs) {
     b.t -= dt; moveBody(b, dt, true);
     if (b.onGround) b.vx *= 0.6;
+    if (b.mag && b.onGround) {
+      for (const e of enemies) {
+        if (e.dead || e.state === "sleep" || e.boss) continue;
+        const dx = b.x - (e.x + e.w / 2), dy = b.y - (e.y + e.h / 2), dd = Math.hypot(dx, dy);
+        if (dd < 230 && dd > 12) { e.vx = dx / dd * 260; if (e.fly) e.vy = dy / dd * 260; }
+      }
+      if (Math.random() < 0.6) { const a = Math.random() * 6.3; parts.push({ x: b.x + 5 + Math.cos(a) * 120, y: b.y + 5 + Math.sin(a) * 60, vx: -Math.cos(a) * 240, vy: -Math.sin(a) * 120, life: 0.45, max: 0.45, col: "#c06bff", size: 2, grav: 0 }); }
+    }
     let boom = b.t <= 0;
-    if (!boom && b.t < 1.1) for (const e of enemies) if (!e.dead && e.state !== "sleep" && overlap(b, e)) { boom = true; break; }
+    if (!boom && b.t < 1.1 && !b.mag && !b.ice) for (const e of enemies) if (!e.dead && e.state !== "sleep" && overlap(b, e)) { boom = true; break; }
     if (boom) {
-      b.dead = true; explode(b.x + 5, b.y + 5, 85, 45 * (b.m || 1), 0.5);
+      b.dead = true; explode(b.x + 5, b.y + 5, b.mag ? 110 : 85, (b.ice ? 12 : b.mag ? 55 : 45) * (b.m || 1), 0.5);
       if (b.fire) fires.push({ x: b.x + 5 - 90, y: b.y + 5, w: 180, t: 4, tick: 0, dmg: 6 * (b.m || 1) });
+      if (b.ice) { for (const e of enemies) if (!e.dead && e.state !== "sleep" && Math.hypot(e.x + e.w / 2 - b.x, e.y + e.h / 2 - b.y) < 130) freezeEnemy(e, 3); parts.push({ x: b.x + 5, y: b.y + 5, ring: 1, rr: 130, life: 0.4, max: 0.4, col: "#9fd8ff", vx: 0, vy: 0, grav: 0 }); for (let k = 0; k < 24; k++) { const a = Math.random() * 6.3, v = rnd(100, 300); parts.push({ x: b.x + 5, y: b.y + 5, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6, max: 0.6, col: k % 2 ? "#fff" : "#9fd8ff", size: 3, grav: 0 }); } }
     }
   }
   bombs = bombs.filter((b) => !b.dead);
@@ -2396,6 +2509,18 @@ function updateFx(dt) {
     }
   }
   fires = fires.filter((f) => f.t > 0);
+  for (const tw of tornados) {
+    tw.t -= dt; tw.tick -= dt;
+    const nx = tw.x + tw.vx * dt;
+    if (solidPx(nx + (tw.vx > 0 ? tw.w : 0), tw.y + tw.h - 8)) tw.vx = 0; else tw.x = nx;
+    const fy = floorBelow(tw.x + tw.w / 2, tw.y + tw.h - 20); tw.y += (fy - tw.h - tw.y) * Math.min(1, dt * 8);
+    for (let k = 0; k < 3; k++) parts.push({ x: tw.x + tw.w / 2 + Math.cos(time * 14 + k * 2) * (8 + k * 8), y: tw.y + tw.h - k * 22 - Math.random() * 18, vx: -Math.sin(time * 14 + k * 2) * 120, vy: -40, life: 0.25, max: 0.25, col: k % 2 ? "#ffffff" : "#c8f0ff", size: 2.5, grav: 0 });
+    if (tw.tick <= 0) {
+      tw.tick = 0.25;
+      for (const e of enemies) if (!e.dead && e.state !== "sleep" && overlap(tw, e)) { damageEnemy(e, tw.dmg, 0, 0.02, {}); if (!e.boss && !e.elite) { e.vy = -320; e.vx = (tw.x + tw.w / 2 - e.x - e.w / 2) * 3; } }
+    }
+  }
+  tornados = tornados.filter((tw) => tw.t > 0);
   for (const f of pools) {
     f.t -= dt; f.tick -= dt;
     if (Math.random() < dt * 10) parts.push({ x: f.x + Math.random() * f.w, y: f.y - 2, vx: 0, vy: rnd(-40, -15), life: 0.6, max: 0.6, col: "#8dff8a", size: 3, grav: 0 });
@@ -2578,7 +2703,7 @@ function step(dt) {
   if (hitstop > 0) { hitstop -= dt; updateRig(dt * 0.2); return; }
 
   if (scene === "play") {
-    run.time += dt;
+    run.time += dt; levelT += dt;
     updatePlayer(dt);
     updateSecrets(); updateSeen();
     if (scene === "play") {
@@ -2865,7 +2990,16 @@ function drawChunk(g, cx, cy) {
     const x = (c - c0) * T, y = (r - r0) * T;
     if (c >= COLS || r >= ROWS) { g.fillStyle = PAL.deep; g.fillRect(x, y, T, T); continue; }
     const t = grid[r][c], hid = hidMap[r * COLS + c] === 1;
-    if (SOL(t) || hid) drawSolid(g, x, y, c, r, t);
+    if (t === 8 && !hid) {
+      drawBack(g, x, y, c, r);
+      const top = tileAt(c, r - 1) !== 8, bot = tileAt(c, r + 1) !== 8;
+      g.fillStyle = "#3a2414"; g.fillRect(x + 4, y, 24, T);
+      for (let k = 0; k < 3; k++) { g.fillStyle = k % 2 ? "#6a4422" : "#7a5030"; g.fillRect(x + 5 + k * 8, y, 7, T); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(x + 11 + k * 8, y, 1, T); }
+      g.fillStyle = "#2a2a32"; g.fillRect(x + 4, y + 12, 24, 4); g.fillStyle = "#8a93a8"; g.fillRect(x + 6, y + 13, 2, 2); g.fillRect(x + 24, y + 13, 2, 2);
+      if (top) { g.fillStyle = "#2a1a10"; g.fillRect(x + 2, y, 28, 4); }
+      if (bot) { g.fillStyle = "#2a1a10"; g.fillRect(x + 2, y + T - 3, 28, 3); }
+      if ((r & 1) && !top) { g.fillStyle = "#c9a54a"; g.fillRect(x + 20, y + 18, 3, 5); }
+    } else if (SOL(t) || hid) drawSolid(g, x, y, c, r, t);
     else {
       drawBack(g, x, y, c, r);
       if (t === 2) drawPlat(g, x, y, c, r);
@@ -3223,7 +3357,7 @@ function drawDoors() {
 }
 
 // ---------------------------------------------------------------- armes : sprites détaillés (repère : main à l'origine, lame vers +x)
-const WLEN = { sword: 27, dagger: 15, hammer: 28, spear: 46, rapier: 34, fireblade: 28, whip: 10, flail: 30, katana: 32, scythe: 34 };
+const WLEN = { balanced: 27, frantic: 26, broadsword: 40, kicks: 12, gauntlets: 8, nutcracker: 26, sword: 27, dagger: 15, hammer: 28, spear: 46, rapier: 34, fireblade: 28, whip: 10, flail: 30, katana: 32, scythe: 34 };
 function metal(x0, x1, y0, y1, hot, tint) {
   const g = ctx.createLinearGradient(0, y0, 0, y1);
   g.addColorStop(0, hot ? "#ffffff" : mixc(tint || "#c8d2e8", "#ffffff", 0.5)); g.addColorStop(0.45, hot ? "#f4fbff" : tint || "#c8d2e8"); g.addColorStop(1, hot ? "#d8f4ff" : mixc(tint || "#c8d2e8", "#1a1e2a", 0.55));
@@ -3237,7 +3371,47 @@ function grip(len, col) {
 function drawWeaponSprite(id, len, hot, col) {
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   const L = len || WLEN[id] || 27;
-  if (id === "sword" || id === "katana" || id === "fireblade") {
+  if (id === "broadsword") {
+    grip(12); ctx.fillStyle = "#8a93a8"; ctx.fillRect(4, -9, 5, 18); ctx.fillStyle = "#c9a54a"; ctx.fillRect(4, -9, 5, 2); ctx.fillRect(4, 7, 5, 2);
+    ctx.fillStyle = metal(0, 0, -5, 5, hot, "#c0c8dc");
+    ctx.beginPath(); ctx.moveTo(9, -5); ctx.lineTo(L, -4.5); ctx.lineTo(L + 9, 0); ctx.lineTo(L, 4.5); ctx.lineTo(9, 5); ctx.fill();
+    ctx.fillStyle = "rgba(30,40,60,.5)"; ctx.fillRect(11, -1, L - 12, 2);
+    ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fillRect(11, -4, L - 12, 1);
+    return;
+  }
+  if (id === "frantic") {
+    grip(8, "#5a1a1a"); ctx.fillStyle = "#3a1a1a"; ctx.fillRect(1, -6, 4, 12); ctx.fillStyle = "#ff2e2e"; ctx.fillRect(2, -1, 2, 2);
+    ctx.fillStyle = metal(0, 0, -3, 3, hot, "#e0a0a0"); ctx.beginPath(); ctx.moveTo(5, -3);
+    for (let k = 0; k < 6; k++) { ctx.lineTo(5 + (L - 3) * (k + 0.5) / 6, -4.5); ctx.lineTo(5 + (L - 3) * (k + 1) / 6, -2.5); }
+    ctx.lineTo(L + 6, 0); ctx.lineTo(5, 3); ctx.fill();
+    ctx.fillStyle = "#c01a2a"; ctx.fillRect(7, 0.5, L - 6, 1.5);
+    if (P && P.hp < U.maxHp * 0.5) { ctx.globalCompositeOperation = "lighter"; glow(L * 0.5, 0, 14, "#ff2e2e", 0.6); ctx.globalCompositeOperation = "source-over"; }
+    return;
+  }
+  if (id === "kicks") {
+    ctx.fillStyle = "#4a3020"; ctx.fillRect(-6, -9, 9, 10);
+    ctx.fillStyle = "#6a4a2a"; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, 0); ctx.quadraticCurveTo(14, 1, 13, 5); ctx.lineTo(-6, 5); ctx.fill();
+    ctx.fillStyle = "#c9a54a"; ctx.fillRect(-6, -6, 9, 2); ctx.fillRect(-6, -2, 9, 1.5);
+    ctx.fillStyle = hot ? "#fff" : "#e0a060"; ctx.fillRect(-6, 4, 19, 2);
+    return;
+  }
+  if (id === "gauntlets") {
+    ctx.fillStyle = "#2a3a4a"; ctx.fillRect(-8, -4, 8, 8);
+    ctx.fillStyle = metal(0, 0, -6, 6, hot, "#8fb8d0"); ctx.beginPath(); ctx.arc(4, 0, 6.5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#1a2a3a"; for (let k = -1; k <= 2; k++) ctx.fillRect(6, -5 + k * 3, 4, 1);
+    ctx.fillStyle = "#7af0ff"; ctx.fillRect(-6, -1, 5, 2);
+    ctx.globalCompositeOperation = "lighter"; glow(5, 0, 12, "#7af0ff", hot ? 0.8 : 0.3); ctx.globalCompositeOperation = "source-over";
+    return;
+  }
+  if (id === "nutcracker") {
+    ctx.strokeStyle = "#4a3020"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(L, 0); ctx.stroke();
+    ctx.fillStyle = "#c9a54a"; ctx.fillRect(-4, -2.5, 3, 5); ctx.fillRect(L - 6, -2.5, 3, 5);
+    ctx.fillStyle = metal(0, 0, -9, 9, hot, "#a08060");
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(L - 2, -2 + 0); ctx.lineTo(L + 4 + (k % 2) * 4, -10 + k * 6.5); ctx.lineTo(L + 12, -2 + k * 2); ctx.lineTo(L + 4, 4); ctx.fill(); }
+    ctx.fillStyle = "#5a4030"; ctx.beginPath(); ctx.arc(L + 5, 0, 5, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fillRect(L + 2, -3, 2, 3);
+    return;
+  }
+  if (id === "sword" || id === "katana" || id === "fireblade" || id === "balanced") {
     grip(id === "katana" ? 10 : 8, id === "katana" ? "#3a2a4a" : null);
     if (id === "katana") { ctx.fillStyle = "#c9a54a"; ctx.beginPath(); ctx.ellipse(3, 0, 2, 5, 0, 0, 7); ctx.fill(); }
     else { ctx.fillStyle = "#c9a54a"; ctx.fillRect(1, -6, 4, 12); ctx.fillStyle = "#ffe08a"; ctx.fillRect(1, -6, 4, 2); ctx.fillStyle = "#ff2e97"; ctx.fillRect(2, -1, 2, 2); }
@@ -3252,6 +3426,11 @@ function drawWeaponSprite(id, len, hot, col) {
       ctx.fillStyle = metal(0, 0, -2.5, 2.5, hot, "#dfe6f4");
       ctx.beginPath(); ctx.moveTo(5, -2); ctx.quadraticCurveTo(L * 0.6, -4.5, L + 6, -3.5); ctx.lineTo(L + 2, 0); ctx.quadraticCurveTo(L * 0.6, 0.5, 5, 2); ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(6, -1.4); ctx.quadraticCurveTo(L * 0.6, -3.6, L + 4, -3.2); ctx.stroke();
+    } else if (id === "balanced") {
+      ctx.fillStyle = metal(0, 0, -3, 3, hot, "#e8dcb0");
+      ctx.beginPath(); ctx.moveTo(5, -3); ctx.lineTo(L, -3); ctx.lineTo(L + 6, 0); ctx.lineTo(L, 3); ctx.lineTo(5, 3); ctx.fill();
+      ctx.fillStyle = "#c9a54a"; ctx.fillRect(7, -0.7, L - 8, 1.4);
+      const bn = P ? P.balN : 0; for (let k = 0; k < Math.min(10, bn); k++) { ctx.fillStyle = "#ffe08a"; ctx.fillRect(8 + k * 2, -2.5, 1, 1); }
     } else {
       ctx.fillStyle = metal(0, 0, -3, 3, hot, "#b8c2d6");
       ctx.beginPath(); ctx.moveTo(5, -3); ctx.lineTo(L, -2.5); ctx.lineTo(L + 6, 0); ctx.lineTo(L, 2.5); ctx.lineTo(5, 3); ctx.fill();
@@ -3299,10 +3478,12 @@ function drawWeaponSprite(id, len, hot, col) {
     for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(16 + k * 3.4, 1 + k * 0.6, 2, 1.4, 0, 0, 7); ctx.stroke(); }
     ctx.fillStyle = metal(0, 0, -6, 12, hot, "#9aa3b8"); ctx.beginPath(); ctx.arc(L + 3, 4, 6.5, 0, 7); ctx.fill();
     ctx.fillStyle = hot ? "#fff" : "#d8dff0"; for (let k = 0; k < 8; k++) { const a = k * 0.785; ctx.beginPath(); ctx.moveTo(L + 3 + Math.cos(a) * 5, 4 + Math.sin(a) * 5); ctx.lineTo(L + 3 + Math.cos(a) * 10, 4 + Math.sin(a) * 10); ctx.lineTo(L + 3 + Math.cos(a + 0.3) * 5, 4 + Math.sin(a + 0.3) * 5); ctx.fill(); }
-  } else if (id === "bow" || id === "longbow") {
-    const R2 = id === "bow" ? 13 : 17;
-    ctx.strokeStyle = "#7a4a22"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-4, 0, R2, -1.25, 1.25); ctx.stroke();
-    ctx.strokeStyle = id === "bow" ? "#d9b45a" : "#e8c36a"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(-4, 0, R2 - 1.5, -1.2, 1.2); ctx.stroke();
+  } else if (id === "bow" || id === "longbow" || id === "icebow" || id === "quickbow" || id === "multibow") {
+    const R2 = id === "longbow" || id === "multibow" ? 17 : id === "quickbow" ? 11 : 14;
+    ctx.strokeStyle = id === "icebow" ? "#4a7aa0" : id === "multibow" ? "#4a2a6a" : "#7a4a22"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-4, 0, R2, -1.25, 1.25); ctx.stroke();
+    if (id === "icebow") { ctx.fillStyle = "#e8f6ff"; for (const a of [-1.1, 1.1]) { ctx.beginPath(); ctx.moveTo(-4 + Math.cos(a) * R2, Math.sin(a) * R2); ctx.lineTo(-4 + Math.cos(a) * (R2 + 6), Math.sin(a) * (R2 + 6) - 2); ctx.lineTo(-4 + Math.cos(a * 0.9) * R2, Math.sin(a * 0.9) * R2); ctx.fill(); } }
+    if (id === "multibow") { ctx.strokeStyle = "#d27bff"; ctx.lineWidth = 1; for (const o of [-3, 3]) { ctx.beginPath(); ctx.moveTo(-4, o); ctx.lineTo(R2 + 2, o * 2); ctx.stroke(); } }
+    ctx.strokeStyle = id === "bow" ? "#d9b45a" : id === "icebow" ? "#9fd8ff" : id === "quickbow" ? "#ffe08a" : id === "multibow" ? "#d27bff" : "#e8c36a"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(-4, 0, R2 - 1.5, -1.2, 1.2); ctx.stroke();
     ctx.strokeStyle = "#f0f0f0"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-4 + Math.cos(-1.25) * R2, Math.sin(-1.25) * R2); ctx.lineTo(-4 + Math.cos(1.25) * R2, Math.sin(1.25) * R2); ctx.stroke();
     ctx.fillStyle = "#c9a54a"; ctx.fillRect(R2 - 6, -2, 3, 4);
   } else if (id === "crossbow") {
@@ -3310,10 +3491,13 @@ function drawWeaponSprite(id, len, hot, col) {
     ctx.strokeStyle = "#8a93a8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(12, -12); ctx.quadraticCurveTo(18, 0, 12, 12); ctx.stroke();
     ctx.strokeStyle = "#e0e0e0"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(12, -12); ctx.lineTo(4, 0); ctx.lineTo(12, 12); ctx.stroke();
     ctx.fillStyle = "#b0ffd0"; ctx.fillRect(4, -1, 14, 2);
-  } else if (id === "shield" || id === "tower") {
-    const big = id === "tower", w = big ? 14 : 12, h = big ? 18 : 13;
-    ctx.fillStyle = big ? "#3a4a6a" : "#6a4422"; ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(w, -h); ctx.lineTo(w, h * 0.3); ctx.quadraticCurveTo(w, h, 0, h + 4); ctx.quadraticCurveTo(-w, h, -w, h * 0.3); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = big ? "#8fd0ff" : "#c9a54a"; ctx.lineWidth = 2; ctx.stroke();
+  } else if (id === "shield" || id === "tower" || id === "riposte" || id === "rampart" || id === "thunder") {
+    const big = id === "tower" || id === "rampart", w = id === "rampart" ? 16 : big ? 14 : 12, h = id === "rampart" ? 20 : big ? 18 : 13;
+    ctx.fillStyle = id === "rampart" ? "#4a5066" : id === "riposte" ? "#7a3a1a" : id === "thunder" ? "#1a3a5a" : big ? "#3a4a6a" : "#6a4422"; ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(w, -h); ctx.lineTo(w, h * 0.3); ctx.quadraticCurveTo(w, h, 0, h + 4); ctx.quadraticCurveTo(-w, h, -w, h * 0.3); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = id === "rampart" ? "#c0c8dc" : id === "riposte" ? "#ffb020" : id === "thunder" ? "#7af0ff" : big ? "#8fd0ff" : "#c9a54a"; ctx.lineWidth = 2; ctx.stroke();
+    if (id === "thunder") { ctx.fillStyle = "#7af0ff"; ctx.beginPath(); ctx.moveTo(2, -h + 4); ctx.lineTo(-4, 1); ctx.lineTo(1, 1); ctx.lineTo(-2, h - 2); ctx.lineTo(5, -2); ctx.lineTo(0, -2); ctx.fill(); }
+    if (id === "riposte") { ctx.strokeStyle = "#ffe08a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, -6); ctx.lineTo(6, 6); ctx.moveTo(6, -6); ctx.lineTo(-6, 6); ctx.stroke(); }
+    if (id === "rampart") { ctx.fillStyle = "#c0c8dc"; for (let k = -w + 4; k < w - 2; k += 6) { ctx.fillRect(k, -h + 3, 2, 2); ctx.fillRect(k, h - 4, 2, 2); } }
     if (!big) { ctx.fillStyle = "rgba(0,0,0,.25)"; for (let k = -w + 5; k < w; k += 6) ctx.fillRect(k, -h + 1, 1, h * 1.8); }
     ctx.fillStyle = big ? "#8fd0ff" : "#ffd23f"; ctx.beginPath(); ctx.arc(0, -1, big ? 5 : 3.5, 0, 7); ctx.fill();
   }
@@ -3333,15 +3517,29 @@ function wIcon(id, x, y, s, col) {
   ctx.restore();
 }
 function sIcon(id, x, y, s, col) {
-  ctx.save(); ctx.translate(x + s / 2, y + s / 2); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.5;
-  const k = s / 2 - 4;
-  if (id === "grenade") { ctx.beginPath(); ctx.arc(0, 2, k * .7, 0, 7); ctx.stroke(); ctx.fillRect(-2, -k, 4, 5); }
-  else if (id === "trap") { for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * k * .6 - 4, k * .6); ctx.lineTo(i * k * .6, -k * .5); ctx.lineTo(i * k * .6 + 4, k * .6); ctx.fill(); } }
-  else if (id === "turret") { ctx.fillRect(-k * .6, 0, k * 1.2, k * .6); ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(k, -k * .6); ctx.stroke(); }
-  else { ctx.beginPath(); ctx.arc(0, 0, k * .5, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, k, 0, 7); ctx.stroke(); }
+  ctx.save(); ctx.translate(x + s / 2, y + s / 2); const k = s / 32; ctx.scale(k, k);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const bomb = (body, ring) => {
+    ctx.fillStyle = body; ctx.beginPath(); ctx.arc(0, 3, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.beginPath(); ctx.arc(-3, 0, 3, 0, 7); ctx.fill();
+    ctx.fillStyle = "#8a93a8"; ctx.fillRect(-3, -9, 6, 4);
+    ctx.strokeStyle = ring; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -9); ctx.quadraticCurveTo(5, -14, 8, -11); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.fillRect(7, -13, 3, 3);
+  };
+  if (id === "grenade") bomb("#3a4060", "#a5703a");
+  else if (id === "firebomb") { bomb("#7a2a1a", "#ff8a3a"); ctx.fillStyle = "#ff8a3a"; ctx.beginPath(); ctx.moveTo(-5, 6); ctx.quadraticCurveTo(0, -4, 5, 6); ctx.fill(); }
+  else if (id === "icegren") { bomb("#4a7aa0", "#9fd8ff"); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; for (let a = 0; a < 3; a++) { ctx.beginPath(); ctx.moveTo(Math.cos(a * 1.05) * -6, 3 + Math.sin(a * 1.05) * -6); ctx.lineTo(Math.cos(a * 1.05) * 6, 3 + Math.sin(a * 1.05) * 6); ctx.stroke(); } }
+  else if (id === "magnet") { ctx.strokeStyle = "#c06bff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 9, Math.PI, 0); ctx.stroke(); ctx.fillStyle = "#e0e6f4"; ctx.fillRect(-12, 0, 6, 7); ctx.fillRect(6, 0, 6, 7); ctx.fillStyle = "#ff4d6d"; ctx.fillRect(-12, 4, 6, 3); ctx.fillStyle = "#4d8dff"; ctx.fillRect(6, 4, 6, 3); }
+  else if (id === "trap") { ctx.strokeStyle = "#8a93a8"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 4, 11, Math.PI, 0); ctx.stroke(); ctx.fillStyle = "#d8dff0"; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * 2.6 - 1.3, 4); ctx.lineTo(i * 2.6, -2 - (i % 2 ? 0 : 2)); ctx.lineTo(i * 2.6 + 1.3, 4); ctx.fill(); } ctx.fillStyle = "#555a70"; ctx.fillRect(-13, 4, 26, 4); }
+  else if (id === "turret") { ctx.fillStyle = "#2a3a4a"; ctx.fillRect(-10, 2, 20, 9); ctx.fillStyle = "#00f0ff"; ctx.fillRect(-10, 2, 20, 2); ctx.fillStyle = "#4a5a6a"; ctx.beginPath(); ctx.arc(0, 1, 6, Math.PI, 0); ctx.fill(); ctx.strokeStyle = "#9ffcff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(12, -9); ctx.stroke(); }
+  else if (id === "pulse") { ctx.strokeStyle = "#b58bff"; for (const [r, w] of [[4, 3], [8, 2], [12, 1.5]]) { ctx.lineWidth = w; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); } ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, 2, 0, 7); ctx.fill(); }
+  else if (id === "knives") { for (const a of [-0.5, 0, 0.5]) { ctx.save(); ctx.rotate(a - 0.6); ctx.fillStyle = "#e8eef8"; ctx.beginPath(); ctx.moveTo(-2, -12); ctx.lineTo(2, -12); ctx.lineTo(0, 2); ctx.fill(); ctx.fillStyle = "#ff6a8a"; ctx.fillRect(-1.5, 2, 3, 6); ctx.restore(); } }
+  else if (id === "frost") { ctx.strokeStyle = "#9fd8ff"; ctx.lineWidth = 2.5; for (let a = 0; a < 6; a++) { ctx.save(); ctx.rotate(a * 1.047); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -12); ctx.moveTo(0, -7); ctx.lineTo(-3, -10); ctx.moveTo(0, -7); ctx.lineTo(3, -10); ctx.stroke(); ctx.restore(); } }
+  else if (id === "phaser") { ctx.globalAlpha = 0.45; ctx.fillStyle = "#7af0ff"; ctx.beginPath(); ctx.arc(-6, 0, 6, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = "#7af0ff"; ctx.beginPath(); ctx.arc(6, 0, 6, 0, 7); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-2, -8); ctx.moveTo(-12, 8); ctx.lineTo(-2, 8); ctx.stroke(); }
+  else if (id === "tornado") { ctx.strokeStyle = "#c8f0ff"; ctx.lineWidth = 2.5; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(Math.sin(i) * 2, -10 + i * 5, 12 - i * 2, 2.5, 0, 0, 7); ctx.stroke(); } }
+  else { ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.stroke(); }
   ctx.restore();
 }
-
 
 function itemIcon(it, x, y, s) {
   const col = itemCol(it);
@@ -3476,7 +3674,7 @@ function drawProps() {
     if (n.kind === "item") drawTooltip(n);
     else {
       ctx.textAlign = "center"; ctx.font = "bold 14px 'Rajdhani', sans-serif";
-      const label = n.cursed ? "F : ouvrir le coffre maudit (risqué !)" : "F : ouvrir";
+      const label = n.kind === "tchest" ? (levelT > n.limit ? "Scellé : trop tard" : "F : ouvrir le trésor chronométré") : n.cursed ? "F : ouvrir le coffre maudit (risqué !)" : "F : ouvrir";
       ctx.fillStyle = "rgba(0,0,0,.7)"; const tw = ctx.measureText(label).width + 12; ctx.fillRect(n.x + n.w / 2 - tw / 2, n.y - 36, tw, 20);
       ctx.fillStyle = n.cursed ? "#b58bff" : "#ffd23f"; ctx.fillText(label, n.x + n.w / 2, n.y - 21);
     }
@@ -3484,6 +3682,12 @@ function drawProps() {
 }
 
 function drawFx() {
+  for (const tw of tornados) {
+    const a = Math.min(1, tw.t * 2);
+    ctx.globalAlpha = 0.55 * a; ctx.strokeStyle = "#c8f0ff"; ctx.lineWidth = 2;
+    for (let k = 0; k < 7; k++) { const yy = tw.y + tw.h - k * 10, rw = 6 + k * 3.2; ctx.beginPath(); ctx.ellipse(tw.x + tw.w / 2 + Math.sin(time * 10 + k) * 3, yy, rw, 3, 0, time * 8 + k, time * 8 + k + 4.5); ctx.stroke(); }
+    ctx.globalAlpha = 1; addLight(tw.x + tw.w / 2, tw.y + tw.h / 2, 90, 0.4 * a);
+  }
   for (const f of pools) {
     const a = Math.min(1, f.t);
     ctx.globalAlpha = 0.75 * a; ctx.fillStyle = "#2f9a3a"; ctx.beginPath(); ctx.ellipse(f.x + f.w / 2, f.y - 1, f.w / 2, 4, 0, 0, 7); ctx.fill();
@@ -3498,7 +3702,7 @@ function drawFx() {
     addLight(f.x + f.w / 2, f.y, f.w, 0.6 * a);
   }
   for (const b of bombs) {
-    ctx.fillStyle = b.fire ? "#5a2a1a" : "#2a2f4a"; ctx.beginPath(); ctx.arc(b.x + 5, b.y + 5, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = b.fire ? "#5a2a1a" : b.ice ? "#4a7aa0" : b.mag ? "#5a2a8a" : "#2a2f4a"; ctx.beginPath(); ctx.arc(b.x + 5, b.y + 5, 6, 0, 7); ctx.fill(); if (b.mag && b.onGround) { ctx.strokeStyle = `rgba(192,107,255,${0.3 + 0.3 * Math.sin(time * 20)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x + 5, b.y + 5, 30 + (time * 120) % 90, 0, 7); ctx.stroke(); }
     ctx.fillStyle = Math.floor(time * 12) % 2 ? "#ff4d4d" : "#ffd23f"; ctx.fillRect(b.x + 3, b.y - 3, 4, 4);
     addLight(b.x + 5, b.y, 50, 0.5);
   }
@@ -3628,7 +3832,7 @@ function drawPlayer() {
   if (wd) {
     ctx.lineCap = "round";
     if (wd.type === "shield") {
-      const sh = P.guard ? 1 : 0, big = w.id === "tower";
+      const sh = P.guard ? 1 : 0, big = w.id === "tower" || w.id === "rampart";
       const sxx = cx + f * (sh ? 11 : -8), sw = sh ? (big ? 10 : 8) : 6, shh = sh ? (big ? 32 : 26) : 18;
       ctx.fillStyle = wd.col; ctx.fillRect(sxx - sw / 2, y + (sh ? -2 : 6), sw, shh);
       ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(sxx - sw / 2, y + (sh ? -2 : 6), sw, 3);
@@ -3649,8 +3853,8 @@ function drawPlayer() {
       }
     } else if (P.atk) {
       drawSwingWeapon(cx, y, f, w, wd);
-    } else {
-      ctx.save(); ctx.translate(cx + f * 7, y + 18); ctx.scale(f, 1); ctx.rotate(-1.15);
+    } else if (w.id !== "kicks") {
+      ctx.save(); ctx.translate(cx + f * 7, y + 18); ctx.scale(f, 1); ctx.rotate(w.id === "gauntlets" ? 0 : -1.15);
       drawBlade(w.id, wd.col, (WLEN[w.id] || 24) * 0.88, false);
       ctx.restore();
     }
@@ -3703,7 +3907,7 @@ function drawPlayer() {
   }
 }
 
-const SWING = { sword: [[-2.3, 0.7], [1.0, -1.9], [-2.9, 1.3]], dagger: [[-0.7, 0.15], [0.6, -0.2], [-0.7, 0.15], [-1.5, 0.7]], hammer: [[-2.7, 1.1], [-2.9, 1.4]], spear: [[0, 0], [0, 0]], rapier: [[0, 0], [0, 0]], whip: [[0, 0], [0, 0], [0, 0]], fireblade: [[-2.3, 0.7], [1.0, -1.9], [-2.9, 1.3]], flail: [[-2.8, 2.6], [-2.9, 3.0]], katana: [[-2.2, 0.9], [1.0, -1.7], [-0.4, -0.1]], scythe: [[-3.0, 1.2], [1.6, -2.4]] };
+const SWING = { sword: [[-2.3, 0.7], [1.0, -1.9], [-2.9, 1.3]], dagger: [[-0.7, 0.15], [0.6, -0.2], [-0.7, 0.15], [-1.5, 0.7]], hammer: [[-2.7, 1.1], [-2.9, 1.4]], spear: [[0, 0], [0, 0]], rapier: [[0, 0], [0, 0]], whip: [[0, 0], [0, 0], [0, 0]], fireblade: [[-2.3, 0.7], [1.0, -1.9], [-2.9, 1.3]], flail: [[-2.8, 2.6], [-2.9, 3.0]], balanced: [[-2.3, 0.7], [1.0, -1.9], [-2.9, 1.3]], frantic: [[-2.2, 0.8], [1.0, -1.8], [-2.8, 1.2]], broadsword: [[-2.7, 1.2], [1.3, -2.0], [-3.0, 1.5]], kicks: [[0, 0], [0, 0]], gauntlets: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], nutcracker: [[-2.7, 1.1], [-2.9, 1.4]], katana: [[-2.2, 0.9], [1.0, -1.7], [-0.4, -0.1]], scythe: [[-3.0, 1.2], [1.6, -2.4]] };
 function swingAng(a) {
   const wd = WEAPONS[a.wid], fr = clamp(a.t / a.dur, 0, 1), a0 = wd.a0 || 0.22, a1 = wd.a1 || 0.72;
   const pr = SWING[a.wid] || SWING.sword, pose = pr[Math.min(a.idx, pr.length - 1)], rest = -0.9;
@@ -3713,11 +3917,11 @@ function swingAng(a) {
 }
 function drawSwingWeapon(cx, y, f, w, wd) {
   const a = P.atk, fr = a.t / a.dur, a0 = wd.a0 || 0.22, a1 = wd.a1 || 0.72, strike = fr >= a0 && fr <= a1;
-  const ang = swingAng(a), thrust = w.id === "spear" || w.id === "dagger" || w.id === "rapier" || w.id === "whip";
+  const ang = swingAng(a), thrust = w.id === "spear" || w.id === "dagger" || w.id === "rapier" || w.id === "whip" || w.id === "kicks" || w.id === "gauntlets";
   const len = WLEN[w.id] || 27;
   let off = 0;
   if (thrust) off = fr < a0 ? -7 * (fr / a0) : strike ? -7 + 27 * ((fr - a0) / (a1 - a0)) : 20 * (1 - (fr - a1) / (1 - a1));
-  ctx.save(); ctx.translate(cx + f * 4, y + 14); ctx.scale(f, 1);
+  ctx.save(); ctx.translate(cx + f * 4, y + 14 + (w.id === "kicks" ? 12 : w.id === "gauntlets" ? -2 : 0)); ctx.scale(f, 1);
   if (strike && !thrust) {
     for (let k = 3; k >= 1; k--) {
       const a2 = swingAng({ idx: a.idx, wid: a.wid, dur: a.dur, t: Math.max(0, a.t - k * 0.022) });
@@ -4311,6 +4515,13 @@ function drawHUD() {
     ctx.fillText(bi.name + " · PHASE " + ph, W / 2, by - 7);
   }
 
+  const tch = props.find((q) => q.kind === "tchest" && !q.open);
+  if (tch && levelT <= tch.limit && scene === "play" && !boss) {
+    const rem = tch.limit - levelT;
+    ctx.textAlign = "center"; ctx.font = "bold 15px 'Share Tech Mono', monospace";
+    ctx.fillStyle = rem < 15 && Math.floor(time * 4) % 2 ? "#ff4d6d" : "#ffd23f";
+    ctx.fillText("⏱ " + Math.floor(rem / 60) + ":" + String(Math.floor(rem % 60)).padStart(2, "0") + " · trésor chronométré", W / 2, 22);
+  }
   if (card.t > 0) {
     const a = clamp(card.t / 0.8, 0, 1) * clamp((3.2 - card.t) / 0.5, 0, 1);
     ctx.globalAlpha = a; ctx.textAlign = "center";
@@ -4378,6 +4589,11 @@ function render() {
   if (scene === "play" || scene === "pause" || scene === "dead" || scene === "choice" || scene === "scroll" || scene === "trans") drawHUD();
   if (bossIntro > 0) drawBossIntro();
   if (fade > 0) { ctx.fillStyle = "rgba(0,0,0," + fade + ")"; ctx.fillRect(0, 0, W, H); }
+  if (window.__CN && window.__CN.sheet) {                // planche d'icônes (mode test)
+    ctx.fillStyle = "#0a0c18"; ctx.fillRect(0, 0, W, H);
+    Object.keys(WEAPONS).forEach((id, i) => { wIcon(id, 20 + (i % 10) * 92, 20 + Math.floor(i / 10) * 92, 64, WEAPONS[id].col); ctx.fillStyle = "#fff"; ctx.font = "10px monospace"; ctx.textAlign = "left"; ctx.fillText(id, 20 + (i % 10) * 92, 96 + Math.floor(i / 10) * 92); });
+    Object.keys(SKILLS).forEach((id, i) => { sIcon(id, 20 + (i % 10) * 92, 320 + Math.floor(i / 10) * 92, 64, SKILLS[id].col); ctx.fillStyle = "#fff"; ctx.fillText(id, 20 + (i % 10) * 92, 396 + Math.floor(i / 10) * 92); });
+  }
   ctx.restore();
 }
 
@@ -4411,9 +4627,10 @@ function showHelp() {
       <tr><td>Z · ↑ · Espace</td><td>Sauter · 2<sup>e</sup> appui en l'air : double saut</td></tr>
       <tr><td>Saut en touchant un mur</td><td>Saut mural. Avec la Rune de l'Araignée : colle-toi au mur (direction vers lui) puis ↑/↓ pour grimper</td></tr>
       <tr><td>K · Maj</td><td>Roulade : invincible, traverse les ennemis (dagues : ×2 dans le dos)</td></tr>
-      <tr><td>J · clic gauche</td><td>Attaquer avec l'arme active. Arc : maintenir pour bander, relâcher pour tirer. Bouclier : maintenir pour bloquer — juste au moment de l'impact = parade parfaite (étourdit) ; appui bref = coup de bouclier</td></tr>
+      <tr><td>J · clic gauche</td><td>Attaquer avec l'arme active. Arc : maintenir pour bander, relâcher pour tirer. Bouclier : maintenir pour bloquer — juste au moment de l'impact = parade parfaite (étourdit et renvoie les projectiles) ; appui bref = coup de bouclier. Seuls les boucliers peuvent parer.</td></tr>
       <tr><td>R · Tab · clic droit</td><td>Changer d'arme (2 emplacements)</td></tr>
       <tr><td>U · I</td><td>Compétences (grenade, piège, tourelle, onde de choc)</td></tr>
+      <tr><td>Portes en bois</td><td>Frappe-les : elles volent en éclats et assomment les ennemis derrière</td></tr>
       <tr><td>F</td><td>Ouvrir un coffre / ramasser ou acheter un objet / lire un parchemin</td></tr>
       <tr><td>E</td><td>Boire une flasque de soin</td></tr>
       <tr><td>S + saut</td><td>Traverser une plateforme fine · avec la Rune du Briseur : bas + attaque en l'air = frappe plongeante</td></tr>
@@ -4548,6 +4765,7 @@ if (/[?&]debug/.test(location.search)) {                // outils de test (ajout
     hit(n) { enemies.forEach((e) => { if (e.boss) e.hp = e.maxHp * n; }); },
     curse() { P.curse = 10; },
     menu() { showMenu(); },
+    wood() { for (let k = 0; k < 10; k++) { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === 8 && grid[r + 1][c] !== 8) { P.x = c * T - 50; P.y = (r + 1) * T - P.h - 1; P.face = 1; return true; } startLevel("cachots"); } return false; },
     killBoss() { if (bossRef && !bossRef.dead) { bossRef.phase = 3; bossRef.state = "idle"; damageEnemy(bossRef, 1e7, 0, 0.05, {}); } return enemies.length; },
     map(k) {
       const c = document.createElement("canvas"); c.width = COLS * k; c.height = ROWS * k; const g = c.getContext("2d");
@@ -4560,7 +4778,8 @@ if (/[?&]debug/.test(location.search)) {                // outils de test (ajout
       return c.toDataURL();
     },
     reach() {                                            // accessibilité approximative depuis le départ (saut ≈ 4 cases)
-      const ok = (c, r) => !SOL(tileAt(c, r)) && tileAt(c, r) !== 3 && !SOL(tileAt(c, r - 1)) && !hidMap[r * COLS + c];
+      const pass = (t) => !SOL(t) || t === 8;
+      const ok = (c, r) => pass(tileAt(c, r)) && tileAt(c, r) !== 3 && pass(tileAt(c, r - 1)) && !hidMap[r * COLS + c];
       const stand = (c, r) => ok(c, r) && FLOOR(tileAt(c, r + 1));
       const fall = (c, r) => { while (r < ROWS - 1 && ok(c, r + 1) && !FLOOR(tileAt(c, r + 1))) r++; return stand(c, r) ? r : -1; };
       const seen = new Uint8Array(COLS * ROWS), q = [];
