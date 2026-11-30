@@ -1,0 +1,18 @@
+/* css/shmup.css — « Essaim » (shoot'em up à pluie de balles façon Touhou). Préfixe es-. */
+
+.es-stage { background: #000; padding: 6px; position: relative; }
+.es-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; touch-action: none; }
+.es-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.es-panel { display: grid; gap: 10px; margin-top: 12px; }
+.es-diffs, .es-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.es-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.es-end { display: grid; gap: 6px; max-width: 620px; width: 100%; margin: 0 auto; padding: 16px; background: var(--surface); }
+.es-end .subhead { margin: 0; }
+.es-end p { margin: 0; font-family: var(--font-mono); }
+.es-touch { display: none; justify-content: space-between; gap: 10px; margin-top: 8px; user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (pointer: coarse) { .es-touch { display: flex; } }
+.es-tbtn { min-width: 110px; min-height: 52px; font: 700 16px var(--font-display); color: var(--text); background: #1b1930; border: 2px solid var(--line-strong); border-radius: 10px; touch-action: none; }
+.es-tbtn.is-on { filter: brightness(1.5); border-color: var(--cyan); }
+.es-stage:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.es-stage:fullscreen .es-canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+.es-stage:fullscreen .es-touch { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; }

@@ -28,6 +28,10 @@ import { CHAPTERS as CLIMB_CHAPTERS } from "./climb-levels.js";
 import { freshDoom, sanitizeDoom } from "./doom.js";
 import { freshDrive, sanitizeDrive } from "./drive.js";
 import { freshSurvival, sanitizeSurvival } from "./survival.js";
+import { freshRonin, sanitizeRonin } from "./ronin.js";
+import { freshShmup, sanitizeShmup } from "./shmup.js";
+import { freshFight, sanitizeFight } from "./fight.js";
+import { freshFactory, sanitizeFactory } from "./factory.js";
 import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -42,7 +46,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 15;
+export const BUILD = 17;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -79,6 +83,10 @@ function freshData() {
     doom: freshDoom(),       // Purge Néon : niveaux débloqués, records, difficulté, réglages
     drive: freshDrive(),     // Néon Drive : records de la course
     survival: freshSurvival(), // Profondeurs : monde (graine + modifications), joueur, records
+    ronin: freshRonin(),     // Ronin Néon : étages débloqués, records et notes
+    shmup: freshShmup(),     // Essaim : records par difficulté, niveaux atteints
+    fight: freshFight(),     // Mode Combat : victoires, arcade terminée
+    factory: freshFactory(), // Usine Néon : la carte (bâtiments et contenus), le stock, les recherches
     achievements: [],
     hunt: freshHunt(),     // « Chasse aux Titans » : équipe, box, sac, badges et Titadex du RPG de capture
     trophies: 0,           // monnaie du RPG : gagnée uniquement en chassant
@@ -176,6 +184,10 @@ export function sanitize(raw) {
   data.doom = sanitizeDoom(raw.doom);
   data.drive = sanitizeDrive(raw.drive);
   data.survival = sanitizeSurvival(raw.survival);
+  data.ronin = sanitizeRonin(raw.ronin);
+  data.shmup = sanitizeShmup(raw.shmup);
+  data.fight = sanitizeFight(raw.fight);
+  data.factory = sanitizeFactory(raw.factory);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -412,6 +424,10 @@ export function createWallet(storage = defaultStorage()) {
     saveDoom() { commit(); },
     saveDrive() { commit(); },
     saveSurvival() { commit(); },
+    saveRonin() { commit(); },
+    saveShmup() { commit(); },
+    saveFight() { commit(); },
+    saveFactory() { commit(); },
 
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.

@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 31 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 35 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -83,7 +83,7 @@ Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant envir
 
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **31 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **35 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -106,7 +106,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **31 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 31 jeux
+### Les 35 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -141,6 +141,10 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 29 | **Purge Néon** | FPS | Façon *Doom* : voir le détail plus bas. |
 | 30 | **Néon Drive** | Course | Façon *OutRun* : voir le détail plus bas. |
 | 31 | **Profondeurs** | Survie | Façon *Terraria* : voir le détail plus bas. |
+| 32 | **Ronin Néon** | Action | Façon *Hotline Miami* : voir le détail plus bas. |
+| 33 | **Essaim** | Shoot'em up | Façon *Touhou* : voir le détail plus bas. |
+| 34 | **Mode Combat** | Combat | Façon *Street Fighter* : voir le détail plus bas. |
+| 35 | **Usine Néon** | Automatisation | Façon *Factorio* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -253,9 +257,9 @@ Un parcours de 9 trous, par 27 (`js/golf.js` pour les trous et la physique, `js/
 Un jeu de cartes façon *Gwent* (`js/gwent-data.js` pour les cartes et les adversaires, `js/gwent.js` pour les règles et l'IA, `js/ui-gwent.js`, `css/gwent.css`).
 
 - **Règles** : 3 rangées (Mêlée, Distance, Hack), 10 cartes en main pour tout le match (2 peuvent être échangées au début), 2 vies. On pose une carte ou on passe ; quand les deux ont passé, la plus grosse force gagne la manche.
-- **46 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
+- **50 cartes** avec des capacités : espion, médecin, rassemblement, lien, moral, cor, pioche, quitte ou double ; des spéciales (météo, ciel dégagé, Overclock, Frappe orbitale, Hologramme) et des héros insensibles aux effets.
 - **6 adversaires** à battre dans l'ordre (Pixel, Vasco, Nyx, la Dre Sato, Brick, puis Jun), chacun avec son deck. Chaque victoire rapporte des crédits et une carte de son deck (+ des pièces bleues la première fois).
-- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon, Néon Drive, Profondeurs).
+- **Cartes gagnées dans les autres jeux** : les héros de l'arcade se débloquent en jouant ailleurs (histoire et liens du Dernier Verre, victoire à Main Chromée, 7 jours au Poste-frontière, Bourse, Chasse aux Titans, Grimoire Néon, Billard, Mini-golf, Survivor Arena, Donjon, Ascension, Purge Néon, Néon Drive, Profondeurs, Ronin Néon, Essaim, Mode Combat, Usine Néon).
 - Construction du deck (22 à 40 cartes, 10 spéciales au plus) et **paquets** de 3 cartes contre 2 pièces bleues.
 
 ### Ascension (en détail)
@@ -301,6 +305,53 @@ Un jeu de survie en 2D façon *Terraria*, sur une carte en tuiles générée à 
 - **Commandes** : Q / D (ou A, ←, →) pour bouger, Z / W / ↑ / Espace pour sauter, clic maintenu pour utiliser l'objet tenu, & é " ' ( … ou 1-9 ou molette pour la barre d'objets, E pour l'inventaire.
 - **Sauvegarde** : seulement la graine et la liste des cases modifiées, toutes les 15 s et en quittant.
 - **Récompenses** : crédits et pièces bleues aux profondeurs 30, 60, 90 et 115, gros gain contre la Drone-mère et la carte héros « La Drone-mère » dans Duel Néon.
+
+### Ronin Néon (en détail)
+
+De l'action en vue de dessus façon *Hotline Miami* (`js/ronin.js` pour la logique et les étages, `js/ui-ronin.js` pour le rendu et l'interface, `css/ronin.css`).
+
+- **Un coup tue**, le joueur comme les gardes. On recommence l'étage tout de suite avec R.
+- **Armes** : le katana est toujours en main. On ramasse le pistolet, le fusil à pompe ou la mitraillette d'un garde, puis on lance l'arme vide pour l'assommer, et on l'achève au katana.
+- **Gardes** : au katana, armés, chiens-robots et un garde du corps qui encaisse 3 coups. Ils ont un champ de vision, une ligne de vue (les murs bloquent, les vitres non) et cherchent leur chemin case par case (parcours en largeur). Les tirs font du bruit et les attirent, le katana est silencieux. Les vitres se brisent sous les balles.
+- **5 étages** dessinés en texte dans le code, du love hotel au penthouse Kagemori. Score avec combos, bonus de temps et note de S à D. Deux difficultés (Normal, Brutal ×1,5).
+- **Commandes** : ZQSD / WASD / flèches, souris pour viser, clic gauche pour frapper ou tirer, clic droit / E / Espace pour ramasser ou lancer, R pour recommencer. Caméra qui glisse vers la souris, avec un léger roulis.
+- **Récompenses** : 1 pièce bleue au premier passage de chaque étage (3 pour le dernier), crédits selon le score et la carte héros « Le Ronin » dans Duel Néon.
+
+### Essaim (en détail)
+
+Un shoot'em up à pluie de balles façon *Touhou* (`js/shmup.js` pour la logique, les vagues et les boss, `js/ui-shmup.js` pour le rendu et l'interface, `css/shmup.css`).
+
+- **Point d'impact minuscule** : seul le cœur du vaisseau compte. Frôler une balle (« graze ») rapporte des points et augmente la valeur des objets.
+- **Mode concentré** (Maj) : plus lent, tir resserré, cœur visible. **Bombes** : effacent l'écran et changent les balles en points.
+- **Puissance** de 1 à 4 (objets P), qui ajoute des drones de tir. Les objets sont aspirés en haut de l'écran.
+- **3 niveaux** avec vagues d'ennemis puis un boss : Sentinelle d'Arasaka, Hydre de données, Reine de l'Essaim. Chaque boss enchaîne une attaque normale et des « programmes » (cartes de sort) : les réussir sans mourir ni bomber rapporte un gros bonus. Le dernier programme est une épreuve de survie de 30 s.
+- Les balles sont pré-dessinées par forme et par couleur, puis copiées : plusieurs centaines à l'écran sans ralentir. 3 difficultés (Facile, Normal, Lunatique) et un mode entraînement par niveau.
+- **Commandes** : flèches / ZQSD / WASD, Maj pour se concentrer, X / B / Espace pour bomber, P pour la pause. Sur téléphone, on fait glisser le doigt.
+- **Récompenses** : 1 pièce bleue au premier boss battu de chaque niveau, 3 pour la première victoire puis 1, et la carte héros « La Reine de l'Essaim » dans Duel Néon.
+
+### Mode Combat (en détail)
+
+Un jeu de combat en 2D façon *Street Fighter* (`js/fight.js` pour la logique et l'IA, `js/ui-fight.js` pour le rendu et l'interface, `css/fight.css`).
+
+- **Données par image** : chaque coup a un démarrage, des images actives et une récupération, une zone de frappe et des dégâts. Hitstop à l'impact, hitstun, garde haute / basse, dégâts réduits au fil d'un combo, jonglages limités.
+- **Manipulations** lues dans un historique des directions (notation pavé numérique) : ↓↘→ + poing (projectile), →↓↘ + poing (coup montant invincible au départ), ↓↙← + pied (ruée), ↓↘→↓↘→ + poing (super, jauge pleine). Raccourcis U, I, O et P. Un coup normal qui touche peut être annulé en spécial.
+- **4 combattants** : Kaze (équilibré), Vipère (rapide), Brick (lourd, charge blindée) et le Colosse (boss). Ils sont dessinés comme des squelettes animés : chaque pose donne l'angle du buste et des membres, les pieds restent au sol.
+- **Modes** : arcade (3 combats jusqu'au Colosse), contre l'IA (3 niveaux : elle garde, contre les sauts et enchaîne des combos selon le niveau) et 2 joueurs sur le même clavier (ZQSD + F G H contre flèches + J K L).
+- **Récompenses** : crédits par victoire contre l'IA, 3 pièces bleues la première fois qu'on finit l'arcade puis 1, et la carte héros « Le Colosse » dans Duel Néon.
+
+### Usine Néon (en détail)
+
+Un jeu d'automatisation façon *Factorio* (`js/factory.js` pour la logique, `js/ui-factory.js` pour le rendu et l'interface, `css/factory.css`).
+
+- **Carte de 96 × 64 cases** générée à partir d'une graine, avec des filons de fer, de cuivre et de silicium autour du QG.
+- **Bâtiments** : foreuses (posées sur un filon, elles versent devant leur sortie), tapis roulants (on glisse pour poser une ligne, elle s'oriente toute seule), bras (prennent derrière, posent devant, et seulement ce que la cible accepte), fours (minerai → plaques), assembleurs (on choisit la recette), coffres et le QG, qui verse tout ce qu'il reçoit dans le stock.
+- **Chaîne de production** : plaques → engrenages, fils, circuits → données A et B (packs de recherche), puces, processeurs → implants neuraux. Fabrication à la main avec une file d'attente, comme dans Factorio.
+- **Arbre de recherche** de 5 technologies : Automatisation, Logistique (tapis et bras rapides), Électronique, Forage avancé, Neurotechnologie.
+- **Objectif** : livrer 100 implants neuraux au QG.
+- La simulation avance par pas de 1/20 s. Les bâtiments sont rangés dans une grille d'identifiants pour retrouver en une lecture ce qu'il y a devant un bras ou au bout d'un tapis. Le sol est dessiné une fois dans une grande image, seuls les bâtiments visibles sont redessinés.
+- **Sauvegarde** : la graine, la liste des bâtiments (avec leur contenu), le stock et les recherches, toutes les 20 s et en quittant.
+- **Commandes** : clic gauche pour poser, piocher ou sélectionner ; clic droit pour démonter ; R pour tourner ; molette pour le zoom ; ZQSD / flèches pour la vue ; 1-9 ou & é " ' ( pour les bâtiments.
+- **Récompenses** : crédits et 1 pièce bleue à chaque recherche terminée la première fois, 5 pièces bleues pour le projet Neural et la carte héros « L'Ingénieure en chef » dans Duel Néon.
 
 ### Cité des Âges (en détail)
 
@@ -465,6 +516,11 @@ easter-egg/
     ├── doom.js, doom-levels.js, doom-assets.js, doom-render.js, ui-doom.js   Purge Néon : logique, cartes, textures et sprites, raycasting ; interface
     ├── drive.js, ui-drive.js   Néon Drive : piste, trafic, physique ; rendu pseudo-3D et interface
     ├── survival.js, ui-survival.js   Profondeurs : monde en tuiles, lumière, monstres, artisanat ; rendu et interface
+    ├── ronin.js, ui-ronin.js   Ronin Néon : étages, gardes, armes ; rendu vue de dessus et interface
+    ├── shmup.js, ui-shmup.js   Essaim : vagues, motifs de balles, boss ; rendu et interface
+    ├── fight.js, ui-fight.js   Mode Combat : coups, manipulations, IA ; combattants en squelette et interface
+    ├── factory.js, ui-factory.js   Usine Néon : carte, bâtiments, tapis, recettes, recherche ; rendu et interface
+    ├── sfx.js             petits bruitages synthétisés partagés par les trois jeux ci-dessus
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
 

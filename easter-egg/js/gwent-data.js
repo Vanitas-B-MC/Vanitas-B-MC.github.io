@@ -69,7 +69,11 @@ export const CARDS = [
   U("grimpeuse", "La Grimpeuse", "agile", 9, { hero: true, rarity: 3, text: "Héros. Agile. Elle a planté son drapeau au sommet de la tour Kagemori." }),
   U("purgeur", "Le Purgeur", 0, 11, { hero: true, rarity: 3, text: "Héros. Il a nettoyé la tour Kagemori, étage par étage, au fusil à pompe." }),
   U("pilote", "La Pilote de nuit", 1, 8, { hero: true, ab: "draw", rarity: 3, text: "Héros. Pioche 1 carte. Elle a traversé les 5 quartiers avant la fin du chrono." }),
-  U("mere", "La Drone-mère", 2, 13, { hero: true, rarity: 3, text: "Héros. Elle régnait sur les Profondeurs, jusqu'à ce que tu la fasses tomber." })
+  U("mere", "La Drone-mère", 2, 13, { hero: true, rarity: 3, text: "Héros. Elle régnait sur les Profondeurs, jusqu'à ce que tu la fasses tomber." }),
+  U("ronin", "Le Ronin", "agile", 10, { hero: true, rarity: 3, text: "Héros. Agile. Cinq étages, un katana, aucun témoin." }),
+  U("reine", "La Reine de l'Essaim", 2, 12, { hero: true, ab: "draw", rarity: 3, text: "Héros. Pioche 1 carte. Elle a vidé le ciel de Kagemori de ses balles." }),
+  U("colosse", "Le Colosse", 0, 13, { hero: true, rarity: 3, text: "Héros. Le garde du corps de la tour, mis K.O. en deux rounds." }),
+  U("ingenieure", "L'Ingénieure en chef", 2, 9, { hero: true, ab: "horn", rarity: 3, text: "Héros. Double la force des autres unités de sa rangée. Cent implants livrés, pas un de moins." })
 ];
 export const CARD_IDS = CARDS.map((c) => c.id);
 export const cardById = (id) => CARDS.find((c) => c.id === id);
@@ -96,7 +100,11 @@ export const UNLOCKS = [
   { id: "grimpeuse", how: "Atteindre le sommet dans Ascension (chapitre 3)", test: (d) => !!d.climb?.ch?.sommet?.done },
   { id: "purgeur", how: "Terminer le dernier niveau de Purge Néon", test: (d) => !!d.doom?.finished },
   { id: "pilote", how: "Franchir la ligne d'arrivée de Néon Drive", test: (d) => (d.drive?.finishes || 0) >= 1 },
-  { id: "mere", how: "Vaincre la Drone-mère dans Profondeurs", test: (d) => (d.survival?.bossKills || 0) >= 1 }
+  { id: "mere", how: "Vaincre la Drone-mère dans Profondeurs", test: (d) => (d.survival?.bossKills || 0) >= 1 },
+  { id: "ronin", how: "Terminer le dernier étage de Ronin Néon", test: (d) => (d.ronin?.finished || 0) >= 1 },
+  { id: "reine", how: "Vaincre la Reine de l'Essaim (partie complète d'Essaim)", test: (d) => (d.shmup?.clears || 0) >= 1 },
+  { id: "colosse", how: "Terminer le mode arcade de Mode Combat", test: (d) => (d.fight?.arcade || 0) >= 1 },
+  { id: "ingenieure", how: "Livrer 100 implants neuraux dans Usine Néon", test: (d) => (d.factory?.wins || 0) >= 1 }
 ];
 
 // Collection de départ (et deck de départ).

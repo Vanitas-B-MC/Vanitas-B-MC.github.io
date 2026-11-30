@@ -31,6 +31,10 @@
   <link rel="stylesheet" href="css/climb.css">
   <link rel="stylesheet" href="css/doom.css">
   <link rel="stylesheet" href="css/drive.css">
+  <link rel="stylesheet" href="css/ronin.css">
+  <link rel="stylesheet" href="css/shmup.css">
+  <link rel="stylesheet" href="css/fight.css">
+  <link rel="stylesheet" href="css/factory.css">
   <link rel="stylesheet" href="css/profondeurs.css">
   <link rel="stylesheet" href="../css/neon.css">
   <link rel="stylesheet" href="../css/edgerunners.css">
@@ -320,7 +324,7 @@
           <a class="game-card chamfer" href="#gwent">
             <span class="card-index">// 27</span>
             <span class="card-name">Duel Néon</span>
-            <span class="card-desc">Jeu de cartes façon Gwent : 6 adversaires, 46 cartes, deck à construire. Les héros (Brick, Nyx, le Dieu-Machine…) se gagnent dans les autres jeux de l'arcade.</span>
+            <span class="card-desc">Jeu de cartes façon Gwent : 6 adversaires, 50 cartes, deck à construire. Les héros (Brick, Nyx, le Dieu-Machine…) se gagnent dans les autres jeux de l'arcade.</span>
             <span class="card-meta" id="meta-gwent">Adversaires battus : 0 / 6</span>
           </a>
         </li>
@@ -354,6 +358,38 @@
             <span class="card-name">Profondeurs</span>
             <span class="card-desc">Survie façon Terraria : monde généré, minage, construction, artisanat, lumière dynamique, jour et nuit, monstres et un boss, la Drone-mère.</span>
             <span class="card-meta" id="meta-survival">Aucun monde créé</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#ronin">
+            <span class="card-index">// 32</span>
+            <span class="card-name">Ronin Néon</span>
+            <span class="card-desc">Action en vue de dessus façon Hotline Miami : un coup tue, katana, armes à ramasser et à lancer, 5 étages à nettoyer et une note à chaque fois.</span>
+            <span class="card-meta" id="meta-ronin">Aucun étage terminé</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#shmup">
+            <span class="card-index">// 33</span>
+            <span class="card-name">Essaim</span>
+            <span class="card-desc">Shoot'em up à pluie de balles façon Touhou : mode concentré, frôlements, bombes, 3 niveaux et 3 boss avec leurs « programmes ».</span>
+            <span class="card-meta" id="meta-shmup">Aucune partie</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#fight">
+            <span class="card-index">// 34</span>
+            <span class="card-name">Mode Combat</span>
+            <span class="card-desc">Jeu de combat façon Street Fighter : 3 combattants, coups spéciaux à la manette (↓↘→ + poing), combos, super, IA à 3 niveaux, mode arcade et 2 joueurs.</span>
+            <span class="card-meta" id="meta-fight">Aucun combat</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#factory">
+            <span class="card-index">// 35</span>
+            <span class="card-name">Usine Néon</span>
+            <span class="card-desc">Automatisation façon Factorio : foreuses, tapis roulants, bras, fours et assembleurs, arbre de recherche, jusqu'à livrer 100 implants neuraux au QG.</span>
+            <span class="card-meta" id="meta-factory">Aucune usine</span>
           </a>
         </li>
       </ul>
@@ -622,6 +658,34 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-survival" data-text="Profondeurs" tabindex="-1">Profondeurs</h2>
       <div class="game-body" id="survival-root"></div>
+    </section>
+
+    <!-- ============ RONIN NÉON (ACTION FAÇON HOTLINE MIAMI) ============ -->
+    <section id="game-ronin" class="game-view" aria-labelledby="title-ronin" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-ronin" data-text="Ronin Néon" tabindex="-1">Ronin Néon</h2>
+      <div class="game-body" id="ronin-root"></div>
+    </section>
+
+    <!-- ============ ESSAIM (SHOOT'EM UP FAÇON TOUHOU) ============ -->
+    <section id="game-shmup" class="game-view" aria-labelledby="title-shmup" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-shmup" data-text="Essaim" tabindex="-1">Essaim</h2>
+      <div class="game-body" id="shmup-root"></div>
+    </section>
+
+    <!-- ============ MODE COMBAT (COMBAT FAÇON STREET FIGHTER) ============ -->
+    <section id="game-fight" class="game-view" aria-labelledby="title-fight" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-fight" data-text="Mode Combat" tabindex="-1">Mode Combat</h2>
+      <div class="game-body" id="fight-root"></div>
+    </section>
+
+    <!-- ============ USINE NÉON (AUTOMATISATION FAÇON FACTORIO) ============ -->
+    <section id="game-factory" class="game-view" aria-labelledby="title-factory" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-factory" data-text="Usine Néon" tabindex="-1">Usine Néon</h2>
+      <div class="game-body" id="factory-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->

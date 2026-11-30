@@ -36,6 +36,10 @@ import { createClimbUI } from "./ui-climb.js";
 import { createDoomUI } from "./ui-doom.js";
 import { createDriveUI } from "./ui-drive.js";
 import { createSurvivalUI } from "./ui-survival.js";
+import { createRoninUI } from "./ui-ronin.js";
+import { createShmupUI } from "./ui-shmup.js";
+import { createFightUI } from "./ui-fight.js";
+import { createFactoryUI } from "./ui-factory.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -97,6 +101,10 @@ const GAMES = {
   doom: { title: "Purge Néon", ui: mount(createDoomUI, "#doom-root") },
   drive: { title: "Néon Drive", ui: mount(createDriveUI, "#drive-root") },
   survival: { title: "Profondeurs", ui: mount(createSurvivalUI, "#survival-root") },
+  ronin: { title: "Ronin Néon", ui: mount(createRoninUI, "#ronin-root") },
+  shmup: { title: "Essaim", ui: mount(createShmupUI, "#shmup-root") },
+  fight: { title: "Mode Combat", ui: mount(createFightUI, "#fight-root") },
+  factory: { title: "Usine Néon", ui: mount(createFactoryUI, "#factory-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -200,6 +208,18 @@ function renderWallet() {
   const su = wallet.data.survival;
   const metaSu = $("#meta-survival");
   if (metaSu && su) metaSu.textContent = su.world ? `Jour ${su.world.day || 1} · profondeur max ${su.bestDepth}${su.bossKills ? " · Drone-mère vaincue" : ""}` : "Aucun monde créé";
+  const ron = wallet.data.ronin;
+  const metaRn = $("#meta-ronin");
+  if (metaRn && ron) { const n = Object.keys(ron.best).length; metaRn.textContent = n ? `Étages terminés : ${n} / 5${ron.finished ? " · tour Kagemori tombée" : ""}` : "Aucun étage terminé"; }
+  const es = wallet.data.shmup;
+  const metaEs = $("#meta-shmup");
+  if (metaEs && es) { const best = Math.max(0, ...Object.values(es.best)); metaEs.textContent = es.games ? `Record : ${fmt(best)}${es.clears ? ` · victoires : ${es.clears}` : ""}` : "Aucune partie"; }
+  const fc = wallet.data.fight;
+  const metaFc = $("#meta-fight");
+  const uf = wallet.data.factory;
+  const metaUf = $("#meta-factory");
+  if (metaUf && uf) metaUf.textContent = uf.save ? `Implants livrés : ${uf.save.delivered || 0} / 100 · recherches : ${(uf.save.techs || []).length} / 5` : "Aucune usine";
+  if (metaFc && fc) metaFc.textContent = fc.wins + fc.losses ? `Victoires : ${fc.wins}${fc.arcade ? ` · arcade terminée ${fc.arcade}×` : ""}` : "Aucun combat";
   // Personnage : vignette sur la carte du hub (redessinée seulement quand l'apparence change).
   const avatar = wallet.data.avatar;
   const lookSig = JSON.stringify(avatar.look);
@@ -252,6 +272,10 @@ const sections = {
   doom: $("#game-doom"),
   drive: $("#game-drive"),
   survival: $("#game-survival"),
+  ronin: $("#game-ronin"),
+  shmup: $("#game-shmup"),
+  fight: $("#game-fight"),
+  factory: $("#game-factory"),
   avatar: $("#game-avatar")
 };
 let current = null;
