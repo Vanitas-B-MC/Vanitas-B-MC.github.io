@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 39 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 40 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -46,6 +46,7 @@ Il suffit de **taper un code au clavier** n'importe où sur le site : sur la pag
 | `dogtown` | Thème **Dogtown** (orange poussière et sarcelle) |
 | `chatquipue` | Thème **Chat qui pue** : une private joke, avec un chat en pixel-art |
 | `cyberpsychosis` (ou `cyberpsycho`) | La page se disloque pendant quelques secondes |
+| `terminal` | Ouvre un **faux terminal Linux** par-dessus la page (voir plus bas) |
 | *5 clics sur le code-barres* | La fiche de profil change d'identité pendant 5 secondes |
 
 ## 3. Les thèmes de couleur
@@ -81,9 +82,20 @@ Sur la page d'accueil, il faut **cliquer (ou toucher) 5 fois de suite** sur le c
 Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant environ 6 secondes : décalages, séparation rouge/cyan, caractères qui se corrompent. Une alerte affiche la « part d'humanité » qui chute (« implants en surcharge », « contrôle moteur perdu »…), puis la synchronisation se rétablit.
 **Échap** ou un clic arrête l'effet tout de suite. Si « réduire les animations » est activé dans le système, seule l'alerte s'affiche, sans secousses.
 
+
+### Le terminal (« terminal »)
+
+Taper `terminal` sur le portfolio, la page Veille ou l'arcade ouvre **NET//SH**, un faux terminal Linux par-dessus la page (`easter-egg/js/terminal.js`, chargé seulement quand on tape le code). Échap, `exit` ou la croix le ferment.
+
+- **Les vraies infos du portfolio** : `whoami`, `neofetch`, `projets`, `competences`, `contact`, `cv`, et `veille`, qui affiche les derniers articles de `content/veille.json`. Tout est lu dans `content/data.js` : modifier le portfolio met aussi le terminal à jour.
+- **Un faux système de fichiers** : `ls` (et `ls -a` pour les fichiers cachés), `cd`, `pwd`, `cat`, `tree`.
+- **Des commandes utiles** : `theme <nom>` / `theme off` (la liste des thèmes est masquée, il faut connaître leur nom), `open portfolio|veille|github|cv`, `date`, `echo`, `history`, `clear`.
+- **Pour le fun** : `hack` (un faux piratage qui rate), `matrix` (pluie de code), `chat`, et quelques réponses cachées (`rm -rf /`, `vim`, `ping`…).
+- **Une chasse au trésor** : `~/secrets` contient des indices chiffrés (`decode` pour le base64, `rot13`) qui mènent aux trois pages secrètes. Un `.bash_history` et un journal NetWatch cachés donnent le mot de passe de `sudo su`, qui ouvre `/root` et son drapeau.
+- **Confort** : Tab complète les commandes et les fichiers, ↑ / ↓ parcourent l'historique (mémorisé), Ctrl + C interrompt, Ctrl + L efface l'écran.
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **37 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **40 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -106,7 +118,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **37 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 37 jeux
+### Les 40 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -149,6 +161,7 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 37 | **Le Puits** | Roguelike ASCII | Façon *NetHack* : voir le détail plus bas. |
 | 38 | **Sac de Contrebande** | Autobattler d'inventaire | Façon *Backpack Battles* : range tes objets dans tes sacs, le combat se joue tout seul. |
 | 39 | **La Légende des Éclats** | Aventure + Randomizer | Façon *A Link to the Past* et son Randomizer : voir le détail plus bas. |
+| 40 | **Coupe-Circuit** | Infiltration | Façon *Intravenous* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -400,6 +413,21 @@ Une aventure vue de dessus façon *The Legend of Zelda: A Link to the Past*, ave
 - **Le reste** : fragments de cœur (4 = 1 cœur), rubis, boutique (bombes, flèches, potion, fée en flacon), Tunique d'azur, Bouclier miroir, Grand carquois, ennemis (gelées, soldats, archers, chauves-souris, chevaliers, tourelles), commandes tactiles sur téléphone.
 - **Récompenses** : crédits à chaque victoire, 6 pièces bleues la première fois puis 2 pour chaque nouvelle graine terminée.
 
+### Coupe-Circuit (en détail)
+
+Un jeu d'infiltration en vue de dessus façon *Intravenous* (`js/circuit-data.js` pour les missions et l'équipement, `js/circuit.js` pour la lumière, les gardes et les règles, `js/ui-circuit.js` pour le rendu et l'interface, `css/circuit.css`). Lieux et personnages originaux.
+
+- **La lumière** : chaque case a un niveau d'éclairage, calculé à partir des lampes alimentées. Une jauge de **visibilité** montre à quel point tu es exposé. Dans le noir, un garde ne te voit qu'à bout portant ; sous une lampe, il te repère de loin.
+- **Jouer avec le courant** : tirer dans une lampe l'éteint (avec un peu de bruit), couper un **disjoncteur** éteint d'un coup les lampes et les caméras qui en dépendent. Mais un garde part aussitôt le remettre, et dans le noir les gardes sortent leur **lampe torche**.
+- **Le bruit** : courir (Maj), tirer (le silencieux n'est pas muet), briser une vitre, faire sauter une serrure. Une **bouteille** lancée attire les gardes là où elle se brise. Les ondes de bruit s'affichent à l'écran.
+- **Les gardes** : une jauge se remplit quand ils te voient (« ? » ils viennent voir, « ! » ils t'ont repéré). Un garde alerté tire, crie pour appeler ses voisins et donne l'**alarme** par radio au bout de 3 secondes, sauf si tu le neutralises avant. Les **ouvriers** désarmés courent prévenir le garde le plus proche. Un **corps découvert** déclenche aussi l'alarme. Les **caméras** balaient la pièce et déclenchent l'alarme directement.
+- **Ce que tu peux faire** : étrangler (F, sans tuer) ou poignarder (V) un garde qui ne t'a pas vu ou qui te tourne le dos, **traîner et fouiller les corps** (E), **crocheter** une porte verrouillée (E maintenu) ou tirer dans la serrure, ramper dans les **conduits d'aération** (invisible et silencieux), ouvrir et fermer les portes, pirater un terminal.
+- **Les armes** : pistolet silencieux, fusil d'assaut récupéré sur les gardes en armure, taser. Les **chargeurs** sont gérés un par un, comme dans le jeu d'origine : recharger range le chargeur entamé et prend le plus plein.
+- **Avant chaque mission**, tu choisis ton équipement avec un budget de points (6 en Normal, 5 en Difficile) : chargeurs, bouteilles, kits de soin, crochets pro, semelles feutrées, taser.
+- **5 missions** : Chambre froide Kessler, Clinique du docteur Varga, Datacentre Ferroglyphe, Quais du Levant, Tour Halcyon. Les objectifs sont de pirater un terminal et/ou de neutraliser une cible, puis de rejoindre la sortie.
+- **Les notes** : **S Fantôme** (jamais repéré, aucun mort), **A Ombre**, **B Professionnel**, **C Boucher**. Le score compte aussi les renseignements ramassés et le temps.
+- **Récompenses** : des crédits à chaque réussite, 1 pièce bleue pour la première réussite d'une mission (3 pour la dernière) et 1 de plus pour le premier S.
+
 ### Le Puits (en détail)
 
 Un roguelike au tour par tour en ASCII, façon *NetHack* / *Rogue* (`js/roguelike.js` pour la logique, `js/ui-roguelike.js` pour l'affichage en caractères, `css/puits.css`).
@@ -566,6 +594,7 @@ easter-egg/
 ├── css/supersecret.css    style de Crypte Néon
 └── js/
     ├── secret-code.js     écoute le clavier et déclenche tous les codes (thèmes, pages, effets)
+    ├── terminal.js        le faux terminal NET//SH (code « terminal »), chargé à la demande
     ├── barcode-egg.js     les 5 clics sur le code-barres
     ├── cyberpsychosis.js  l'effet « cyberpsychosis »
     ├── arcade.js          navigation entre les jeux, portefeuille affiché, gain passif du Clicker, sauvegardes
@@ -602,7 +631,8 @@ easter-egg/
     ├── sniper.js, ui-sniper.js   Lunette : contrats, foule, balistique ; scène vectorielle et lunette
     ├── roguelike.js, ui-roguelike.js   Le Puits : génération, vision, monstres, objets ; affichage en caractères
     ├── legend-data.js, legend.js, ui-legend.js   La Légende des Éclats : monde et emplacements, moteur et randomizer, dessin et interface
-    ├── sfx.js             petits bruitages synthétisés partagés par les trois jeux ci-dessus
+    ├── circuit-data.js, circuit.js, ui-circuit.js   Coupe-Circuit : missions et équipement, lumière, gardes et règles ; rendu et interface
+    ├── sfx.js             petits bruitages synthétisés partagés par les jeux d'action (Ronin Néon, Essaim, Mode Combat, Coupe-Circuit…)
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
 
@@ -610,6 +640,7 @@ Côté site, `js/theme.js` applique le thème (une classe sur la balise `<html>`
 
 Quelques principes suivis dans le code :
 
+- **Chargement à la demande** : `arcade.js` ne télécharge le code d'un jeu (`ui-*.js` et ce qu'il importe) qu'à sa première ouverture, avec `import()`. Survoler ou viser une carte du hub précharge déjà le jeu. Le hub démarre ainsi avec environ deux fois moins de code (≈ 1,9 Mo au lieu de 3,9 Mo, 57 fichiers au lieu de 123).
 - **La logique est séparée de l'affichage** : les fichiers `<jeu>.js` ne touchent jamais à la page, ce qui permet de les tester seuls.
 - **Pas de dépendance** : tout est en modules JavaScript natifs. Les graphismes sont dessinés au canvas et la musique est générée avec Web Audio.
 - **Les sauvegardes sont vérifiées** au chargement : une valeur absurde ou modifiée à la main est corrigée.

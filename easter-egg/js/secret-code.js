@@ -10,6 +10,7 @@
 //   « nightcity »  lance tout de suite l'économiseur d'écran « Night City la nuit » (easter-egg/js/nightcity.js),
 //                  qui se lance aussi tout seul après 10 minutes d'inactivité
 //   « cyberpsychosis » glitch progressif de la page pendant quelques secondes (js/cyberpsychosis.js)
+//   « terminal »   ouvre un faux terminal Linux par-dessus la page (easter-egg/js/terminal.js)
 // Chargé sur index.html, veille.html et easter-egg/arcade.html.
 
 import { toggleTheme } from "../../js/theme.js";
@@ -22,6 +23,7 @@ export const BLACKWALL_CODE = "blackwall";
 export const PSYCHO_CODES = ["cyberpsycho", "cyberpsychosis"];
 export const TRAIL_CODE = "trail";
 export const NIGHTCITY_CODE = "nightcity";
+export const TERMINAL_CODE = "terminal";
 
 // Un code par thème : `theme` est le nom de la classe sur <html> (voir theme.js).
 export const THEME_CODES = [
@@ -134,6 +136,7 @@ function init() {
   const psychoMatchers = PSYCHO_CODES.map((code) => createMatcher(code));
   const trailMatcher = createMatcher(TRAIL_CODE);
   const nightMatcher = createMatcher(NIGHTCITY_CODE);
+  const terminalMatcher = createMatcher(TERMINAL_CODE);
   const themeMatchers = THEME_CODES.map((entry) => ({ ...entry, push: createMatcher(entry.code) }));
   const onArcade = document.body.classList.contains("arcade-page");
   let overlay = null;
@@ -217,6 +220,11 @@ function init() {
     if (page && !onArcade) unlock();
     const trail = trailMatcher(event.key);
     const night = nightMatcher(event.key);
+    if (terminalMatcher(event.key)) {
+      import("./terminal.js")
+        .then((module) => module.openTerminal())
+        .catch((error) => console.error("[terminal]", error));
+    }
 
 
     if (trail) {

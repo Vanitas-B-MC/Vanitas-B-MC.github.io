@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/gwent.css">
   <link rel="stylesheet" href="css/backpack.css">
   <link rel="stylesheet" href="css/legend.css">
+  <link rel="stylesheet" href="css/circuit.css">
   <link rel="stylesheet" href="css/climb.css">
   <link rel="stylesheet" href="css/doom.css">
   <link rel="stylesheet" href="css/drive.css">
@@ -58,7 +59,7 @@
     // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
     // À garder égal à BUILD dans js/wallet.js.
     (function () {
-      var EXPECTED = 18;
+      var EXPECTED = 20;
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (window.ARCADE_BUILD === EXPECTED) return;
@@ -461,6 +462,14 @@
             <span class="card-meta" id="meta-legend">Aucune aventure</span>
           </a>
         </li>
+        <li>
+          <a class="game-card chamfer" href="#circuit">
+            <span class="card-index">// 40</span>
+            <span class="card-name">Coupe-Circuit</span>
+            <span class="card-desc">Infiltration en vue de dessus façon Intravenous : reste dans l'ombre, tire dans les lampes, coupe les disjoncteurs, crochète les portes, rampe dans les conduits et cache les corps. 5 missions, notes de Fantôme à Boucher.</span>
+            <span class="card-meta" id="meta-circuit">Aucune mission réussie</span>
+          </a>
+        </li>
       </ul>
 
       <p class="hub-note">Ta progression est enregistrée dans ce navigateur (avec une copie automatique toutes les 10 minutes).
@@ -783,6 +792,12 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-legend" data-text="La Légende des Éclats" tabindex="-1">La Légende des Éclats</h2>
       <div class="game-body" id="legend-root"></div>
+    </section>
+
+    <section id="game-circuit" class="game-view" aria-labelledby="title-circuit" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-circuit" data-text="Coupe-Circuit" tabindex="-1">Coupe-Circuit</h2>
+      <div class="game-body" id="circuit-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->

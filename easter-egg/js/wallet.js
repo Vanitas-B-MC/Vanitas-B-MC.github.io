@@ -36,6 +36,7 @@ import { freshSniper, sanitizeSniper } from "./sniper.js";
 import { freshRogue, sanitizeRogue } from "./roguelike.js";
 import { freshBackpack, sanitizeBackpack } from "./backpack.js";
 import { freshLegend, sanitizeLegend } from "./legend.js";
+import { freshCircuit, sanitizeCircuit } from "./circuit.js";
 import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -50,7 +51,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 19;
+export const BUILD = 20;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -94,6 +95,7 @@ function freshData() {
     sniper: freshSniper(),   // Lunette : contrats remplis, records
     rogue: freshRogue(),     // Le Puits : partie en cours, meilleurs scores
     backpack: freshBackpack(), // Sac de Contrebande : partie en cours, statistiques
+    circuit: freshCircuit(),   // Coupe-Circuit : missions débloquées, records, notes, équipement choisi
     legend: freshLegend(),     // La Légende des Éclats : partie en cours (graine, objets), victoires, records
     achievements: [],
     hunt: freshHunt(),     // « Chasse aux Titans » : équipe, box, sac, badges et Titadex du RPG de capture
@@ -200,6 +202,7 @@ export function sanitize(raw) {
   data.rogue = sanitizeRogue(raw.rogue);
   data.backpack = sanitizeBackpack(raw.backpack);
   data.legend = sanitizeLegend(raw.legend);
+  data.circuit = sanitizeCircuit(raw.circuit);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -444,6 +447,7 @@ export function createWallet(storage = defaultStorage()) {
     saveRogue() { commit(); },
     saveBackpack() { commit(); },
     saveLegend() { commit(); },
+    saveCircuit() { commit(); },
 
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.
@@ -570,6 +574,12 @@ export function createWallet(storage = defaultStorage()) {
       if (cur === "souls") data.dungeon.souls -= n; else data[cur] -= n;
       av.owned.push(key);
       commit();
+      return true;
+    },
+    // Élément obtenu hors de la boutique de l'arcade (achat en euros à Néonville, tenue de travail…).
+    avatarGrant(key) {
+      if (!AVATAR_CATALOG.has(key)) return false;
+      if (!data.avatar.owned.includes(key)) { data.avatar.owned.push(key); commit(); }
       return true;
     },
     // Équipe un élément (ou une couleur) possédé. k : clé du look (hair, hairColor, bg…).

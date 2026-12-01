@@ -11,6 +11,7 @@
   padding: 16px; background: var(--surface); border: 1px solid var(--line-strong);
 }
 .life-portrait { width: 100%; height: auto; image-rendering: pixelated; }
+.life-loading { color: var(--muted); font-family: var(--font-mono); }
 .life-name { margin: 0; font-size: 24px; letter-spacing: .06em; text-transform: uppercase; }
 .life-date, .life-money { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
 .life-money { color: var(--yellow); }

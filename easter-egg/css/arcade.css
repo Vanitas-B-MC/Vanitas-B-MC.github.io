@@ -3134,3 +3134,6 @@ button.dk-card:hover:not(.is-off), button.dk-card:focus-visible { transform: tra
 .tt-fusiodex { margin: 10px 0; }
 .tt-fusiolist { display: flex; flex-wrap: wrap; gap: 6px; }
 .tt-fusio { display: grid; justify-items: center; width: 66px; font-size: 10px; text-align: center; color: var(--muted); }
+
+/* Jeu en cours de chargement (le code de chaque jeu n'est téléchargé qu'à sa première ouverture). */
+.game-loading { margin: 40px auto; text-align: center; font-family: var(--font-mono); color: var(--cyan); letter-spacing: .08em; }

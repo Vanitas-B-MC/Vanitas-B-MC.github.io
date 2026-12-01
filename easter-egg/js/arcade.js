@@ -3,48 +3,8 @@
 
 import { createWallet, BUILD } from "./wallet.js";
 import { perSecond, tick as clickerTick, offlineGain } from "./clicker.js";
-import { createSnakeUI } from "./ui-snake.js";
-import { createBlackjackUI } from "./ui-blackjack.js";
-import { createRouletteUI } from "./ui-roulette.js";
-import { createPlinkoUI } from "./ui-plinko.js";
-import { createRanchUI } from "./ui-ranch.js";
-import { createFishingUI } from "./ui-fishing.js";
-import { createRaceUI } from "./ui-race.js";
-import { createMinesUI, fmtTime } from "./ui-mines.js";
-import { createCrashUI } from "./ui-crash.js";
-import { createSlotsUI } from "./ui-slots.js";
-import { createClickerUI } from "./ui-clicker.js";
-import { createTetrisUI } from "./ui-tetris.js";
-import { createTowerDefenseUI } from "./ui-td.js";
-import { createSurvivorsUI } from "./ui-survivors.js";
-import { createBreachUI } from "./ui-breach.js";
-import { createHuntUI } from "./ui-hunt.js";
 import { SPECIES_IDS } from "./hunt-data.js";
-import { createDungeonUI } from "./ui-dungeon.js";
-import { createCityUI } from "./ui-city.js";
-import { createDeckUI } from "./ui-deck.js";
-import { createGardenUI } from "./ui-garden.js";
-import { createPokerUI } from "./ui-poker.js";
-import { createBarUI } from "./ui-bar.js";
-import { createCheckpointUI } from "./ui-checkpoint.js";
-import { createStocksUI } from "./ui-stocks.js";
 import { portfolioValue } from "./stocks.js";
-import { createBilliardUI } from "./ui-billiard.js";
-import { createGolfUI } from "./ui-golf.js";
-import { createGwentUI } from "./ui-gwent.js";
-import { createClimbUI } from "./ui-climb.js";
-import { createDoomUI } from "./ui-doom.js";
-import { createDriveUI } from "./ui-drive.js";
-import { createSurvivalUI } from "./ui-survival.js";
-import { createRoninUI } from "./ui-ronin.js";
-import { createShmupUI } from "./ui-shmup.js";
-import { createFightUI } from "./ui-fight.js";
-import { createFactoryUI } from "./ui-factory.js";
-import { createSniperUI } from "./ui-sniper.js";
-import { createRogueUI } from "./ui-roguelike.js";
-import { createBackpackUI } from "./ui-backpack.js";
-import { createLegendUI } from "./ui-legend.js";
-import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
 import { totalStars as gardenStars } from "./garden.js";
@@ -62,6 +22,9 @@ const HUNT_SPECIES = SPECIES_IDS.length;
 const $ = (selector) => document.querySelector(selector);
 const wallet = createWallet();
 
+// Temps du Démineur (même format que dans le jeu).
+const fmtTime = (s) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${s} s`);
+
 // Crée l'interface d'un jeu. Si elle échoue (élément manquant dans arcade.html, erreur de code…), ce jeu est désactivé
 // et les autres continuent de fonctionner ; l'erreur est affichée dans la console du navigateur (F12).
 function mount(create, selector) {
@@ -75,49 +38,97 @@ function mount(create, selector) {
   }
 }
 
+// Chargement à la demande : le code d'un jeu (ui-*.js et tout ce qu'il importe : dessins, cartes, données…) n'est
+// téléchargé qu'à sa première ouverture. La page de l'arcade s'ouvre ainsi beaucoup plus vite, surtout sur téléphone.
+// Survoler ou viser une carte du hub précharge déjà le jeu (voir plus bas), pour qu'il s'ouvre sans attendre.
+function lazy(title, load, exportName, selector) {
+  let ui = null;          // interface créée (une seule fois)
+  let pending = null;     // chargement en cours
+  let wanted = false;     // le joueur est sur ce jeu (il peut repartir avant la fin du chargement)
+  let loadingEl = null;
+
+  function fetchModule() {
+    pending ||= load().catch((error) => { pending = null; throw error; });
+    return pending;
+  }
+
+  return {
+    title,
+    preload() { fetchModule().catch(() => {}); },
+    ui: {
+      activate() {
+        wanted = true;
+        if (ui) { ui.activate(); return; }
+        const root = $(selector);
+        if (root && !loadingEl) {
+          loadingEl = document.createElement("p");
+          loadingEl.className = "game-loading";
+          loadingEl.setAttribute("role", "status");
+          loadingEl.textContent = "Chargement du jeu…";
+          root.append(loadingEl);
+        }
+        fetchModule().then((mod) => {
+          loadingEl?.remove();
+          loadingEl = null;
+          if (!ui) ui = mount(mod[exportName], selector);
+          if (wanted) ui.activate();
+        }, (error) => {
+          console.error(`[arcade] ${title} : chargement impossible`, error);
+          if (loadingEl) loadingEl.textContent = "Impossible de charger ce jeu (connexion coupée ?). Recharge la page pour réessayer.";
+        });
+      },
+      deactivate() {
+        wanted = false;
+        ui?.deactivate();
+      }
+    }
+  };
+}
+
 const HUB_TITLE = "ARCADE // zone secrète — Mathieu Contamin";
 
 const GAMES = {
-  snake: { title: "Data Snake", ui: mount(createSnakeUI, "#game-snake") },
-  blackjack: { title: "Blackjack", ui: mount(createBlackjackUI, "#blackjack-root") },
-  roulette: { title: "Roulette", ui: mount(createRouletteUI, "#roulette-root") },
-  plinko: { title: "Plinko", ui: mount(createPlinkoUI, "#plinko-root") },
-  ranch: { title: "Vallée Néon", ui: mount(createRanchUI, "#ranch-root") },
-  fishing: { title: "Grand Bleu", ui: mount(createFishingUI, "#fishing-root") },
-  race: { title: "Courses d'IA", ui: mount(createRaceUI, "#race-root") },
-  mines: { title: "Démineur", ui: mount(createMinesUI, "#mines-root") },
-  crash: { title: "Crash", ui: mount(createCrashUI, "#crash-root") },
-  slots: { title: "Machine à sous", ui: mount(createSlotsUI, "#slots-root") },
-  clicker: { title: "Mineur de données", ui: mount(createClickerUI, "#clicker-root") },
-  tetris: { title: "Tetris", ui: mount(createTetrisUI, "#tetris-root") },
-  td: { title: "Pare-feu", ui: mount(createTowerDefenseUI, "#td-root") },
-  survivors: { title: "Survivor Arena", ui: mount(createSurvivorsUI, "#survivors-root") },
-  breach: { title: "Breach Protocol", ui: mount(createBreachUI, "#breach-root") },
-  hunt: { title: "Chasse aux Titans", ui: mount(createHuntUI, "#hunt-root") },
-  dungeon: { title: "Donjon", ui: mount(createDungeonUI, "#dungeon-root") },
-  city: { title: "Cité des Âges", ui: mount(createCityUI, "#city-root") },
-  deck: { title: "Grimoire Néon", ui: mount(createDeckUI, "#deck-root") },
-  garden: { title: "Potager Néon", ui: mount(createGardenUI, "#garden-root") },
-  poker: { title: "Main Chromée", ui: mount(createPokerUI, "#poker-root") },
-  bar: { title: "Le Dernier Verre", ui: mount(createBarUI, "#bar-root") },
-  checkpoint: { title: "Poste-frontière 7", ui: mount(createCheckpointUI, "#checkpoint-root") },
-  stocks: { title: "Bourse de Night City", ui: mount(createStocksUI, "#stocks-root") },
-  billiard: { title: "Billard néon", ui: mount(createBilliardUI, "#billiard-root") },
-  golf: { title: "Mini-golf néon", ui: mount(createGolfUI, "#golf-root") },
-  gwent: { title: "Duel Néon", ui: mount(createGwentUI, "#gwent-root") },
-  climb: { title: "Ascension", ui: mount(createClimbUI, "#climb-root") },
-  doom: { title: "Purge Néon", ui: mount(createDoomUI, "#doom-root") },
-  drive: { title: "Néon Drive", ui: mount(createDriveUI, "#drive-root") },
-  survival: { title: "Profondeurs", ui: mount(createSurvivalUI, "#survival-root") },
-  ronin: { title: "Ronin Néon", ui: mount(createRoninUI, "#ronin-root") },
-  shmup: { title: "Essaim", ui: mount(createShmupUI, "#shmup-root") },
-  fight: { title: "Mode Combat", ui: mount(createFightUI, "#fight-root") },
-  factory: { title: "Usine Néon", ui: mount(createFactoryUI, "#factory-root") },
-  sniper: { title: "Lunette", ui: mount(createSniperUI, "#sniper-root") },
-  rogue: { title: "Le Puits", ui: mount(createRogueUI, "#rogue-root") },
-  backpack: { title: "Sac de Contrebande", ui: mount(createBackpackUI, "#backpack-root") },
-  legend: { title: "La Légende des Éclats", ui: mount(createLegendUI, "#legend-root") },
-  avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
+  snake: lazy("Data Snake", () => import("./ui-snake.js"), "createSnakeUI", "#game-snake"),
+  blackjack: lazy("Blackjack", () => import("./ui-blackjack.js"), "createBlackjackUI", "#blackjack-root"),
+  roulette: lazy("Roulette", () => import("./ui-roulette.js"), "createRouletteUI", "#roulette-root"),
+  plinko: lazy("Plinko", () => import("./ui-plinko.js"), "createPlinkoUI", "#plinko-root"),
+  ranch: lazy("Vallée Néon", () => import("./ui-ranch.js"), "createRanchUI", "#ranch-root"),
+  fishing: lazy("Grand Bleu", () => import("./ui-fishing.js"), "createFishingUI", "#fishing-root"),
+  race: lazy("Courses d'IA", () => import("./ui-race.js"), "createRaceUI", "#race-root"),
+  mines: lazy("Démineur", () => import("./ui-mines.js"), "createMinesUI", "#mines-root"),
+  crash: lazy("Crash", () => import("./ui-crash.js"), "createCrashUI", "#crash-root"),
+  slots: lazy("Machine à sous", () => import("./ui-slots.js"), "createSlotsUI", "#slots-root"),
+  clicker: lazy("Mineur de données", () => import("./ui-clicker.js"), "createClickerUI", "#clicker-root"),
+  tetris: lazy("Tetris", () => import("./ui-tetris.js"), "createTetrisUI", "#tetris-root"),
+  td: lazy("Pare-feu", () => import("./ui-td.js"), "createTowerDefenseUI", "#td-root"),
+  survivors: lazy("Survivor Arena", () => import("./ui-survivors.js"), "createSurvivorsUI", "#survivors-root"),
+  breach: lazy("Breach Protocol", () => import("./ui-breach.js"), "createBreachUI", "#breach-root"),
+  hunt: lazy("Chasse aux Titans", () => import("./ui-hunt.js"), "createHuntUI", "#hunt-root"),
+  dungeon: lazy("Donjon", () => import("./ui-dungeon.js"), "createDungeonUI", "#dungeon-root"),
+  city: lazy("Cité des Âges", () => import("./ui-city.js"), "createCityUI", "#city-root"),
+  deck: lazy("Grimoire Néon", () => import("./ui-deck.js"), "createDeckUI", "#deck-root"),
+  garden: lazy("Potager Néon", () => import("./ui-garden.js"), "createGardenUI", "#garden-root"),
+  poker: lazy("Main Chromée", () => import("./ui-poker.js"), "createPokerUI", "#poker-root"),
+  bar: lazy("Le Dernier Verre", () => import("./ui-bar.js"), "createBarUI", "#bar-root"),
+  checkpoint: lazy("Poste-frontière 7", () => import("./ui-checkpoint.js"), "createCheckpointUI", "#checkpoint-root"),
+  stocks: lazy("Bourse de Night City", () => import("./ui-stocks.js"), "createStocksUI", "#stocks-root"),
+  billiard: lazy("Billard néon", () => import("./ui-billiard.js"), "createBilliardUI", "#billiard-root"),
+  golf: lazy("Mini-golf néon", () => import("./ui-golf.js"), "createGolfUI", "#golf-root"),
+  gwent: lazy("Duel Néon", () => import("./ui-gwent.js"), "createGwentUI", "#gwent-root"),
+  climb: lazy("Ascension", () => import("./ui-climb.js"), "createClimbUI", "#climb-root"),
+  doom: lazy("Purge Néon", () => import("./ui-doom.js"), "createDoomUI", "#doom-root"),
+  drive: lazy("Néon Drive", () => import("./ui-drive.js"), "createDriveUI", "#drive-root"),
+  survival: lazy("Profondeurs", () => import("./ui-survival.js"), "createSurvivalUI", "#survival-root"),
+  ronin: lazy("Ronin Néon", () => import("./ui-ronin.js"), "createRoninUI", "#ronin-root"),
+  shmup: lazy("Essaim", () => import("./ui-shmup.js"), "createShmupUI", "#shmup-root"),
+  fight: lazy("Mode Combat", () => import("./ui-fight.js"), "createFightUI", "#fight-root"),
+  factory: lazy("Usine Néon", () => import("./ui-factory.js"), "createFactoryUI", "#factory-root"),
+  sniper: lazy("Lunette", () => import("./ui-sniper.js"), "createSniperUI", "#sniper-root"),
+  rogue: lazy("Le Puits", () => import("./ui-roguelike.js"), "createRogueUI", "#rogue-root"),
+  backpack: lazy("Sac de Contrebande", () => import("./ui-backpack.js"), "createBackpackUI", "#backpack-root"),
+  legend: lazy("La Légende des Éclats", () => import("./ui-legend.js"), "createLegendUI", "#legend-root"),
+  circuit: lazy("Coupe-Circuit", () => import("./ui-circuit.js"), "createCircuitUI", "#circuit-root"),
+  avatar: lazy("Personnage", () => import("./ui-avatar.js"), "createAvatarUI", "#avatar-root")
 };
 
 
@@ -240,6 +251,9 @@ function renderWallet() {
   const lg = wallet.data.legend;
   const metaLg = $("#meta-legend");
   if (metaLg && lg) metaLg.textContent = lg.run ? `En cours · graine ${lg.run.seed} · ${lg.run.shards} / 3 éclats` : lg.wins ? `Victoires : ${lg.wins} · ${lg.seedsWon.length} graine${lg.seedsWon.length > 1 ? "s" : ""} réussie${lg.seedsWon.length > 1 ? "s" : ""}` : "Aucune aventure";
+  const cc = wallet.data.circuit;
+  const metaCc = $("#meta-circuit");
+  if (metaCc && cc) { const n = Object.keys(cc.best).length; const gh = Object.keys(cc.ghosts).length; metaCc.textContent = n ? `Missions réussies : ${n} / 5${gh ? ` · ${gh} en Fantôme` : ""}` : "Aucune mission réussie"; }
   const pu = wallet.data.rogue;
   const metaPu = $("#meta-rogue");
   if (metaPu && pu) metaPu.textContent = pu.run ? `Partie en cours · niveau ${pu.run.depth}` : pu.bestDepth ? `Plus profond : niveau ${pu.bestDepth}${pu.wins ? ` · ${pu.wins} victoire${pu.wins > 1 ? "s" : ""}` : ""}` : "Aucune descente";
@@ -304,6 +318,7 @@ const sections = {
   rogue: $("#game-rogue"),
   backpack: $("#game-backpack"),
   legend: $("#game-legend"),
+  circuit: $("#game-circuit"),
   avatar: $("#game-avatar")
 };
 let current = null;
@@ -334,6 +349,16 @@ function route() {
 
 window.addEventListener("hashchange", route);
 route();
+
+// Préchargement : dès qu'on survole, touche ou vise au clavier la carte d'un jeu, son code commence à arriver.
+const preloadFrom = (event) => {
+  const card = event.target instanceof Element && event.target.closest('a.game-card[href^="#"]');
+  const id = card?.getAttribute("href").slice(1);
+  if (id && id in GAMES) GAMES[id].preload();
+};
+hub.addEventListener("pointerover", preloadFrom);
+hub.addEventListener("focusin", preloadFrom);
+hub.addEventListener("touchstart", preloadFrom, { passive: true });
 
 /* ---------- Gain passif du Clicker (continue même quand on joue à autre chose) ----------
    Les données minées par les bâtiments vont dans la banque du Clicker et sont aussi versées en crédits. */

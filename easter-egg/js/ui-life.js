@@ -1,19 +1,23 @@
 // js/ui-life.js — interface du simulateur de vie « Néonville » (page secrète personnage.html).
 // Colonne de gauche : portrait animé, date, argent, besoins, compétences. À droite : le lieu, ses actions, les trajets
-// et le journal. La garde-robe (perso-ui) s'ouvre dans une fenêtre : chez soi pour s'habiller, à la boutique pour acheter.
+// et le journal. Le personnage est l'avatar kawaii de l'arcade (onglet « Personnage ») : sa garde-robe (ui-avatar.js)
+// s'ouvre dans une fenêtre, chez soi pour s'habiller, à la boutique Lumen pour acheter en euros.
 
 import { h } from "./ui.js";
-import { drawPortrait, loadLook, lookReady } from "./perso-art.js";
+import { drawAvatar } from "./avatar-art.js";
 import { LOCATIONS, NEEDS, SKILLS, NPCS, JOBS, RENT } from "./life-data.js";
 import {
   SAVE_KEY, freshLife, sanitizeLife, actionsHere, doAction, travel, travelTime, currentEvent, chooseEvent, wait,
   dateText, isNight, friendLevel, daysToRent, npcsHere
 } from "./life.js";
-import { createPersoUI } from "./ui-perso.js";
+import { createAvatarUI } from "./ui-avatar.js";
+import { euroPrice, styleOf } from "./life-avatar.js";
 
-export function createLifeUI(root, wallet, store, life) {
+export function createLifeUI(root, wallet, life) {
   let shopOpen = false;
-  const ctx = () => ({ style: store.style(), grant: (key) => store.grant(key) });
+  const look = () => wallet.data.avatar.look;
+  const style = () => styleOf(look());
+  const ctx = () => ({ style: style(), grant: (key) => wallet.avatarGrant(key) });
   const save = life.save;
   const S = () => life.state;
 
@@ -61,7 +65,9 @@ export function createLifeUI(root, wallet, store, life) {
     friendsList);
   document.body.append(wardrobe, friends);
 
-  const persoUI = createPersoUI(wardrobeRoot, wallet, store, { shop: () => shopOpen });
+  const persoUI = createAvatarUI(wardrobeRoot, wallet, {
+    euro: { shop: () => shopOpen, money: () => life.purse.money, spend: (n) => life.purse.spend(n), priceOf: euroPrice }
+  });
   wardrobe.addEventListener("close", () => { persoUI.deactivate(); shopOpen = false; render(); });
 
   function openWardrobe(shop) {
@@ -120,7 +126,7 @@ export function createLifeUI(root, wallet, store, life) {
     infoEl.replaceChildren(
       h("p", {}, h("strong", {}, "Boulot : "), jobs),
       h("p", {}, h("strong", {}, "Frigo : "), `${s.inv.ingredients} ingrédient(s), ${s.inv.repas} plat(s), ${s.inv.snack} snack(s)`),
-      h("p", {}, h("strong", {}, "Style : "), String(store.style()), last !== undefined ? h("span", {}, ` · dernier examen ${last}/20`) : ""));
+      h("p", {}, h("strong", {}, "Style : "), String(style()), last !== undefined ? h("span", {}, ` · dernier examen ${last}/20`) : ""));
     wardrobeBtn.disabled = s.started && s.loc !== "chambre";
     wardrobeBtn.title = wardrobeBtn.disabled ? "Ta garde-robe est chez toi" : "";
   }
@@ -193,17 +199,17 @@ export function createLifeUI(root, wallet, store, life) {
   }
 
   // Portrait animé (clignements), sur le fond du lieu.
-  const anim = { frame: 0, blink: 0, nextBreath: 0, nextBlink: 0, blinkEnd: 0 };
-  const lookHere = () => ({ ...store.state.look, bg: LOCATIONS[S().loc].bg || store.state.look.bg });
+  const anim = { blink: 0, nextBlink: 0, blinkEnd: 0 };
   function drawSide() {
-    const look = lookHere();
-    if (!lookReady(look)) { loadLook(look).then(drawSide, () => {}); }
-    drawPortrait(portrait, look, 2, anim.frame, anim.blink);
+    const l = look();
+    const here = { ...l, bg: (S().started && LOCATIONS[S().loc].bg) || l.bg };
+    // Clignement : yeux fermés un instant (sauf si le personnage les a déjà fermés).
+    if (anim.blink && l.eyes !== "endormi") here.eyes = "endormi";
+    drawAvatar(portrait, here, 6);
   }
   setInterval(() => {
     const now = performance.now();
     let ch = false;
-    // Pas de respiration (le corps bougeait sous les vêtements) : seulement le clignement des yeux.
     if (anim.blink && now >= anim.blinkEnd) { anim.blink = 0; ch = true; }
     if (!anim.blink && now >= anim.nextBlink) { anim.blink = 1; anim.blinkEnd = now + 150; anim.nextBlink = now + 2500 + Math.random() * 3500; ch = true; }
     if (ch && !document.hidden) drawSide();
@@ -216,12 +222,12 @@ export function createLifeUI(root, wallet, store, life) {
     drawSide();
   }
 
-  store.subscribe(() => { renderSide(); drawSide(); });
+  wallet.subscribe(() => { renderSide(); drawSide(); });
   render();
   return { render };
 }
 
-// Sauvegarde du simulateur (séparée de la garde-robe et du portefeuille de l'arcade).
+// Sauvegarde du simulateur (séparée du portefeuille de l'arcade, où vit le personnage).
 export function createLifeSave() {
   let ls = null;
   try { ls = window.localStorage; } catch { ls = null; }

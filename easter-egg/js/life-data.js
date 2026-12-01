@@ -30,11 +30,11 @@ const onceToday = (S, key, max = 1) => (S.done[`${key}:${S.day}`] || 0) < max;
 const markToday = (S, key) => { S.done[`${key}:${S.day}`] = (S.done[`${key}:${S.day}`] || 0) + 1; };
 
 /* ---------- Lieux ---------- */
-// zone : sert à calculer la durée des trajets. bg : fond du personnage (perso-art.js).
+// zone : sert à calculer la durée des trajets. bg : fond du personnage (fonds de avatar-art.js).
 
 export const LOCATIONS = {
   chambre: {
-    name: "Ton appartement", to: "chez toi", zone: 0, bg: "chambre",
+    name: "Ton appartement", to: "chez toi", zone: 0, bg: "nuit",
     text: (S) => at(S, 22, 6) ? "Un petit studio sous les toits. Les néons de la ville clignotent derrière la fenêtre." : "Ton petit studio : un lit, un bureau, une plaque de cuisson et une penderie qui déborde.",
     actions: [
       { id: "dormir", group: "Repos", label: "Dormir jusqu'au matin", time: 0, sleep: true, noEvent: true,
@@ -77,7 +77,7 @@ export const LOCATIONS = {
     ]
   },
   lycee: {
-    name: "Lycée Néon", to: "au lycée", zone: 2, bg: "lycee",
+    name: "Lycée Néon", to: "au lycée", zone: 2, bg: "ciel",
     text: (S) => weekend(S) ? "Le lycée est fermé le week-end. Seule la cour reste ouverte." : at(S, 8, 17) ? "Couloirs pleins, sonneries, odeur de craie et de café de la salle des profs." : "Le lycée est désert à cette heure.",
     actions: [
       { id: "cours", group: "École", label: "Assister au cours (1 h)", time: 60, energy: 8,
@@ -108,7 +108,7 @@ export const LOCATIONS = {
     ]
   },
   cafe: {
-    name: "Café Kawa", to: "au café Kawa", zone: 1, bg: "cafe",
+    name: "Café Kawa", to: "au café Kawa", zone: 1, bg: "arcade",
     text: () => "Un café cosy plein de plantes et de lampes dépareillées. Ça sent le chocolat chaud et les pâtisseries.",
     actions: [
       { id: "cafe-boire", group: "Repas", label: "Boire un café", time: 15, cost: (S) => (S.flags.kenji ? 2 : 4), when: open(7, 20),
@@ -120,7 +120,7 @@ export const LOCATIONS = {
     ]
   },
   centre: {
-    name: "Centre commercial Lumen", to: "au centre commercial", zone: 2, bg: "centre",
+    name: "Centre commercial Lumen", to: "au centre commercial", zone: 2, bg: "synthwave",
     text: () => "Trois étages de boutiques, une fontaine holographique et une salle d'arcade qui clignote au dernier étage.",
     actions: [
       { id: "boutique", group: "Boutiques", label: "Boutique de vêtements Lumen", time: 0, shop: true, noEvent: true, when: open(10, 20), do: () => {} },
@@ -133,7 +133,7 @@ export const LOCATIONS = {
     ]
   },
   parc: {
-    name: "Parc des Lucioles", to: "au parc", zone: 1, bg: "parc",
+    name: "Parc des Lucioles", to: "au parc", zone: 1, bg: "sakura",
     text: (S) => at(S, 21, 6) ? "Le parc est sombre ; les lucioles artificielles éclairent faiblement les allées." : "Pelouses, étang aux canards, joggeurs et un kiosque où joue parfois un groupe.",
     actions: [
       { id: "courir", group: "Activités", label: "Courir (1 h)", time: 60, energy: 15, do: (S, A) => { A.skill("sport", 3); A.need("hygiene", -18); A.need("mood", 5); A.need("energy", -6); } },
@@ -145,7 +145,7 @@ export const LOCATIONS = {
     ]
   },
   gym: {
-    name: "Salle Pulse", to: "à la salle de sport", zone: 2, bg: "gym",
+    name: "Salle Pulse", to: "à la salle de sport", zone: 2, bg: "matrix",
     text: () => "Machines, tapis, musique à fond et une coach qui encourage tout le monde.",
     actions: [
       { id: "muscu", group: "Activités", label: "S'entraîner (1 h)", time: 60, energy: 15, cost: (S) => (S.flags.maya ? 0 : 5), when: open(6, 22),
@@ -155,7 +155,7 @@ export const LOCATIONS = {
     ]
   },
   plage: {
-    name: "Plage du Port", to: "à la plage", zone: 4, bg: "plage",
+    name: "Plage du Port", to: "à la plage", zone: 4, bg: "ciel",
     text: () => "Sable blanc, vagues tranquilles et la silhouette des tours de Néonville au loin.",
     actions: [
       { id: "baignade", group: "Activités", label: "Se baigner (1 h)", time: 60, energy: 10, when: open(8, 20), do: (S, A) => { A.skill("sport", 2.2); A.need("mood", 12); A.need("hygiene", 10); } },
@@ -181,10 +181,10 @@ export const LOCATIONS = {
 // req : compétences demandées ; pay : € de l'heure (augmente avec la compétence) ; tips : pourboires possibles (× style).
 
 export const JOBS = {
-  cafe: { name: "Serveur·se au café Kawa", loc: "cafe", hours: [8, 20], pay: 8, tips: 3, skill: "charisme", req: {}, outfit: "outfit:serveur", hello: "Kenji te montre la machine à café." },
-  livreur: { name: "Livreur·se à vélo", loc: "rue", hours: [10, 23], pay: 9, tips: 2, skill: "sport", req: { sport: 10 }, outfit: "outfit:livreur", hello: "Voici ton sac isotherme et ton vélo." },
+  cafe: { name: "Serveur·se au café Kawa", loc: "cafe", hours: [8, 20], pay: 8, tips: 3, skill: "charisme", req: {}, outfit: "top:uniforme", hello: "Kenji te montre la machine à café." },
+  livreur: { name: "Livreur·se à vélo", loc: "rue", hours: [10, 23], pay: 9, tips: 2, skill: "sport", req: { sport: 10 }, outfit: "head:casquette", hello: "Voici ton sac isotherme et ton vélo." },
   boutique: { name: "Vendeur·se chez Lumen", loc: "centre", hours: [10, 20], pay: 11, tips: 0, skill: "charisme", req: { charisme: 18 }, hello: "Badge, sourire, et c'est parti." },
-  coach: { name: "Assistant·e coach", loc: "gym", hours: [7, 21], pay: 13, tips: 0, skill: "sport", req: { sport: 35 }, outfit: "outfit:sport", hello: "Maya te confie le cours du soir." },
+  coach: { name: "Assistant·e coach", loc: "gym", hours: [7, 21], pay: 13, tips: 0, skill: "sport", req: { sport: 35 }, outfit: "top:sweat", hello: "Maya te confie le cours du soir." },
   tuteur: { name: "Tuteur·rice au lycée", loc: "lycee", hours: [16, 19], pay: 14, tips: 0, skill: "etudes", req: { etudes: 40 }, hello: "Mme Roux te présente tes premiers élèves." },
   netrunner: { name: "Netrunner freelance", loc: "quartier", hours: [19, 3], pay: 22, tips: 6, skill: "piratage", req: { piratage: 30 }, hello: "Victor te passe un deck reconditionné. « Pas de bêtises. »" }
 };

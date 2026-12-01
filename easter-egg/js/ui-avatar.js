@@ -9,7 +9,10 @@ const PALETTES = { colors: { list: COLORS, prefix: "color" }, skins: { list: SKI
 const BIG = 7;     // agrandissement de l'aperçu principal
 const SMALL = 2;   // agrandissement des vignettes
 
-export function createAvatarUI(root, wallet) {
+// opts.euro (page Néonville) : { shop() → booléen, money() → €, spend(n) → booléen, priceOf(it) → € ou null }.
+// Les éléments se paient alors en euros, et seulement à la boutique (shop() vrai) ; ailleurs on ne fait que s'habiller.
+export function createAvatarUI(root, wallet, opts = {}) {
+  const euro = opts.euro || null;
   let slot = SLOTS[0].id;
   let preview = null;      // { k, value, key } : élément non possédé essayé sur l'aperçu
   let active = false;
@@ -19,8 +22,10 @@ export function createAvatarUI(root, wallet) {
   const av = () => wallet.data.avatar;
   const data = () => wallet.data;
   const balance = (cur) => (cur === "souls" ? data().dungeon.souls : data()[cur]);
-  const canAfford = (it) => !!it.price && balance(it.price.cur) >= it.price.n;
-  const priceText = (p) => `${fmtShort(p.n)} ${CURRENCIES[p.cur].icon}`;
+  const euroPrice = (it) => (euro ? euro.priceOf(it) : null);
+  const canAfford = (it) => (euro ? euro.shop() && euroPrice(it) !== null && euro.money() >= euroPrice(it)
+    : !!it.price && balance(it.price.cur) >= it.price.n);
+  const priceText = (it) => (euro ? `${euroPrice(it)} €` : `${fmtShort(it.price.n)} ${CURRENCIES[it.price.cur].icon}`);
   const has = (key) => owns(av(), data(), key);
 
   /* ---------- Structure ---------- */
@@ -63,7 +68,10 @@ export function createAvatarUI(root, wallet) {
   }
 
   function buy(it, k) {
-    if (!wallet.avatarBuy(it.key)) { notice = "Pas assez de " + CURRENCIES[it.price.cur].name + "."; render(true); return; }
+    const ok = euro
+      ? euro.shop() && euroPrice(it) !== null && euro.spend(euroPrice(it)) && wallet.avatarGrant(it.key)
+      : wallet.avatarBuy(it.key);
+    if (!ok) { notice = euro ? "Pas assez d'euros." : "Pas assez de " + CURRENCIES[it.price.cur].name + "."; render(true); return; }
     notice = `${it.name} débloqué !`;
     wallet.avatarEquip(k, it.id);
     preview = null;
@@ -122,10 +130,11 @@ export function createAvatarUI(root, wallet) {
     if (equipped) return h("span", { class: "av-state av-equipped" }, "Équipé");
     if (has(it.key)) return h("span", { class: "av-state" }, isFree(it) ? "Gratuit" : "Possédé");
     if (it.req) return h("span", { class: "av-state av-locked", title: reqOf(it).text }, `🔒 ${reqOf(it).progress(data())}`);
+    if (euro && !euro.shop()) return h("span", { class: "av-state av-locked", title: "À acheter à la boutique Lumen" }, `${priceText(it)} · boutique`);
     return h("button", {
       class: "button button-primary av-buy", type: "button", disabled: !canAfford(it),
       onclick: (e) => { e.stopPropagation(); buy(it, k); }
-    }, priceText(it.price));
+    }, priceText(it));
   }
 
   function renderPreviewBar() {
@@ -138,7 +147,9 @@ export function createAvatarUI(root, wallet) {
       h("span", {}, "Essai : ", h("strong", {}, it.name), " ", rarityBadge(it)),
       it.req
         ? h("span", { class: "av-req" }, `🔒 ${reqOf(it).text} (${reqOf(it).progress(data())})`)
-        : h("button", { class: "button button-primary av-buy", type: "button", disabled: !canAfford(it), onclick: () => buy(it, k) }, `Acheter · ${priceText(it.price)}`),
+        : euro && !euro.shop()
+          ? h("span", { class: "av-req" }, `En vente à la boutique Lumen · ${priceText(it)}`)
+          : h("button", { class: "button button-primary av-buy", type: "button", disabled: !canAfford(it), onclick: () => buy(it, k) }, `Acheter · ${priceText(it)}`),
       h("button", { class: "link-button", type: "button", onclick: () => { preview = null; render(true); } }, "Annuler"));
   }
 
@@ -187,7 +198,8 @@ export function createAvatarUI(root, wallet) {
   }
 
   function renderInfo() {
-    balancesEl.replaceChildren(...Object.entries(CURRENCIES).map(([cur, c]) =>
+    if (euro) balancesEl.replaceChildren(h("span", { class: "av-bal av-bal-euro" }, `${Math.floor(euro.money())} €`, h("span", { class: "visually-hidden" }, " en poche")));
+    else balancesEl.replaceChildren(...Object.entries(CURRENCIES).map(([cur, c]) =>
       h("span", { class: `av-bal av-bal-${cur}` }, `${c.icon} ${fmtShort(balance(cur))}`, h("span", { class: "visually-hidden" }, ` ${c.name}`))));
     const all = [...CATALOG.values()];
     const got = all.filter((it) => has(it.key)).length;
@@ -201,7 +213,7 @@ export function createAvatarUI(root, wallet) {
     const s = SLOTS.find((x) => x.id === slot);
     const pal = s.palette ? PALETTES[s.palette].list.map((c) => CATALOG.get(`${PALETTES[s.palette].prefix}:${c.id}`)) : [];
     const flags = [...items, ...pal].map((it) => (has(it.key) ? 2 : canAfford(it) ? 1 : 0)).join("");
-    return JSON.stringify([av(), flags, preview?.key, slot]);
+    return JSON.stringify([av(), flags, preview?.key, slot, euro ? euro.shop() : 0]);
   }
 
   function render(force = false) {

@@ -4,20 +4,20 @@
 
 const CLICKS = 5;          // nombre de clics nécessaires
 const CLICK_WINDOW = 1500; // délai max entre deux clics (ms)
-const SHOW_MS = 5000;      // durée de l'identité alternative
-const GLITCH_MS = 500;     // durée de chaque glitch
+const SHOW_MS = 3000;      // durée de l'identité alternative
+const GLITCH_MS = 1500;     // durée de chaque glitch
 
 // Contenu alternatif : modifie-le librement.
 const ALTER = {
   // [libellé, valeur, icône facultative]
   fields: [
     ["Nom", "Vanitas B. Blade"],
-    ["Rôle", "Mercenaire"],
-    ["Statut", "Edgerunner", "../assets/edgerunner-symbol.png"],
+    ["Rôle", "Chasseur"],
+    ["Statut", "Légende de Night City"],
   ],
   // Texte affiché sous les champs (une ligne par élément). Mets ici le texte de ton choix.
   lines: [
-    "Who's Ready For Tomorrow",
+    "Never fade away",
   ],
 };
 

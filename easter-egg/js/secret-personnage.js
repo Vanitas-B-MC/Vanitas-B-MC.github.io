@@ -1,5 +1,5 @@
 // Code secret « personnage » : taper ce mot au clavier dans l'arcade
-// ouvre la page cachée easter-egg/personnage.html (personnage détaillé de l'OC + garde-robe).
+// ouvre la page cachée easter-egg/personnage.html (Néonville, avec l'avatar de l'onglet Personnage).
 // Même principe que secret-supersecret.js, indépendant des autres codes.
 // Tout est dans un bloc : les scripts classiques partagent leurs noms globaux avec secret-supersecret.js.
 

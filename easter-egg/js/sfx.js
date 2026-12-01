@@ -1,4 +1,4 @@
-// js/sfx.js — petits bruitages synthétisés (Web Audio), partagés par Ronin Néon, Essaim et Mode Combat.
+// js/sfx.js — petits bruitages synthétisés (Web Audio), partagés par Ronin Néon, Essaim, Mode Combat et Coupe-Circuit.
 // Chaque son est une note qui glisse d'une fréquence à une autre, avec un peu de bruit blanc en option.
 // createSfx(enabled) : enabled() dit si le son est activé (réglage enregistré dans la sauvegarde du jeu).
 

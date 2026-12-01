@@ -1,0 +1,45 @@
+/* css/circuit.css — « Coupe-Circuit » (infiltration en vue de dessus façon Intravenous). Préfixe cc-. */
+
+.cc-stage { background: #04040a; padding: 6px; position: relative; }
+.cc-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; cursor: none; touch-action: none; }
+.cc-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.cc-panel { display: grid; gap: 12px; margin-top: 12px; }
+.cc-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.cc-level { display: grid; gap: 2px; padding: 10px 12px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); cursor: pointer; font: inherit; }
+.cc-level:hover:not(:disabled) { border-color: var(--cyan); }
+.cc-level:disabled { opacity: .45; cursor: not-allowed; }
+.cc-level.is-current { border-color: var(--yellow, #fcee0a); }
+.cc-level-n { font: 700 12px var(--font-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.cc-level-name { font: 700 16px var(--font-display); }
+.cc-level-best { font: 13px var(--font-mono); color: var(--yellow, #fcee0a); }
+
+.cc-brief { text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; padding: 16px; background: var(--surface); }
+.cc-brief .subhead { margin: 0 0 8px; }
+.cc-brief-text p { margin: 0 0 8px; line-height: 1.55; }
+.cc-gear { display: grid; gap: 6px; align-content: start; }
+.cc-points { margin: 0 0 4px; font: 700 14px var(--font-mono); color: var(--cyan); }
+.cc-gear-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line-strong); }
+.cc-gear-info small { display: block; color: var(--muted); font-size: 12px; }
+.cc-gear-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.cc-gear-n { min-width: 42px; text-align: center; font: 13px var(--font-mono); }
+.cc-step { width: 30px; height: 30px; color: var(--text); background: #0c0c14; border: 1px solid var(--line-strong); font: 700 16px var(--font-mono); cursor: pointer; }
+.cc-step:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.cc-step:disabled { opacity: .35; cursor: not-allowed; }
+.cc-go { margin-top: 8px; justify-self: start; }
+
+.cc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cc-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.cc-brief .cc-note { text-align: left; }
+.cc-end { display: grid; gap: 6px; max-width: 640px; width: 100%; margin: 0 auto; padding: 16px; background: var(--surface); }
+.cc-end .subhead { margin: 0; }
+.cc-end p { margin: 0; font-family: var(--font-mono); }
+.cc-score { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font: 14px var(--font-mono); }
+.cc-score li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line-strong); }
+.cc-score strong { color: var(--yellow, #fcee0a); }
+.cc-win { color: #5dffb0; }
+.cc-stage:fullscreen { display: flex; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.cc-stage:fullscreen .cc-canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+
+@media (max-width: 760px) {
+  .cc-brief { grid-template-columns: 1fr; }
+}
