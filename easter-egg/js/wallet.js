@@ -35,6 +35,7 @@ import { freshFactory, sanitizeFactory } from "./factory.js";
 import { freshSniper, sanitizeSniper } from "./sniper.js";
 import { freshRogue, sanitizeRogue } from "./roguelike.js";
 import { freshBackpack, sanitizeBackpack } from "./backpack.js";
+import { freshLegend, sanitizeLegend } from "./legend.js";
 import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -93,6 +94,7 @@ function freshData() {
     sniper: freshSniper(),   // Lunette : contrats remplis, records
     rogue: freshRogue(),     // Le Puits : partie en cours, meilleurs scores
     backpack: freshBackpack(), // Sac de Contrebande : partie en cours, statistiques
+    legend: freshLegend(),     // La Légende des Éclats : partie en cours (graine, objets), victoires, records
     achievements: [],
     hunt: freshHunt(),     // « Chasse aux Titans » : équipe, box, sac, badges et Titadex du RPG de capture
     trophies: 0,           // monnaie du RPG : gagnée uniquement en chassant
@@ -197,6 +199,7 @@ export function sanitize(raw) {
   data.sniper = sanitizeSniper(raw.sniper);
   data.rogue = sanitizeRogue(raw.rogue);
   data.backpack = sanitizeBackpack(raw.backpack);
+  data.legend = sanitizeLegend(raw.legend);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -440,6 +443,7 @@ export function createWallet(storage = defaultStorage()) {
     saveSniper() { commit(); },
     saveRogue() { commit(); },
     saveBackpack() { commit(); },
+    saveLegend() { commit(); },
 
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.

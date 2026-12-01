@@ -43,6 +43,7 @@ import { createFactoryUI } from "./ui-factory.js";
 import { createSniperUI } from "./ui-sniper.js";
 import { createRogueUI } from "./ui-roguelike.js";
 import { createBackpackUI } from "./ui-backpack.js";
+import { createLegendUI } from "./ui-legend.js";
 import { createAvatarUI } from "./ui-avatar.js";
 import { drawAvatar } from "./avatar-art.js";
 import { CATALOG as AVATAR_CATALOG, owns as avatarOwns } from "./avatar.js";
@@ -115,6 +116,7 @@ const GAMES = {
   sniper: { title: "Lunette", ui: mount(createSniperUI, "#sniper-root") },
   rogue: { title: "Le Puits", ui: mount(createRogueUI, "#rogue-root") },
   backpack: { title: "Sac de Contrebande", ui: mount(createBackpackUI, "#backpack-root") },
+  legend: { title: "La Légende des Éclats", ui: mount(createLegendUI, "#legend-root") },
   avatar: { title: "Personnage", ui: mount(createAvatarUI, "#avatar-root") }
 };
 
@@ -235,6 +237,9 @@ function renderWallet() {
   const bp = wallet.data.backpack;
   const metaBp = $("#meta-backpack");
   if (metaBp && bp) metaBp.textContent = bp.run ? `En cours · ${bp.run.wins} victoire${bp.run.wins > 1 ? "s" : ""}, ${bp.run.lives} vie${bp.run.lives > 1 ? "s" : ""}` : bp.stats.runs ? `Victoires finales : ${bp.stats.victories} · record : ${bp.stats.bestWins} / 10` : "Aucune partie jouée";
+  const lg = wallet.data.legend;
+  const metaLg = $("#meta-legend");
+  if (metaLg && lg) metaLg.textContent = lg.run ? `En cours · graine ${lg.run.seed} · ${lg.run.shards} / 3 éclats` : lg.wins ? `Victoires : ${lg.wins} · ${lg.seedsWon.length} graine${lg.seedsWon.length > 1 ? "s" : ""} réussie${lg.seedsWon.length > 1 ? "s" : ""}` : "Aucune aventure";
   const pu = wallet.data.rogue;
   const metaPu = $("#meta-rogue");
   if (metaPu && pu) metaPu.textContent = pu.run ? `Partie en cours · niveau ${pu.run.depth}` : pu.bestDepth ? `Plus profond : niveau ${pu.bestDepth}${pu.wins ? ` · ${pu.wins} victoire${pu.wins > 1 ? "s" : ""}` : ""}` : "Aucune descente";
@@ -298,6 +303,7 @@ const sections = {
   sniper: $("#game-sniper"),
   rogue: $("#game-rogue"),
   backpack: $("#game-backpack"),
+  legend: $("#game-legend"),
   avatar: $("#game-avatar")
 };
 let current = null;

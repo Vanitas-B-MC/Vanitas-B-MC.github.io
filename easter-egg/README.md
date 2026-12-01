@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 37 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 39 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -147,6 +147,8 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 35 | **Usine Néon** | Automatisation | Façon *Factorio* : voir le détail plus bas. |
 | 36 | **Lunette** | Tir de précision | Voir le détail plus bas. |
 | 37 | **Le Puits** | Roguelike ASCII | Façon *NetHack* : voir le détail plus bas. |
+| 38 | **Sac de Contrebande** | Autobattler d'inventaire | Façon *Backpack Battles* : range tes objets dans tes sacs, le combat se joue tout seul. |
+| 39 | **La Légende des Éclats** | Aventure + Randomizer | Façon *A Link to the Past* et son Randomizer : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -384,6 +386,20 @@ Du tir de précision depuis un toit de Night City (`js/sniper.js` pour la logiqu
 - **8 contrats** (vent, pluie, rafales, cibles en mouvement, 2 fléchettes seulement…) puis des contrats libres.
 - **Récompenses** : 1 pièce bleue par contrat rempli la première fois (3 pour le dernier) et la carte héros « La Tireuse » dans Duel Néon.
 
+### La Légende des Éclats (en détail)
+
+Une aventure vue de dessus façon *The Legend of Zelda: A Link to the Past*, avec le mode qui a fait sa légende chez les speedrunners : le **Randomizer** (`js/legend-data.js` pour le monde, `js/legend.js` pour le moteur et le randomizer, `js/ui-legend.js` pour le dessin et l'interface, `css/legend.css`). Monde, personnages et noms originaux.
+
+- **Le monde** : 12 écrans (bourg, prairie, forêt, ruines, plage, crique, lac, marais, monts, gouffre, plateau de la tour), une maison, une boutique et une grotte obscure. Les salles défilent comme dans le jeu d'origine.
+- **7 objets qui ouvrent le monde** : l'Épée (deux fois : la seconde devient l'Épée de lumière, qui lance un rayon à pleine vie), l'Arc (yeux de cristal qui ouvrent les herses), le Sac de bombes (murs fissurés), le Grappin (ancres au-dessus des gouffres), les Gants de force (gros rochers), les Palmes (eau profonde) et la Lanterne (salles obscures).
+- **3 donjons** (Sanctuaire Vert, Temple Noyé, Forteresse de Roc) avec petite clé, grande clé, salles obscures et un boss chacun : le Gardien de Mousse (charges), l'Œil des Brumes (à étourdir à l'arc avant de frapper) et la Mâchoire de Roc (une bombe dans sa gueule ouverte). Chaque boss garde un **Éclat** et un réceptacle de cœur.
+- **La Tour de l'Archonte** s'ouvre avec les trois Éclats. L'Archonte se téléporte : on lui renvoie ses orbes à l'épée pour l'étourdir, et seule l'Épée de lumière le blesse ensuite.
+- **Le Randomizer** : les 25 emplacements (coffres, boutique) reçoivent les 25 objets au hasard selon une **graine** (texte libre, même graine = même partie). Le placement « assumed fill » vérifie la logique d'accès de chaque emplacement : la partie est **toujours faisable** (testé sur des centaines de graines, et un vérificateur parcourt les cartes pour s'assurer que chaque coffre est bien atteignable avec les objets exigés). Trois **panneaux d'indices** révèlent où se cachent certains objets. À la fin, la **solution complète** (ordre des « sphères ») s'affiche.
+- **Mode Classique** : placement fixe, jouable dans l'ordre.
+- **Pause (I ou Échap)** : objets, clés des donjons et **suivi** de tous les emplacements (trouvé, accessible avec tes objets, ou bloqué).
+- **Le reste** : fragments de cœur (4 = 1 cœur), rubis, boutique (bombes, flèches, potion, fée en flacon), Tunique d'azur, Bouclier miroir, Grand carquois, ennemis (gelées, soldats, archers, chauves-souris, chevaliers, tourelles), commandes tactiles sur téléphone.
+- **Récompenses** : crédits à chaque victoire, 6 pièces bleues la première fois puis 2 pour chaque nouvelle graine terminée.
+
 ### Le Puits (en détail)
 
 Un roguelike au tour par tour en ASCII, façon *NetHack* / *Rogue* (`js/roguelike.js` pour la logique, `js/ui-roguelike.js` pour l'affichage en caractères, `css/puits.css`).
@@ -585,6 +601,7 @@ easter-egg/
     ├── factory.js, ui-factory.js   Usine Néon : carte, bâtiments, tapis, recettes, recherche ; rendu et interface
     ├── sniper.js, ui-sniper.js   Lunette : contrats, foule, balistique ; scène vectorielle et lunette
     ├── roguelike.js, ui-roguelike.js   Le Puits : génération, vision, monstres, objets ; affichage en caractères
+    ├── legend-data.js, legend.js, ui-legend.js   La Légende des Éclats : monde et emplacements, moteur et randomizer, dessin et interface
     ├── sfx.js             petits bruitages synthétisés partagés par les trois jeux ci-dessus
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
