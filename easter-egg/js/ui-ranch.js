@@ -7,7 +7,8 @@
 
 import * as R from "./ranch.js";
 import * as V from "./ranch-village.js";
-import { drawGroundLayer, drawWaterFx, drawSoil, drawCrop, drawObject, drawBuilding, drawFarmer, drawAnimal, iconCanvas } from "./ranch-art.js";
+import { drawGroundLayer, drawWaterFx, drawSoil, drawCrop, drawObject, drawBuilding, drawFarmer, drawAnimal, iconCanvas, drawPerson, drawTownGroundLayer, drawTownBuilding, drawTownDecor, drawFestivalDeco } from "./ranch-art.js";
+import * as Tn from "./ranch-town.js";
 import { h, fmt, fmtShort, prefersReducedMotion } from "./ui.js";
 
 const { TILE, MAP_W, MAP_H } = R;
@@ -38,6 +39,8 @@ export function createRanchUI(root, wallet) {
   let swing = 0;
   let walk = 0;
   let mouseTile = null;
+  const npcs = {};                 // village : id → { x, y, path, hidden, goHide, spot, face, walk }
+  let npcSnap = true;              // replacer tout le monde à sa place (entrée au village, nouveau jour)
   let useMouse = false;
   let floaters = [];
   let particles = [];
@@ -196,36 +199,45 @@ export function createRanchUI(root, wallet) {
 
   /* ================= Déplacement ================= */
 
+  // La carte où se trouve le fermier : la ferme ou le village.
+  const inTownNow = (r) => r.loc === "town";
+  const mapW = (r) => (inTownNow(r) ? Tn.TOWN_W : MAP_W);
+  const mapH = (r) => (inTownNow(r) ? Tn.TOWN_H : MAP_H);
+  const inCur = (r, x, y) => x >= 0 && y >= 0 && x < mapW(r) && y < mapH(r);
+  const solidAt = (r, x, y) => (inTownNow(r) ? Tn.townSolid(x, y) : R.isSolid(r, x, y));
+
   function blocked(r, x, y) {
     const x0 = Math.floor(x - 0.3), x1 = Math.floor(x + 0.3);
     const y0 = Math.floor(y - 0.35), y1 = Math.floor(y - 0.02);
-    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (R.isSolid(r, tx, ty)) return true;
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (solidAt(r, tx, ty)) return true;
     return false;
   }
 
   function findPath(r, gx, gy) {
     const sx = Math.floor(r.px), sy = Math.floor(r.py);
+    const MW = mapW(r), MH = mapH(r);
+    const id = (x, y) => y * MW + x;
     const goals = new Set();
-    if (!R.isSolid(r, gx, gy)) goals.add(R.idx(gx, gy));
-    else for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) if (R.inMap(gx + dx, gy + dy) && !R.isSolid(r, gx + dx, gy + dy)) goals.add(R.idx(gx + dx, gy + dy));
+    if (!solidAt(r, gx, gy)) goals.add(id(gx, gy));
+    else for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) if (inCur(r, gx + dx, gy + dy) && !solidAt(r, gx + dx, gy + dy)) goals.add(id(gx + dx, gy + dy));
     if (!goals.size) return null;
-    const prev = new Int32Array(MAP_W * MAP_H).fill(-2);
-    const start = R.idx(sx, sy);
+    const prev = new Int32Array(MW * MH).fill(-2);
+    const start = id(sx, sy);
     prev[start] = -1;
     const queue = [start];
     for (let qi = 0; qi < queue.length; qi++) {
       const cur = queue[qi];
       if (goals.has(cur)) {
         const out = [];
-        for (let c = cur; c !== -1 && c !== start; c = prev[c]) out.push({ x: c % MAP_W, y: Math.floor(c / MAP_W) });
+        for (let c = cur; c !== -1 && c !== start; c = prev[c]) out.push({ x: c % MW, y: Math.floor(c / MW) });
         return out.reverse();
       }
-      const cx = cur % MAP_W, cy = Math.floor(cur / MAP_W);
+      const cx = cur % MW, cy = Math.floor(cur / MW);
       for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
         const nx = cx + dx, ny = cy + dy;
-        if (!R.inMap(nx, ny)) continue;
-        const n = R.idx(nx, ny);
-        if (prev[n] !== -2 || R.isSolid(r, nx, ny)) continue;
+        if (!inCur(r, nx, ny)) continue;
+        const n = id(nx, ny);
+        if (prev[n] !== -2 || solidAt(r, nx, ny)) continue;
         prev[n] = cur;
         queue.push(n);
       }
@@ -259,6 +271,88 @@ export function createRanchUI(root, wallet) {
     if (Math.abs(dx) > Math.abs(dy)) r.face = dx > 0 ? 1 : 3;
     else if (dy) r.face = dy > 0 ? 2 : 0;
     return moved;
+  }
+
+  // Bord est du chemin de la ferme → village ; bord ouest du village → ferme.
+  function checkTravel(r) {
+    if (!inTownNow(r) && r.px > MAP_W - 0.75 && Math.abs(r.py - 7.6) < 1) {
+      r.loc = "town"; r.px = Tn.TOWN_ENTRY.x + 0.2; r.py = Tn.TOWN_ENTRY.y; r.face = 1; path = null; npcSnap = true;
+      say("Bienvenue au village !", "win"); touched(); renderSide(true);
+    } else if (inTownNow(r) && r.px < 0.45) {
+      r.loc = "farm"; r.px = Tn.FARM_EXIT.x; r.py = Tn.FARM_EXIT.y; r.face = 3; path = null;
+      say("Retour à la ferme.", ""); touched(); renderSide(true);
+    }
+  }
+
+  /* ================= Habitants du village ================= */
+
+  const NPC_SPEED = 2.1;   // cases par seconde
+  function updateNpcs(r, dt) {
+    const fest = !!V.festivalToday(r);
+    for (const n of V.NPCS) {
+      const tgt = Tn.npcTarget(n.id, r.time, fest);
+      let s = npcs[n.id];
+      if (!s || npcSnap) {
+        s = npcs[n.id] = { x: tgt.x + 0.5, y: tgt.y + 0.6, path: null, hidden: tgt.hidden, goHide: false, spot: tgt.spot, face: 2, walk: 0 };
+        continue;
+      }
+      if (s.spot !== tgt.spot) {
+        s.spot = tgt.spot;
+        if (s.hidden && tgt.hidden) { s.x = tgt.x + 0.5; s.y = tgt.y + 0.6; s.path = null; }
+        else { s.hidden = false; s.path = Tn.townPath(Math.floor(s.x), Math.floor(s.y), tgt.x, tgt.y) ?? []; s.goHide = tgt.hidden; }
+      }
+      if (s.path && s.path.length) {
+        const p = s.path[0];
+        const tx = p.x + 0.5, ty = p.y + 0.6;
+        const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy);
+        const step = NPC_SPEED * dt;
+        if (d <= step) { s.x = tx; s.y = ty; s.path.shift(); }
+        else { s.x += (dx / d) * step; s.y += (dy / d) * step; }
+        s.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
+        s.walk += dt * 14;
+      } else {
+        if (s.path) { s.path = null; if (s.goHide) { s.hidden = true; s.goHide = false; } }
+        s.walk = 0;
+        // regarde le fermier s'il est tout près
+        if (inTownNow(r) && Math.hypot(r.px - s.x, r.py - s.y) < 2.2) { const dx = r.px - s.x, dy = r.py - s.y; s.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0); }
+        else s.face = 2;
+      }
+    }
+    npcSnap = false;
+  }
+  function npcAt(x, y) {
+    let best = null, bd = 0.9;
+    for (const n of V.NPCS) {
+      const s = npcs[n.id];
+      if (!s || s.hidden) continue;
+      const d = Math.hypot(s.x - (x + 0.5), s.y - (y + 0.6));
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  const npcWhere = (r, id) => {
+    const tgt = Tn.npcTarget(id, r.time, !!V.festivalToday(r));
+    return Tn.PLACE_TEXT[tgt.spot] ?? "au village";
+  };
+
+  // Action dans le village : habitants, portes, panneaux.
+  function actTown(r, x, y) {
+    const npc = npcAt(x, y);
+    if (npc) { openModal("npc", { id: npc.id }); return; }
+    const b = Tn.townDoorAt(x, y) ?? Tn.townBuildingAt(x, y);
+    if (b) {
+      if (b.id === "marche") { if (R.shopOpen(r)) openModal("shop", { id: "shop" }); else say("Le marché est fermé (ouvert de 8 h à 20 h).", "lose"); return; }
+      if (b.id === "mairie") { openModal("town", { title: b.name, text: b.text, cal: true }); return; }
+      const owner = b.owner ? V.npcById(b.owner) : null;
+      const home = owner && Tn.npcTarget(owner.id, r.time, !!V.festivalToday(r)).spot === "home";
+      openModal("town", { title: b.name, text: b.text + (owner ? (home ? ` ${owner.name} est à l'intérieur… frappe plus tard, quand ${owner.name} sortira.` : ` ${owner.name} est ${npcWhere(r, owner.id)}.`) : "") });
+      return;
+    }
+    const d = Tn.townDecorAt(x, y);
+    if (d?.t === "panneau") { openModal("town", { title: "Panneau d'affichage", text: "Les dates de la saison :", cal: true }); return; }
+    if (d?.t === "poteau") { say("← La ferme", ""); return; }
+    if (d?.t === "fontaine") { say("L'eau de la fontaine scintille de reflets roses.", ""); return; }
+    if (R.isTool(r.inv[sel]?.id)) say("Range tes outils, on est au village !", "");
   }
 
   /* ================= Animaux ================= */
@@ -302,10 +396,16 @@ export function createRanchUI(root, wallet) {
   /* ================= Actions ================= */
 
   const reach = (r, x, y) => Math.max(Math.abs(x - Math.floor(r.px)), Math.abs(y - Math.floor(r.py))) <= 1;
+  const frontTile = (r) => { const [dx, dy] = [[0, -1], [1, 0], [0, 1], [-1, 0]][r.face]; return { x: Math.floor(r.px) + dx, y: Math.floor(r.py) + dy }; };
 
   function targetTile(r) {
     if (actTarget) return actTarget;
     if (useMouse && mouseTile && reach(r, mouseTile.x, mouseTile.y)) return mouseTile;
+    if (inTownNow(r)) {                                       // au village : viser l'habitant le plus proche devant soi
+      const f = frontTile(r);
+      for (const t of [f, { x: Math.floor(r.px), y: Math.floor(r.py) }]) if (npcAt(t.x, t.y)) return t;
+      return f;
+    }
     return R.frontTile(r);
   }
 
@@ -327,6 +427,7 @@ export function createRanchUI(root, wallet) {
     const r = S();
     const t = targetTile(r);
     faceTo(r, t.x, t.y);
+    if (inTownNow(r)) { actTown(r, t.x, t.y); return; }
     if (R.chargeable(r, sel) && !special(r, t.x, t.y)) {
       charge = { start: performance.now(), x: t.x, y: t.y };
       return;
@@ -350,6 +451,7 @@ export function createRanchUI(root, wallet) {
   function act(x, y, power) {
     const r = S();
     if (modal) return;
+    if (inTownNow(r)) return;
     const k = animalNear(x, y);
     let res;
     if (k >= 0) res = R.petAnimal(r, k);
@@ -484,10 +586,41 @@ export function createRanchUI(root, wallet) {
         closeBtn()));
     }
 
+    else if (modal === "npc") {
+      const npc = V.npcById(modalData.id);
+      const st = V.npcState(r, npc.id);
+      const ev = V.nextEvent(r, npc);
+      const held = r.inv[sel];
+      const giftable = held && !R.isTool(held.id);
+      const known = st.pts >= V.PTS_PER_HEART * 2;
+      const t = giftable ? V.taste(npc, held.id) : null;
+      body = [
+        h("div", { class: "rv-talk" }, portrait(npc, true),
+          h("div", {},
+            h("p", { class: "rv-modal-title" }, npc.name),
+            h("p", { class: "rv-modal-sub" }, `${npc.role}${V.isBirthday(r, npc) ? " · c'est son anniversaire ! 🎂" : ""}`),
+            h("div", { class: "rv-npcs" }, h("div", { class: "rv-shop-text" }, heartsRow(st.pts))),
+            known ? h("p", { class: "rv-modal-sub" }, `Adore : ${V.lovedItemsKnown(npc).join(", ")}`) : null)),
+        h("div", { class: "rv-modal-actions" },
+          ev ? h("button", { class: "button button-primary", type: "button", onclick: () => villageResult(V.playEvent(r, npc.id), npc.name, npc) }, `♥ Scène (${ev.h} cœurs)`) : null,
+          h("button", { class: "button button-primary", type: "button", onclick: () => villageResult(V.talk(r, npc.id), npc.name, npc) }, st.talk ? "Reparler" : "Parler"),
+          h("button", { class: `button button-secondary${t && known ? ` rv-taste-${t}` : ""}`, type: "button", disabled: st.gift || !giftable,
+            onclick: () => villageResult(V.giveGift(r, npc.id, sel), npc.name, npc) },
+            st.gift ? "Cadeau offert ✓" : giftable ? `Offrir : ${R.itemInfo(held.id).name}` : "Offrir (sélectionne un objet)"),
+          closeBtn())];
+    }
+    else if (modal === "town") {
+      const cal = modalData.cal ? V.seasonCalendar(r.season) : null;
+      body = [
+        ...head(modalData.title, modalData.text),
+        cal ? h("ul", { class: "rv-cal" }, ...cal.map((c) => h("li", { class: c.day === r.day ? "is-today" : c.day < r.day ? "is-past" : "" }, h("b", { style: `color:${c.color}` }, String(c.day)), " ", c.text))) : null,
+        h("div", { class: "rv-modal-actions" }, closeBtn())];
+    }
     else if (modal === "talk") {
       const d = modalData;
       const gains = d.gains?.length ? h("ul", { class: "rv-list rv-gains" }, ...d.gains.map((g) => h("li", {}, icon(g.id), h("span", {}, `${g.n} × ${R.itemInfo(g.id)?.name ?? g.id}${g.q ? " ★" : ""}`)))) : null;
-      const tasteTxt = { love: "Il ou elle adore ça !", like: "Ça lui plaît.", neutral: "", dislike: "Pas vraiment son truc.", hate: "Il ou elle déteste ça." }[d.taste] ?? "";
+      const who = d.npc?.name ?? "";
+      const tasteTxt = { love: `${who} adore ça !`, like: `Ça plaît à ${who}.`, neutral: "", dislike: `Pas vraiment le truc de ${who}.`, hate: `${who} déteste ça.` }[d.taste] ?? "";
       body = [
         h("div", { class: "rv-talk" }, d.npc ? portrait(d.npc, true) : h("span", { class: "rv-npc-face is-big", style: "--c:#ffd23a" }, "★"),
           h("div", {},
@@ -574,6 +707,7 @@ export function createRanchUI(root, wallet) {
     const r = S();
     const rep = R.sleep(r, { passedOut, balance: wallet.credits });
     rep.passedOut = passedOut;
+    npcSnap = true;
     if (rep.credits) wallet.addCredits(rep.credits);
     award(rep.ach);
     path = null;
@@ -590,7 +724,7 @@ export function createRanchUI(root, wallet) {
   function renderSide(force = false) {
     const r = S();
     tabBar.querySelectorAll("button").forEach((b) => { b.classList.toggle("is-active", b.dataset.tab === tab); b.setAttribute("aria-selected", String(b.dataset.tab === tab)); });
-    const key = `${tab}|${sel}|${moveFrom}|${JSON.stringify(r.inv)}|${r.bag}|${JSON.stringify(r.xp)}|${r.ach.length}|${JSON.stringify(r.tools)}${tab === "village" ? `|${JSON.stringify(r.village)}|${r.day}|${r.season}|${Math.floor(r.time / 30)}|${Math.round(r.energy)}` : ""}`;
+    const key = `${tab}|${sel}|${moveFrom}|${JSON.stringify(r.inv)}|${r.bag}|${JSON.stringify(r.xp)}|${r.ach.length}|${JSON.stringify(r.tools)}${tab === "village" ? `|${r.loc}|${JSON.stringify(r.village)}|${r.day}|${r.season}|${Math.floor(r.time / 30)}|${Math.round(r.energy)}` : ""}`;
     if (!force && key === sideKey) return;
     sideKey = key;
     const out = [];
@@ -678,7 +812,8 @@ export function createRanchUI(root, wallet) {
         h("li", {}, "La caisse d'expédition est payée la nuit. Le kiosque ouvre de 8 h à 20 h."),
         h("li", {}, "Va au lit (la porte de la maison) avant 2 h, sinon tu t'évanouis et perds un peu d'or."),
         h("li", {}, "Pluie et neige arrosent pour toi. Hors saison, les cultures fanent (sauf dans la serre)."),
-        h("li", {}, "Minerais : dans la carrière à l'est. Le fer apparaît au niveau 2 de minage, l'or au niveau 5.")));
+        h("li", {}, "Minerais : dans la carrière à l'est. Le fer apparaît au niveau 2 de minage, l'or au niveau 5."),
+        h("li", {}, "Le village : suis le chemin jusqu'au bord est de la ferme. Les habitants se déplacent selon l'heure ; mets-toi devant l'un d'eux et appuie sur Espace pour lui parler.")));
     }
     sideBody.replaceChildren(...out);
   }
@@ -713,11 +848,13 @@ export function createRanchUI(root, wallet) {
       out.push(h("div", { class: "rv-fest chamfer" },
         h("p", { class: "rv-detail-name" }, `🎉 Aujourd'hui : ${fest.name}`),
         h("p", { class: "rv-detail-sub" }, `${fest.desc} ${fest.help}`),
-        h("button", { class: "button button-primary rv-mini", type: "button", disabled: done || !open,
+        h("button", { class: "button button-primary rv-mini", type: "button", disabled: done || !open || !inTownNow(r),
           onclick: () => villageResult(V.attendFestival(r, sel), fest.name, null) },
-          done ? "Déjà fait" : open ? "Y aller (4 h)" : "De 9 h à 22 h")));
+          done ? "Déjà fait" : !open ? "De 9 h à 22 h" : inTownNow(r) ? "Participer (4 h)" : "Va sur la place du village")));
     }
-    out.push(h("p", { class: "rv-side-note" }, "Parle aux habitants chaque jour et offre-leur l'objet sélectionné dans ta barre (1 cadeau par jour, ×3 le jour de leur anniversaire). Les cœurs débloquent des scènes, des cadeaux et de nouveaux lieux."));
+    out.push(h("p", { class: "rv-side-note" }, inTownNow(r)
+      ? "Tu es au village. Approche-toi d'un habitant et appuie sur Espace (ou touche-le) pour lui parler ou lui offrir l'objet sélectionné. Sortie vers la ferme : à l'ouest."
+      : "Le village est au bout du chemin, à l'est de la ferme. Parle aux habitants chaque jour et offre-leur l'objet sélectionné (1 cadeau par jour, ×3 le jour de leur anniversaire). Les cœurs débloquent des scènes et de nouveaux lieux."));
     const list = h("ul", { class: "rv-list rv-npcs" });
     const held = r.inv[sel];
     for (const npc of V.NPCS) {
@@ -731,10 +868,10 @@ export function createRanchUI(root, wallet) {
           h("strong", {}, npc.name, bday ? " 🎂" : ""), h("span", {}, npc.role), heartsRow(st.pts),
           h("span", { class: "rv-npc-hint" }, known ? `Adore : ${V.lovedItemsKnown(npc).join(", ")}` : `Anniversaire : ${R.SEASONS[npc.bday[0]].toLowerCase()} ${npc.bday[1]}`)),
         h("div", { class: "rv-npc-acts" },
-          ev ? h("button", { class: "button button-primary rv-mini", type: "button", title: `Scène à ${ev.h} cœurs`, onclick: () => villageResult(V.playEvent(r, npc.id), npc.name, npc) }, "♥ Scène") : null,
-          h("button", { class: "button button-secondary rv-mini", type: "button", disabled: st.talk && !ev, onclick: () => villageResult(V.talk(r, npc.id), npc.name, npc) }, st.talk ? "Reparler" : "Parler"),
-          h("button", { class: `button button-secondary rv-mini${t && known ? ` rv-taste-${t}` : ""}`, type: "button", disabled: st.gift || !held || R.isTool(held.id),
-            title: held && !R.isTool(held.id) ? `Offrir : ${R.itemInfo(held.id).name}` : "Sélectionne un objet dans ta barre", onclick: () => villageResult(V.giveGift(r, npc.id, sel), npc.name, npc) }, st.gift ? "Offert ✓" : "Offrir"))));
+          h("span", { class: "rv-npc-where" }, `📍 ${npcWhere(r, npc.id)}`),
+          h("span", { class: "rv-npc-done" }, `${st.talk ? "💬✓" : "💬"} ${st.gift ? "🎁✓" : "🎁"}`),
+          ev ? h("span", { class: "rv-npc-ev" }, "♥ scène dispo") : null)));
+      void t;
     }
     out.push(list);
     // expéditions
@@ -852,9 +989,10 @@ export function createRanchUI(root, wallet) {
     ctx.fillStyle = "#0a0a12";
     ctx.fillRect(0, 0, W, H);
 
-    cam.x = Math.max(0, Math.min(MAP_W * TILE - viewW, r.px * TILE - viewW / 2));
-    cam.y = Math.max(0, Math.min(MAP_H * TILE - viewH, r.py * TILE - 6 - viewH / 2));
-    if (viewW > MAP_W * TILE) cam.x = (MAP_W * TILE - viewW) / 2;
+    const MW = mapW(r), MH = mapH(r);
+    cam.x = Math.max(0, Math.min(MW * TILE - viewW, r.px * TILE - viewW / 2));
+    cam.y = Math.max(0, Math.min(MH * TILE - viewH, r.py * TILE - 6 - viewH / 2));
+    if (viewW > MW * TILE) cam.x = (MW * TILE - viewW) / 2;
     const ox = Math.round(cam.x * zoom), oy = Math.round(cam.y * zoom);
     ctx.setTransform(zoom, 0, 0, zoom, -ox, -oy);
     ctx.imageSmoothingEnabled = true;
@@ -862,6 +1000,8 @@ export function createRanchUI(root, wallet) {
 
     const x0 = Math.max(0, Math.floor(cam.x / TILE) - 1), x1 = Math.min(MAP_W - 1, Math.ceil((cam.x + viewW) / TILE) + 1);
     const y0 = Math.max(0, Math.floor(cam.y / TILE) - 1), y1 = Math.min(MAP_H - 1, Math.ceil((cam.y + viewH) / TILE) + 2);
+
+    if (inTownNow(r)) { drawTown(r, now); return; }
 
     // Sol pré-rendu, reflets de l'eau, terre labourée.
     drawGroundLayer(ctx, r.season, r.built.greenhouse, zoom, { x: cam.x - 2, y: cam.y - 2, w: viewW + 4, h: viewH + 4 });
@@ -913,6 +1053,7 @@ export function createRanchUI(root, wallet) {
       const s = animalPos[k];
       if (s) sprites.push({ y: s.y * TILE, draw: () => drawAnimal(ctx, a.kind, s.x * TILE, s.y * TILE, s.flip, now + k * 333, a.ready) });
     });
+    sprites.push({ y: 7 * TILE, draw: () => drawTownDecor(ctx, { t: "poteau", x: 45, y: 6, label: "VILLAGE", dir: 1 }, r.season, now, night, false) });
     const toolId = r.inv[sel] && R.isTool(r.inv[sel].id) ? r.inv[sel].id : null;
     sprites.push({ y: r.py * TILE, draw: () => drawFarmer(ctx, r.px * TILE, r.py * TILE, r.face, walk, swing > 0 ? 1 - swing / 0.22 : 0, toolId, toolId ? tierOf(toolId) : 0) });
     sprites.sort((a, b) => a.y - b.y);
@@ -940,6 +1081,65 @@ export function createRanchUI(root, wallet) {
     ctx.globalAlpha = 1;
     drawAmbient(ctx, now);
 
+    drawScreenFx(r, now, ox, oy, false);
+  }
+
+  // Le village : sol, bâtiments, décor, habitants et fermier triés par profondeur.
+  function drawTown(r, now) {
+    const W = board.width, H = board.height;
+    const ox = Math.round(cam.x * zoom), oy = Math.round(cam.y * zoom);
+    const night = r.time >= 19 * 60 + 30;
+    const fest = !!V.festivalToday(r) && r.time >= 9 * 60 && r.time < 22 * 60;
+    drawTownGroundLayer(ctx, r.season, zoom, { x: cam.x - 2, y: cam.y - 2, w: viewW + 4, h: viewH + 4 });
+    if (!modal) {
+      const t = targetTile(r);
+      const who = npcAt(t.x, t.y);
+      if (who || Tn.townDoorAt(t.x, t.y)) {
+        const pulse = 0.55 + 0.25 * Math.sin(now / 180);
+        ctx.fillStyle = `rgba(255,255,255,${0.12 * pulse})`; ctx.beginPath(); ctx.roundRect(t.x * TILE + 0.8, t.y * TILE + 0.8, TILE - 1.6, TILE - 1.6, 2.5); ctx.fill();
+        ctx.lineWidth = 0.7; ctx.strokeStyle = `rgba(255,255,255,${0.55 + 0.4 * pulse})`; ctx.stroke();
+      }
+    }
+    const sprites = [];
+    const vis = (x, y, w = 1, h = 1) => !(x * TILE > cam.x + viewW + 48 || (x + w) * TILE < cam.x - 48 || y * TILE > cam.y + viewH + 80 || (y + h) * TILE < cam.y - 60);
+    for (const b of Tn.TOWN_BUILDINGS) if (vis(b.x, b.y, b.w, b.h)) sprites.push({ y: (b.y + b.h) * TILE, draw: () => drawTownBuilding(ctx, b, r.season, now, night) });
+    for (const d of Tn.TOWN_DECOR) if (vis(d.x, d.y, d.w ?? 1, d.h ?? 1)) sprites.push({ y: (d.y + (d.h ?? 1)) * TILE - (d.t === "banc" || d.t === "massif" || d.t === "feu" ? 6 : 1), draw: () => drawTownDecor(ctx, d, r.season, now, night, fest) });
+    for (const n of V.NPCS) {
+      const s = npcs[n.id];
+      if (!s || s.hidden || !vis(s.x - 1, s.y - 2, 2, 3)) continue;
+      sprites.push({ y: s.y * TILE, draw: () => {
+        drawPerson(ctx, n.id, Tn.LOOKS[n.id], s.x * TILE, s.y * TILE, s.face, s.walk);
+        const near = Math.hypot(r.px - s.x, r.py - s.y) < 2.6;
+        const ev = V.nextEvent(r, n), bday = V.isBirthday(r, n);
+        const bob = Math.sin(now / 250) * 1.2;
+        if (ev || bday) {
+          const bx = s.x * TILE, by = s.y * TILE - (near ? 42 : 34) + bob;
+          ctx.fillStyle = "rgba(28,18,34,.9)"; ctx.beginPath(); ctx.arc(bx, by, 4.6, 0, 7); ctx.fill();
+          ctx.fillStyle = ev ? "#ff5a8a" : "#ffd23a"; ctx.font = "700 7px Rajdhani, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ev ? "♥" : "★", bx, by + 0.4);
+        }
+        if (near) {
+          ctx.font = "700 6px Rajdhani, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+          ctx.strokeStyle = "rgba(28,18,34,.95)"; ctx.lineWidth = 2; ctx.strokeText(n.name, s.x * TILE, s.y * TILE - 31);
+          ctx.fillStyle = n.color; ctx.fillText(n.name, s.x * TILE, s.y * TILE - 31);
+        }
+      } });
+    }
+    sprites.push({ y: r.py * TILE, draw: () => drawFarmer(ctx, r.px * TILE, r.py * TILE, r.face, walk, 0, null, 0) });
+    sprites.sort((a, b) => a.y - b.y);
+    for (const s of sprites) s.draw();
+    if (fest) drawFestivalDeco(ctx, now);
+    if (path && path.length) {
+      const p = path[path.length - 1];
+      const k = 0.6 + 0.4 * Math.sin(now / 160);
+      ctx.strokeStyle = `rgba(0,240,255,${k})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(p.x * TILE + 8, p.y * TILE + 10, 4 + k, 2 + k * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    drawAmbient(ctx, now);
+    drawScreenFx(r, now, ox, oy, true);
+  }
+
+  function drawScreenFx(r, now, ox, oy, town) {
+    const W = board.width, H = board.height;
     // Écran : pluie / neige, lumière du moment, sources de lumière, vignette.
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (r.weather === "rain" || r.weather === "storm" || r.weather === "snow") {
@@ -974,12 +1174,19 @@ export function createRanchUI(root, wallet) {
         g.addColorStop(0, `rgba(${c},${a * k})`); g.addColorStop(1, `rgba(${c},0)`);
         ctx.fillStyle = g; ctx.fillRect(sx - rad * zoom, sy - rad * zoom, rad * 2 * zoom, rad * 2 * zoom);
       };
+      if (town) {
+        for (const d of Tn.TOWN_DECOR) if (d.t === "lampe") glow(d.x * TILE + 8, d.y * TILE - 12, 34, "255,220,140", 0.5);
+        for (const b of Tn.TOWN_BUILDINGS) glow((b.x + b.w / 2) * TILE, (b.y + b.h * 0.6) * TILE, 30, "255,190,90", 0.3);
+        glow(37 * TILE + 8, 18 * TILE + 6, 30, "255,140,60", 0.5);
+        glow(22 * TILE, 17 * TILE, 40, "255,43,214", 0.18);
+      } else {
       const hx = 5 * TILE, hy = 2 * TILE;
       glow(hx + 21, hy + 40, 34, "255,190,90", 0.42); glow(hx + 73, hy + 40, 34, "255,190,90", 0.42); glow(hx + 48, hy + 8, 18, "255,190,90", 0.3);
       glow(hx + 58, hy + 36, 22, "255,200,110", 0.35);
       glow(42 * TILE, 2.6 * TILE, 50, "255,43,214", 0.22); glow(42 * TILE, 3 * TILE, 30, "0,240,255", 0.2);
       if (r.built.coop) glow(26 * TILE + 16, 22 * TILE + 22, 22, "255,200,110", 0.3);
       if (r.built.barn) glow(37 * TILE + 16, 21 * TILE + 22, 22, "255,200,110", 0.3);
+      }
       glow(r.px * TILE, r.py * TILE - 8, 46, "255,220,150", 0.32);
       for (const p of ambient) if (p.kind === "firefly") { const b = 0.5 + 0.5 * Math.sin(p.ph * 4); glow(p.x, p.y, 7, "190,255,120", 0.9 * b); }
       ctx.globalCompositeOperation = "source-over";
@@ -1018,6 +1225,8 @@ export function createRanchUI(root, wallet) {
       else if (r.time >= R.MIDNIGHT && now - lastLate > 60000) { lastLate = now; say("Il est tard… rentre dormir avant 2 h !", "lose"); }
       const moved = move(r, dt);
       walk = moved ? walk + dt * 14 : 0;
+      checkTravel(r);
+      updateNpcs(r, dt);
       if (actionHeld && !charge && now >= nextAct) { const t = targetTile(r); faceTo(r, t.x, t.y); act(t.x, t.y, 0); nextAct = now + ACT_REPEAT; }
     }
     swing = Math.max(0, swing - dt);
@@ -1082,8 +1291,9 @@ export function createRanchUI(root, wallet) {
     board.focus({ preventScroll: true });
     const r = S();
     const t = tileFromEvent(e);
-    if (!R.inMap(t.x, t.y)) return;
+    if (!inCur(r, t.x, t.y)) return;
     mouseTile = t;
+    if (inTownNow(r) && !reach(r, t.x, t.y) && npcAt(t.x, t.y)) { const n = npcAt(t.x, t.y); const s = npcs[n.id]; path = findPath(r, Math.floor(s.x), Math.floor(s.y)); return; }
     if (reach(r, t.x, t.y)) {
       try { board.setPointerCapture(e.pointerId); } catch { /* sans importance */ }
       path = null;

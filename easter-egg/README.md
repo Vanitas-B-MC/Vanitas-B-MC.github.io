@@ -460,7 +460,10 @@ Une vraie ferme vue du dessus, façon *Stardew Valley* :
 - **L'ambiance** : la lumière change avec l'heure (aube dorée, coucher orangé, nuit bleue avec fenêtres éclairées), avec des papillons, des pétales ou des feuilles qui tombent et des lucioles l'été.
 - **Les commandes** : ZQSD/WASD/flèches pour marcher, Espace ou E pour agir (maintenir pour charger la houe et l'arrosoir améliorés), 1 à 0 pour choisir un objet, R pour manger. À la souris ou au doigt, toucher une case voisine agit dessus, toucher plus loin y fait marcher le fermier.
 - **Le lien avec l'arcade** : l'or expédié rapporte aussi des crédits, et 15 succès donnent des pièces bleues.
-- **Extension « Vallée Expanded »** (inspirée du mod *Stardew Valley Expanded*, avec des personnages et des lieux originaux), dans l'onglet **Village** :
+- **Extension « Vallée Expanded »** (inspirée du mod *Stardew Valley Expanded*, avec des personnages et des lieux originaux) :
+  - **Le village**, au bout du chemin à l'est de la ferme : une deuxième carte avec sa place pavée et sa fontaine, la maison commune, le marché aux fleurs (qui vend les graines du kiosque), le bistrot, l'atelier, la maison du mineur, la tour d'observation, le domaine viticole et ses vignes, le chalet au bord de l'étang et le camp de l'aventurier. Lampadaires allumés la nuit, guirlandes les jours de fête.
+  - **Les habitants vivent sur la carte** : chacun suit son emploi du temps (marché le matin, terrasse à midi, étang l'après-midi, retour chez soi le soir, certains partent travailler hors du village). On les voit marcher d'un lieu à l'autre. Les jours de festival, tout le monde se retrouve sur la place. Un ♥ au-dessus de la tête signale une scène de cœur disponible, une ★ un anniversaire.
+  - On leur parle en se plaçant devant eux (Espace, E ou un toucher) : une fenêtre propose Parler, Offrir l'objet sélectionné ou regarder la scène de cœur. Le panneau d'affichage montre les dates de la saison. L'onglet **Village** indique où se trouve chacun à l'heure actuelle.
   - **8 habitants** : Mireille la fleuriste, Gaspard le mineur, Lou la garde forestière, Inès la vigneronne, Théo l'aventurier, Ada l'ingénieure, Bastien le chef et Nova l'astronome. On leur parle une fois par jour (+20) et on leur offre l'objet sélectionné dans la barre (de −40 à +80 selon leurs goûts, ×3 le jour de leur anniversaire). L'amitié baisse un peu si on ne leur parle pas. À partir de 2 cœurs, on connaît leurs objets préférés.
   - **32 scènes de cœur** (à 2, 5, 8 et 10 cœurs) avec des récompenses : graines rares (dont le raisin lune-bleue), arroseurs, gemmes, or, expérience, pièces bleues et l'accès aux lieux de la vallée.
   - **5 lieux à explorer** (2 h et de l'énergie, une fois par jour chacun) : Forêt de l'Ouest, Hauts-Plateaux, Vignoble Lune-Bleue, Récif des Fables et Sommet de l'Aventurier. On y trouve du bois dur, des gemmes (améthyste, émeraude, rubis, éclat stellaire), du corail, des perles de lune, des edelweiss néon…
@@ -559,6 +562,7 @@ easter-egg/
     ├── ui-<jeu>.js        affichage et commandes de chaque jeu
     ├── ranch-art.js, fishing-art.js, td-art.js, td-fx.js   dessins de la ferme, de la pêche et du tower defense
     ├── ranch-village.js     Vallée Néon : habitants, scènes de cœur, lieux et festivals (extension « Vallée Expanded »)
+    ├── ranch-town.js        Vallée Néon : carte du village, bâtiments, décor et emplois du temps des habitants
     ├── hunt-data.js, hunt-art.js   données et sprites de Chasse aux Titans
     ├── hunt-world.js, hunt-world-art.js, ui-hunt-world.js   monde explorable de Chasse aux Titans
     ├── dungeon.js, enemies2.js, items.js, weapons.js, synergy.js, hub.js   contenu du Donjon

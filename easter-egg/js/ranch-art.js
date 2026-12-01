@@ -9,6 +9,7 @@
 // Unité : 1 = un pixel du monde, une case = 16.
 
 import { TILE, MAP_W, MAP_H, G, GROUND, BUILDINGS, GREENHOUSE, POND, cropById, itemInfo, FORAGE, idx, groundAt } from "./ranch.js";
+import { TOWN_W, TOWN_H, TG, townGround, TOWN_BUILDINGS, POND_T, PLAZA } from "./ranch-town.js";
 
 const T = TILE;
 const SPR_SCALE = 4;                 // résolution des sprites (pixels par unité du monde)
@@ -887,44 +888,78 @@ export function drawBuilding(ctx, b, state, season, time, night) {
 
 /* ================= Fermier ================= */
 
-function farmerSprite(face, frame) {
-  return sprite(`farmer|${face}|${frame}`, 16, 28, 0, 12, (g) => {
-    const x = 8, y = 26;
+// Tenue du fermier ; les villageois ont la leur (ranch-town.js : LOOKS).
+const FARMER_LOOK = { shirt: "#00a8c8", hair: "#6a3018", hat: "paille", pants: "#2a3a6a" };
+function farmerSprite(face, frame) { return personSprite("farmer", FARMER_LOOK, face, frame); }
+
+function personSprite(key, L, face, frame) {
+  return sprite(`person|${key}|${face}|${frame}`, 16, 30, 0, 14, (g) => {
+    const x = 8, y = 28;
+    const skin = L.skin ?? "#f0c8a0", shirt = L.shirt, sleeve = shade(L.shirt, -0.15), hair = L.hair;
+    const pants = L.pants ?? "#2a3a6a";
     const step = frame === 0 ? 0 : frame === 1 ? 1 : -1;
     const side = face === 1 || face === 3;
+    const d = face === 1 ? 1 : -1;
+    // Cheveux longs (derrière)
+    if (L.long && face !== 2) { rrect(g, x - 4.6, y - 21, 9.2, 9, 2, hair); }
+    if (L.long && face === 2) { rect(g, x - 5, y - 20, 2, 8, hair); rect(g, x + 3, y - 20, 2, 8, hair); }
     // Jambes et bottes
     const lA = side ? step * 1.5 : 0, lB = side ? -step * 1.5 : 0;
     const lyA = side ? 0 : Math.max(0, step), lyB = side ? 0 : Math.max(0, -step);
-    rect(g, x - 3 + lA, y - 7, 2.6, 6 - lyA, "#2a3a6a"); rect(g, x + 0.4 + lB, y - 7, 2.6, 6 - lyB, "#22305a");
+    rect(g, x - 3 + lA, y - 7, 2.6, 6 - lyA, pants); rect(g, x + 0.4 + lB, y - 7, 2.6, 6 - lyB, shade(pants, -0.12));
     rrect(g, x - 3.4 + lA, y - 1.8 - lyA, 3.2, 1.9, 0.6, "#4a2a1a"); rrect(g, x + 0.2 + lB, y - 1.8 - lyB, 3.2, 1.9, 0.6, "#3a2010");
     // Corps
-    rrect(g, x - 4.4, y - 15.5, 8.8, 9, 2, "#00a8c8");
-    rect(g, x - 4.4, y - 8.6, 8.8, 1.4, "#6a3a1a"); rect(g, x - 0.8, y - 8.6, 1.6, 1.4, "#ffd23a");
-    rect(g, x - 2.4, y - 15.5, 4.8, 1.4, "#0a6a8a");
-    if (face !== 0) { rect(g, x - 3.6, y - 14, 1, 5, "rgba(255,255,255,.25)"); }
+    rrect(g, x - 4.4, y - 15.5, 8.8, 9, 2, shirt);
+    if (key === "farmer") { rect(g, x - 4.4, y - 8.6, 8.8, 1.4, "#6a3a1a"); rect(g, x - 0.8, y - 8.6, 1.6, 1.4, "#ffd23a"); rect(g, x - 2.4, y - 15.5, 4.8, 1.4, "#0a6a8a"); }
+    else { rect(g, x - 4.4, y - 8.6, 8.8, 1.2, shade(shirt, -0.3)); if (face === 2) rect(g, x - 1.2, y - 15.5, 2.4, 2.2, shade(shirt, 0.35)); }
+    if (key === "bastien" && face !== 0) { rrect(g, x - 3, y - 13, 6, 6.5, 1, "#ffffff"); rect(g, x - 3, y - 13, 6, 0.6, "#c8c8d0"); }   // tablier
+    if (face !== 0) rect(g, x - 3.6, y - 14, 1, 5, "rgba(255,255,255,.25)");
     // Bras
     const arm = side ? 0 : step * 1.2;
-    if (!side) { rrect(g, x - 6, y - 14.6 + arm, 2, 6.5, 1, "#0090b0"); rrect(g, x + 4, y - 14.6 - arm, 2, 6.5, 1, "#0090b0"); circle(g, x - 5, y - 8 + arm, 1.1, "#f0c8a0"); circle(g, x + 5, y - 8 - arm, 1.1, "#f0c8a0"); }
-    else { const d = face === 1 ? 1 : -1; rrect(g, x - 1 + d * step * 1.2, y - 14.6, 2.2, 6.5, 1, "#0090b0"); circle(g, x + d * step * 1.2, y - 8, 1.1, "#f0c8a0"); }
+    if (!side) { rrect(g, x - 6, y - 14.6 + arm, 2, 6.5, 1, sleeve); rrect(g, x + 4, y - 14.6 - arm, 2, 6.5, 1, sleeve); circle(g, x - 5, y - 8 + arm, 1.1, skin); circle(g, x + 5, y - 8 - arm, 1.1, skin); }
+    else { rrect(g, x - 1 + d * step * 1.2, y - 14.6, 2.2, 6.5, 1, sleeve); circle(g, x + d * step * 1.2, y - 8, 1.1, skin); }
     // Tête
-    circle(g, x, y - 19.5, 4.6, "#f0c8a0");
-    if (face === 0) { circle(g, x, y - 20, 4.7, "#6a3018"); }
+    circle(g, x, y - 19.5, 4.6, skin);
+    if (face === 0) { circle(g, x, y - 20, 4.7, hair); }
     else if (face === 2) {
-      g.fillStyle = "#6a3018"; g.beginPath(); g.arc(x, y - 20.5, 4.8, Math.PI * 1.05, Math.PI * 1.95); g.fill();
+      g.fillStyle = hair; g.beginPath(); g.arc(x, y - 20.5, 4.8, Math.PI * 1.05, Math.PI * 1.95); g.fill();
       rect(g, x - 2.4, y - 19.6, 1.2, 1.6, "#2a1a1a"); rect(g, x + 1.2, y - 19.6, 1.2, 1.6, "#2a1a1a");
       circle(g, x - 2.9, y - 17.4, 0.9, "rgba(255,120,120,.45)"); circle(g, x + 2.9, y - 17.4, 0.9, "rgba(255,120,120,.45)");
-      rect(g, x - 0.8, y - 16.9, 1.6, 0.5, "#a0503a");
+      if (L.beard) { g.fillStyle = hair; g.beginPath(); g.arc(x, y - 17.2, 3.4, 0.1, Math.PI - 0.1); g.fill(); }
+      else rect(g, x - 0.8, y - 16.9, 1.6, 0.5, "#a0503a");
     } else {
-      const d = face === 1 ? 1 : -1;
-      g.fillStyle = "#6a3018"; g.beginPath(); g.arc(x - d * 1, y - 20.5, 4.6, 0, Math.PI * 2); g.fill();
-      circle(g, x + d * 1.8, y - 19, 3, "#f0c8a0");
+      g.fillStyle = hair; g.beginPath(); g.arc(x - d * 1, y - 20.5, 4.6, 0, Math.PI * 2); g.fill();
+      circle(g, x + d * 1.8, y - 19, 3, skin);
       rect(g, x + d * 2.6 - 0.6, y - 19.8, 1.2, 1.6, "#2a1a1a");
       circle(g, x + d * 3, y - 17.4, 0.8, "rgba(255,120,120,.45)");
+      if (L.beard) { g.fillStyle = hair; g.beginPath(); g.arc(x + d * 1.8, y - 17, 2.4, 0, Math.PI); g.fill(); }
     }
-    // Chapeau de paille
-    ellipse(g, x, y - 23, 7.2, 2, "#d8b048"); ellipse(g, x, y - 23.4, 6.6, 1.4, "#ecc860");
-    rrect(g, x - 3.6, y - 27.4, 7.2, 4.4, [2.5, 2.5, 0, 0], "#ecc860"); rect(g, x - 3.6, y - 24.4, 7.2, 1.2, "#ff2bd6");
+    // Couvre-chefs et accessoires
+    switch (L.hat) {
+      case "paille":
+        ellipse(g, x, y - 23, 7.2, 2, "#d8b048"); ellipse(g, x, y - 23.4, 6.6, 1.4, "#ecc860");
+        rrect(g, x - 3.6, y - 27.4, 7.2, 4.4, [2.5, 2.5, 0, 0], "#ecc860"); rect(g, x - 3.6, y - 24.4, 7.2, 1.2, "#ff2bd6"); break;
+      case "casque":
+        rrect(g, x - 5, y - 26, 10, 5, [3, 3, 0, 0], "#ffd23a"); rect(g, x - 5.6, y - 21.6, 11.2, 1.2, "#c8a020");
+        if (face !== 0) { circle(g, x + (side ? d * 2.5 : 0), y - 24, 1.4, "#fffbe0"); } break;
+      case "casquette":
+        rrect(g, x - 4.6, y - 25.6, 9.2, 4, [3, 3, 0, 0], "#2a6a4a");
+        if (face === 2) ellipse(g, x, y - 21.8, 5, 1.2, "#1a4a32"); else if (side) ellipse(g, x + d * 4, y - 22, 3.4, 1, "#1a4a32"); break;
+      case "bandana": rect(g, x - 4.8, y - 23.6, 9.6, 2.2, "#e83a3a"); if (face === 0) { rect(g, x - 1, y - 22, 1.4, 3, "#e83a3a"); rect(g, x + 0.6, y - 22, 1.4, 2.6, "#c82a2a"); } break;
+      case "lunettes": rect(g, x - 4.8, y - 23.4, 9.6, 1, "#2a2a3a"); if (face !== 0) { circle(g, x + (side ? d * 1.6 : -1.8), y - 23.6, 1.6, "#00f0ff"); if (!side) circle(g, x + 1.8, y - 23.6, 1.6, "#00f0ff"); } break;
+      case "toque": rrect(g, x - 3.6, y - 30, 7.2, 7, 2.5, "#ffffff"); rect(g, x - 4.2, y - 24.2, 8.4, 1.6, "#e8e8f0"); break;
+      case "fleur": if (face !== 0) { const fx = x + (side ? -d * 2.6 : 3), fy = y - 23.4; for (let p = 0; p < 5; p++) circle(g, fx + Math.cos(p * 1.26) * 1.1, fy + Math.sin(p * 1.26) * 1.1, 0.9, "#ff4a9a"); circle(g, fx, fy, 0.7, "#ffe46a"); } break;
+      case "etoile": if (face !== 0) { sparkle(g, x + (side ? -d * 2.4 : -3), y - 23.6, 1.8, "#fcee0a"); } break;
+      default: break;
+    }
   });
+}
+
+// Dessine un habitant (même gabarit que le fermier).
+export function drawPerson(ctx, key, look, wx, wy, face, walk) {
+  const frame = walk ? (Math.floor(walk / 2.2) % 4 === 1 ? 1 : Math.floor(walk / 2.2) % 4 === 3 ? 2 : 0) : 0;
+  shadow(ctx, wx, wy, 5, 1.8, 0.32);
+  blit(ctx, personSprite(key, look, face, frame), wx - 8, wy - 14 + (walk && frame ? -0.6 : 0));
 }
 
 const TIER_COLORS = ["#9aa2ac", "#e0864a", "#e4ecf4", "#ffd23a"];
@@ -1083,5 +1118,291 @@ function drawIconRaw(g, id, tier = 0) {
         else if (crop?.shape === "leafy") { for (let k = 0; k < 5; k++) leaf(g, 8, 13, 6, 2.4, -Math.PI + 0.4 + k * 0.6, k % 2 ? "#2f8a3a" : "#45a64a"); circle(g, 8, 9, 4.2, c); circle(g, 6.8, 7.8, 1.4, hl); }
         else { circle(g, 8, 9.5, 5.5, c); circle(g, 6.2, 7.6, 1.6, hl); leaf(g, 8, 4, 4, 1.6, -1.2, "#3a9a3a"); }
       }
+  }
+}
+
+/* ================= Le village (extension « Vallée Expanded ») ================= */
+
+let townCache = null;
+const isTT = (t) => (x, y) => townGround(x, y) === t;
+
+function paintTown(season, scale) {
+  const P = SEASON[season];
+  const c = document.createElement("canvas");
+  c.width = TOWN_W * T * scale; c.height = TOWN_H * T * scale;
+  const g = c.getContext("2d");
+  g.scale(scale, scale);
+  const rng = mulberry(7300 + season);
+  // Herbe
+  const n = document.createElement("canvas");
+  n.width = TOWN_W * 3; n.height = TOWN_H * 3;
+  const ng = n.getContext("2d");
+  const img = ng.createImageData(n.width, n.height);
+  const [c0, c1, c2] = P.grass.map(hex);
+  for (let y = 0; y < n.height; y++) for (let x = 0; x < n.width; x++) {
+    const v = fbm(x / 7, y / 7, season * 13 + 5);
+    const t = Math.min(1, Math.max(0, (v - 0.25) * 1.6));
+    const a = t < 0.5 ? c0 : c1, b = t < 0.5 ? c1 : c2, k = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+    const o = (y * n.width + x) * 4;
+    img.data[o] = a[0] + (b[0] - a[0]) * k; img.data[o + 1] = a[1] + (b[1] - a[1]) * k; img.data[o + 2] = a[2] + (b[2] - a[2]) * k; img.data[o + 3] = 255;
+  }
+  ng.putImageData(img, 0, 0);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.drawImage(n, 0, 0, TOWN_W * T, TOWN_H * T);
+  for (let y = 1; y < TOWN_H - 1; y++) for (let x = 1; x < TOWN_W - 1; x++) {
+    if (townGround(x, y) !== TG.GRASS) continue;
+    const X = x * T, Y = y * T;
+    for (let k = 0; k < 5; k++) {
+      const bx = X + rng() * T, by = Y + rng() * T, hgt = 1.6 + rng() * 2.2;
+      g.strokeStyle = P.blade; g.lineWidth = 0.55; g.lineCap = "round";
+      g.beginPath(); g.moveTo(bx, by); g.lineTo(bx - 0.8, by - hgt); g.moveTo(bx + 0.6, by); g.lineTo(bx + 0.9, by - hgt * 1.15); g.stroke();
+    }
+    if (season < 3 && fbm(x / 5, y / 5, 91 + season) > 0.64 && rng() < 0.5) {
+      const fc = P.flower[Math.floor(rng() * P.flower.length)];
+      const fx = X + 3 + rng() * 10, fy = Y + 3 + rng() * 10;
+      if (season === 2) leaf(g, fx, fy, 2.6, 1.2, rng() * 6.28, fc);
+      else { for (let p = 0; p < 5; p++) circle(g, fx + Math.cos(p * 1.256) * 0.9, fy + Math.sin(p * 1.256) * 0.9, 0.75, fc); circle(g, fx, fy, 0.55, "#ffd23a"); }
+    }
+    if (season === 3 && rng() < 0.25) sparkle(g, X + rng() * 16, Y + rng() * 16, 0.8, "#ffffff");
+  }
+  const tb = (test, color, grow, rad) => blob(g, test, color, grow, rad, 0, 0, TOWN_W - 1, TOWN_H - 1);
+  // Étang
+  const pcx = (POND_T.cx + 0.5) * T, pcy = (POND_T.cy + 0.5) * T;
+  const oval = (rx, ry) => { g.beginPath(); g.ellipse(pcx, pcy, rx, ry, 0, 0, Math.PI * 2); };
+  oval(POND_T.rx * T * 1.3, POND_T.ry * T * 1.4); g.fillStyle = season === 3 ? "#d8dfe6" : "#e0cc94"; g.fill();
+  oval(POND_T.rx * T * 1.06, POND_T.ry * T * 1.1); g.fillStyle = season === 3 ? "#a8c4d8" : "#6a8a5a"; g.fill();
+  oval(POND_T.rx * T * 1.0, POND_T.ry * T * 1.02);
+  const wg = g.createRadialGradient(pcx, pcy + 3, 3, pcx, pcy, POND_T.rx * T);
+  if (season === 3) { wg.addColorStop(0, "#9cc0de"); wg.addColorStop(1, "#d8e8f4"); } else { wg.addColorStop(0, "#17457e"); wg.addColorStop(0.6, "#2a6cb2"); wg.addColorStop(1, "#5aaee0"); }
+  g.fillStyle = wg; g.fill();
+  if (season !== 3) for (const [lx, ly] of [[18.4, 29.4], [22, 30.4]]) { const X = lx * T, Y = ly * T; g.fillStyle = "#3e9a4a"; g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, 4.6, 0.3, Math.PI * 2 - 0.1); g.closePath(); g.fill(); }
+  // Vignes : terre labourée en rangs
+  const field = isTT(TG.FIELD);
+  tb(field, season === 3 ? "#c8c4c0" : "#6a4a30", 1, 3);
+  for (let y = 0; y < TOWN_H; y++) for (let x = 0; x < TOWN_W; x++) if (field(x, y)) { rect(g, x * T, y * T + 6, T, 2, season === 3 ? "#e8eaee" : "#4e3420"); rect(g, x * T, y * T + 13, T, 1.2, season === 3 ? "#e8eaee" : "#7a5a3a"); }
+  // Chemins
+  const path = isTT(TG.PATH);
+  tb(path, season === 3 ? "#b4aea6" : "#8f6c44", 1.1, 6);
+  tb(path, season === 3 ? "#d6d1c9" : "#c9a676", 0, 6);
+  for (let y = 0; y < TOWN_H; y++) for (let x = 0; x < TOWN_W; x++) if (path(x, y)) for (let k = 0; k < 4; k++) {
+    const px = x * T + 1.5 + rng() * 13, py = y * T + 1.5 + rng() * 13, r = 0.6 + rng() * 1.1;
+    ellipse(g, px, py + 0.35, r, r * 0.7, season === 3 ? "#aaa39a" : "#a8875c"); ellipse(g, px - 0.2, py - 0.1, r * 0.75, r * 0.5, season === 3 ? "#e8e4de" : "#dcc08e");
+  }
+  // Place pavée
+  const plaza = isTT(TG.PLAZA);
+  tb(plaza, "#5a5866", 1.4, 4);
+  tb(plaza, "#9a96a6", 0, 4);
+  for (let y = PLAZA.y; y < PLAZA.y + PLAZA.h; y++) for (let x = PLAZA.x; x < PLAZA.x + PLAZA.w; x++) {
+    for (let k = 0; k < 4; k++) {
+      const X = x * T + (k % 2) * 8 + ((y + Math.floor(k / 2)) % 2) * 4, Y = y * T + Math.floor(k / 2) * 8;
+      rrect(g, X + 0.6, Y + 0.6, 6.8, 6.8, 1.5, hash(x, y, k) > 0.5 ? "#aeaab8" : "#a29eae");
+      rect(g, X + 1, Y + 1, 5.8, 0.6, "rgba(255,255,255,.25)");
+    }
+    if (season === 3 && rng() < 0.35) ellipse(g, x * T + 8, y * T + 8, 5, 2.4, "rgba(250,252,255,.6)");
+  }
+  // motif central
+  g.strokeStyle = "rgba(255,43,214,.35)"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(22 * T, 17 * T, 4.2 * T, 3.4 * T, 0, 0, Math.PI * 2); g.stroke();
+  // Lisière
+  const wall = isTT(TG.WALL);
+  blob(g, wall, season === 3 ? "#5c6e6a" : "#183424", 0, 0, 0, 0, TOWN_W - 1, TOWN_H - 1);
+  const pines = [];
+  for (let y = 0; y < TOWN_H; y++) for (let x = 0; x < TOWN_W; x++) if (wall(x, y)) for (let k = 0; k < 2; k++) pines.push([x * T + rng() * 16, y * T + rng() * 16 + 4, 6 + rng() * 4]);
+  pines.sort((a, b) => a[1] - b[1]);
+  for (const [px, py, sz] of pines) drawPine(g, px, py, sz, season);
+  // Ombres au pied des bâtiments
+  for (const b of TOWN_BUILDINGS) {
+    const gr = g.createLinearGradient(0, (b.y + b.h) * T - 2, 0, (b.y + b.h) * T + 5);
+    gr.addColorStop(0, "rgba(20,14,30,.3)"); gr.addColorStop(1, "rgba(20,14,30,0)");
+    g.fillStyle = gr; g.fillRect(b.x * T - 2, (b.y + b.h) * T - 2, b.w * T + 4, 7);
+  }
+  return c;
+}
+
+export function drawTownGroundLayer(ctx, season, zoom, view) {
+  const scale = Math.max(2, Math.min(4, Math.ceil(zoom)));
+  const key = `${season}|${scale}`;
+  if (!townCache || townCache.key !== key) townCache = { key, c: paintTown(season, scale) };
+  const { c } = townCache;
+  const sx = Math.max(0, view.x), sy = Math.max(0, view.y);
+  const sw = Math.min(TOWN_W * T - sx, view.w), sh = Math.min(TOWN_H * T - sy, view.h);
+  if (sw <= 0 || sh <= 0) return;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(c, sx * scale, sy * scale, sw * scale, sh * scale, sx, sy, sw, sh);
+}
+
+// Bâtiments du village : chacun a son style.
+function townBuildingSprite(b, season, night) {
+  const W = b.w * T, H = b.h * T;
+  const extra = { mairie: 30, marche: 14, bistrot: 30, atelier: 22, forge: 24, tour: 26, domaine: 26, chalet: 22, tente: 14 }[b.id] ?? 16;
+  return sprite(`town|${b.id}|${season}|${night}`, W, H + extra, 0, extra, (g) => {
+    g.translate(0, extra);
+    const snow = season === 3;
+    const door = (dx, w = 8, h = 12, c = "#5a3418") => { rrect(g, dx, H - h, w, h, [3, 3, 0, 0], c); rect(g, dx + 1, H - h + 1, w - 2, 1, shade(c, 0.3)); circle(g, dx + w - 2, H - h / 2, 0.7, "#ffd23a"); };
+    const sign = (x, y, w, txt, col) => { rrect(g, x, y, w, 6, 1, "#2a1a2a"); g.fillStyle = col; g.font = "700 4.4px Rajdhani, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, x + w / 2, y + 3.2); };
+    switch (b.id) {
+      case "mairie": {
+        planks(g, 2, 4, W - 4, H - 4, "#d8c8a8", 5);
+        shingles(g, [[-4, 6], [W / 2, -extra + 4], [W + 4, 6]], "#4a5a8a", 6, season);
+        rect(g, W / 2 - 1, -extra + 2, 2, 6, "#5a5a6a"); poly(g, [[W / 2 + 1, -extra + 2], [W / 2 + 8, -extra + 4], [W / 2 + 1, -extra + 6]], "#ff2bd6");
+        for (const wx of [10, 26, W - 34, W - 18]) window_(g, wx, 18, 8, 9, night, true, season);
+        door(W / 2 - 6, 12, 15, "#4a2a18");
+        sign(W / 2 - 26, 6, 52, "MAISON COMMUNE", "#fcee0a");
+        for (const cx of [W / 2 - 9, W / 2 + 9]) { rect(g, cx - 1.4, 20, 2.8, H - 20, "#ece4d4"); rect(g, cx - 2, 19, 4, 1.6, "#cfc4b0"); }
+        break;
+      }
+      case "marche": {
+        rect(g, 2, 14, W - 4, H - 14, "#a8743a");
+        for (let k = 0; k < 4; k++) { const cx = 7 + k * ((W - 14) / 3); rrect(g, cx - 5, H - 14, 10, 9, 1, "#7a4a24"); for (let p = 0; p < 4; p++) circle(g, cx - 3 + p * 2, H - 15, 2, ["#ff4a9a", "#ffd23a", "#ffffff", "#b07aff"][(p + k) % 4]); }
+        rect(g, 3, -extra + 8, 2, H + extra - 10, "#6a4024"); rect(g, W - 5, -extra + 8, 2, H + extra - 10, "#6a4024");
+        for (let k = 0; k < 8; k++) poly(g, [[k * W / 8, -extra + 6], [(k + 1) * W / 8, -extra + 6], [(k + 1) * W / 8, 4], [k * W / 8, 4]], k % 2 ? "#ffffff" : "#ff6aa8");
+        for (let k = 0; k < 8; k++) circle(g, k * W / 8 + W / 16, 4, W / 16, k % 2 ? "#ffffff" : "#ff6aa8");
+        if (snow) rect(g, 0, -extra + 5, W, 2, "#ffffff");
+        sign(W / 2 - 14, 7, 28, "FLEURS", "#ff9ad0");
+        break;
+      }
+      case "bistrot": {
+        planks(g, 2, 2, W - 4, H - 2, "#c86a4a", 4);
+        rect(g, 2, -10, W - 4, 12, "#e8d8c0");
+        shingles(g, [[-3, -8], [6, -extra + 4], [W - 6, -extra + 4], [W + 3, -8]], "#6a2a2a", 5, season);
+        for (const wx of [8, W - 18]) window_(g, wx, -6, 10, 8, night, false, season);
+        rect(g, 4, 10, W - 8, 7, "#2a6a3a"); for (let k = 0; k < 8; k++) poly(g, [[4 + k * (W - 8) / 8, 17], [4 + (k + 1) * (W - 8) / 8, 17], [4 + (k + 0.5) * (W - 8) / 8, 20]], k % 2 ? "#ffffff" : "#2a6a3a");
+        window_(g, 8, 24, 14, 12, night, true, season); window_(g, W - 22, 24, 14, 12, night, true, season);
+        door(W / 2 - 5, 10, 16, "#3a2018");
+        sign(W / 2 - 15, -16, 30, "BISTROT", "#ff9a3c");
+        break;
+      }
+      case "atelier": {
+        rect(g, 2, 2, W - 4, H - 2, "#5a6270");
+        for (let k = 0; k < 7; k++) rect(g, 2 + k * (W - 4) / 7, 2, 0.8, H - 2, "#4a505c");
+        poly(g, [[-3, 4], [W / 2, -extra + 6], [W + 3, 4]], snow ? "#e8eef4" : "#8a929e"); for (let k = 0; k < 6; k++) line(g, -3 + k * (W + 6) / 6, 4, W / 2, -extra + 6, "#6a727e", 0.6);
+        rect(g, 6, 12, W - 12, 18, "#2a2e38"); for (let k = 0; k < 4; k++) rect(g, 6, 14 + k * 4, W - 12, 1, "#4a505c");
+        rect(g, W - 12, 4, 8, 6, "#1a1a2a"); g.strokeStyle = "#00f0ff"; g.lineWidth = 1; g.beginPath(); g.arc(W - 8, 7, 2.2, 0, Math.PI * 2); g.stroke();
+        sign(8, 4, 26, "ATELIER", "#00f0ff");
+        break;
+      }
+      case "forge": {
+        for (let yy = 0; yy < H; yy += 5) for (let xx = (yy / 5) % 2 ? -4 : 0; xx < W; xx += 8) rrect(g, Math.max(2, xx + 2), yy + 2, 7.2, 4.4, 1, hash(xx, yy) > 0.5 ? "#8a8a90" : "#7a7a82");
+        shingles(g, [[-3, 6], [W / 2, -extra + 6], [W + 3, 6]], "#4a4a52", 5, season);
+        rect(g, W - 14, -extra + 4, 6, 14, "#6a6a72");
+        window_(g, 8, 16, 9, 8, night, false, season); door(W - 22, 10, 15, "#4a3420");
+        line(g, W - 6, H - 18, W - 3, H - 4, "#6a4024", 1.4); poly(g, [[W - 9, H - 18], [W - 2, H - 20], [W - 3, H - 17]], "#b0b8c0");
+        break;
+      }
+      case "tour": {
+        const cx = W / 2;
+        rect(g, 4, -6, W - 8, H + 6, "#6a5a8a"); for (let yy = -4; yy < H; yy += 6) rect(g, 4, yy, W - 8, 0.8, "#5a4a7a");
+        g.fillStyle = snow ? "#e8eef4" : "#c8ccd8"; g.beginPath(); g.ellipse(cx, -6, W / 2 - 1, 12, 0, Math.PI, 0); g.fill();
+        rect(g, cx - 2, -16, 6, 9, "#2a2a3a"); line(g, cx + 1, -14, cx + 9, -22, "#8a8aa0", 2);
+        window_(g, cx - 4, 12, 8, 8, night, false, season); window_(g, cx - 4, 36, 8, 8, night, false, season);
+        door(cx - 4, 8, 13, "#3a2a4a");
+        if (night) for (let k = 0; k < 3; k++) sparkle(g, cx - 10 + k * 10, -extra + 3 + k * 2, 1.4, "#fcee0a");
+        break;
+      }
+      case "domaine": {
+        rect(g, 2, 4, W - 4, H - 4, "#efe4d0"); for (let k = 0; k < 4; k++) rect(g, 2, 10 + k * 9, W - 4, 0.6, "#d8c8b0");
+        shingles(g, [[-3, 6], [W / 2, -extra + 6], [W + 3, 6]], "#a84a3a", 6, season);
+        window_(g, 10, 16, 9, 9, night, true, season); window_(g, W - 19, 16, 9, 9, night, true, season);
+        door(W / 2 - 5, 10, 15, "#3a2a5a");
+        for (let k = 0; k < 9; k++) { leaf(g, 4 + k * (W - 8) / 8, 6 + (k % 2) * 2, 4, 2, k, season === 2 ? "#c86a2a" : "#3a8a3a"); if (season === 1 || season === 2) circle(g, 5 + k * (W - 8) / 8, 9, 1.4, "#5a7aff"); }
+        sign(W / 2 - 16, -2, 32, "LUNE-BLEUE", "#9ab0ff");
+        break;
+      }
+      case "chalet": {
+        for (let yy = 4; yy < H; yy += 4) { rrect(g, 1, yy, W - 2, 4, 2, "#8a5a2c"); rect(g, 2, yy + 0.6, W - 4, 0.8, "#a8743a"); circle(g, 2.5, yy + 2, 1.6, "#d4a060"); circle(g, W - 2.5, yy + 2, 1.6, "#d4a060"); }
+        shingles(g, [[-4, 7], [W / 2, -extra + 4], [W + 4, 7]], "#3a6a3a", 5, season);
+        window_(g, 8, 14, 9, 8, night, true, season); door(W - 20, 10, 15, "#4a2a18");
+        break;
+      }
+      case "tente": {
+        poly(g, [[0, H], [W / 2, -extra + 2], [W, H]], "#c87a2a"); poly(g, [[W / 2, -extra + 2], [W, H], [W / 2 + 4, H]], "#a85a1a");
+        poly(g, [[W / 2 - 5, H], [W / 2, H - 14], [W / 2 + 5, H]], "#2a1a10");
+        line(g, W / 2, -extra + 2, W / 2, -extra - 4, "#6a4024", 1); poly(g, [[W / 2, -extra - 4], [W / 2 + 7, -extra - 2], [W / 2, -extra]], "#e83a3a");
+        break;
+      }
+      default: break;
+    }
+  });
+}
+
+export function drawTownBuilding(ctx, b, season, time, night) {
+  blit(ctx, townBuildingSprite(b, season, night), b.x * T, b.y * T);
+  if (b.id === "bistrot" && season !== 3) {
+    ctx.save(); ctx.globalAlpha = 0.35;
+    for (let k = 0; k < 3; k++) { const p = ((time / 2400 + k / 3) % 1); circle(ctx, b.x * T + 12 + Math.sin(p * 6 + k) * 3, b.y * T - 34 - p * 22, 2.2 + p * 3, "#d8d8e0"); }
+    ctx.restore();
+  }
+}
+
+// Décor : fontaine, lampadaires, bancs, massifs, tables, feu de camp, tonneaux, panneaux (+ arbres et rochers de la ferme).
+export function drawTownDecor(ctx, d, season, time, night, festival) {
+  const X = d.x * T, Y = d.y * T;
+  switch (d.t) {
+    case "tree": drawObject(ctx, d.x, d.y, { t: "tree" }, season, time); break;
+    case "rock": drawObject(ctx, d.x, d.y, { t: "boulder" }, season, time); break;
+    case "fontaine": {
+      shadow(ctx, X + 16, Y + 28, 16, 4, 0.3);
+      ellipse(ctx, X + 16, Y + 20, 16, 9, "#7a7888"); ellipse(ctx, X + 16, Y + 18.5, 14.5, 7.6, "#b0acbc");
+      ellipse(ctx, X + 16, Y + 18.5, 12, 5.8, season === 3 ? "#d8e8f4" : "#2a6cb2");
+      if (season !== 3) { ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 3; k++) { const p = (time / 900 + k / 3) % 1; ctx.strokeStyle = "#bfe8ff"; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.ellipse(X + 16, Y + 18.5, 3 + p * 9, (3 + p * 9) * 0.45, 0, 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); }
+      rect(ctx, X + 14, Y + 4, 4, 14, "#c8c4d4"); ellipse(ctx, X + 16, Y + 5, 5, 2, "#b0acbc");
+      if (season !== 3) for (let k = 0; k < 6; k++) { const p = (time / 600 + k / 6) % 1; const a = k * 1.05; circle(ctx, X + 16 + Math.cos(a) * p * 6, Y + 4 - Math.sin(p * Math.PI) * 6 + p * 10, 0.8, "#bfe8ff"); }
+      ctx.save(); ctx.globalAlpha = 0.6 + 0.3 * Math.sin(time / 400); circle(ctx, X + 16, Y + 3, 1.6, "#ff2bd6"); ctx.restore();
+      break;
+    }
+    case "lampe": {
+      shadow(ctx, X + 8, Y + 14.5, 3, 1.2);
+      rect(ctx, X + 7, Y - 10, 2, 24, "#2a2a3a"); rect(ctx, X + 5.5, Y + 12, 5, 2, "#2a2a3a");
+      rrect(ctx, X + 4.5, Y - 15, 7, 6, 1.5, night ? "#fff2b0" : "#c8c8d8"); rect(ctx, X + 4, Y - 16, 8, 1.4, "#2a2a3a");
+      if (festival) { circle(ctx, X + 8, Y - 18, 2, "#ff4a6a"); }
+      break;
+    }
+    case "banc": shadow(ctx, X + 8, Y + 13, 7, 1.5, 0.25); rect(ctx, X + 1, Y + 6, 14, 2.2, "#8a5a2c"); rect(ctx, X + 1, Y + 9, 14, 2.2, "#a8743a"); rect(ctx, X + 2, Y + 11, 1.6, 3, "#2a2a3a"); rect(ctx, X + 12.4, Y + 11, 1.6, 3, "#2a2a3a"); break;
+    case "massif": {
+      ellipse(ctx, X + 8, Y + 11, 7, 4, "#5a4030"); ellipse(ctx, X + 8, Y + 10, 6, 3, "#3a8a3a");
+      if (season < 3) for (let k = 0; k < 6; k++) circle(ctx, X + 4 + (k % 3) * 4, Y + 8.5 + Math.floor(k / 3) * 2.4, 1.3, season === 2 ? "#e88a2a" : ["#ff4a9a", "#ffd23a", "#b07aff"][k % 3]);
+      else ellipse(ctx, X + 8, Y + 9, 6, 2.6, "#ffffff");
+      break;
+    }
+    case "table": shadow(ctx, X + 8, Y + 14, 7, 2); rect(ctx, X + 7, Y + 6, 2, 8, "#2a2a3a"); ellipse(ctx, X + 8, Y + 6, 7, 3, "#f0f0f4"); ellipse(ctx, X + 8, Y + 5.6, 6, 2.4, "#ffffff"); circle(ctx, X + 6, Y + 5, 1, "#ff6a5a"); break;
+    case "feu": {
+      for (let k = 0; k < 6; k++) ellipse(ctx, X + 8 + Math.cos(k) * 5, Y + 11 + Math.sin(k) * 2.2, 2, 1.4, "#7a7a82");
+      rect(ctx, X + 4, Y + 9, 8, 2, "#6a4024");
+      const f = Math.sin(time / 120) * 0.8;
+      ctx.save(); ctx.globalAlpha = 0.95; poly(ctx, [[X + 4.5, Y + 10], [X + 8 + f, Y + 1], [X + 11.5, Y + 10]], "#ff7a2a"); poly(ctx, [[X + 6, Y + 10], [X + 8 - f, Y + 4], [X + 10, Y + 10]], "#ffd23a"); ctx.restore();
+      break;
+    }
+    case "tonneau": shadow(ctx, X + 8, Y + 14, 5, 1.6); rrect(ctx, X + 3, Y + 1, 10, 13, 3, "#8a5a2c"); rect(ctx, X + 3, Y + 4, 10, 1.2, "#4a4a52"); rect(ctx, X + 3, Y + 10, 10, 1.2, "#4a4a52"); break;
+    case "panneau": {
+      shadow(ctx, X + 8, Y + 14, 6, 1.6);
+      rect(ctx, X + 3, Y + 4, 1.6, 11, "#6a4024"); rect(ctx, X + 11.4, Y + 4, 1.6, 11, "#6a4024");
+      rrect(ctx, X + 1, Y - 4, 14, 10, 1, "#8a5a2c"); rect(ctx, X + 2.5, Y - 2.5, 5, 6, "#f4ecd8"); rect(ctx, X + 8.5, Y - 2, 5, 4.4, "#ffe0a0");
+      break;
+    }
+    case "poteau": {
+      rect(ctx, X + 7, Y, 2, 15, "#6a4024");
+      if (d.dir === 1) poly(ctx, [[X + 1, Y + 1], [X + 14, Y + 1], [X + 17, Y + 3.5], [X + 14, Y + 6], [X + 1, Y + 6]], "#a8743a");
+      else poly(ctx, [[X + 1, Y + 1], [X + 13, Y + 1], [X + 13, Y + 6], [X + 1, Y + 6], [X - 2, Y + 3.5]], "#a8743a");
+      ctx.fillStyle = "#2a1a10"; ctx.font = "700 4px Rajdhani, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(d.label ?? "FERME", X + 7.5, Y + 3.7);
+      break;
+    }
+    default: break;
+  }
+}
+
+// Guirlandes de fête au-dessus de la place.
+export function drawFestivalDeco(ctx, time) {
+  const cols = ["#ff4a6a", "#ffd23a", "#00f0ff", "#5dffb0", "#ff2bd6"];
+  const lines = [[[17, 12], [26, 12]], [[17, 21], [26, 21]]];
+  for (const [[x0, y0], [x1, y1]] of lines) {
+    const ax = x0 * T + 8, ay = y0 * T - 16, bx = x1 * T + 8, by = y1 * T - 16;
+    ctx.strokeStyle = "rgba(40,30,50,.8)"; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(ax, ay);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2 + 10; ctx.quadraticCurveTo(mx, my, bx, by); ctx.stroke();
+    const n = Math.round(Math.hypot(bx - ax, by - ay) / 10);
+    for (let k = 1; k < n; k++) {
+      const t = k / n, x = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * mx + t * t * bx, y = (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * my + t * t * by;
+      const c = cols[k % cols.length];
+      if (k % 2) poly(ctx, [[x - 2.4, y], [x + 2.4, y], [x, y + 5]], c);
+      else { ctx.save(); ctx.globalAlpha = 0.75 + 0.25 * Math.sin(time / 300 + k); circle(ctx, x, y + 2, 2.2, c); ctx.restore(); }
+    }
   }
 }

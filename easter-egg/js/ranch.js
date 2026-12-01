@@ -6,6 +6,7 @@
 // d'expédition est vendue, les animaux produisent, les machines avancent et de nouveaux débris apparaissent.
 // 4 saisons de 14 jours. Chaque culture a ses saisons ; hors saison elle fane (sauf dans la serre).
 
+import { townSolid, TOWN_W, TOWN_H, TOWN_ENTRY } from "./ranch-town.js";
 import { wealthBonus } from "./rewards.js";
 
 export const TILE = 16;
@@ -71,7 +72,7 @@ function buildGround() {
     }
   }
   // Chemins : une grande allée et des embranchements.
-  for (let x = 2; x <= 45; x++) g[idx(x, 7)] = G.PATH;
+  for (let x = 2; x <= 47; x++) g[idx(x, 7)] = G.PATH;   // le chemin continue vers le village (bord est)
   for (let y = 6; y <= 7; y++) g[idx(7, y)] = G.PATH;
   for (let y = 5; y <= 7; y++) g[idx(42, y)] = G.PATH;
   for (let y = 8; y <= 21; y++) g[idx(34, y)] = G.PATH;
@@ -391,6 +392,7 @@ export function freshRanch(seed = 1234) {
     day: 1, season: 0, year: 1,
     weather: "sun", tomorrow: "sun",
     px: 7.5, py: 7.5, face: 2,              // position (en cases) et direction : 0 haut, 1 droite, 2 bas, 3 gauche
+    loc: "farm",                            // "farm" ou "town" (le village, à l'est)
     bag: 12,
     inv: Array(36).fill(null),             // { id, q, n }
     tools: { hoe: 0, can: 0, axe: 0, pick: 0 },
@@ -466,8 +468,9 @@ export function sanitizeRanch(raw) {
   r.year = int(raw.year, 1, 999, 1);
   r.weather = WEATHER[raw.weather] ? raw.weather : "sun";
   r.tomorrow = WEATHER[raw.tomorrow] ? raw.tomorrow : "sun";
-  r.px = num(raw.px, 1, MAP_W - 1, 7.5);
-  r.py = num(raw.py, 1, MAP_H - 1, 7.5);
+  r.loc = raw.loc === "town" ? "town" : "farm";
+  r.px = num(raw.px, 0.3, (r.loc === "town" ? TOWN_W : MAP_W) - 0.3, 7.5);
+  r.py = num(raw.py, 1, (r.loc === "town" ? TOWN_H : MAP_H) - 1, 7.5);
   r.face = int(raw.face, 0, 3, 2);
   r.bag = BAG_SIZES.includes(raw.bag) ? raw.bag : 12;
   if (Array.isArray(raw.inv)) {
@@ -522,7 +525,8 @@ export function sanitizeRanch(raw) {
   r.ach = Array.isArray(raw.ach) ? raw.ach.filter((id) => ACHIEVEMENTS.some((a) => a.id === id)) : [];
   r.village = sanitizeVillage(raw.village);
   // Le joueur ne doit jamais se retrouver coincé dans un mur.
-  if (isSolid(r, Math.floor(r.px), Math.floor(r.py))) { r.px = 7.5; r.py = 7.5; }
+  if (r.loc === "town") { if (townSolid(Math.floor(r.px), Math.floor(r.py))) { r.px = TOWN_ENTRY.x + 1; r.py = TOWN_ENTRY.y; } }
+  else if (isSolid(r, Math.floor(r.px), Math.floor(r.py))) { r.px = 7.5; r.py = 7.5; }
   return r;
 }
 
@@ -1250,7 +1254,7 @@ export function sleep(r, { rng = Math.random, passedOut = false, balance = 0 } =
   r.energy = passedOut ? Math.round(MAX_ENERGY * 0.5) : r.time > MIDNIGHT ? Math.round(MAX_ENERGY * 0.75) : MAX_ENERGY;
   r.time = DAY_START;
   r.water = Math.max(r.water, 0);
-  r.px = 7.5; r.py = 6.6; r.face = 2;
+  r.px = 7.5; r.py = 6.6; r.face = 2; r.loc = "farm";
   r.request = newRequest(r, rng);
 
   if (r.stats.shipped >= 100000) unlock(r, res, "rich");

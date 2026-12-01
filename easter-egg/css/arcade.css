@@ -1856,7 +1856,8 @@ kbd {
 .rv-npcs .rv-shop-text .rv-hearts span.is-full { color: #ff5a8a; text-shadow: 0 0 6px #ff5a8a88; }
 .rv-npcs .rv-shop-text .rv-hearts span.is-part { color: #9a4a6a; }
 .rv-npc-hint { font-size: 11px !important; }
-.rv-npc-acts { display: grid; gap: 4px; flex: none; }
+.rv-npc-acts { display: grid; gap: 3px; flex: none; justify-items: end; text-align: right; font-size: 11px; color: var(--muted); max-width: 42%; }
+.rv-npc-ev { color: #ff5a8a; font-weight: 700; }
 .rv-taste-love { color: #ff5a8a !important; } .rv-taste-like { color: #5dffb0 !important; } .rv-taste-dislike, .rv-taste-hate { color: #ff8a3a !important; }
 .rv-zone-mark { flex: none; width: 1.6em; text-align: center; font-size: 18px; }
 .rv-fest { padding: 10px; background: color-mix(in srgb, #ffd23a 10%, var(--surface)); border: 1px solid #ffd23a; display: grid; gap: 6px; }
