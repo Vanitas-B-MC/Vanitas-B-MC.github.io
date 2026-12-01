@@ -459,7 +459,13 @@ Une vraie ferme vue du dessus, façon *Stardew Valley* :
   - 3 compétences (agriculture, foresterie, minage) et une serre à réparer.
 - **L'ambiance** : la lumière change avec l'heure (aube dorée, coucher orangé, nuit bleue avec fenêtres éclairées), avec des papillons, des pétales ou des feuilles qui tombent et des lucioles l'été.
 - **Les commandes** : ZQSD/WASD/flèches pour marcher, Espace ou E pour agir (maintenir pour charger la houe et l'arrosoir améliorés), 1 à 0 pour choisir un objet, R pour manger. À la souris ou au doigt, toucher une case voisine agit dessus, toucher plus loin y fait marcher le fermier.
-- **Le lien avec l'arcade** : l'or expédié rapporte aussi des crédits, et 11 succès donnent des pièces bleues.
+- **Le lien avec l'arcade** : l'or expédié rapporte aussi des crédits, et 15 succès donnent des pièces bleues.
+- **Extension « Vallée Expanded »** (inspirée du mod *Stardew Valley Expanded*, avec des personnages et des lieux originaux), dans l'onglet **Village** :
+  - **8 habitants** : Mireille la fleuriste, Gaspard le mineur, Lou la garde forestière, Inès la vigneronne, Théo l'aventurier, Ada l'ingénieure, Bastien le chef et Nova l'astronome. On leur parle une fois par jour (+20) et on leur offre l'objet sélectionné dans la barre (de −40 à +80 selon leurs goûts, ×3 le jour de leur anniversaire). L'amitié baisse un peu si on ne leur parle pas. À partir de 2 cœurs, on connaît leurs objets préférés.
+  - **32 scènes de cœur** (à 2, 5, 8 et 10 cœurs) avec des récompenses : graines rares (dont le raisin lune-bleue), arroseurs, gemmes, or, expérience, pièces bleues et l'accès aux lieux de la vallée.
+  - **5 lieux à explorer** (2 h et de l'énergie, une fois par jour chacun) : Forêt de l'Ouest, Hauts-Plateaux, Vignoble Lune-Bleue, Récif des Fables et Sommet de l'Aventurier. On y trouve du bois dur, des gemmes (améthyste, émeraude, rubis, éclat stellaire), du corail, des perles de lune, des edelweiss néon…
+  - **4 festivals** (un par saison) : Fête des fleurs néon, Luau des lucioles (l'ingrédient versé dans la marmite fait varier l'amitié de toute la vallée), Foire de la vallée (concours d'étal noté d'après le sac) et Nuit des lanternes (échange de cadeaux secret). Un calendrier rappelle les festivals et les anniversaires.
+  - **9 nouvelles cultures** (asperge, petit pois, pastèque, concombre, patate douce, poivron, chou de Bruxelles, carotte des neiges, raisin lune-bleue) et 4 nouveaux succès (Meilleur ami, Cœur du village, Explorateur, Fêtard). Les anciennes sauvegardes restent compatibles.
 
 ### Grand Bleu (en détail)
 
@@ -552,6 +558,7 @@ easter-egg/
     ├── <jeu>.js           logique de chaque jeu (règles, calculs), sans affichage
     ├── ui-<jeu>.js        affichage et commandes de chaque jeu
     ├── ranch-art.js, fishing-art.js, td-art.js, td-fx.js   dessins de la ferme, de la pêche et du tower defense
+    ├── ranch-village.js     Vallée Néon : habitants, scènes de cœur, lieux et festivals (extension « Vallée Expanded »)
     ├── hunt-data.js, hunt-art.js   données et sprites de Chasse aux Titans
     ├── hunt-world.js, hunt-world-art.js, ui-hunt-world.js   monde explorable de Chasse aux Titans
     ├── dungeon.js, enemies2.js, items.js, weapons.js, synergy.js, hub.js   contenu du Donjon

@@ -6,6 +6,7 @@
 // Le temps s'arrête pendant les menus (boutique, expédition…) et quand on quitte le jeu.
 
 import * as R from "./ranch.js";
+import * as V from "./ranch-village.js";
 import { drawGroundLayer, drawWaterFx, drawSoil, drawCrop, drawObject, drawBuilding, drawFarmer, drawAnimal, iconCanvas } from "./ranch-art.js";
 import { h, fmt, fmtShort, prefersReducedMotion } from "./ui.js";
 
@@ -82,7 +83,7 @@ export function createRanchUI(root, wallet) {
   const fsButton = h("button", { class: "map-button rv-fs", type: "button", onclick: () => toggleFullscreen() }, "⛶ Plein écran");
   fsButton.hidden = !document.fullscreenEnabled;
 
-  const tabs = [["bag", "Sac"], ["craft", "Artisanat"], ["skills", "Compétences"], ["ach", "Succès"], ["help", "Aide"]];
+  const tabs = [["bag", "Sac"], ["village", "Village"], ["craft", "Artisanat"], ["skills", "Compétences"], ["ach", "Succès"], ["help", "Aide"]];
   const tabBar = h("div", { class: "td-maps rv-tabs", role: "tablist" }, tabs.map(([id, label]) =>
     h("button", { class: "map-button", type: "button", role: "tab", "data-tab": id, onclick: () => { tab = id; moveFrom = -1; dirty = true; renderSide(true); } }, label)));
   const sideBody = h("div", { class: "rv-side-body" });
@@ -91,7 +92,8 @@ export function createRanchUI(root, wallet) {
     h("p", { class: "game-rules" },
       "Ta propre ferme, façon Stardew Valley. Dégage le terrain, laboure, plante, arrose chaque jour et récolte ; mets tes produits dans la caisse d'expédition, ils sont payés pendant la nuit. ",
       "Quatre saisons de 14 jours : chaque graine a la sienne. Construis le poulailler et la grange, améliore tes outils avec du minerai de la carrière, fabrique arroseurs et machines, et répare la serre pour cultiver toute l'année. ",
-      "Chaque nuit, l'or gagné rapporte aussi des crédits à l'arcade, et les succès donnent des pièces bleues."),
+      "Chaque nuit, l'or gagné rapporte aussi des crédits à l'arcade, et les succès donnent des pièces bleues. ",
+      "Onglet Village : 8 habitants à apprivoiser, des lieux à explorer et un festival par saison."),
     h("div", { class: "sv-layout rv-layout" },
       h("div", { class: "sv-main" },
         h("dl", { class: "td-stats rv-topbar" },
@@ -482,6 +484,22 @@ export function createRanchUI(root, wallet) {
         closeBtn()));
     }
 
+    else if (modal === "talk") {
+      const d = modalData;
+      const gains = d.gains?.length ? h("ul", { class: "rv-list rv-gains" }, ...d.gains.map((g) => h("li", {}, icon(g.id), h("span", {}, `${g.n} × ${R.itemInfo(g.id)?.name ?? g.id}${g.q ? " ★" : ""}`)))) : null;
+      const tasteTxt = { love: "Il ou elle adore ça !", like: "Ça lui plaît.", neutral: "", dislike: "Pas vraiment son truc.", hate: "Il ou elle déteste ça." }[d.taste] ?? "";
+      body = [
+        h("div", { class: "rv-talk" }, d.npc ? portrait(d.npc, true) : h("span", { class: "rv-npc-face is-big", style: "--c:#ffd23a" }, "★"),
+          h("div", {},
+            h("p", { class: "rv-modal-title" }, d.scene ? `${d.title} · ${d.scene.title}` : d.title),
+            d.scene ? h("p", { class: "rv-modal-sub" }, `Scène à ${d.scene.h} cœurs`) : null,
+            h("p", { class: "rv-talk-text" }, d.scene ? d.scene.text : d.text ? (d.npc ? `« ${d.text} »` : d.text) : ""),
+            tasteTxt ? h("p", { class: `rv-modal-sub rv-taste-${d.taste}` }, tasteTxt) : null,
+            d.scene ? h("p", { class: "rv-modal-sub" }, `Récompense : ${V.rewardText(d.scene.reward)}`) : null,
+            d.msg ? h("p", { class: "rv-modal-sub" }, d.msg) : null)),
+        gains,
+        h("div", { class: "rv-modal-actions" }, closeBtn("Continuer"))];
+    }
     else if (modal === "shop") {
       const tabsShop = [["seeds", "Graines"], ["supplies", "Fournitures"], ["tools", "Outils"], ["build", "Bâtiments"], ["animals", "Animaux"]];
       const bar = h("div", { class: "td-maps" }, tabsShop.map(([id, label]) => h("button", { class: `map-button${shopTab === id ? " is-active" : ""}`, type: "button", onclick: () => { shopTab = id; renderModal(); } }, label)));
@@ -572,7 +590,7 @@ export function createRanchUI(root, wallet) {
   function renderSide(force = false) {
     const r = S();
     tabBar.querySelectorAll("button").forEach((b) => { b.classList.toggle("is-active", b.dataset.tab === tab); b.setAttribute("aria-selected", String(b.dataset.tab === tab)); });
-    const key = `${tab}|${sel}|${moveFrom}|${JSON.stringify(r.inv)}|${r.bag}|${JSON.stringify(r.xp)}|${r.ach.length}|${JSON.stringify(r.tools)}`;
+    const key = `${tab}|${sel}|${moveFrom}|${JSON.stringify(r.inv)}|${r.bag}|${JSON.stringify(r.xp)}|${r.ach.length}|${JSON.stringify(r.tools)}${tab === "village" ? `|${JSON.stringify(r.village)}|${r.day}|${r.season}|${Math.floor(r.time / 30)}|${Math.round(r.energy)}` : ""}`;
     if (!force && key === sideKey) return;
     sideKey = key;
     const out = [];
@@ -601,6 +619,10 @@ export function createRanchUI(root, wallet) {
             !R.isTool(s.id) ? h("button", { class: "button button-secondary rv-mini", type: "button", onclick: () => { if (window.confirm(`Jeter ${s.n} × ${info.name} ?`)) { r.inv[sel] = null; touched(); renderSide(true); } } }, "Jeter") : null)));
         if (moveFrom >= 0) out.push(h("p", { class: "rv-side-note" }, "Choisis la case où le mettre."));
       }
+    }
+
+    else if (tab === "village") {
+      out.push(...villageTab(r));
     }
 
     else if (tab === "craft") {
@@ -659,6 +681,82 @@ export function createRanchUI(root, wallet) {
         h("li", {}, "Minerais : dans la carrière à l'est. Le fer apparaît au niveau 2 de minage, l'or au niveau 5.")));
     }
     sideBody.replaceChildren(...out);
+  }
+
+  /* ================= Village (extension « Vallée Expanded ») ================= */
+
+  const portrait = (npc, big = false) => h("span", { class: `rv-npc-face${big ? " is-big" : ""}`, style: `--c:${npc.color}` }, npc.name[0]);
+  const heartsRow = (pts) => {
+    const n = V.heartsOf(pts);
+    const part = (pts % V.PTS_PER_HEART) / V.PTS_PER_HEART;
+    return h("span", { class: "rv-hearts", title: `${n} cœur${n > 1 ? "s" : ""} sur 10 (${pts} points)` },
+      ...Array.from({ length: 10 }, (_, i) => h("span", { class: i < n ? "is-full" : i === n && part > 0 ? "is-part" : "" }, "♥")));
+  };
+
+  function villageResult(res, title, npc) {
+    const r = S();
+    award(res.ach);
+    if (res.blue) { wallet.addBlue(res.blue); say(`+${res.blue} pièce${res.blue > 1 ? "s" : ""} bleue${res.blue > 1 ? "s" : ""} !`, "win"); }
+    if (res.msg && !res.text && !res.scene) say(res.msg, res.ok ? "win" : "lose");
+    if (res.ok && (res.text || res.scene || res.gains.length)) openModal("talk", { title, npc, text: res.text, scene: res.scene, gains: res.gains, msg: res.msg, taste: res.taste });
+    touched();
+    renderSide(true);
+    void r;
+  }
+
+  function villageTab(r) {
+    const out = [];
+    const fest = V.festivalToday(r);
+    if (fest) {
+      const done = V.festDone(r, fest);
+      const open = r.time >= V.FEST_OPEN && r.time <= V.FEST_CLOSE;
+      out.push(h("div", { class: "rv-fest chamfer" },
+        h("p", { class: "rv-detail-name" }, `🎉 Aujourd'hui : ${fest.name}`),
+        h("p", { class: "rv-detail-sub" }, `${fest.desc} ${fest.help}`),
+        h("button", { class: "button button-primary rv-mini", type: "button", disabled: done || !open,
+          onclick: () => villageResult(V.attendFestival(r, sel), fest.name, null) },
+          done ? "Déjà fait" : open ? "Y aller (4 h)" : "De 9 h à 22 h")));
+    }
+    out.push(h("p", { class: "rv-side-note" }, "Parle aux habitants chaque jour et offre-leur l'objet sélectionné dans ta barre (1 cadeau par jour, ×3 le jour de leur anniversaire). Les cœurs débloquent des scènes, des cadeaux et de nouveaux lieux."));
+    const list = h("ul", { class: "rv-list rv-npcs" });
+    const held = r.inv[sel];
+    for (const npc of V.NPCS) {
+      const st = V.npcState(r, npc.id);
+      const ev = V.nextEvent(r, npc);
+      const bday = V.isBirthday(r, npc);
+      const t = held && !R.isTool(held.id) ? V.taste(npc, held.id) : null;
+      const known = st.pts >= V.PTS_PER_HEART * 2;          // ses goûts sont connus à partir de 2 cœurs
+      list.append(h("li", { class: bday ? "is-bday" : "" }, portrait(npc),
+        h("div", { class: "rv-shop-text" },
+          h("strong", {}, npc.name, bday ? " 🎂" : ""), h("span", {}, npc.role), heartsRow(st.pts),
+          h("span", { class: "rv-npc-hint" }, known ? `Adore : ${V.lovedItemsKnown(npc).join(", ")}` : `Anniversaire : ${R.SEASONS[npc.bday[0]].toLowerCase()} ${npc.bday[1]}`)),
+        h("div", { class: "rv-npc-acts" },
+          ev ? h("button", { class: "button button-primary rv-mini", type: "button", title: `Scène à ${ev.h} cœurs`, onclick: () => villageResult(V.playEvent(r, npc.id), npc.name, npc) }, "♥ Scène") : null,
+          h("button", { class: "button button-secondary rv-mini", type: "button", disabled: st.talk && !ev, onclick: () => villageResult(V.talk(r, npc.id), npc.name, npc) }, st.talk ? "Reparler" : "Parler"),
+          h("button", { class: `button button-secondary rv-mini${t && known ? ` rv-taste-${t}` : ""}`, type: "button", disabled: st.gift || !held || R.isTool(held.id),
+            title: held && !R.isTool(held.id) ? `Offrir : ${R.itemInfo(held.id).name}` : "Sélectionne un objet dans ta barre", onclick: () => villageResult(V.giveGift(r, npc.id, sel), npc.name, npc) }, st.gift ? "Offert ✓" : "Offrir"))));
+    }
+    out.push(list);
+    // expéditions
+    out.push(h("h3", { class: "subhead" }, "Lieux de la vallée"),
+      h("p", { class: "rv-side-note" }, `Une expédition prend 2 h et de l'énergie (une fois par jour et par lieu, départ avant 22 h). Énergie : ${Math.round(r.energy)}.`));
+    const zl = h("ul", { class: "rv-list rv-zones" });
+    for (const z of V.ZONES) {
+      const open = V.zoneOpen(r, z);
+      const went = r.village.today.includes(z.id);
+      zl.append(h("li", { class: open ? "" : "is-locked" },
+        h("span", { class: "rv-zone-mark" }, open ? "⛰" : "🔒"),
+        h("div", { class: "rv-shop-text" }, h("strong", {}, z.name), h("span", {}, open ? `${z.desc} (−${z.energy} énergie)` : `Accès : ${V.zoneLockText(z)}.`)),
+        h("button", { class: "button button-secondary rv-mini", type: "button", disabled: !open || went || r.time > V.TRIP_LATEST || r.energy < z.energy,
+          onclick: () => { const res = V.explore(r, z.id); if (!res.ok) { say(res.msg, "lose"); return; } villageResult(res, z.name, null); } }, went ? "Fait" : "Partir")));
+    }
+    out.push(zl);
+    // calendrier
+    const cal = V.seasonCalendar(r.season);
+    out.push(h("h3", { class: "subhead" }, `Calendrier : ${R.SEASONS[r.season].toLowerCase()}`),
+      h("ul", { class: "rv-cal" }, ...cal.map((c) => h("li", { class: c.day === r.day ? "is-today" : c.day < r.day ? "is-past" : "" },
+        h("b", { style: `color:${c.color}` }, String(c.day)), " ", c.text))));
+    return out;
   }
 
   const toolHelp = (id) => ({

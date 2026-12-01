@@ -1048,6 +1048,16 @@ function drawIconRaw(g, id, tier = 0) {
     case "fut": poly(g, [[3, 2], [13, 2], [14, 8.5], [13, 15], [3, 15], [2, 8.5]], "#8a5a2c"); rect(g, 2.2, 4.5, 11.6, 1.1, "#4a4a52"); rect(g, 2.2, 11.5, 11.6, 1.1, "#4a4a52"); for (let k = 0; k < 3; k++) rect(g, 5 + k * 3, 2.5, 0.5, 12, "#6a4022"); break;
     case "presse": rect(g, 2.5, 8, 11, 7.5, "#a8743a"); rect(g, 2.5, 8, 11, 1.4, "#d0984e"); rect(g, 7.2, 1, 1.6, 8, "#6a7078"); rect(g, 3.5, 1, 9, 1.6, "#4a5058"); break;
     case "metier": rect(g, 2, 2, 1.8, 13, handle); rect(g, 12.2, 2, 1.8, 13, handle); rect(g, 2, 2, 12, 1.6, handleL); rect(g, 4, 5, 8, 6.5, "#ece4d4"); break;
+    // extension « Vallée Expanded »
+    case "amethyste": case "emeraude": case "rubis": case "eclat":
+      poly(g, [[8, 1.5], [13.5, 6], [11.5, 14], [4.5, 14], [2.5, 6]], c); poly(g, [[8, 1.5], [8, 14], [4.5, 14], [2.5, 6]], shade(c, 0.35)); poly(g, [[5, 6], [11, 6], [8, 9.5]], shade(c, 0.6));
+      if (id === "eclat") { sparkle(g, 13, 3, 2.4); sparkle(g, 3, 12, 1.6); } break;
+    case "boisdur": rrect(g, 1.5, 6, 12, 6.5, 2, "#5a3018"); ellipse(g, 13, 9.2, 2.4, 3.2, "#a8703a"); ellipse(g, 13, 9.2, 1.2, 1.6, "#6a3a1a"); for (const y of [7.5, 9.2, 11]) rect(g, 2, y, 9, 0.5, "#3a1a08"); break;
+    case "corail": for (const [x0, y0, x1, y1] of [[8, 15, 8, 4], [8, 10, 4, 5], [8, 9, 12, 3], [5, 7, 3, 3]]) line(g, x0, y0, x1, y1, c, 2); circle(g, 8, 4, 1.2, shade(c, 0.4)); break;
+    case "perle": ellipse(g, 8, 11, 6.5, 3, "#7a6a9a"); circle(g, 8, 8, 4, c); circle(g, 6.6, 6.6, 1.3, "#ffffff"); break;
+    case "fougere": for (let k = 0; k < 5; k++) leaf(g, 8, 15 - k * 2.4, 6 - k * 0.6, 1.6, k % 2 ? -0.5 : -2.6, k % 2 ? "#3a9a5a" : "#2a7a4a"); line(g, 8, 15, 8, 3, "#2a6a3a", 0.8); break;
+    case "champiviolet": rect(g, 6.5, 9, 3, 6, "#e8e0f0"); ellipse(g, 8, 8, 5.5, 4.2, c); for (const [x, y] of [[6, 7], [10, 7.5], [8, 5.6]]) circle(g, x, y, 0.8, "#f0d8ff"); break;
+    case "edelweiss": line(g, 8, 15, 8, 7, "#6a9a6a", 1); for (let p = 0; p < 6; p++) ellipse(g, 8 + Math.cos(p) * 2.8, 6 + Math.sin(p) * 2.8, 2, 1.1, c, p); circle(g, 8, 6, 1.4, "#ffe07a"); sparkle(g, 13, 3, 1.6, "#9af0ff"); break;
     default:
       if (info.cat === "seed") {
         poly(g, [[3, 3], [13, 3], [13.5, 15], [2.5, 15]], "#efe0bc"); rect(g, 3, 3, 10, 2.6, "#a8844a"); for (let k = 0; k < 5; k++) rect(g, 3.5 + k * 2, 2.2, 1, 1.4, "#a8844a");

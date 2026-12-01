@@ -154,7 +154,17 @@ export const CROPS = [
   { id: "givre",     name: "Racine de givre",  seasons: [3],       seed: 70,  days: 7,  sell: 160, shape: "root",   color: "#bfe6ff" },
   { id: "pourpre",   name: "Chou pourpre",     seasons: [3],       seed: 90,  days: 9,  sell: 210, shape: "leafy",  color: "#c05aff" },
   { id: "cristalys", name: "Cristalys",        seasons: [3],       seed: 120, days: 8,  sell: 110, shape: "bush",   color: "#b8f4ff", regrow: 4, fruit: true },
+  // Extension « Vallée Expanded »
+  { id: "asperge",   name: "Asperge",          seasons: [0],       seed: 90,  days: 9,  sell: 190, shape: "tall",   color: "#7ac05a" },
+  { id: "petitpois", name: "Petit pois",       seasons: [0],       seed: 40,  days: 7,  sell: 35,  shape: "vine",   color: "#8ae05a", regrow: 3 },
+  { id: "pasteque",  name: "Pastèque",         seasons: [1],       seed: 120, days: 12, sell: 340, shape: "gourd",  color: "#3a9a4a", fruit: true },
+  { id: "concombre", name: "Concombre",        seasons: [1],       seed: 50,  days: 8,  sell: 55,  shape: "vine",   color: "#4ab84a", regrow: 3 },
+  { id: "patatedouce", name: "Patate douce",   seasons: [2],       seed: 60,  days: 9,  sell: 150, shape: "root",   color: "#e07a3a" },
+  { id: "poivron",   name: "Poivron",          seasons: [2],       seed: 50,  days: 7,  sell: 45,  shape: "bush",   color: "#ffb020", regrow: 3, fruit: true },
+  { id: "bruxelles", name: "Chou de Bruxelles", seasons: [3],      seed: 80,  days: 8,  sell: 170, shape: "leafy",  color: "#6ab04a" },
+  { id: "carottegivre", name: "Carotte des neiges", seasons: [3],  seed: 40,  days: 5,  sell: 85,  shape: "root",   color: "#ffd0a0" },
   // Spéciales
+  { id: "lunebleue", name: "Raisin lune-bleue", seasons: [1, 2],  seed: 0,   days: 10, sell: 260, shape: "vine",   color: "#5a7aff", regrow: 3, fruit: true, special: "npc" },
   { id: "ancien",    name: "Fruit ancien",     seasons: [0, 1, 2], seed: 0,   days: 14, sell: 550, shape: "bush",   color: "#3affc0", regrow: 7, fruit: true, special: "blue" },
   { id: "neonfleur", name: "Fleur néon",       seasons: [0, 1, 2, 3], seed: 0, days: 6, sell: 300, shape: "flower", color: "#ff2bd6", special: "drop" }
 ];
@@ -173,7 +183,14 @@ export const FORAGE = [
   { id: "girolle",   name: "Girolle",          season: 2, sell: 160, color: "#ffb43a", rare: true },
   { id: "houx",      name: "Houx",             season: 3, sell: 80,  color: "#d02a3a" },
   { id: "racine",    name: "Racine d'hiver",   season: 3, sell: 70,  color: "#c09a7a" },
-  { id: "givrecristal", name: "Cristal de givre", season: 3, sell: 250, color: "#9af0ff", rare: true }
+  { id: "givrecristal", name: "Cristal de givre", season: 3, sell: 250, color: "#9af0ff", rare: true },
+  // Trouvailles des lieux de la vallée (expéditions) : jamais sur la ferme
+  { id: "fougere",   name: "Fougère ancienne", season: -1, sell: 90,  color: "#3a9a5a" },
+  { id: "champiviolet", name: "Champignon violet", season: -1, sell: 175, color: "#a05aff" },
+  { id: "baieombre", name: "Baie d'ombre",     season: -1, sell: 60,  color: "#3a2a6a" },
+  { id: "edelweiss", name: "Edelweiss néon",   season: -1, sell: 220, color: "#e8f4ff" },
+  { id: "corail",    name: "Corail",           season: -1, sell: 80,  color: "#ff6a7a" },
+  { id: "perle",     name: "Perle de lune",    season: -1, sell: 400, color: "#e8e4ff", rare: true }
 ];
 
 export const ANIMALS = [
@@ -202,6 +219,12 @@ const BASE_ITEMS = {
   cuivre:   { name: "Minerai de cuivre", cat: "res", price: 5, color: "#e0864a" },
   fer:      { name: "Minerai de fer",  cat: "res", price: 10,  color: "#c8d0dc" },
   or:       { name: "Minerai d'or",    cat: "res", price: 25,  color: "#ffd23a" },
+  boisdur:  { name: "Bois dur",        cat: "res", price: 15,  color: "#6a3a1a" },
+  // Gemmes (Hauts-Plateaux, Sommet)
+  amethyste: { name: "Améthyste",      cat: "gem", price: 100, color: "#b05aff" },
+  emeraude:  { name: "Émeraude",       cat: "gem", price: 250, color: "#2ae08a" },
+  rubis:     { name: "Rubis",          cat: "gem", price: 250, color: "#ff2a4a" },
+  eclat:     { name: "Éclat stellaire", cat: "gem", price: 600, color: "#7af0ff" },
   // Produits animaux
   oeuf:       { name: "Œuf",           cat: "animal", price: 50,  energy: 25, color: "#fff6e0" },
   oeufcanard: { name: "Œuf de cane",   cat: "animal", price: 95,  energy: 38, color: "#d8f0d0" },
@@ -317,7 +340,12 @@ export const ACHIEVEMENTS = [
   { id: "year2",   name: "Un an déjà",           blue: 3, desc: "Atteindre la deuxième année." },
   { id: "collect", name: "Collectionneur",       blue: 5, desc: "Expédier 30 objets différents." },
   { id: "streak",  name: "Voisin serviable",     blue: 2, desc: "Remplir 10 demandes du panneau." },
-  { id: "master",  name: "Maître de la vallée",  blue: 5, desc: "Atteindre le niveau 10 en agriculture." }
+  { id: "master",  name: "Maître de la vallée",  blue: 5, desc: "Atteindre le niveau 10 en agriculture." },
+  // Extension « Vallée Expanded »
+  { id: "ami",     name: "Meilleur ami",         blue: 3, desc: "Atteindre 10 cœurs avec un habitant." },
+  { id: "village", name: "Cœur du village",      blue: 4, desc: "Atteindre 6 cœurs avec 5 habitants." },
+  { id: "explore", name: "Explorateur",          blue: 3, desc: "Visiter les 5 lieux de la vallée." },
+  { id: "fete",    name: "Fêtard",               blue: 2, desc: "Participer aux 4 festivals de l'année." }
 ];
 
 /* ================= Hasard reproductible ================= */
@@ -336,6 +364,23 @@ const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
 const randInt = (rng, a, b) => a + Math.floor(rng() * (b - a + 1));
 
 /* ================= Sauvegarde ================= */
+
+// Village (extension « Vallée Expanded ») : npc[id] = { pts, talk (parlé aujourd'hui), gift (offert aujourd'hui), ev (dernière scène vue) }
+export const freshVillage = () => ({ npc: {}, seen: [], fest: [], trips: 0, today: [] });
+function sanitizeVillage(v) {
+  const out = freshVillage();
+  if (!v || typeof v !== "object") return out;
+  if (v.npc && typeof v.npc === "object") for (const [k, n] of Object.entries(v.npc)) {
+    if (!/^[a-z]{2,12}$/.test(k) || !n || typeof n !== "object") continue;
+    out.npc[k] = { pts: int(n.pts, 0, 2500, 0), talk: !!n.talk, gift: !!n.gift, ev: int(n.ev, 0, 10, 0) };
+  }
+  const ids = (a, max) => (Array.isArray(a) ? a.filter((x) => typeof x === "string" && x.length < 24).slice(0, max) : []);
+  out.seen = ids(v.seen, 10);
+  out.fest = ids(v.fest, 400);
+  out.today = ids(v.today, 10);
+  out.trips = int(v.trips, 0, 1e6, 0);
+  return out;
+}
 
 export function freshRanch(seed = 1234) {
   const r = {
@@ -360,6 +405,7 @@ export function freshRanch(seed = 1234) {
     bin: [],                               // expédition du jour : { id, q, n }
     request: null,                         // demande du panneau : { id, n, reward, done }
     stats: { shipped: 0, harvests: 0, days: 0, requests: 0, best: 0, ids: [] },
+    village: freshVillage(),               // extension : amitiés, lieux visités, festivals
     ach: [],
     seed
   };
@@ -474,6 +520,7 @@ export function sanitizeRanch(raw) {
   for (const k of ["shipped", "harvests", "days", "requests", "best"]) r.stats[k] = int(raw.stats?.[k], 0, 1e15, 0);
   r.stats.ids = Array.isArray(raw.stats?.ids) ? raw.stats.ids.filter((id) => itemInfo(id)).slice(0, 300) : [];
   r.ach = Array.isArray(raw.ach) ? raw.ach.filter((id) => ACHIEVEMENTS.some((a) => a.id === id)) : [];
+  r.village = sanitizeVillage(raw.village);
   // Le joueur ne doit jamais se retrouver coincé dans un mur.
   if (isSolid(r, Math.floor(r.px), Math.floor(r.py))) { r.px = 7.5; r.py = 7.5; }
   return r;
@@ -1191,6 +1238,13 @@ export function sleep(r, { rng = Math.random, passedOut = false, balance = 0 } =
       return { t: "stone" };
     });
   }
+
+  // 9 bis. Village : on peut reparler et offrir demain ; l'amitié baisse un peu si on n'a pas parlé.
+  for (const n of Object.values(r.village.npc)) {
+    if (!n.talk && n.pts > 0 && n.pts < 2500) n.pts = Math.max(0, n.pts - 2);
+    n.talk = false; n.gift = false;
+  }
+  r.village.today = [];
 
   // 10. Réveil.
   r.energy = passedOut ? Math.round(MAX_ENERGY * 0.5) : r.time > MIDNIGHT ? Math.round(MAX_ENERGY * 0.75) : MAX_ENERGY;
