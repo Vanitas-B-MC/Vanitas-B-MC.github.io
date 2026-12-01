@@ -92,6 +92,7 @@ Taper `terminal` sur le portfolio, la page Veille ou l'arcade ouvre **NET//SH**,
 - **Des commandes utiles** : `theme <nom>` / `theme off` (la liste des thèmes est masquée, il faut connaître leur nom), `open portfolio|veille|github|cv`, `date`, `echo`, `history`, `clear`.
 - **Pour le fun** : `hack` (un faux piratage qui rate), `matrix` (pluie de code), `chat`, et quelques réponses cachées (`rm -rf /`, `vim`, `ping`…).
 - **Une chasse au trésor** : `~/secrets` contient des indices chiffrés (`decode` pour le base64, `rot13`) qui mènent aux trois pages secrètes. Un `.bash_history` et un journal NetWatch cachés donnent le mot de passe de `sudo su`, qui ouvre `/root` et son drapeau.
+- **Dans `/root`** (attention, spoilers) : un avis de NetWatch interdit d'ouvrir `blackwall/` et de lancer `capri.eng`. Entrer dans `blackwall/` déclenche une intrusion (fenêtre rouge qui tremble, texte corrompu) : ce qui vit derrière le mur t'éjecte de root et laisse le thème Blackwall sur le site. `./capri.eng` réveille Capri, l'IA d'*Edgerunners 2* : elle prend le terminal (invite `capri@night-city`, fenêtre rose) et commente tes commandes jusqu'à ce que tu la chasses (`exit` deux fois ou `kill capri`). Et si tu emmènes Capri jusqu'au Blackwall, les deux IA ont une petite conversation… avec un succès secret à la clé. Tous les textes sont originaux.
 - **Confort** : Tab complète les commandes et les fichiers, ↑ / ↓ parcourent l'historique (mémorisé), Ctrl + C interrompt, Ctrl + L efface l'écran.
 ## 5. L'arcade (« awesome »)
 

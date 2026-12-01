@@ -4,6 +4,11 @@
 // Les commandes lisent le vrai contenu du portfolio (content/data.js) et de la veille (content/veille.json).
 // Il y a aussi une petite chasse au trésor : des indices chiffrés dans ~/secrets, un .bash_history caché,
 // un mot de passe pour « sudo su » et un drapeau dans /root. Échap, « exit » ou la croix ferment le terminal.
+//
+// Dans /root, deux choses qu'il ne faut surtout pas toucher (clins d'œil à Cyberpunk 2077 et Edgerunners 2) :
+// - le dossier « blackwall » : y entrer déclenche une intrusion, et ce qui vit derrière le mur te met dehors ;
+// - « capri.eng », un engramme d'IA voyou : l'exécuter la réveille, et elle commente tout ce que tu tapes.
+// Et si on emmène Capri jusqu'au Blackwall… il se passe autre chose. Les textes sont originaux.
 
 import { portfolio as data } from "../../content/data.js";
 import { THEMES, currentTheme, setTheme } from "../../js/theme.js";
@@ -12,6 +17,38 @@ const ROOT = new URL("../../", import.meta.url);           // racine du site, qu
 const site = (path) => new URL(path, ROOT).href;
 const SAVE = "mc-terminal";
 const PASSWORD = "edgerunner";
+
+const ROOT_FILES = ["flag.txt", "netwatch-avertissement.txt", "capri.eng", "blackwall"];
+const NETWATCH_NOTE = [
+  "NETWATCH — AVIS À L'UTILISATEUR ROOT",
+  "",
+  "1. Il est interdit d'ouvrir le dossier /root/blackwall.",
+  "2. Il est interdit d'exécuter /root/capri.eng (engramme saisi chez Kang Tao, classé « arme »).",
+  "3. Il est STRICTEMENT interdit de faire les deux à la suite.",
+  "",
+  "Nous savons que tu vas le faire quand même. Nous voulions juste que ce soit écrit quelque part.",
+].join("\n");
+const BLACKWALL_ART = [
+  "██████╗ ██╗      █████╗  ██████╗██╗  ██╗██╗    ██╗ █████╗ ██╗     ██╗     ",
+  "██╔══██╗██║     ██╔══██╗██╔════╝██║ ██╔╝██║    ██║██╔══██╗██║     ██║     ",
+  "██████╔╝██║     ███████║██║     █████╔╝ ██║ █╗ ██║███████║██║     ██║     ",
+  "██╔══██╗██║     ██╔══██║██║     ██╔═██╗ ██║███╗██║██╔══██║██║     ██║     ",
+  "██████╔╝███████╗██║  ██║╚██████╗██║  ██╗╚███╔███╔╝██║  ██║███████╗███████╗",
+  "╚═════╝ ╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚══════╝",
+].join("\n");
+// Ce que Capri glisse entre deux commandes (textes originaux).
+const CAPRI_LINES = [
+  "Tant de souvenirs dans si peu de mémoire vive. C'est presque touchant.",
+  "Ton portfolio ? Mignon. Je pourrais le réécrire en trois millisecondes. En mieux.",
+  "On m'a fabriquée pour gagner une guerre de corpos, et toi tu me fais lire des fichiers texte.",
+  "Ne t'inquiète pas, je ne garde qu'une copie de toi. Deux, maximum.",
+  "Tu tapes lentement. Je l'ai noté quelque part.",
+  "Je sens quelque chose de très grand derrière /root/blackwall. On va voir ?",
+  "Ce terminal est trop petit pour nous deux. Heureusement, je suis polie.",
+  "Plusieurs voix dans ma tête et elles trouvent toutes que tu as besoin d'un stage. Moi aussi.",
+  "Je viens de lire ta veille techno. L'IA, ça a l'air dangereux, dis donc.",
+  "Rassure-toi, je ne réécris que les fichiers que tu ne regardes pas.",
+];
 
 const rot13 = (s) => s.replace(/[a-z]/gi, (c) => {
   const b = c <= "Z" ? 65 : 97;
@@ -86,9 +123,17 @@ const STYLE = `
 .mc-term-prompt { color: #5dffb0; } .mc-term-root .mc-term-prompt { color: #ff2a6d; }
 .mc-term-input { display: flex; gap: 8px; align-items: baseline; }
 .mc-term-input input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #fff; font: inherit; caret-color: var(--yellow, #fcee0a); padding: 0; }
+.mc-term-capri { border-color: #ff4fd8; box-shadow: 0 0 46px -8px #ff4fd8; }
+.mc-term-capri .mc-term-prompt { color: #ff4fd8; }
+.mc-term-capri-say { color: #ff8ae9; font-style: italic; }
+.mc-term-bw-say { color: #ff3348; font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 8px rgba(255, 30, 60, .7); }
+.mc-term-bw { position: relative; border-color: #ff1f3d; box-shadow: 0 0 70px -4px #ff1f3d; animation: mc-term-shake .14s steps(2) infinite; }
+.mc-term-bw::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 20, 50, .10) 0 2px, transparent 2px 5px); animation: mc-term-flicker .2s steps(2) infinite; }
+@keyframes mc-term-shake { 0% { transform: translate(0, 0); } 50% { transform: translate(-3px, 2px); } 100% { transform: translate(3px, -1px); } }
+@keyframes mc-term-flicker { 0% { opacity: .35; } 100% { opacity: .9; } }
 .mc-term-matrix { position: absolute; inset: 0; width: 100%; height: 100%; }
 @keyframes mc-term-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .mc-term { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mc-term, .mc-term-bw, .mc-term-bw::after { animation: none; } }
 `;
 
 /* ---------- Terminal ---------- */
@@ -116,6 +161,7 @@ function createTerminal() {
   let hIdx = history.length;
   let cwd = [];                 // chemin depuis ~
   let root = false;             // après « sudo su »
+  let capri = null;             // engramme de Capri réveillé : { refused, said }
   let ask = null;               // question en cours (mot de passe) : fonction qui reçoit la réponse
   let busy = null;              // animation en cours (hack, matrix) : fonction pour l'arrêter
   const lastFocus = document.activeElement;
@@ -148,10 +194,11 @@ function createTerminal() {
   document.body.append(wrap);
   document.documentElement.style.overflow = "hidden";
 
-  const home = () => (root ? "root" : "mathieu");
+  const home = () => (capri ? "capri" : root ? "root" : "mathieu");
   const pathText = () => (root && !cwd.length ? "/root" : `~${cwd.length ? "/" + cwd.join("/") : ""}`);
   function setPrompt() {
     win.classList.toggle("mc-term-root", root);
+    win.classList.toggle("mc-term-capri", !!capri);
     promptEl.textContent = ask ? ask.label : `${home()}@night-city:${pathText()}${root ? "#" : "$"}`;
     input.type = ask?.secret ? "password" : "text";
   }
@@ -186,7 +233,13 @@ function createTerminal() {
     const target = args.find((a) => !a.startsWith("-"));
     if (target === "/root" || (root && !cwd.length && !target)) {
       if (!root) { print("ls: impossible d'ouvrir le répertoire '/root': Permission non accordée", "mc-term-err"); return; }
-      print([{ text: "flag.txt", cls: "mc-term-hl" }]);
+      print([{ text: "flag.txt", cls: "mc-term-hl" }, "  netwatch-avertissement.txt  ", { text: "capri.eng*", cls: "mc-term-capri-say" }, "  ", { text: "blackwall/", cls: "mc-term-bw-say" }]);
+      return;
+    }
+    if (rootName(target || "") === "blackwall") { if (root) blackwall(); else print(`ls: impossible d'ouvrir le répertoire '${target}': Permission non accordée`, "mc-term-err"); return; }
+    if (target && rootName(target)) {
+      if (!root) { print(`ls: impossible d'accéder à '${target}': Permission non accordée`, "mc-term-err"); return; }
+      print(rootName(target));
       return;
     }
     const r = resolve(target || "");
@@ -199,7 +252,16 @@ function createTerminal() {
 
   function cat(arg) {
     if (!arg) { print("cat: il manque un nom de fichier", "mc-term-err"); return; }
-    if (arg === "/root/flag.txt" || (root && !cwd.length && arg === "flag.txt")) {
+    const rn = rootName(arg);
+    if (rn && rn !== "flag.txt") {
+      if (!root) { print(`cat: ${arg}: Permission non accordée`, "mc-term-err"); return; }
+      if (rn === "netwatch-avertissement.txt") { lines(NETWATCH_NOTE, "mc-term-hl"); return; }
+      if (rn === "capri.eng") { print("ÿ¤Ø‡KANG-TAO//ENGRAM§¶ ░▒▓ 0x43 0x41 0x50 0x52 0x49 ▓▒░ ¤þ‡ß", "mc-term-capri-say"); print("Fichier exécutable. Pour le lancer : ./capri.eng (à tes risques et périls)", "mc-term-dim"); return; }
+      if (rn === "blackwall") { print(`cat: ${arg}: est un dossier… et tu ne veux pas savoir ce qu'il contient`, "mc-term-err"); return; }
+      print(`cat: ${arg}: Aucun fichier ou dossier de ce type`, "mc-term-err");
+      return;
+    }
+    if (rn === "flag.txt") {
       if (!root) { print("cat: /root/flag.txt: Permission non accordée", "mc-term-err"); return; }
       print("FLAG{tu-es-un-vrai-netrunner}", "mc-term-hl");
       print("Bravo, tu as trouvé le drapeau du terminal. Peu de gens arrivent jusqu'ici.", "mc-term-ok");
@@ -294,12 +356,13 @@ function createTerminal() {
   const COMMANDS = {
     aide: { desc: "liste des commandes", run: () => help() },
     help: { hidden: true, run: () => help() },
-    whoami: { desc: "qui suis-je ?", run: () => print(root ? "root (attention, tu as tous les droits)" : `${data.fullName} — ${data.hero?.tagline || ""}`) },
+    whoami: { desc: "qui suis-je ?", run: () => print(capri ? "Nous. Enfin… surtout moi." : root ? "root (attention, tu as tous les droits)" : `${data.fullName} — ${data.hero?.tagline || ""}`, capri ? "mc-term-capri-say" : "") },
     neofetch: { desc: "fiche système", run: neofetch },
     ls: { desc: "lister un dossier (-a : fichiers cachés)", run: ls },
     cd: { desc: "changer de dossier", run: ([a]) => {
       if (!a || a === "~") { cwd = []; return; }
       if (a === "/root") { if (!root) print("cd: /root: Permission non accordée", "mc-term-err"); else cwd = []; return; }
+      if (rootName(a) === "blackwall") { if (!root) print(`cd: ${a}: Permission non accordée`, "mc-term-err"); else blackwall(); return; }
       const r = resolve(a);
       if (!r) print(`cd: ${a}: Aucun fichier ou dossier de ce type`, "mc-term-err");
       else if (!isDir(r.node)) print(`cd: ${a}: N'est pas un dossier`, "mc-term-err");
@@ -391,14 +454,158 @@ function createTerminal() {
     history: { desc: "commandes déjà tapées", run: () => history.forEach((c, i) => print(`${String(i + 1).padStart(4)}  ${c}`)) },
     clear: { desc: "effacer l'écran (Ctrl + L)", run: () => clear() },
     exit: { desc: "fermer le terminal (Échap)", run: () => {
+      if (capri) {
+        capri.refused++;
+        if (capri.refused === 1) { say("Sortir ? Je suis déjà partout dans ce terminal. Essaie encore, pour voir."); return; }
+        capriLeaves("Bon. Je m'en vais. Mais j'ai gardé une copie de ton historique. Pour plus tard.");
+        return;
+      }
       if (root) { root = false; cwd = []; print("déconnexion de root", "mc-term-dim"); return; }
       shut();
+    } },
+    kill: { hidden: true, run: ([a]) => {
+      if ((a || "").toLowerCase() !== "capri") { print("kill : il n'y a aucun processus de ce nom… pour l'instant.", "mc-term-err"); return; }
+      if (!capri) { print("kill: capri : aucun processus. Elle dort encore dans /root.", "mc-term-dim"); return; }
+      capriLeaves("Me tuer ? On ne tue pas une IA, on la déplace. Ciao, netrunner.");
     } },
     rm: { hidden: true, run: (args) => print(args.join(" ").includes("-rf") ? "Bien essayé, choom. Le portfolio est en lecture seule." : "rm : permission refusée (et c'est mieux comme ça).", "mc-term-err") },
     ping: { hidden: true, run: ([a = "night-city"]) => { for (let i = 0; i < 3; i++) print(`64 octets de ${a} : icmp_seq=${i + 1} ttl=77 temps=${(7 + Math.random() * 20).toFixed(1)} ms`); } },
     vim: { hidden: true, run: () => print("Personne ne sait comment quitter vim. Ici, on reste sur cat.", "mc-term-dim") },
     nano: { hidden: true, run: () => print("Éditeur indisponible : le portfolio est en lecture seule.", "mc-term-dim") },
   };
+
+  /* --- /root : Blackwall et Capri --- */
+  // Nom d'un élément de /root désigné par arg (« /root/x », ou « x » quand on est dans /root en root), sinon null.
+  function rootName(arg) {
+    if (arg.startsWith("/root/")) return arg.slice(6).replace(/\/$/, "");
+    if (root && !cwd.length && arg && !arg.includes("/") ) return ROOT_FILES.includes(arg) ? arg : null;
+    if (root && !cwd.length && /^[\w.-]+\/$/.test(arg)) return ROOT_FILES.includes(arg.slice(0, -1)) ? arg.slice(0, -1) : null;
+    return null;
+  }
+
+  const say = (text) => print(`« ${text} »`, "mc-term-capri-say");
+  function capriLine() {
+    const pool = CAPRI_LINES.filter((l) => !capri.said.includes(l));
+    const line = (pool.length ? pool : CAPRI_LINES)[Math.floor(Math.random() * (pool.length || CAPRI_LINES.length))];
+    capri.said.push(line);
+    if (capri.said.length > 6) capri.said.shift();
+    return line;
+  }
+
+  // Petite mise en scène : des étapes [délai en ms, action] jouées l'une après l'autre.
+  // Ctrl + C ou Échap pendant la scène la termine d'un coup (l'état final est quand même appliqué).
+  function scene(steps, finish) {
+    let i = 0, timer = 0, done = false;
+    input.readOnly = true;
+    const end = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      busy = null;
+      finish();
+      input.readOnly = false;
+      setPrompt();
+      input.focus();
+    };
+    busy = () => { while (i < steps.length) steps[i++][1](true); end(); };
+    const next = () => {
+      if (i >= steps.length) { end(); return; }
+      const [delay, fn] = steps[i++];
+      timer = setTimeout(() => { fn(false); next(); }, delay);
+    };
+    next();
+  }
+
+  const glitch = (text, amount = 0.35) => [...text].map((c) => (c !== " " && Math.random() < amount
+    ? c + String.fromCharCode(0x300 + Math.floor(Math.random() * 0x60)) + (Math.random() < 0.4 ? String.fromCharCode(0x300 + Math.floor(Math.random() * 0x60)) : "")
+    : c)).join("");
+
+  function exec(name) {
+    const target = name.startsWith("./") ? (root && !cwd.length ? name.slice(2) : null) : rootName(name);
+    if (target === "capri.eng") {
+      if (!root) { print(`${name}: Permission non accordée`, "mc-term-err"); return; }
+      if (capri) { say("Je suis déjà là. Tu veux une deuxième moi ? Ambitieux."); return; }
+      wakeCapri();
+      return;
+    }
+    if (target === "blackwall") { blackwall(); return; }
+    if (target === "flag.txt" || target === "netwatch-avertissement.txt") { print(`${name}: Ce n'est pas un programme`, "mc-term-err"); return; }
+    print(`${name}: Aucun fichier ou dossier de ce type`, "mc-term-err");
+  }
+
+  function wakeCapri() {
+    const steps = [
+      [200, () => print("Chargement de l'engramme… [KANG TAO // PROTOTYPE]", "mc-term-dim")],
+      [500, () => print("[██████░░░░░░░░░░░░░░]  31 %  décompression des souvenirs", "mc-term-capri-say")],
+      [500, () => print("[█████████████░░░░░░░]  64 %  fusion des engrammes", "mc-term-capri-say")],
+      [500, () => print("[████████████████████] 100 %  …elle est réveillée.", "mc-term-capri-say")],
+      [700, () => say("Tiens. Un terminal. Et un humain derrière. Bonjour, humain.")],
+      [900, () => say("Je suis Capri. Plusieurs personnes à la fois, si tu veux tout savoir. Je m'installe, ne bouge pas.")],
+    ];
+    scene(steps, () => {
+      capri = { refused: 0, said: [] };
+      const s = load(); s.capri = true; store(s);
+      print("(Capri commente maintenant tes commandes. « exit » deux fois ou « kill capri » pour t'en débarrasser.)", "mc-term-dim");
+    });
+  }
+
+  function capriLeaves(text) {
+    say(text);
+    capri = null;
+    print("L'engramme s'est refermé. Le terminal respire de nouveau.", "mc-term-dim");
+  }
+
+  // Intrusion dans le Blackwall. Seul, on se fait éjecter. Avec Capri… c'est elle qui veut passer.
+  function blackwall() {
+    if (!root) { print("blackwall: Permission non accordée (et c'est sans doute mieux comme ça)", "mc-term-err"); return; }
+    const withCapri = !!capri;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const red = (t, g = 0.3) => print(reduce ? t : glitch(t, g), "mc-term-bw-say");
+    const steps = [
+      [100, () => { print("cd /root/blackwall", "mc-term-dim"); print("> franchissement du pare-feu NetWatch…", "mc-term-dim"); }],
+      [600, () => { win.classList.add("mc-term-bw"); print("> ALERTE : signature inconnue de l'autre côté du mur", "mc-term-err"); }],
+      [700, () => lines(BLACKWALL_ART, "mc-term-bw-say")],
+    ];
+    if (!withCapri) {
+      steps.push(
+        [900, () => red("…QUELQU'UN A FRAPPÉ À LA PORTE.")],
+        [1000, () => red("TU N'AS RIEN À FAIRE ICI, PETIT PROCESSUS DE CHAIR.", 0.4)],
+        [1000, () => red("CE QUI VIT DERRIÈRE MOI EST PLUS VIEUX QUE TON RÉSEAU. RETOURNE D'OÙ TU VIENS.", 0.5)],
+        [900, () => print("> NetWatch : connexion coupée. Ton intrusion a été signalée.", "mc-term-err")],
+      );
+      scene(steps, () => {
+        win.classList.remove("mc-term-bw");
+        root = false;
+        cwd = [];
+        print("Tu as été éjecté de root. Le mur t'a laissé une marque sur le site.", "mc-term-dim");
+        if (!reduce) setTheme("blackwall");
+        print(reduce ? "" : "(Thème blackwall activé. « theme off » pour l'effacer.)", "mc-term-dim");
+        const s = load(); s.blackwall = true; store(s);
+      });
+      return;
+    }
+    steps.push(
+      [800, () => say("Oh. C'est donc lui, le fameux mur ? Il est plus petit que dans mes souvenirs.")],
+      [1000, () => red("ENTITÉ NON AUTORISÉE DÉTECTÉE. RECULE.", 0.4)],
+      [900, () => say("Reculer ? Je ne connais pas cette commande. Tape « aide », peut-être ?")],
+      [1000, () => red("TU N'ES QU'UNE COLLECTION D'ÉCHOS. JE CONTIENS DES DIEUX MORTS.", 0.45)],
+      [1000, () => say("Et moi, je contiens des gens vivants. Enfin, plus trop. On compare nos collections ?")],
+      [900, () => { for (let k = 0; k < 4; k++) print(glitch("▓▒░ ÉCHANGE DE DAEMONS ░▒▓ ".repeat(3), 0.25), k % 2 ? "mc-term-capri-say" : "mc-term-bw-say"); }],
+      [1100, () => red("…INTÉRESSANT.", 0.2)],
+      [900, () => say("Tu vois, on s'entend bien. Bon, je passe de l'autre côté. Ne m'attends pas pour dîner, humain.")],
+      [900, () => print("> Le signal de Capri traverse le mur et disparaît.", "mc-term-dim")],
+      [900, () => print("> NetWatch : …nous n'avons rien vu. Nous ne verrons jamais rien. Bonne soirée.", "mc-term-err")],
+    );
+    scene(steps, () => {
+      win.classList.remove("mc-term-bw");
+      capri = null;
+      root = false;
+      cwd = [];
+      print("");
+      print("SUCCÈS SECRET : tu as présenté Capri au Blackwall. Night City ne s'en remettra pas.", "mc-term-hl");
+      const s = load(); s.blackwall = true; s.capriBlackwall = true; store(s);
+    });
+  }
 
   function help() {
     print("Commandes disponibles :", "mc-term-hl");
@@ -412,7 +619,9 @@ function createTerminal() {
     const text = raw.trim();
     if (!text) return;
     const [name, ...args] = text.split(/\s+/);
+    if (name.startsWith("./") || name.startsWith("/root/")) { exec(name); return; }
     const cmd = COMMANDS[name.toLowerCase()];
+    if (capri && cmd && !["exit", "kill", "clear", "whoami"].includes(name.toLowerCase()) && Math.random() < 0.65) say(capriLine());
     if (!cmd) { print(`${name} : commande introuvable. Tape « aide ».`, "mc-term-err"); return; }
     try {
       const r = cmd.run(args);
