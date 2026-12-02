@@ -27,12 +27,13 @@ Portfolio personnel d'un étudiant en **BTS SIO option SLAM** (Services Informat
 
 Ce site présente mon parcours, mes compétences et mes projets. Il a une identité visuelle inspirée de **Cyberpunk 2077** (jaune néon, cyan, coins coupés, effets de glitch). Il est fait entièrement à la main, sans framework ni bibliothèque externe.
 
-Il comporte deux pages :
+Il comporte deux pages, plus une page d'erreur :
 
 | Page | Contenu |
 | --- | --- |
 | `index.html` | Le portfolio : accueil avec fiche de profil, à propos et parcours, compétences, projets, contact et CV |
 | `veille.html` | Ma veille informatique : un flux d'articles mis à jour automatiquement à partir de flux RSS |
+| `404.html` | Page « Signal perdu » affichée par GitHub Pages pour toute adresse inconnue : elle montre l'adresse demandée, propose la bonne page en cas de faute de frappe et offre un mini-jeu pour patienter |
 
 ## Fonctionnalités
 
@@ -60,13 +61,15 @@ Il comporte deux pages :
 ```
 index.html                  page principale du portfolio
 veille.html                 page « Veille informatique »
+404.html                    page d'erreur « Signal perdu » (chemins absolus, car servie à n'importe quelle adresse)
 css/style.css               style du portfolio
 css/veille.css              style de la page Veille
+css/404.css                 style de la page 404
 css/<thème>.css             thèmes secrets (voir easter-egg/README.md)
 js/main.js                  construit le portfolio à partir de content/data.js
 js/veille.js                affiche, filtre et recherche les articles de veille
+js/404.js                   page 404 : adresse demandée, suggestion, mini-jeu « Paquets perdus »
 js/theme.js                 gestion des thèmes de couleur
-js/secret-supersecret.js    code secret de la 2e page cachée
 content/data.js             TOUT le contenu du portfolio (textes, projets, contact…)
 content/veille-sources.json liste des flux RSS suivis
 content/veille.json         articles de veille (rempli automatiquement)

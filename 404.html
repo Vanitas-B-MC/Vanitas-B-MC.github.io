@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07070b">
+  <meta name="robots" content="noindex">
+  <title>404 — Signal perdu · Mathieu Contamin</title>
+  <!-- GitHub Pages affiche cette page pour toute adresse inconnue, quel que soit le dossier demandé :
+       tous les chemins sont donc absolus (ils commencent par /). -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/edgerunners.css">
+  <link rel="stylesheet" href="/css/neon.css">
+  <link rel="stylesheet" href="/css/blackwall.css">
+  <link rel="stylesheet" href="/css/arasaka.css">
+  <link rel="stylesheet" href="/css/militech.css">
+  <link rel="stylesheet" href="/css/afterlife.css">
+  <link rel="stylesheet" href="/css/braindance.css">
+  <link rel="stylesheet" href="/css/dogtown.css">
+  <link rel="stylesheet" href="/css/chatquipue.css">
+  <link rel="stylesheet" href="/css/404.css">
+  <script>try { var t = localStorage.getItem("mc-theme"); if (t && ["edgerunners", "neon", "blackwall", "arasaka", "militech", "afterlife", "braindance", "dogtown", "chatquipue"].indexOf(t) > -1) document.documentElement.classList.add(t); } catch (e) {}</script>
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="/js/404.js"></script>
+  <script type="module" src="/easter-egg/js/secret-code.js"></script>
+  <script type="module" src="/easter-egg/js/secret-badapple.js"></script>
+</head>
+<body class="lost-page">
+  <a class="skip-link" href="#lost">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="header">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Portfolio</a>
+      <a class="brand" href="/" aria-label="Retour à l'accueil du portfolio">
+        <img src="/assets/favicon.svg" width="36" height="36" alt="">
+        <span class="brand-text">ERR<span>//</span>404</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Pages du site">
+        <a href="/">Accueil</a>
+        <a href="/#projets">Projets</a>
+        <a href="/veille.html">Veille</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="lost" class="lost">
+    <section class="lost-hero" aria-labelledby="lost-title">
+      <p class="eyebrow"><span class="status-dot lost-dot" aria-hidden="true"></span>NET_ROUTE // 404 // signal perdu</p>
+      <h1 id="lost-title"><span class="lost-code glitch" data-text="404">404</span> <span class="lost-sub">Signal perdu</span></h1>
+      <p class="lost-lead">Cette adresse n'existe pas (ou plus) dans le réseau de Night City. Le paquet s'est perdu quelque part entre deux relais.</p>
+
+      <div class="lost-log chamfer" role="log" aria-label="Journal de connexion">
+        <p><span class="lost-dim">$</span> traceroute <span class="lost-path" id="lost-path">/</span></p>
+        <p class="lost-dim">1  relais-watson.nc     4 ms</p>
+        <p class="lost-dim">2  relais-heywood.nc   11 ms</p>
+        <p class="lost-dim">3  * * *  (glace détectée)</p>
+        <p class="lost-err">✕ route introuvable : la page demandée n'existe pas.</p>
+        <p class="lost-hint" id="lost-hint" hidden></p>
+      </div>
+
+      <div class="lost-actions">
+        <a class="button button-primary" href="/">Retour au portfolio</a>
+        <a class="button button-secondary" href="/veille.html">Voir la veille</a>
+        <a class="button button-secondary" href="/#projets">Mes projets</a>
+      </div>
+    </section>
+
+    <section class="lost-game" aria-labelledby="game-title">
+      <h2 id="game-title" class="lost-game-title">En attendant : rattrape les paquets perdus</h2>
+      <p class="lost-game-rules">Attrape les paquets <span class="lost-ok">verts</span>, évite la <span class="lost-bad">glace rouge</span>. ← → ou Q / D (ou la souris, ou le doigt) pour bouger, Espace ou clic pour commencer. 3 vies.</p>
+      <div class="lost-stage chamfer">
+        <canvas id="lost-canvas" width="720" height="300" tabindex="0" aria-label="Mini-jeu : rattraper les paquets perdus"></canvas>
+      </div>
+      <p class="lost-score" id="lost-score" aria-live="polite">Record : 0</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="back-link" href="/"><span aria-hidden="true">←</span> Retour au portfolio</a>
+    <p>© <span id="year">2026</span> Mathieu Contamin</p>
+    <p class="footer-end" aria-hidden="true">// erreur 404 · fin de transmission</p>
+  </footer>
+</body>
+</html>

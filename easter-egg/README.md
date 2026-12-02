@@ -47,6 +47,7 @@ Il suffit de **taper un code au clavier** n'importe où sur le site : sur la pag
 | `chatquipue` | Thème **Chat qui pue** : une private joke, avec un chat en pixel-art |
 | `cyberpsychosis` (ou `cyberpsycho`) | La page se disloque pendant quelques secondes |
 | `terminal` | Ouvre un **faux terminal Linux** par-dessus la page (voir plus bas) |
+| ↑ ↑ ↓ ↓ ← → ← → B A | **Code Konami** : la page passe en mode 8 bits pendant 30 s, avec 30 vies (voir plus bas) |
 | *5 clics sur le code-barres* | La fiche de profil change d'identité pendant 5 secondes |
 
 ## 3. Les thèmes de couleur
@@ -82,6 +83,16 @@ Sur la page d'accueil, il faut **cliquer (ou toucher) 5 fois de suite** sur le c
 Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant environ 6 secondes : décalages, séparation rouge/cyan, caractères qui se corrompent. Une alerte affiche la « part d'humanité » qui chute (« implants en surcharge », « contrôle moteur perdu »…), puis la synchronisation se rétablit.
 **Échap** ou un clic arrête l'effet tout de suite. Si « réduire les animations » est activé dans le système, seule l'alerte s'affiche, sans secousses.
 
+
+### Le code Konami (↑ ↑ ↓ ↓ ← → ← → B A)
+
+Clin d'œil au jeu qui l'a rendu célèbre, où il donnait 30 vies (`easter-egg/js/konami.js`, chargé seulement quand on tape le code). Il marche sur toutes les pages, page 404 comprise.
+
+- Toute la page est **pixelisée** (un filtre SVG appliqué au contenu), avec des lignes de balayage façon vieil écran.
+- Un HUD affiche **« 1UP VIES ×30 »** et perd une vie par seconde. Les 5 dernières clignotent et font « bip ».
+- Un petit bonhomme en pixel art court et saute en bas de l'écran.
+- Un jingle chiptune joue au début, et un « GAME OVER » termine l'effet au bout de 30 secondes. Échap l'arrête tout de suite, retaper le code redonne 30 vies.
+- Avec le réglage « réduire les animations », le bonhomme reste immobile.
 
 ### Le terminal (« terminal »)
 
@@ -596,6 +607,7 @@ easter-egg/
 └── js/
     ├── secret-code.js     écoute le clavier et déclenche tous les codes (thèmes, pages, effets)
     ├── terminal.js        le faux terminal NET//SH (code « terminal »), chargé à la demande
+    ├── konami.js          le mode 8 bits du code Konami, chargé à la demande
     ├── barcode-egg.js     les 5 clics sur le code-barres
     ├── cyberpsychosis.js  l'effet « cyberpsychosis »
     ├── arcade.js          navigation entre les jeux, portefeuille affiché, gain passif du Clicker, sauvegardes

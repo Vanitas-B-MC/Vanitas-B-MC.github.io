@@ -11,12 +11,14 @@
 //                  qui se lance aussi tout seul après 10 minutes d'inactivité
 //   « cyberpsychosis » glitch progressif de la page pendant quelques secondes (js/cyberpsychosis.js)
 //   « terminal »   ouvre un faux terminal Linux par-dessus la page (easter-egg/js/terminal.js)
-// Chargé sur index.html, veille.html et easter-egg/arcade.html.
+//   ↑ ↑ ↓ ↓ ← → ← → B A (code Konami) : mode 8 bits pendant 30 s, avec 30 vies (easter-egg/js/konami.js)
+// Chargé sur index.html, veille.html, 404.html et easter-egg/arcade.html.
 
 import { toggleTheme } from "../../js/theme.js";
 
 export const SECRET_CODE = "awesome";
-export const SECRET_PAGE = "easter-egg/arcade.html";
+// Adresse calculée à partir de ce fichier : elle marche depuis toutes les pages (y compris la page 404).
+export const SECRET_PAGE = new URL("../arcade.html", import.meta.url).href;
 export const THEME_CODE = "edgerunner";
 export const NEON_CODE = "neon";
 export const BLACKWALL_CODE = "blackwall";
@@ -24,6 +26,7 @@ export const PSYCHO_CODES = ["cyberpsycho", "cyberpsychosis"];
 export const TRAIL_CODE = "trail";
 export const NIGHTCITY_CODE = "nightcity";
 export const TERMINAL_CODE = "terminal";
+export const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
 
 // Un code par thème : `theme` est le nom de la classe sur <html> (voir theme.js).
 export const THEME_CODES = [
@@ -205,6 +208,21 @@ function init() {
     document.body.append(alert);
     window.setTimeout(() => alert.remove(), reduceMotion ? 900 : 1900);
   }
+
+  // Code Konami : il utilise les flèches, donc il a son propre suivi (les autres codes ne regardent que les lettres).
+  let konamiPos = 0;
+  document.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.repeat || event.ctrlKey || event.metaKey || event.altKey || isTypingField(event.target)) return;
+    const key = event.key.toLowerCase();
+    if (key === "shift") return;
+    konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : key === KONAMI[0] ? (konamiPos >= 2 && KONAMI[konamiPos] === "arrowdown" ? 2 : 1) : 0;
+    if (konamiPos === KONAMI.length) {
+      konamiPos = 0;
+      import("./konami.js")
+        .then((module) => module.startKonami())
+        .catch((error) => console.error("[konami]", error));
+    }
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.isComposing || event.repeat) return;
