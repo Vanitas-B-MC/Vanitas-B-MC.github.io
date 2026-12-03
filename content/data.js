@@ -32,9 +32,9 @@ export const portfolio = {
       "Ce portfolio présente mon parcours et mes réalisations."
     ],
 
-    seeking: "Actuellement à la recherche d’un stage en présentiel du 11 janvier au 12 février",
+    seeking: "",
 
-    interests: ["Monster Hunter", "Terraria", "Cyberpunk 2077"]
+    interests: ["Monster Hunter", "Terraria", "Cyberpunk 2077", "Factorio", "Satisfactory", "Project Zomboid", "Kenshi", "BTD6", "Balatro", "Risk of Rain 2", "Elden Ring", "Ultrakill", "Skyrim", "Palworld", "Garry's mod", "Spore", "Tabs", "Dead Cells", "Clair Obscure Expidition 33"]
   },
 
   timeline: [
@@ -50,7 +50,7 @@ export const portfolio = {
     }
   ],
 
-  skills: ["C#", "HTML", "CSS", "JavaScript", "PHP", "SQL", "Python", "Git / GitHub"],
+  skills: ["C#", "HTML", "CSS", "JavaScript", "PHP", "SQL", "Python", "Kotlin", "Git / GitHub", "Github Desktop"],
 
   // ne pas oublier
   // status : "completed" | "in-progress" (optionnel)
@@ -62,7 +62,7 @@ export const portfolio = {
       description: "Un projet de jeu de Scrabble pour deux joueurs.",
       category: "Projet réalisé",
       status: "completed",
-      tags: [],
+      tags: ["C#"],
       image: "assets/scrabble.webp",
       github: "https://github.com/Vanitas-B-MC/PRJ_Scrabble2J"
     },
@@ -70,9 +70,27 @@ export const portfolio = {
       name: "MULTIBURO",
       description: "Projet réalisé dans le cadre de ma formation.",
       category: "Projet de formation",
-      tags: [],
+      tags: ["PHP","HTML5","CSS3", "JavaScript"],
       image: "",
       github: "https://github.com/Vanitas-B-MC/MULTIBURO"
+    },
+    {
+      name: "GOURMETISE",
+      description: "Projet réalisé dans le cadre de ma formation.",
+      category: "Projet de formation",
+      status: "in-progress",
+      tags: ["PHP"],
+      image: "assets/LogoGourmetise.webp",
+      github: "https://github.com/Vanitas-B-MC/Gourmetisehttps://github.com/Vanitas-B-MC/MULTIBURO"
+    },
+    {
+      name: "CancerB.",
+      description: "Projet personnel.",
+      category: "Projet perso",
+      status: "in-progress",
+      tags: ["C#","JavaScript", "HTML5", "CSS3"],
+      image: "",
+      github: ""
     }
   ]
 };
