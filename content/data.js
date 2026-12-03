@@ -86,7 +86,7 @@ export const portfolio = {
     {
       name: "CancerB.",
       description: "Projet personnel.",
-      category: "Projet perso",
+      category: "Projet perso, Toujours en privé",
       status: "in-progress",
       tags: ["C#","JavaScript", "HTML5", "CSS3"],
       image: "",
