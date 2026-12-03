@@ -128,6 +128,7 @@ const GAMES = {
   backpack: lazy("Sac de Contrebande", () => import("./ui-backpack.js"), "createBackpackUI", "#backpack-root"),
   legend: lazy("La Légende des Éclats", () => import("./ui-legend.js"), "createLegendUI", "#legend-root"),
   circuit: lazy("Coupe-Circuit", () => import("./ui-circuit.js"), "createCircuitUI", "#circuit-root"),
+  artillery: lazy("Barrage Néon", () => import("./ui-artillery.js"), "createArtilleryUI", "#artillery-root"),
   avatar: lazy("Personnage", () => import("./ui-avatar.js"), "createAvatarUI", "#avatar-root")
 };
 
@@ -251,6 +252,9 @@ function renderWallet() {
   const lg = wallet.data.legend;
   const metaLg = $("#meta-legend");
   if (metaLg && lg) metaLg.textContent = lg.run ? `En cours · graine ${lg.run.seed} · ${lg.run.shards} / 3 éclats` : lg.wins ? `Victoires : ${lg.wins} · ${lg.seedsWon.length} graine${lg.seedsWon.length > 1 ? "s" : ""} réussie${lg.seedsWon.length > 1 ? "s" : ""}` : "Aucune aventure";
+  const ar = wallet.data.artillery;
+  const metaAr = $("#meta-artillery");
+  if (metaAr && ar) metaAr.textContent = ar.games ? `Victoires : ${ar.wins} / ${ar.games} parties${ar.bestStreak > 1 ? ` · série ${ar.bestStreak}` : ""}` : "Aucune partie jouée";
   const cc = wallet.data.circuit;
   const metaCc = $("#meta-circuit");
   if (metaCc && cc) { const n = Object.keys(cc.best).length; const gh = Object.keys(cc.ghosts).length; metaCc.textContent = n ? `Missions réussies : ${n} / 5${gh ? ` · ${gh} en Fantôme` : ""}` : "Aucune mission réussie"; }
@@ -319,6 +323,7 @@ const sections = {
   backpack: $("#game-backpack"),
   legend: $("#game-legend"),
   circuit: $("#game-circuit"),
+  artillery: $("#game-artillery"),
   avatar: $("#game-avatar")
 };
 let current = null;

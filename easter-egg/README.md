@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 40 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 41 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -107,7 +107,7 @@ Taper `terminal` sur le portfolio, la page Veille ou l'arcade ouvre **NET//SH**,
 - **Confort** : Tab complète les commandes et les fichiers, ↑ / ↓ parcourent l'historique (mémorisé), Ctrl + C interrompt, Ctrl + L efface l'écran.
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **40 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **41 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -130,7 +130,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **40 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 40 jeux
+### Les 41 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -174,6 +174,7 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 38 | **Sac de Contrebande** | Autobattler d'inventaire | Façon *Backpack Battles* : range tes objets dans tes sacs, le combat se joue tout seul. |
 | 39 | **La Légende des Éclats** | Aventure + Randomizer | Façon *A Link to the Past* et son Randomizer : voir le détail plus bas. |
 | 40 | **Coupe-Circuit** | Infiltration | Façon *Intravenous* : voir le détail plus bas. |
+| 41 | **Barrage Néon** | Artillerie au tour par tour | Façon *Worms* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -425,6 +426,18 @@ Une aventure vue de dessus façon *The Legend of Zelda: A Link to the Past*, ave
 - **Le reste** : fragments de cœur (4 = 1 cœur), rubis, boutique (bombes, flèches, potion, fée en flacon), Tunique d'azur, Bouclier miroir, Grand carquois, ennemis (gelées, soldats, archers, chauves-souris, chevaliers, tourelles), commandes tactiles sur téléphone.
 - **Récompenses** : crédits à chaque victoire, 6 pièces bleues la première fois puis 2 pour chaque nouvelle graine terminée.
 
+### Barrage Néon (en détail)
+
+Artillerie au tour par tour façon *Worms* (`js/artillery.js` pour le terrain, la physique, les armes et l'IA ; `js/ui-artillery.js` pour le rendu et l'interface ; `css/artillery.css`).
+
+- **Terrain destructible** : un masque d'un octet par pixel (1 800 × 900). Chaque explosion y creuse un trou, et seule la zone touchée est repeinte (texture de roche, bord néon). Trois cartes générées au hasard : Île (avec grottes), Archipel (îles reliées par des ponts) et Ville en ruines (immeubles à étages).
+- **Un tour** : 45 s pour bouger, sauter (Entrée, ou saut arrière avec Retour arrière), viser et tirer. Espace se maintient pour régler la puissance. Après le tir, 3 s pour se mettre à l'abri. Se blesser soi-même termine le tour.
+- **La physique** : le vent dévie les roquettes, les grenades rebondissent, les explosions projettent les mercenaires, les chutes de haut font mal et l'eau tue. Après 20 tours, c'est la **mort subite** : l'eau monte à chaque tour.
+- **12 armes** : lance-roquettes, grenade, grenade à fragments, fusil à pompe (deux tirs), batte néon, dynamite, mine, drone kamikaze (on le fait sauter avec Espace), frappe aérienne et téléporteur (on clique la cible), grenade néon (énorme, et ses éclats explosent encore), passer son tour. Les armes rares ont des munitions limitées ; des **caisses** parachutées donnent des soins ou des armes.
+- **L'IA** essaie des centaines de tirs en simulation, avec exactement la même physique que le jeu, et garde celui qui fait le plus de dégâts aux ennemis sans toucher son équipe. Elle se rapproche si elle ne trouve rien. Plus la difficulté est basse, plus elle se trompe d'angle et de puissance.
+- **Modes** : contre l'IA (Facile, Normal, Difficile) ou à deux joueurs sur le même écran ; de 1 à 4 mercenaires par équipe. La « vue d'ensemble » (V) montre toute la carte. Des boutons tactiles apparaissent sur téléphone.
+- **Récompenses** : une victoire contre l'IA rapporte des crédits (plus en Difficile et avec de grandes équipes) ; la première victoire dans chaque difficulté donne 1, 2 ou 3 pièces bleues.
+
 ### Coupe-Circuit (en détail)
 
 Un jeu d'infiltration en vue de dessus façon *Intravenous* (`js/circuit-data.js` pour les missions et l'équipement, `js/circuit.js` pour la lumière, les gardes et les règles, `js/ui-circuit.js` pour le rendu et l'interface, `css/circuit.css`). Lieux et personnages originaux.
@@ -645,6 +658,7 @@ easter-egg/
     ├── roguelike.js, ui-roguelike.js   Le Puits : génération, vision, monstres, objets ; affichage en caractères
     ├── legend-data.js, legend.js, ui-legend.js   La Légende des Éclats : monde et emplacements, moteur et randomizer, dessin et interface
     ├── circuit-data.js, circuit.js, ui-circuit.js   Coupe-Circuit : missions et équipement, lumière, gardes et règles ; rendu et interface
+    ├── artillery.js, ui-artillery.js   Barrage Néon : terrain destructible, physique, armes et IA ; rendu et interface
     ├── sfx.js             petits bruitages synthétisés partagés par les jeux d'action (Ronin Néon, Essaim, Mode Combat, Coupe-Circuit…)
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/backpack.css">
   <link rel="stylesheet" href="css/legend.css">
   <link rel="stylesheet" href="css/circuit.css">
+  <link rel="stylesheet" href="css/artillery.css">
   <link rel="stylesheet" href="css/climb.css">
   <link rel="stylesheet" href="css/doom.css">
   <link rel="stylesheet" href="css/drive.css">
@@ -59,7 +60,7 @@
     // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
     // À garder égal à BUILD dans js/wallet.js.
     (function () {
-      var EXPECTED = 20;
+      var EXPECTED = 21;
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (window.ARCADE_BUILD === EXPECTED) return;
@@ -470,6 +471,14 @@
             <span class="card-meta" id="meta-circuit">Aucune mission réussie</span>
           </a>
         </li>
+        <li>
+          <a class="game-card chamfer" href="#artillery">
+            <span class="card-index">// 41</span>
+            <span class="card-name">Barrage Néon</span>
+            <span class="card-desc">Artillerie au tour par tour façon Worms : terrain destructible, vent, eau mortelle, une douzaine d'armes (roquettes, grenades, frappe aérienne, drone kamikaze…). Contre l'IA ou à deux sur le même écran.</span>
+            <span class="card-meta" id="meta-artillery">Aucune partie jouée</span>
+          </a>
+        </li>
       </ul>
 
       <p class="hub-note">Ta progression est enregistrée dans ce navigateur (avec une copie automatique toutes les 10 minutes).
@@ -798,6 +807,12 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-circuit" data-text="Coupe-Circuit" tabindex="-1">Coupe-Circuit</h2>
       <div class="game-body" id="circuit-root"></div>
+    </section>
+
+    <section id="game-artillery" class="game-view" aria-labelledby="title-artillery" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-artillery" data-text="Barrage Néon" tabindex="-1">Barrage Néon</h2>
+      <div class="game-body" id="artillery-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->

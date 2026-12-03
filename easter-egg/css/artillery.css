@@ -1,0 +1,36 @@
+/* css/artillery.css — « Barrage Néon » (artillerie au tour par tour façon Worms). Préfixe ar-. */
+
+.ar-stage { background: #04040a; padding: 6px; }
+.ar-canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; outline: none; touch-action: none; }
+.ar-canvas:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+.ar-stage:fullscreen { display: flex; align-items: center; justify-content: center; padding: 0; background: #000; clip-path: none; }
+.ar-stage:fullscreen .ar-canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+
+.ar-weapons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ar-weapons:empty { display: none; }
+.ar-wbtn { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; min-width: 120px; padding: 6px 10px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); cursor: pointer; font: inherit; }
+.ar-wbtn:hover:not(:disabled) { border-color: var(--cyan); }
+.ar-wbtn:disabled { opacity: .4; cursor: not-allowed; }
+.ar-wbtn.is-current { border-color: var(--yellow, #fcee0a); box-shadow: inset 0 0 0 1px var(--yellow, #fcee0a); }
+.ar-wkey { grid-row: span 2; align-self: center; min-width: 20px; padding: 2px 4px; text-align: center; font: 700 12px var(--font-mono); color: #000; background: var(--cyan); }
+.ar-wname { font: 700 14px var(--font-display); }
+.ar-wammo { font: 12px var(--font-mono); color: var(--muted); }
+
+.ar-touch { display: none; gap: 6px; margin-top: 10px; }
+.ar-touch[hidden] { display: none !important; }
+.ar-tbtn { flex: 1; min-width: 44px; min-height: 48px; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); font: 700 16px var(--font-display); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ar-tbtn.is-down { border-color: var(--cyan); color: var(--cyan); }
+.ar-t-fire { background: #3a0d1c; border-color: var(--pink); }
+@media (pointer: coarse) { .ar-touch { display: flex; flex-wrap: wrap; } }
+
+.ar-panel { display: grid; gap: 12px; margin-top: 12px; }
+.ar-setup { display: grid; gap: 12px; padding: 16px; background: var(--surface); text-align: left; }
+.ar-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ar-opt-label { min-width: 190px; font: 700 13px var(--font-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.ar-opt-values { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar-chip { padding: 6px 12px; color: var(--text); background: #0c0c14; border: 1px solid var(--line-strong); cursor: pointer; font: 600 14px var(--font-display); }
+.ar-chip:hover { border-color: var(--cyan); }
+.ar-chip.is-on { color: #000; background: var(--cyan); border-color: var(--cyan); }
+.ar-go { justify-self: start; }
+.ar-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ar-note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
