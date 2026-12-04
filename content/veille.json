@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:59:57Z",
+ "updated": "2026-12-04T22:35:00Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,166 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+   "title": "G.SKILL website hacked to distribute malware in software downloads",
+   "link": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+   "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-04T21:56:42Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314810",
+   "title": "Attackers batter open source medical record system a day after bugs disclosed",
+   "link": "https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810",
+   "summary": "If you use OpenEMR, update to the latest fixed version ASAP",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T21:50:23Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314777",
+   "title": "Researchers try and pin down exactly how fickle AI is with its changing answers",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
+   "summary": "Embedding benchmark suggests self-hosting alone is no guarantee of reproducibility",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T20:46:21Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+   "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+   "link": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+   "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-04T19:18:19Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389798/La-bulle-de-l-IA-a-t-elle-eclate-OpenAI-peine-a-lever-des-fonds-et-accuse-un-manque-a-gagner-de-pres-de-20-pourcent-sur-ses-previsions-de-recettes-internes-la-demande-pour-GPT-6-2-s-etant-averee-decevante/",
+   "title": "La bulle de l'IA a-t-elle éclaté ? OpenAI peine à lever des fonds et accuse un manque à gagner de près de 20 % sur ses prévisions de recettes internes, la demande pour GPT-6.2 s'étant avérée décevante",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389798/La-bulle-de-l-IA-a-t-elle-eclate-OpenAI-peine-a-lever-des-fonds-et-accuse-un-manque-a-gagner-de-pres-de-20-pourcent-sur-ses-previsions-de-recettes-internes-la-demande-pour-GPT-6-2-s-etant-averee-decevante/",
+   "summary": "La bulle de l'IA a-t-elle éclaté ? OpenAI peine à lever des fonds et accuse un manque à gagner de près de 20 % sur ses prévisions de recettes internes, la demande pour GPT-6.2 s'étant avérée décevante OpenAI traverse de graves difficultés…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-04T19:04:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314728",
+   "title": "FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop",
+   "link": "https://www.theregister.com/os-platforms/2026/12/04/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop/5314728",
+   "summary": "Although the environment is new, some of the components have been in the works for years",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T18:33:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+   "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+   "link": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+   "summary": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-04T18:09:49Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314721",
+   "title": "Latest brain-reading LLM can see into your mind's eye with startling accuracy",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/latest-brain-reading-llm-can-see-into-your-minds-eye-with-startling-accuracy/5314721",
+   "summary": "Model gets it right 36% of the time from individual 10-second recordings",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T18:03:45Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314707",
+   "title": "Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness",
+   "link": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707",
+   "summary": "Three-month deadline set to raise resilience of web infrastructure",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T17:02:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+   "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+   "link": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+   "summary": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-04T16:16:11Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314612",
+   "title": "Microsoft updates Teams with unexpected meeting avoidance feature",
+   "link": "https://www.theregister.com/saas/2026/12/04/microsoft-updates-teams-with-unexpected-meeting-avoidance-feature/5314612",
+   "summary": "Desktop clients and browsers hit intermittent join failures, fix expected by December 9",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T16:15:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5312571",
+   "title": "Your coding agents are burying you in pull requests. Now what?",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/partner-content-your-coding-agents-are-burying-you-in-pull-requests-now-what/5312571",
+   "summary": "PARTNER CONTENT: Code review and functional testing need to keep pace with AI coding agents if faster code generation is going to translate to faster releases",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T16:00:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314701",
+   "title": "Good news, everyone! Fortnite on Linux is in beta",
+   "link": "https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701",
+   "summary": "Commercial reality pushes for signed, sealed kernels and more",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-04T15:42:11Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
+   "title": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
+   "summary": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD Alibaba a lancé Qwen4-35B-A3B, un modèle de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-04T15:07:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/389773/Donald-Trump-tente-de-defendre-le-PDG-de-Nvidia-Jensen-Huang-apres-que-ce-dernier-se-soit-compromis-dans-ses-reponses-douteuses-lors-d-une-audition-houleuse-au-Senat-concernant-ses-ventes-en-Chine/",
+   "title": "Donald Trump tente de défendre le PDG de Nvidia, Jensen Huang, après que ce dernier se soit compromis dans ses réponses douteuses lors d'une audition houleuse au Sénat concernant ses ventes en Chine",
+   "link": "https://hardware.developpez.com/actu/389773/Donald-Trump-tente-de-defendre-le-PDG-de-Nvidia-Jensen-Huang-apres-que-ce-dernier-se-soit-compromis-dans-ses-reponses-douteuses-lors-d-une-audition-houleuse-au-Senat-concernant-ses-ventes-en-Chine/",
+   "summary": "Donald Trump tente de défendre le PDG de Nvidia, Jensen Huang, après que le géant de la technologie a peiné à répondre lors d'une audition houleuse au Sénat concernant ses ventes en Chine Le président américain Donald Trump a pris la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-04T15:05:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
+   "title": "Vibe hacking: AI lowers the bar for tinkerers and attackers",
+   "link": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/",
+   "summary": "AI-assisted \"vibe hacking\" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-04T15:00:10Z"
+  },
   {
    "id": "https://www.theregister.com/a/5314694",
    "title": "AI-wielding crooks help themselves to DoorDash user data",
@@ -75,16 +235,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-04T13:37:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314576",
-   "title": "NASA contractor's $2,000 lunar rover wheel deal could buy him ten years",
-   "link": "https://www.theregister.com/offbeat/2026/12/04/nasa-contractors-2000-lunar-rover-wheel-deal-could-buy-him-ten-years/5314576",
-   "summary": "One small theft for man, one giant discount on Facebook",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T13:15:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
@@ -157,16 +307,6 @@
    "published": "2026-12-04T12:31:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314622",
-   "title": "Eurocops crack cash-cleaning platform used by Conti, Trickbot, arrest 4",
-   "link": "https://www.theregister.com/security/2026/12/04/eurocops-crack-cash-cleaning-platform-used-by-conti-trickbot-arrest-4/5314622",
-   "summary": "Russia-speaking SEVA service allegedly laundered billions of dollars worth of criminal transactions",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T12:29:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
    "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
    "link": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
@@ -175,16 +315,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T12:02:04Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314326",
-   "title": "Project Gutenberg stuck offline after vandal turns book pages into smut link farm",
-   "link": "https://www.theregister.com/security/2026/12/04/project-gutenberg-stuck-offline-after-vandal-turns-book-pages-into-smut-link-farm/5314326",
-   "summary": "Free ebook library says it fixed the damage in three days, but is still waiting for its university host to give it the all-clear",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T11:44:00Z"
   },
   {
    "id": "https://ios.developpez.com/actu/389776/Avec-la-nouvelle-Apple-Watch-tout-le-monde-enregistrera-tout-ce-que-tout-le-monde-dit-et-ce-tout-le-temps-Elle-ecoute-le-microphone-en-permanence-et-utilise-d-autres-capteurs-pour-alimenter-l-IA/",
@@ -217,16 +347,6 @@
    "published": "2026-12-04T11:01:47Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314260",
-   "title": "Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap",
-   "link": "https://www.theregister.com/offbeat/2026/12/04/microsoft-techie-recreates-365-companion-apps-destined-for-the-redmond-scrapheap/5314260",
-   "summary": "Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T11:01:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
    "title": "Hackers now exploiting critical Veeam flaws patched in August",
    "link": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
@@ -235,16 +355,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T10:50:25Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314351",
-   "title": "NHS England faces tax bill over IR35 failings involving 4,500 contractors",
-   "link": "https://www.theregister.com/public-sector/2026/12/04/nhs-england-faces-tax-bill-over-ir35-failings-involving-4500-contractors/5314351",
-   "summary": "UK.gov still struggles to comply with law applying to freelance tech workers",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T10:15:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
@@ -267,36 +377,6 @@
    "published": "2026-12-04T09:44:22Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314206",
-   "title": "HPE Hybrid Cloud biz burns through quarterly AI budget in a month",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
-   "summary": "Joins growing list of megacorps including Uber, Walmart, and others learning about tokenomics",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T09:30:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312386",
-   "title": "AWS European Sovereign Cloud: architecture, assurance, and compliance",
-   "link": "https://www.theregister.com/paas-and-iaas/2026/12/04/partner-content-partner-content-aws-european-sovereign-cloud-architecture-assurance-and-compliance/5312386",
-   "summary": "PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T09:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314463",
-   "title": "Calm the FUD down and use post-quantum cryptography, says former NSA cyber boss",
-   "link": "https://www.theregister.com/security/2026/12/04/calm-the-fud-down-and-use-post-quantum-cryptography-says-former-nsa-cyber-boss/5314463",
-   "summary": "'This is a strategic call to arms. It is not a tactical emergency'",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T08:45:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
    "title": "Woolworths discloses data breach affecting up to 14 million Australians",
    "link": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
@@ -307,16 +387,6 @@
    "published": "2026-12-04T08:38:40Z"
   },
   {
-   "id": "https://cloud-computing.developpez.com/actu/389770/L-Iran-menace-d-attaquer-les-centres-de-donnees-d-IA-des-Etats-Unis-des-internautes-americains-n-y-voient-aucun-inconvenient-et-suggerent-des-cibles-au-Texas-en-Arizona-dans-l-Ohio-et-en-Louisiane/",
-   "title": "L'Iran menace d'attaquer les centres de données d'IA des États-Unis, des internautes américains n'y voient aucun inconvénient et suggèrent des cibles au Texas, en Arizona, dans l'Ohio et en Louisiane",
-   "link": "https://cloud-computing.developpez.com/actu/389770/L-Iran-menace-d-attaquer-les-centres-de-donnees-d-IA-des-Etats-Unis-des-internautes-americains-n-y-voient-aucun-inconvenient-et-suggerent-des-cibles-au-Texas-en-Arizona-dans-l-Ohio-et-en-Louisiane/",
-   "summary": "L'Iran menace d'attaquer les centres de données d'IA des États-Unis, des internautes américains n'y voient aucun inconvénient et suggèrent des cibles au Texas, en Arizona, dans l'Ohio et en Louisiane L'Iran a trouvé des « alliés »…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T07:47:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
    "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
    "link": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
@@ -325,16 +395,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T07:37:14Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/389768/Microsoft-poursuivi-en-justice-par-des-familles-excedees-par-le-bruit-incessant-et-les-grincements-aigus-provenant-d-un-centre-de-donnees-les-datacenters-opposent-ecologistes-et-partisans-de-l-innovation/",
-   "title": "Microsoft poursuivi en justice par des familles excédées par le bruit incessant et les grincements aigus provenant d'un centre de données, les datacenters opposent écologistes et partisans de l'innovation",
-   "link": "https://droit.developpez.com/actu/389768/Microsoft-poursuivi-en-justice-par-des-familles-excedees-par-le-bruit-incessant-et-les-grincements-aigus-provenant-d-un-centre-de-donnees-les-datacenters-opposent-ecologistes-et-partisans-de-l-innovation/",
-   "summary": "Microsoft poursuivi en justice par des familles excédées par le bruit incessant et les grincements aigus provenant d'un centre de données Les datacenters opposent écologistes et partisans de l'innovation Ladite plainte déposée le 2…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T07:35:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
@@ -365,26 +425,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T04:19:14Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389762/NVIDIA-devoile-Kyber-Galaxy-un-systeme-de-calcul-IA-orbital-developpe-en-partenariat-avec-SpaceX-en-vue-de-son-integration-dans-les-satellites-de-centres-de-donnees-Starmind-prevus-par-l-entreprise/",
-   "title": "NVIDIA dévoile Kyber Galaxy, un système de calcul IA orbital développé en partenariat avec SpaceX en vue de son intégration dans les satellites de centres de données Starmind prévus par l'entreprise",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389762/NVIDIA-devoile-Kyber-Galaxy-un-systeme-de-calcul-IA-orbital-developpe-en-partenariat-avec-SpaceX-en-vue-de-son-integration-dans-les-satellites-de-centres-de-donnees-Starmind-prevus-par-l-entreprise/",
-   "summary": "NVIDIA dévoile Kyber Galaxy, un système de calcul IA orbital développé en partenariat avec SpaceX en vue de son intégration dans les satellites de centres de données Starmind prévus par l'entreprise Nvidia souhaite mettre en orbite une…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T03:45:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-   "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-   "summary": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T01:08:48Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/",
@@ -487,36 +527,6 @@
    "published": "2026-12-04T00:00:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/",
-   "title": "Fake Meta Ads Manager apps in App Store stole Facebook accounts",
-   "link": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/",
-   "summary": "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T22:14:03Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
-   "title": "American Bar Association battles AI-powered cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
-   "summary": "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, with the disruption now lasting more than a week.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T21:39:06Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
-   "title": "Critical vBulletin flaw lets attackers run commands without logging in",
-   "link": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
-   "summary": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T21:04:26Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
    "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
    "link": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
@@ -535,16 +545,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-03T17:45:35Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
-   "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
-   "link": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
-   "summary": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T17:43:10Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43359",
