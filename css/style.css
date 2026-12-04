@@ -903,6 +903,29 @@ body::after {
 
 .project-index { color: var(--yellow); }
 .project-category { color: var(--cyan); text-align: right; }
+.project-category[data-category="pro"] { color: var(--yellow); }
+.project-category[data-category="perso"] { color: var(--pink); }
+
+/* Filtres des projets (Tous, Professionnels, Formation, Personnels) */
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.project-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.project-filter:hover { color: var(--text); border-color: var(--cyan); }
+.project-filter[aria-pressed="true"] { color: #000; background: var(--cyan); border-color: var(--cyan); }
+.project-filter-count { opacity: .7; }
+.project[hidden] { display: none; }
 
 .project-card h3 {
   font-family: var(--font-display);

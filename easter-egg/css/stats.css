@@ -1,0 +1,38 @@
+/* css/stats.css — onglet « Statistiques » de l'arcade (ui-stats.js) et carte du hub. Préfixe st-. */
+
+.game-card-stats .card-index { font-size: 22px; }
+.st-body { display: grid; gap: 16px; text-align: left; }
+.st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.st-tile { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line-strong); }
+.st-tile-label { font: 700 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.st-tile-value { font: 700 24px var(--font-display); color: var(--yellow, #fcee0a); overflow-wrap: anywhere; }
+.st-tile small { color: var(--muted); font-size: 12px; }
+.st-charts { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+.st-chart, .st-top, .st-table-wrap { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line-strong); }
+.st-chart .subhead, .st-top .subhead, .st-table-wrap .subhead { margin: 0 0 8px; }
+.st-chart svg { display: block; width: 100%; height: auto; }
+.st-bar { fill: var(--cyan); opacity: .75; }
+.st-bar-today { fill: var(--yellow, #fcee0a); opacity: 1; }
+.st-bar-val { fill: var(--text); font: 10px var(--font-mono); text-anchor: middle; }
+.st-bar-day { fill: var(--muted); font: 11px var(--font-mono); text-anchor: middle; text-transform: capitalize; }
+.st-axis { stroke: var(--line-strong); }
+.st-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.st-toplist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+.st-toplist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; counter-increment: st; }
+.st-top-name { color: var(--text); font: 600 15px var(--font-display); }
+.st-top-name::before { content: counter(st) ". "; color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+.st-top-name:hover { color: var(--cyan); }
+.st-top-time { font: 12px var(--font-mono); color: var(--muted); align-self: center; }
+.st-top-bar { grid-column: 1 / -1; height: 6px; width: var(--w); background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+.st-scroll { overflow-x: auto; }
+.st-table { width: 100%; border-collapse: collapse; font: 13px var(--font-mono); }
+.st-table th, .st-table td { padding: 6px 8px; border-bottom: 1px dashed var(--line-strong); text-align: right; white-space: nowrap; }
+.st-table th:first-child, .st-table thead th:first-child { text-align: left; }
+.st-table tbody th { font-weight: 400; }
+.st-table tbody th a { color: var(--text); }
+.st-table tbody th a:hover { color: var(--cyan); }
+.st-unplayed { opacity: .5; }
+.st-sort { background: none; border: 0; padding: 0; color: var(--cyan); font: 700 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.st-actions { display: flex; justify-content: flex-end; }
+.jukebox-toggle { margin-left: 4px; }
+@media (max-width: 760px) { .st-charts { grid-template-columns: 1fr; } }

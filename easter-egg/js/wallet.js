@@ -52,11 +52,35 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 21;
+export const BUILD = 22;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
 export const BEST_KEYS = ["bestSnake", "bestTetris", "bestWave", "bestSurvivor", "bestBreach", "bestHunt", "bestDungeon"];
+
+// Statistiques : secondes jouées, ouvertures, crédits et pièces bleues gagnés, par jeu ; secondes par jour (60 derniers).
+function freshStats() {
+  return { since: Date.now(), play: {}, opens: {}, earned: {}, blue: {}, last: {}, days: {} };
+}
+const STAT_ID = /^[a-z][a-z0-9-]{0,23}$/;
+const DAY_ID = /^\d{4}-\d{2}-\d{2}$/;
+function sanitizeStats(raw) {
+  const s = freshStats();
+  if (!raw || typeof raw !== "object") return s;
+  const since = Number(raw.since);
+  if (Number.isFinite(since) && since > 0 && since <= Date.now()) s.since = since;
+  for (const k of ["play", "opens", "earned", "blue", "last"]) {
+    const src = raw[k];
+    if (!src || typeof src !== "object") continue;
+    for (const [id, v] of Object.entries(src)) if (STAT_ID.test(id)) { const n = toCount(v); if (n) s[k][id] = n; }
+  }
+  if (raw.days && typeof raw.days === "object") {
+    const days = Object.keys(raw.days).filter((d) => DAY_ID.test(d)).sort().slice(-60);
+    for (const d of days) { const n = toCount(raw.days[d]); if (n) s.days[d] = n; }
+  }
+  return s;
+}
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 function freshData() {
   return {
@@ -97,6 +121,7 @@ function freshData() {
     rogue: freshRogue(),     // Le Puits : partie en cours, meilleurs scores
     backpack: freshBackpack(), // Sac de Contrebande : partie en cours, statistiques
     artillery: freshArtillery(), // Barrage Néon : victoires, réglages de partie
+    stats: freshStats(),         // statistiques de l'arcade : temps de jeu, ouvertures, gains par jeu, temps par jour
     circuit: freshCircuit(),   // Coupe-Circuit : missions débloquées, records, notes, équipement choisi
     legend: freshLegend(),     // La Légende des Éclats : partie en cours (graine, objets), victoires, records
     achievements: [],
@@ -206,6 +231,7 @@ export function sanitize(raw) {
   data.legend = sanitizeLegend(raw.legend);
   data.circuit = sanitizeCircuit(raw.circuit);
   data.artillery = sanitizeArtillery(raw.artillery);
+  data.stats = sanitizeStats(raw.stats);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
   data.ranch = sanitizeRanch(raw.ranch);
@@ -280,6 +306,7 @@ export function createWallet(storage = defaultStorage()) {
   let extras = extrasOf(null);
   let lock = null;               // null, "other-tab" (un autre onglet joue) ou "outdated" (ce code est trop vieux)
   let lastBackup = 0;
+  let source = null;          // jeu affiché (statistiques), voir setSource
   let creditCarry = 0;           // partie décimale des données minées, pas encore versée en crédits
   const tabId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   const listeners = new Set();
@@ -370,6 +397,9 @@ export function createWallet(storage = defaultStorage()) {
       const clickCount = toCount(clicks);
       if (!amount && !clickCount) return;
       data.credits = addCapped(data.credits, amount);
+      // statistiques : à qui revient ce gain (le minage passif revient toujours au Clicker)
+      const src = mined ? "clicker" : source;
+      if (amount && src) data.stats.earned[src] = addCapped(data.stats.earned[src] || 0, amount);
       if (mined) {
         data.minedTotal = addCapped(data.minedTotal, amount);
         data.minedRun = addCapped(data.minedRun, amount);
@@ -392,6 +422,7 @@ export function createWallet(storage = defaultStorage()) {
       const amount = toCount(n);
       if (!amount) return;
       data.blue = addCapped(data.blue, amount);
+      if (source) data.stats.blue[source] = addCapped(data.stats.blue[source] || 0, amount);
       if (found) data.blueFound = addCapped(data.blueFound, amount);
       commit();
     },
@@ -452,6 +483,30 @@ export function createWallet(storage = defaultStorage()) {
     saveLegend() { commit(); },
     saveCircuit() { commit(); },
     saveArtillery() { commit(); },
+
+    // --- Statistiques de l'arcade ---
+    // Jeu affiché en ce moment (null sur le hub) : les crédits et pièces bleues gagnés lui sont attribués.
+    setSource(id) {
+      source = id || null;
+      if (source) {
+        data.stats.opens[source] = addCapped(data.stats.opens[source] || 0, 1);
+        data.stats.last[source] = Date.now();
+        commit();
+      }
+    },
+    // Ajoute du temps de jeu (sans sauvegarder à chaque seconde : saveStats() s'en charge).
+    trackPlay(id, seconds) {
+      if (!id || !(seconds > 0)) return;
+      const st = data.stats;
+      st.play[id] = addCapped(st.play[id] || 0, seconds);
+      st.last[id] = Date.now();
+      const d = today();
+      st.days[d] = addCapped(st.days[d] || 0, seconds);
+      const keys = Object.keys(st.days);
+      if (keys.length > 60) for (const k of keys.sort().slice(0, keys.length - 60)) delete st.days[k];
+    },
+    saveStats() { commit(); },
+    resetStats() { data.stats = freshStats(); commit(); },
 
 
     // Démineur : enregistre un meilleur temps (en secondes). Renvoie true si c'est un nouveau record.

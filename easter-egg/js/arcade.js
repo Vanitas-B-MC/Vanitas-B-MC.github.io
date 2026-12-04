@@ -129,6 +129,7 @@ const GAMES = {
   legend: lazy("La Légende des Éclats", () => import("./ui-legend.js"), "createLegendUI", "#legend-root"),
   circuit: lazy("Coupe-Circuit", () => import("./ui-circuit.js"), "createCircuitUI", "#circuit-root"),
   artillery: lazy("Barrage Néon", () => import("./ui-artillery.js"), "createArtilleryUI", "#artillery-root"),
+  stats: lazy("Statistiques", () => import("./ui-stats.js"), "createStatsUI", "#stats-root"),
   avatar: lazy("Personnage", () => import("./ui-avatar.js"), "createAvatarUI", "#avatar-root")
 };
 
@@ -252,6 +253,12 @@ function renderWallet() {
   const lg = wallet.data.legend;
   const metaLg = $("#meta-legend");
   if (metaLg && lg) metaLg.textContent = lg.run ? `En cours · graine ${lg.run.seed} · ${lg.run.shards} / 3 éclats` : lg.wins ? `Victoires : ${lg.wins} · ${lg.seedsWon.length} graine${lg.seedsWon.length > 1 ? "s" : ""} réussie${lg.seedsWon.length > 1 ? "s" : ""}` : "Aucune aventure";
+  const stm = $("#meta-stats");
+  if (stm && wallet.data.stats) {
+    const total = Object.values(wallet.data.stats.play).reduce((a, b) => a + b, 0);
+    const m = Math.floor(total / 60), hr = Math.floor(m / 60);
+    stm.textContent = `Temps de jeu : ${total < 60 ? `${total} s` : hr < 1 ? `${m} min` : `${hr} h ${String(m % 60).padStart(2, "0")}`}`;
+  }
   const ar = wallet.data.artillery;
   const metaAr = $("#meta-artillery");
   if (metaAr && ar) metaAr.textContent = ar.games ? `Victoires : ${ar.wins} / ${ar.games} parties${ar.bestStreak > 1 ? ` · série ${ar.bestStreak}` : ""}` : "Aucune partie jouée";
@@ -324,9 +331,12 @@ const sections = {
   legend: $("#game-legend"),
   circuit: $("#game-circuit"),
   artillery: $("#game-artillery"),
+  stats: $("#game-stats"),
   avatar: $("#game-avatar")
 };
 let current = null;
+
+const NOT_GAMES = new Set(["avatar", "stats"]);
 
 function show(id) {
   if (id === current) return;
@@ -341,6 +351,8 @@ function show(id) {
   }
 
   document.title = id ? `${GAMES[id].title} — ARCADE` : HUB_TITLE;
+  // statistiques : le jeu affiché reçoit le temps de jeu et les gains (pas le Personnage ni les Statistiques)
+  if (!wallet.locked) wallet.setSource(id && !NOT_GAMES.has(id) ? id : null);
 
   // Remonte en haut et place le focus sur le titre (clavier et lecteurs d'écran).
   window.scrollTo(0, 0);
@@ -388,6 +400,17 @@ setInterval(() => {
   wallet.minedData(gain);
 }, 250);
 
+/* ---------- Statistiques : temps de jeu ----------
+   Une seconde de plus pour le jeu affiché, si l'onglet est visible. Sauvegarde toutes les 15 s et en quittant la page. */
+
+let statTicks = 0;
+setInterval(() => {
+  if (!current || NOT_GAMES.has(current) || document.hidden || wallet.locked) return;
+  wallet.trackPlay(current, 1);
+  if (++statTicks % 15 === 0) wallet.saveStats();
+}, 1000);
+window.addEventListener("pagehide", () => { if (!wallet.locked) wallet.saveStats(); });
+
 /* ---------- Musique (désactivée au départ : le navigateur exige un clic pour lancer le son) ---------- */
 
 const music = createMusic();
@@ -401,6 +424,10 @@ music.subscribe(({ on, volume }) => {
 });
 volumeInput.value = Math.round(music.volume * 100);
 musicButton.addEventListener("click", () => music.toggle());
+// Jukebox : chargé au premier clic (voir jukebox.js).
+$("#jukebox-toggle")?.addEventListener("click", () => {
+  import("./jukebox.js").then((module) => module.toggleJukebox(music)).catch((error) => console.error("[jukebox]", error));
+});
 volumeInput.addEventListener("input", () => music.setVolume(volumeInput.value / 100));
 
 // Si le joueur l'avait activée la dernière fois, elle repart dès son premier clic ou appui de touche.

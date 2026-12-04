@@ -34,7 +34,7 @@ export const portfolio = {
 
     seeking: "",
 
-    interests: ["Monster Hunter", "Terraria", "Cyberpunk 2077", "Factorio", "Satisfactory", "Project Zomboid", "Kenshi", "BTD6", "Balatro", "Risk of Rain 2", "Elden Ring", "Ultrakill", "Skyrim", "Palworld", "Garry's mod", "Spore", "Tabs", "Dead Cells", "Clair Obscure Expidition 33"]
+    interests: ["Monster Hunter", "Terraria", "Cyberpunk 2077", "Factorio", "Satisfactory", "Project Zomboid", "Kenshi", "BTD6", "Balatro", "Risk of Rain 2", "Elden Ring", "Ultrakill", "Skyrim", "Palworld", "Garry's Mod", "Spore", "TABS", "Dead Cells", "Clair Obscur: Expedition 33"]
   },
 
   timeline: [
@@ -50,9 +50,11 @@ export const portfolio = {
     }
   ],
 
-  skills: ["C#", "HTML", "CSS", "JavaScript", "PHP", "SQL", "Python", "Kotlin", "Git / GitHub", "Github Desktop"],
+  skills: ["C#", "HTML", "CSS", "JavaScript", "PHP", "SQL", "Python", "Kotlin", "Git / GitHub", "GitHub Desktop"],
 
   // ne pas oublier
+  // category : "pro" (Projet professionnel : stage, entreprise) | "formation" (Projet de formation) | "perso" (Projet personnel)
+  //            Un texte libre marche aussi, mais il ne profite pas des filtres ni des couleurs.
   // status : "completed" | "in-progress" (optionnel)
   // image  : chemin d'une capture dans assets/ (optionnel), ex : "assets/scrabble.webp"
   // tags   : technologies du projet (optionnel), ex : ["C#", "WinForms"]
@@ -60,7 +62,7 @@ export const portfolio = {
     {
       name: "Scrabble 2J",
       description: "Un projet de jeu de Scrabble pour deux joueurs.",
-      category: "Projet réalisé",
+      category: "formation",
       status: "completed",
       tags: ["C#"],
       image: "assets/scrabble.webp",
@@ -69,28 +71,38 @@ export const portfolio = {
     {
       name: "MULTIBURO",
       description: "Projet réalisé dans le cadre de ma formation.",
-      category: "Projet de formation",
-      tags: ["PHP","HTML5","CSS3", "JavaScript"],
+      category: "formation",
+      tags: ["PHP", "HTML5", "CSS3", "JavaScript"],
       image: "",
       github: "https://github.com/Vanitas-B-MC/MULTIBURO"
     },
     {
-      name: "GOURMETISE",
-      description: "Projet réalisé dans le cadre de ma formation.",
-      category: "Projet de formation",
+      name: "La Gourmetise",
+      description: "Application web et mobile pour le concours de la meilleure boulangerie : une API Symfony, un site en React, une appli Android en Kotlin et une base MySQL. Projet mené en méthode agile.",
+      category: "formation",
       status: "in-progress",
-      tags: ["PHP"],
+      tags: ["Symfony", "PHP", "React", "Kotlin", "MySQL"],
       image: "assets/LogoGourmetise.webp",
-      github: "https://github.com/Vanitas-B-MC/Gourmetisehttps://github.com/Vanitas-B-MC/MULTIBURO"
+      github: "https://github.com/Vanitas-B-MC/Gourmetise"
     },
     {
       name: "CancerB.",
-      description: "Projet personnel.",
-      category: "Projet perso, Toujours en privé",
+      description: "Projet personnel en cours de développement. Le dépôt est privé pour l'instant.",
+      category: "perso",
       status: "in-progress",
-      tags: ["C#","JavaScript", "HTML5", "CSS3"],
+      tags: ["C#", "JavaScript", "HTML5", "CSS3"],
       image: "",
       github: ""
     }
+    // Modèle pour ton projet de stage (enlève les // et remplis) :
+    // ,{
+    //   name: "Nom du projet",
+    //   description: "Ce que tu as fait pendant le stage, pour quelle entreprise, avec quelles technos.",
+    //   category: "pro",
+    //   status: "in-progress",
+    //   tags: ["…"],
+    //   image: "",
+    //   github: ""
+    // }
   ]
 };

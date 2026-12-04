@@ -4,6 +4,7 @@
 const path = decodeURIComponent(location.pathname + location.search);
 document.getElementById("lost-path").textContent = path;
 document.getElementById("year").textContent = new Date().getFullYear();
+import("/easter-egg/js/secrets.js").then((m) => m.markSecret("404", { delay: 1500 })).catch(() => {});
 
 // Une faute de frappe sur une page connue ? On propose la bonne.
 const PAGES = [

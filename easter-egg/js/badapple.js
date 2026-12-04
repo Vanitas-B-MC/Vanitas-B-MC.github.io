@@ -3,6 +3,8 @@
 // La musique (badapple/musique.mp3) sert d'horloge : la vidéo se recale dessus.
 // Rien n'est téléchargé avant le clic sur « Lancer » (preload="none").
 
+import("./secrets.js").then((m) => m.markSecret("badapple", { delay: 800 })).catch(() => {});
+
 const RAMP = " .'`^,:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 const SYNC_TOLERANCE = 0.12; // secondes d'écart tolérées entre image et musique
 

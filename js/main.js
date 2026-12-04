@@ -111,17 +111,26 @@ const STATUS_LABELS = {
   "in-progress": "En cours"
 };
 
+// Catégories de projets (clé à mettre dans content/data.js → libellé affiché). Un texte libre reste accepté.
+const CATEGORIES = {
+  pro: "Projet professionnel",
+  formation: "Projet de formation",
+  perso: "Projet personnel"
+};
+const categoryKey = (project) => (project.category in CATEGORIES ? project.category : "autre");
+const categoryLabel = (project) => CATEGORIES[project.category] || project.category;
+
 function projectCard(project, index) {
   const status = STATUS_LABELS[project.status];
 
-  return h("li", { class: "project reveal" },
+  return h("li", { class: "project reveal", "data-category": categoryKey(project) },
     h("article", { class: "project-card chamfer" },
       project.image && h("div", { class: "project-media" },
         h("img", { src: project.image, alt: `Capture d'écran de ${project.name}`, loading: "lazy" })
       ),
       h("div", { class: "project-top" },
         h("span", { class: "project-index" }, `// ${pad(index + 1)}`),
-        project.category && h("span", { class: "project-category" }, project.category)
+        project.category && h("span", { class: "project-category", "data-category": categoryKey(project) }, categoryLabel(project))
       ),
       h("h3", {}, project.name),
       h("p", {}, project.description || "Description à venir."),
@@ -138,7 +147,27 @@ function projectCard(project, index) {
 }
 
 function renderProjects() {
-  $("#projects-list").replaceChildren(...data.projects.map(projectCard));
+  const list = $("#projects-list");
+  const cards = data.projects.map(projectCard);
+  list.replaceChildren(...cards);
+
+  // Filtres par catégorie, seulement s'il y a au moins deux catégories différentes.
+  document.querySelector(".project-filters")?.remove();
+  const used = new Set(data.projects.map(categoryKey));
+  if (used.size < 2) return;
+  const PLURALS = { all: "Tous", pro: "Professionnels", formation: "Formation", perso: "Personnels", autre: "Autres" };
+  const keys = ["all", ...Object.keys(PLURALS).filter((key) => used.has(key))];
+  const count = (key) => data.projects.filter((p) => key === "all" || categoryKey(p) === key).length;
+  const buttons = keys.map((key) => {
+    const button = h("button", { class: "project-filter", type: "button", "data-category": key, "aria-pressed": String(key === "all") },
+      PLURALS[key], h("span", { class: "project-filter-count" }, String(count(key))));
+    button.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      cards.forEach((card, i) => { card.hidden = key !== "all" && categoryKey(data.projects[i]) !== key; });
+    });
+    return button;
+  });
+  list.before(h("div", { class: "project-filters", role: "group", "aria-label": "Filtrer les projets par catégorie" }, ...buttons));
 }
 
 /* ---------- Contact, liens, pied de page ---------- */

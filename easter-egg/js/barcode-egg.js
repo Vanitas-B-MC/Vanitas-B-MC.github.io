@@ -106,6 +106,7 @@ function init() {
   }
 
   async function run() {
+    import("./secrets.js").then((m) => m.markSecret("barcode", { delay: 5600 })).catch(() => {});
     const list = document.getElementById("profile-list");
     const body = document.querySelector(".profile-card .card-body");
     if (!list || !body || busy) return;

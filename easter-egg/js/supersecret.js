@@ -4,6 +4,9 @@
 (() => {
 "use strict";
 
+// Secret trouvé (tableau des secrets, voir secrets.js : ce fichier n'est pas un module, on écrit directement).
+try { const d = JSON.parse(localStorage.getItem("mc-secrets") || "{}") || {}; d.found = d.found || {}; if (!d.found.supersecret) { d.found.supersecret = Date.now(); localStorage.setItem("mc-secrets", JSON.stringify(d)); } } catch (e) { /* rien */ }
+
 // ================================================================== constantes
 const W = 960, H = 544, T = 32, GRAV = 1900, LAST = 5, MIDB = 2;   // 6 étages : boss intermédiaire à l'étage 3, boss final au 6e
 const Z = 1.25, VW = W / Z, VH = H / Z;                  // zoom caméra : personnages plus lisibles

@@ -307,6 +307,7 @@ function createScene(canvas, reduced) {
 
 export function startNightCity() {
   if (scene) return;
+  import("./secrets.js").then((m) => m.markSecret("nightcity", { delay: 400 })).catch(() => {});
   addStyle();
   const reduced = prefersReducedMotion();
 

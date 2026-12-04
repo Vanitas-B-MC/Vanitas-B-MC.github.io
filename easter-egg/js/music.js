@@ -12,18 +12,42 @@
 
 import { THEME_TRACKS } from "./music-themes.js";
 
+// Jukebox (voir jukebox.js) : « auto » suit le thème du site, sinon on force une station précise.
+// Chaque station est un des morceaux ci-dessous ; celles des thèmes secrets se débloquent en trouvant le thème.
+export const STATIONS = [
+  { id: "auto", name: "Auto", desc: "Suit le thème actif du site." },
+  { id: "default", name: "Néon Drive", desc: "Synthwave de l'arcade, en La mineur.", bpm: 96 },
+  { id: "edgerunners", name: "Dernier métro pour la Lune", desc: "Lent et mélancolique.", bpm: 62, secret: "theme-edgerunners" },
+  { id: "neon", name: "Rose et cyan", desc: "Rapide, brillant et dansant.", bpm: 118, secret: "theme-neon" },
+  { id: "blackwall", name: "Derrière le mur", desc: "Sombre et tendu, avec une brèche.", bpm: 88, secret: "theme-blackwall" },
+  { id: "arasaka", name: "Acier et cerisiers", desc: "Froid, solennel, très espacé.", bpm: 84, secret: "theme-arasaka" },
+  { id: "militech", name: "Marche de fer", desc: "Cuivres martiaux et caisse claire.", bpm: 104, secret: "theme-militech" },
+  { id: "afterlife", name: "Dernier verre", desc: "Saxophone de fin de soirée.", bpm: 92, secret: "theme-afterlife" },
+  { id: "braindance", name: "Souvenirs d'un autre", desc: "Flou, rêveur, plein d'écho.", bpm: 100, secret: "theme-braindance" },
+  { id: "dogtown", name: "Sans foi ni loi", desc: "Rugueux et poussiéreux.", bpm: 98, secret: "theme-dogtown" },
+  { id: "chatquipue", name: "Ballade du chat qui pue", desc: "Absurde, rapide, et ça sent fort.", bpm: 140, secret: "theme-chatquipue" },
+];
+let station = (() => { try { const s = JSON.parse(localStorage.getItem("mc-music") || "{}").station; return STATIONS.some((x) => x.id === s) ? s : "auto"; } catch { return "auto"; } })();
+// Morceau joué : celui de la station choisie, ou celui du thème actif en mode « auto ».
+const themeTrack = () => {
+  const cl = document.documentElement.classList;
+  for (const id of Object.keys(THEME_TRACKS)) if (cl.contains(id)) return id;
+  if (cl.contains("edgerunners")) return "edgerunners";
+  if (cl.contains("blackwall")) return "blackwall";
+  if (cl.contains("neon")) return "neon";
+  return "default";
+};
+export const playingTrack = () => (station === "auto" ? themeTrack() : station);
+
 const BPM = 96;
 const BPM_EDGE = 62;                  // tempo du morceau Edgerunners
 const BPM_NEON = 118;                 // tempo du morceau Neon
 const BPM_BLACKWALL = 88;             // tempo du morceau Blackwall
-const isEdge = () => document.documentElement.classList.contains("edgerunners");
-const isNeon = () => document.documentElement.classList.contains("neon");
-const isBlackwall = () => document.documentElement.classList.contains("blackwall");
+const isEdge = () => playingTrack() === "edgerunners";
+const isNeon = () => playingTrack() === "neon";
+const isBlackwall = () => playingTrack() === "blackwall";
 // Thème secret qui a son propre morceau (voir music-themes.js), ou null.
-const extraTrack = () => {
-  for (const id of Object.keys(THEME_TRACKS)) if (document.documentElement.classList.contains(id)) return THEME_TRACKS[id];
-  return null;
-};
+const extraTrack = () => THEME_TRACKS[playingTrack()] || null;
 const stepSeconds = () => 60 / (extraTrack()?.bpm ?? (isEdge() ? BPM_EDGE : isNeon() ? BPM_NEON : isBlackwall() ? BPM_BLACKWALL : BPM)) / 4;   // une double-croche, en secondes
 const LOOKAHEAD = 0.25;               // on programme les notes 250 ms à l'avance
 const KEY = "mc-music";
@@ -125,12 +149,13 @@ export function createMusic() {
   let feedback = null;
   let wet = null;
   let reverbLevel = null;
+  let analyser = null;                // pour le visualiseur du jukebox
   let timer = 0;
   let nextTime = 0;
   let step = 0;
   const listeners = new Set();
 
-  const emit = () => listeners.forEach((fn) => fn({ on, volume }));
+  const emit = () => listeners.forEach((fn) => fn({ on, volume, station, track: playingTrack() }));
 
   function note(freq, time, length, type, gain, dest = master, attack = 0.01) {
     const osc = ctx.createOscillator();
@@ -644,7 +669,10 @@ export function createMusic() {
         master = ctx.createGain();
         const compressor = ctx.createDynamicsCompressor();
         trim = ctx.createGain();                       // réglage de niveau propre à chaque morceau (voir tune)
-        master.connect(trim).connect(compressor).connect(ctx.destination);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.78;
+        master.connect(trim).connect(compressor).connect(analyser).connect(ctx.destination);
 
         leadBus = ctx.createGain();
         const lowpass = ctx.createBiquadFilter();
@@ -694,11 +722,16 @@ export function createMusic() {
 
   // Les codes « edgerunner » et « neon » (ou le retour au style normal) changent de morceau tout de suite, sans couper la musique.
   window.addEventListener("mc-theme", () => {
-    if (!ctx) return;
+    if (!ctx || station !== "auto") return;
+    restartTrack();
+  });
+  function restartTrack() {
+    if (!ctx) { emit(); return; }
     tune();
     step = 0;
     if (on) nextTime = ctx.currentTime + 0.15;
-  });
+    emit();
+  }
 
   // Onglet en arrière-plan : on coupe le son sans changer le choix du joueur.
   document.addEventListener("visibilitychange", () => {
@@ -720,6 +753,16 @@ export function createMusic() {
       writePref({ ...readPref(), volume });
       emit();
     },
-    subscribe(fn) { listeners.add(fn); }
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    // --- Jukebox ---
+    get station() { return station; },
+    get track() { return playingTrack(); },
+    get analyser() { return on ? analyser : null; },
+    setStation(id) {
+      if (!STATIONS.some((x) => x.id === id) || id === station) return;
+      station = id;
+      writePref({ ...readPref(), station });
+      restartTrack();
+    },
   };
 }

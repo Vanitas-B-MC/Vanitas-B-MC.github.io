@@ -48,6 +48,10 @@ Il suffit de **taper un code au clavier** n'importe où sur le site : sur la pag
 | `cyberpsychosis` (ou `cyberpsycho`) | La page se disloque pendant quelques secondes |
 | `terminal` | Ouvre un **faux terminal Linux** par-dessus la page (voir plus bas) |
 | ↑ ↑ ↓ ↓ ← → ← → B A | **Code Konami** : la page passe en mode 8 bits pendant 30 s, avec 30 vies (voir plus bas) |
+| `secrets` | Ouvre le **tableau des secrets trouvés** (voir plus bas) |
+| `capri` | Fait apparaître l'**engramme de Capri**, une fois qu'on l'a réveillée dans le terminal |
+| 10 clics rapides sur le logo | Le **logo se brise** en morceaux qui tombent, puis se recolle |
+| Console du navigateur (F12) | Un **logo ASCII du Blackwall** et une fonction `blackwall()` à taper |
 | *5 clics sur le code-barres* | La fiche de profil change d'identité pendant 5 secondes |
 
 ## 3. Les thèmes de couleur
@@ -83,6 +87,18 @@ Sur la page d'accueil, il faut **cliquer (ou toucher) 5 fois de suite** sur le c
 Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant environ 6 secondes : décalages, séparation rouge/cyan, caractères qui se corrompent. Une alerte affiche la « part d'humanité » qui chute (« implants en surcharge », « contrôle moteur perdu »…), puis la synchronisation se rétablit.
 **Échap** ou un clic arrête l'effet tout de suite. Si « réduire les animations » est activé dans le système, seule l'alerte s'affiche, sans secousses.
 
+
+### Le tableau des secrets (« secrets »)
+
+`easter-egg/js/secrets.js` liste les **27 secrets** du site (pages cachées, thèmes, effets, terminal). Chaque easter egg y appelle `markSecret("id")` quand on le découvre : une notification « Secret trouvé · 7 / 27 » s'affiche et la découverte est gardée dans le navigateur (`localStorage`, clé `mc-secrets`). Taper `secrets` n'importe où ouvre le tableau ; la commande `secrets` du terminal affiche la même liste. Les secrets pas encore trouvés restent masqués avec un indice. Tout trouver débloque le succès « Netrunner légendaire ».
+
+Pour ajouter un secret : une ligne dans la liste `SECRETS`, puis un appel à `markSecret("id")` là où il se déclenche.
+
+### Le logo qui se brise, la console et Capri
+
+- **Logo** (`easter-egg/js/logo-crack.js`) : en cliquant vite sur le logo, il tremble de plus en plus, se fissure, puis éclate au 10e clic en morceaux qui tombent et rebondissent au bas de l'écran avant de se recoller. Un clic isolé suit toujours le lien, juste avec un court délai.
+- **Console** (dans `secret-code.js`) : ouvrir la console (F12) affiche un logo ASCII du Blackwall en rouge et un avertissement de NetWatch. Taper `blackwall()` fait apparaître un œil derrière le mur et un voile rouge sur la page.
+- **Engramme de Capri** (`easter-egg/js/capri-ghost.js`, clin d'œil à *Edgerunners 2*) : elle n'existe sur le site qu'une fois réveillée dans le terminal (`./capri.eng` dans `/root`). Ensuite, de temps en temps (au plus une fois par session), une fenêtre rose apparaît en bas à gauche et Capri commente la page où l'on est ; son visage cligne des yeux, glitche et bouge quand elle parle. « Répondre » la fait parler un peu plus. Taper `capri` la fait venir tout de suite. `kill capri` dans le terminal la supprime du site, jusqu'au prochain réveil. Les textes sont originaux.
 
 ### Le code Konami (↑ ↑ ↓ ↓ ← → ← → B A)
 
@@ -426,6 +442,11 @@ Une aventure vue de dessus façon *The Legend of Zelda: A Link to the Past*, ave
 - **Le reste** : fragments de cœur (4 = 1 cœur), rubis, boutique (bombes, flèches, potion, fée en flacon), Tunique d'azur, Bouclier miroir, Grand carquois, ennemis (gelées, soldats, archers, chauves-souris, chevaliers, tourelles), commandes tactiles sur téléphone.
 - **Récompenses** : crédits à chaque victoire, 6 pièces bleues la première fois puis 2 pour chaque nouvelle graine terminée.
 
+### Statistiques et jukebox
+
+- **Statistiques** (carte « ∑ Statistiques » du hub, `js/ui-stats.js`, `css/stats.css`) : temps de jeu total et du jour, nombre de jeux essayés sur 41, jeu préféré, crédits gagnés ; un graphique des 14 derniers jours, le classement des jeux les plus joués et un tableau de tous les jeux (temps, ouvertures, crédits et pièces bleues gagnés, dernière partie), triable en cliquant sur les colonnes. `arcade.js` compte une seconde par seconde passée sur un jeu, seulement quand l'onglet est visible ; `wallet.js` attribue chaque gain au jeu affiché à ce moment (le minage passif revient toujours au Mineur de données). Les données sont dans `wallet.data.stats` (les 60 derniers jours sont gardés) et peuvent être remises à zéro.
+- **Jukebox** (bouton ♫ à côté de « Musique », `js/jukebox.js`) : lecture / pause, volume, station précédente / suivante, et la liste des 11 stations (Auto, qui suit le thème du site, puis un morceau par thème). Les morceaux des thèmes secrets restent verrouillés tant qu'on n'a pas trouvé le thème. Un visualiseur dessine le spectre en direct. La fenêtre reste ouverte quand on change de jeu, et le choix de station est mémorisé.
+
 ### Barrage Néon (en détail)
 
 Artillerie au tour par tour façon *Worms* (`js/artillery.js` pour le terrain, la physique, les armes et l'IA ; `js/ui-artillery.js` pour le rendu et l'interface ; `css/artillery.css`).
@@ -621,6 +642,9 @@ easter-egg/
     ├── secret-code.js     écoute le clavier et déclenche tous les codes (thèmes, pages, effets)
     ├── terminal.js        le faux terminal NET//SH (code « terminal »), chargé à la demande
     ├── konami.js          le mode 8 bits du code Konami, chargé à la demande
+    ├── secrets.js         le tableau des secrets trouvés (liste, notifications, fenêtre « secrets »)
+    ├── logo-crack.js      le logo qui se brise après 10 clics rapides
+    ├── capri-ghost.js     l'engramme de Capri qui passe de temps en temps (une fois réveillée dans le terminal)
     ├── barcode-egg.js     les 5 clics sur le code-barres
     ├── cyberpsychosis.js  l'effet « cyberpsychosis »
     ├── arcade.js          navigation entre les jeux, portefeuille affiché, gain passif du Clicker, sauvegardes
@@ -628,7 +652,9 @@ easter-egg/
     ├── limits.js          plafond des crédits
     ├── rewards.js         récompenses proportionnelles à la fortune
     ├── ui.js              outils partagés (création d'éléments, format des nombres…)
-    ├── music.js, music-themes.js   musique synthwave générée en direct (Web Audio), un morceau par thème
+    ├── music.js, music-themes.js   musique synthwave générée en direct (Web Audio), un morceau par thème, stations du jukebox
+    ├── jukebox.js         la fenêtre du jukebox (stations, lecture, visualiseur), chargée au premier clic
+    ├── ui-stats.js        l'onglet Statistiques (temps de jeu, gains par jeu, graphique des 14 derniers jours)
     ├── <jeu>.js           logique de chaque jeu (règles, calculs), sans affichage
     ├── ui-<jeu>.js        affichage et commandes de chaque jeu
     ├── ranch-art.js, fishing-art.js, td-art.js, td-fx.js   dessins de la ferme, de la pêche et du tower defense

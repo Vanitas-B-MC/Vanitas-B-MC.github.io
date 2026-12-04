@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/legend.css">
   <link rel="stylesheet" href="css/circuit.css">
   <link rel="stylesheet" href="css/artillery.css">
+  <link rel="stylesheet" href="css/stats.css">
   <link rel="stylesheet" href="css/climb.css">
   <link rel="stylesheet" href="css/doom.css">
   <link rel="stylesheet" href="css/drive.css">
@@ -60,7 +61,7 @@
     // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
     // À garder égal à BUILD dans js/wallet.js.
     (function () {
-      var EXPECTED = 21;
+      var EXPECTED = 22;
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (window.ARCADE_BUILD === EXPECTED) return;
@@ -127,6 +128,9 @@
         <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
           <span aria-hidden="true">♪</span> <span class="music-label">Musique : </span><span id="music-state">off</span>
         </button>
+        <button class="music-toggle jukebox-toggle" id="jukebox-toggle" type="button" aria-expanded="false" title="Jukebox : choisir la station, voir le visualiseur">
+          <span aria-hidden="true">♫</span><span class="music-label"> Jukebox</span>
+        </button>
         <label class="music-volume"><span class="visually-hidden">Volume de la musique</span>
           <input id="music-volume" type="range" min="0" max="100" value="50"></label>
       </div>
@@ -149,6 +153,14 @@
             <span class="card-name">Personnage</span>
             <span class="card-desc">Ton avatar en pixel art : coiffures, tenues, accessoires, couleurs et fonds, achetés avec les crédits, les pièces bleues, les trophées ou les âmes du Donjon. Certains se débloquent par des exploits.</span>
             <span class="card-meta" id="meta-avatar">Collection : 0</span>
+          </a>
+        </li>
+        <li class="game-grid-avatar">
+          <a class="game-card game-card-stats chamfer" href="#stats">
+            <span class="card-index">// ∑</span>
+            <span class="card-name">Statistiques</span>
+            <span class="card-desc">Ton temps de jeu, jour par jour et jeu par jeu, tes jeux préférés, et ce que chacun t'a rapporté en crédits et en pièces bleues.</span>
+            <span class="card-meta" id="meta-stats">Temps de jeu : 0 s</span>
           </a>
         </li>
         <li>
@@ -498,6 +510,12 @@
     </section>
 
     <!-- ============ PERSONNAGE ============ -->
+    <section id="game-stats" class="game-view" aria-labelledby="title-stats" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-stats" data-text="Statistiques" tabindex="-1">Statistiques</h2>
+      <div class="game-body" id="stats-root"></div>
+    </section>
+
     <section id="game-avatar" class="game-view" aria-labelledby="title-avatar" hidden>
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-avatar" data-text="Personnage" tabindex="-1">Personnage</h2>

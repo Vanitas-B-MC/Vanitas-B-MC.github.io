@@ -12,9 +12,14 @@
 //   « cyberpsychosis » glitch progressif de la page pendant quelques secondes (js/cyberpsychosis.js)
 //   « terminal »   ouvre un faux terminal Linux par-dessus la page (easter-egg/js/terminal.js)
 //   ↑ ↑ ↓ ↓ ← → ← → B A (code Konami) : mode 8 bits pendant 30 s, avec 30 vies (easter-egg/js/konami.js)
+//   « secrets »    ouvre le tableau des secrets trouvés (easter-egg/js/secrets.js)
+//   « capri »      fait apparaître l'engramme de Capri (easter-egg/js/capri-ghost.js), qui passe aussi tout seul parfois
+// Et sans code : un logo ASCII du Blackwall dans la console (F12) avec la fonction blackwall(), le logo du site qui
+// se brise après 10 clics rapides (easter-egg/js/logo-crack.js).
 // Chargé sur index.html, veille.html, 404.html et easter-egg/arcade.html.
 
 import { toggleTheme } from "../../js/theme.js";
+import { markSecret, openSecretsBoard } from "./secrets.js";
 
 export const SECRET_CODE = "awesome";
 // Adresse calculée à partir de ce fichier : elle marche depuis toutes les pages (y compris la page 404).
@@ -133,6 +138,54 @@ const STYLE = `
 }
 `;
 
+// Logo ASCII du Blackwall dans la console du navigateur (F12), une fois par page, avec une fonction blackwall()
+// à taper dans la console pour « regarder à travers le mur ».
+const WALL_ART = [
+  "▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░",
+  "██████╗ ██╗      █████╗  ██████╗██╗  ██╗██╗    ██╗ █████╗ ██╗     ██╗     ",
+  "██╔══██╗██║     ██╔══██╗██╔════╝██║ ██╔╝██║    ██║██╔══██╗██║     ██║     ",
+  "██████╔╝██║     ███████║██║     █████╔╝ ██║ █╗ ██║███████║██║     ██║     ",
+  "██╔══██╗██║     ██╔══██║██║     ██╔═██╗ ██║███╗██║██╔══██║██║     ██║     ",
+  "██████╔╝███████╗██║  ██║╚██████╗██║  ██╗╚███╔███╔╝██║  ██║███████╗███████╗",
+  "╚═════╝ ╚══════╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚══════╝╚══════╝",
+  "▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░▓▒░",
+].join("\n");
+const WALL_EYE = [
+  "            ░░▒▒▓▓████▓▓▒▒░░            ",
+  "       ░▒▓██▓▒░          ░▒▓██▓▒░       ",
+  "    ░▓██▒░      ▄██████▄      ░▒██▓░    ",
+  "   ▓██░        ██▀ ◉◉ ▀██        ░██▓   ",
+  "    ░▓██▒░      ▀██████▀      ░▒██▓░    ",
+  "       ░▒▓██▓▒░          ░▒▓██▓▒░       ",
+  "            ░░▒▒▓▓████▓▓▒▒░░            ",
+].join("\n");
+
+function blackwallConsole() {
+  const red = "color:#ff1f3d; font-family:monospace; font-weight:700; line-height:1.1; text-shadow:0 0 6px rgba(255,31,61,.8);";
+  const amber = "color:#ffb000; font-family:monospace;";
+  const dim = "color:#8a8a9a; font-family:monospace;";
+  try {
+    console.log(`%c${WALL_ART}`, red);
+    console.log("%c> NETWATCH // PARE-FEU ACTIF\n> ce qui vit de l'autre côté du mur n'a pas le droit d'entrer.\n> toi non plus.", amber);
+    console.log("%c(si tu es curieux, tape  blackwall()  ici et appuie sur Entrée)", dim);
+  } catch { /* console indisponible */ }
+  window.blackwall = () => {
+    try {
+      console.log(`%c${WALL_EYE}`, red);
+      console.log("%c…TU AS REGARDÉ À TRAVERS LE MUR. QUELQUE CHOSE T'A REGARDÉ EN RETOUR.", red);
+      console.log("%cNetWatch a noté ta curiosité. (Indice : tape « secrets » sur la page.)", amber);
+    } catch { /* rien */ }
+    // un bref voile rouge sur la page
+    const veil = document.createElement("div");
+    veil.style.cssText = "position:fixed;inset:0;z-index:3000;pointer-events:none;background:rgba(255,20,50,.22);mix-blend-mode:screen;transition:opacity .9s;";
+    document.body.append(veil);
+    requestAnimationFrame(() => { veil.style.opacity = "0"; });
+    window.setTimeout(() => veil.remove(), 1000);
+    markSecret("console", { delay: 300 });
+    return "> connexion fermée par NetWatch";
+  };
+}
+
 function init() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pushPage = createMatcher(SECRET_CODE);
@@ -142,6 +195,13 @@ function init() {
   const terminalMatcher = createMatcher(TERMINAL_CODE);
   const themeMatchers = THEME_CODES.map((entry) => ({ ...entry, push: createMatcher(entry.code) }));
   const onArcade = document.body.classList.contains("arcade-page");
+  const secretsMatcher = createMatcher("secrets");
+  const capriMatcher = createMatcher("capri");
+  if (onArcade) markSecret("arcade");
+  blackwallConsole();
+  import("./logo-crack.js").then((module) => module.watchLogo()).catch((error) => console.error("[logo]", error));
+  // L'engramme de Capri passe parfois de lui-même (voir capri-ghost.js pour la fréquence).
+  import("./capri-ghost.js").then((module) => module.scheduleCapri()).catch((error) => console.error("[capri]", error));
   let overlay = null;
   let timer = 0;
   let toastTimer = 0;
@@ -218,6 +278,7 @@ function init() {
     konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : key === KONAMI[0] ? (konamiPos >= 2 && KONAMI[konamiPos] === "arrowdown" ? 2 : 1) : 0;
     if (konamiPos === KONAMI.length) {
       konamiPos = 0;
+      markSecret("konami", { delay: 2600 });
       import("./konami.js")
         .then((module) => module.startKonami())
         .catch((error) => console.error("[konami]", error));
@@ -238,7 +299,10 @@ function init() {
     if (page && !onArcade) unlock();
     const trail = trailMatcher(event.key);
     const night = nightMatcher(event.key);
+    if (secretsMatcher(event.key)) openSecretsBoard();
+    if (capriMatcher(event.key)) import("./capri-ghost.js").then((module) => module.showCapri(true)).catch((error) => console.error("[capri]", error));
     if (terminalMatcher(event.key)) {
+      markSecret("terminal");
       import("./terminal.js")
         .then((module) => module.openTerminal())
         .catch((error) => console.error("[terminal]", error));
@@ -246,6 +310,7 @@ function init() {
 
 
     if (trail) {
+      markSecret("trail");
       import("./trail.js")
         .then((module) => {
           const { on, blocked } = module.toggleTrail();
@@ -264,11 +329,13 @@ function init() {
     if (hit) {
       const on = toggleTheme(hit.theme);
       themeToast(hit, on);
+      if (on) markSecret(`theme-${hit.theme}`, { delay: 2200 });
       if (on) themeAlert(hit);
     }
     if (psycho) {
       // Chargé seulement quand on en a besoin.
       // Chemin relatif à ce fichier (easter-egg/js/secret-code.js), donc valable depuis toutes les pages.
+      markSecret("cyberpsychosis", { delay: 4000 });
       import("./cyberpsychosis.js")
         .then((module) => module.startCyberpsychosis())
         .catch((error) => console.error("[cyberpsychosis]", error));

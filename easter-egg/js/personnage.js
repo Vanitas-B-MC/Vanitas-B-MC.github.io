@@ -5,6 +5,9 @@
 
 import { createWallet } from "./wallet.js";
 import { createLifeUI, createLifeSave } from "./ui-life.js";
+import { markSecret } from "./secrets.js";
+
+markSecret("personnage");
 
 const wallet = createWallet();
 const life = createLifeSave();

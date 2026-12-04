@@ -12,6 +12,7 @@
 
 import { portfolio as data } from "../../content/data.js";
 import { THEMES, currentTheme, setTheme } from "../../js/theme.js";
+import { SECRETS, foundSecrets, markSecret, secretCount } from "./secrets.js";
 
 const ROOT = new URL("../../", import.meta.url);           // racine du site, quelle que soit la page
 const site = (path) => new URL(path, ROOT).href;
@@ -68,7 +69,7 @@ function buildFs() {
       "",
       p.description || "",
       "",
-      `Catégorie : ${p.category || "—"}${p.status === "completed" ? " · terminé" : p.status === "in-progress" ? " · en cours" : ""}`,
+      `Catégorie : ${({ pro: "projet professionnel", formation: "projet de formation", perso: "projet personnel" })[p.category] || p.category || "—"}${p.status === "completed" ? " · terminé" : p.status === "in-progress" ? " · en cours" : ""}`,
       p.tags?.length ? `Technos : ${p.tags.join(", ")}` : null,
       p.github ? `Code : ${p.github}` : null,
     ].filter((l) => l !== null).join("\n");
@@ -265,7 +266,7 @@ function createTerminal() {
       if (!root) { print("cat: /root/flag.txt: Permission non accordée", "mc-term-err"); return; }
       print("FLAG{tu-es-un-vrai-netrunner}", "mc-term-hl");
       print("Bravo, tu as trouvé le drapeau du terminal. Peu de gens arrivent jusqu'ici.", "mc-term-ok");
-      const s = load(); s.flag = true; store(s);
+      const s = load(); s.flag = true; store(s); markSecret("flag");
       return;
     }
     const r = resolve(arg);
@@ -442,6 +443,17 @@ function createTerminal() {
       };
       askPass();
     } },
+    secrets: { desc: "secrets du site déjà trouvés", run: () => {
+      const found = foundSecrets();
+      const { found: n, total } = secretCount();
+      print(`Secrets trouvés : ${n} / ${total}`, "mc-term-hl");
+      let group = "";
+      for (const [id, name, hint, g] of SECRETS) {
+        if (g !== group) { group = g; print(`— ${g}`, "mc-term-dim"); }
+        print(found[id] ? [{ text: "  ✓ ", cls: "mc-term-ok" }, name] : [{ text: "  · ??? ", cls: "mc-term-dim" }, { text: `(${hint})`, cls: "mc-term-dim" }]);
+      }
+      print("Astuce : tape « secrets » n'importe où sur le site pour ouvrir le tableau.", "mc-term-dim");
+    } },
     hack: { desc: "pirater Night City", run: hack },
     matrix: { desc: "pluie de code (6 s)", run: matrix },
     chat: { desc: "afficher un chat", run: () => lines([
@@ -465,8 +477,16 @@ function createTerminal() {
     } },
     kill: { hidden: true, run: ([a]) => {
       if ((a || "").toLowerCase() !== "capri") { print("kill : il n'y a aucun processus de ce nom… pour l'instant.", "mc-term-err"); return; }
-      if (!capri) { print("kill: capri : aucun processus. Elle dort encore dans /root.", "mc-term-dim"); return; }
+      if (!capri) {
+        const s = load();
+        if (s.capri === true) { s.capri = false; store(s); print("Engramme de Capri supprimé du site : elle ne passera plus sur les pages.", "mc-term-ok"); }
+        else print("kill: capri : aucun processus. Elle dort encore dans /root.", "mc-term-dim");
+        return;
+      }
       capriLeaves("Me tuer ? On ne tue pas une IA, on la déplace. Ciao, netrunner.");
+      // elle ne traînera plus sur le site (jusqu'à ce qu'on relance ./capri.eng)
+      const s = load(); s.capri = false; store(s);
+      print("Engramme supprimé du site : Capri ne passera plus sur les pages.", "mc-term-dim");
     } },
     rm: { hidden: true, run: (args) => print(args.join(" ").includes("-rf") ? "Bien essayé, choom. Le portfolio est en lecture seule." : "rm : permission refusée (et c'est mieux comme ça).", "mc-term-err") },
     ping: { hidden: true, run: ([a = "night-city"]) => { for (let i = 0; i < 3; i++) print(`64 octets de ${a} : icmp_seq=${i + 1} ttl=77 temps=${(7 + Math.random() * 20).toFixed(1)} ms`); } },
@@ -544,8 +564,8 @@ function createTerminal() {
     ];
     scene(steps, () => {
       capri = { refused: 0, said: [] };
-      const s = load(); s.capri = true; store(s);
-      print("(Capri commente maintenant tes commandes. « exit » deux fois ou « kill capri » pour t'en débarrasser.)", "mc-term-dim");
+      const s = load(); s.capri = true; store(s); markSecret("capri-wake");
+      print("(Capri commente maintenant tes commandes, et elle traînera aussi sur les pages du site. « exit » deux fois pour la faire sortir du terminal, « kill capri » pour la supprimer du site.)", "mc-term-dim");
     });
   }
 
@@ -580,7 +600,7 @@ function createTerminal() {
         print("Tu as été éjecté de root. Le mur t'a laissé une marque sur le site.", "mc-term-dim");
         if (!reduce) setTheme("blackwall");
         print(reduce ? "" : "(Thème blackwall activé. « theme off » pour l'effacer.)", "mc-term-dim");
-        const s = load(); s.blackwall = true; store(s);
+        const s = load(); s.blackwall = true; store(s); markSecret("blackwall-breach");
       });
       return;
     }
@@ -603,7 +623,7 @@ function createTerminal() {
       cwd = [];
       print("");
       print("SUCCÈS SECRET : tu as présenté Capri au Blackwall. Night City ne s'en remettra pas.", "mc-term-hl");
-      const s = load(); s.blackwall = true; s.capriBlackwall = true; store(s);
+      const s = load(); s.blackwall = true; s.capriBlackwall = true; store(s); markSecret("capri-blackwall");
     });
   }
 
