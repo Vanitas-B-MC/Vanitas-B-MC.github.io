@@ -4,8 +4,8 @@
 
 const CLICKS = 5;          // nombre de clics nécessaires
 const CLICK_WINDOW = 1500; // délai max entre deux clics (ms)
-const SHOW_MS = 3000;      // durée de l'identité alternative
-const GLITCH_MS = 1500;     // durée de chaque glitch
+const SHOW_MS = 1500;      // durée de l'identité alternative
+const GLITCH_MS = 500;     // durée de chaque glitch
 
 // Contenu alternatif : modifie-le librement.
 const ALTER = {
