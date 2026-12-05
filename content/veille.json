@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:35:00Z",
+ "updated": "2026-12-05T07:59:07Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+   "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+   "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+   "summary": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T05:55:22Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+   "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+   "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T05:51:09Z"
+  },
+  {
+   "id": "https://javascript.developpez.com/actu/389797/La-version-16-5-de-Next-js-le-celebre-framework-React-arrive-avec-des-builds-Turbopack-nettement-plus-rapides-et-une-prise-en-charge-experimentale-de-Go-se-distinguant-par-des-gains-de-performances/",
+   "title": "La version 16.5 de Next.js, le célèbre framework React, arrive avec des builds Turbopack nettement plus rapides et une prise en charge expérimentale de Go, se distinguant par des gains de performances",
+   "link": "https://javascript.developpez.com/actu/389797/La-version-16-5-de-Next-js-le-celebre-framework-React-arrive-avec-des-builds-Turbopack-nettement-plus-rapides-et-une-prise-en-charge-experimentale-de-Go-se-distinguant-par-des-gains-de-performances/",
+   "summary": "La version 16.5 de Next.js, le célèbre framework React, arrive avec des builds Turbopack nettement plus rapides et une prise en charge expérimentale de Go, se distinguant par des gains de performances L'équipe Next.js de Vercel a publié la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-04T23:12:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
    "title": "G.SKILL website hacked to distribute malware in software downloads",
@@ -317,16 +347,6 @@
    "published": "2026-12-04T12:02:04Z"
   },
   {
-   "id": "https://ios.developpez.com/actu/389776/Avec-la-nouvelle-Apple-Watch-tout-le-monde-enregistrera-tout-ce-que-tout-le-monde-dit-et-ce-tout-le-temps-Elle-ecoute-le-microphone-en-permanence-et-utilise-d-autres-capteurs-pour-alimenter-l-IA/",
-   "title": "Avec la nouvelle Apple Watch, tout le monde enregistrera tout ce que tout le monde dit et ce, tout le temps : Elle écoute le microphone en permanence et utilise d'autres capteurs pour alimenter l'IA",
-   "link": "https://ios.developpez.com/actu/389776/Avec-la-nouvelle-Apple-Watch-tout-le-monde-enregistrera-tout-ce-que-tout-le-monde-dit-et-ce-tout-le-temps-Elle-ecoute-le-microphone-en-permanence-et-utilise-d-autres-capteurs-pour-alimenter-l-IA/",
-   "summary": "Avec la nouvelle Apple Watch, tout le monde enregistrera tout ce que tout le monde dit, tout le temps : Elle écoute le microphone en permanence et utilise d'autres capteurs pour alimenter l'IA Apple a dévoilé sa nouvelle gamme d'Apple…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T11:38:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
    "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
    "link": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
@@ -525,26 +545,6 @@
    "category": "Cybersécurité",
    "lang": "fr",
    "published": "2026-12-04T00:00:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
-   "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
-   "link": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
-   "summary": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T18:23:43Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
-   "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
-   "link": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
-   "summary": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-03T17:45:35Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43359",
