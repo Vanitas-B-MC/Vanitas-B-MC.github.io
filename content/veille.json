@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T07:59:07Z",
+ "updated": "2026-12-05T18:08:13Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,116 @@
  },
  "items": [
   {
+   "id": "https://droit.developpez.com/actu/389802/Jensen-Huang-a-menti-au-Congres-et-devrait-etre-poursuivi-apres-que-des-processeurs-Nvidia-de-pointe-sont-parvenus-a-des-acheteurs-chinois-malgre-les-restrictions-selon-Elizabeth-Warren/",
+   "title": "Jensen Huang a menti au Congrès et devrait être poursuivi, après que des processeurs Nvidia de pointe sont parvenus à des acheteurs chinois malgré les restrictions, selon Elizabeth Warren",
+   "link": "https://droit.developpez.com/actu/389802/Jensen-Huang-a-menti-au-Congres-et-devrait-etre-poursuivi-apres-que-des-processeurs-Nvidia-de-pointe-sont-parvenus-a-des-acheteurs-chinois-malgre-les-restrictions-selon-Elizabeth-Warren/",
+   "summary": "Jensen Huang a menti au Congrès et devrait être poursuivi, après que des processeurs Nvidia de pointe sont parvenus à des acheteurs chinois malgré les restrictions, selon Elizabeth Warren La sénatrice Elizabeth Warren a accusé Jensen…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-05T16:05:00Z"
+  },
+  {
+   "id": "https://reseau.developpez.com/actu/389803/Amazon-signe-le-plus-gros-contrat-de-lancement-de-fusees-de-l-histoire-avec-Blue-Origin-de-Jeff-Bezos-120-vols-New-Glenn-qui-deploieront-plus-de-5-000-satellites-haut-debit-Amazon-Leo/",
+   "title": "Amazon signe le plus gros contrat de lancement de fusées de l'histoire avec Blue Origin de Jeff Bezos : 120 vols « New Glenn » qui déploieront plus de 5 000 satellites haut débit Amazon Leo",
+   "link": "https://reseau.developpez.com/actu/389803/Amazon-signe-le-plus-gros-contrat-de-lancement-de-fusees-de-l-histoire-avec-Blue-Origin-de-Jeff-Bezos-120-vols-New-Glenn-qui-deploieront-plus-de-5-000-satellites-haut-debit-Amazon-Leo/",
+   "summary": "Amazon signe le plus gros contrat de lancement de fusées de l'histoire avec Blue Origin de Jeff Bezos : 120 vols « New Glenn » qui déploieront plus de 5 000 satellites haut débit Amazon Leo Deux des entreprises de Jeff Bezos viennent de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-05T15:46:00Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/389804/Un-developpeur-japonais-cree-un-site-web-deliberement-vulnerable-contenant-600-millions-d-enregistrements-generes-par-IA-pour-duper-les-pirates-et-rendre-les-donnees-reellement-volees-sans-valeur/",
+   "title": "Un développeur japonais crée un site web délibérément vulnérable, contenant 600 millions d'enregistrements générés par IA, pour duper les pirates et rendre les données réellement volées sans valeur",
+   "link": "https://securite.developpez.com/actu/389804/Un-developpeur-japonais-cree-un-site-web-deliberement-vulnerable-contenant-600-millions-d-enregistrements-generes-par-IA-pour-duper-les-pirates-et-rendre-les-donnees-reellement-volees-sans-valeur/",
+   "summary": "Un développeur japonais crée un site web délibérément vulnérable, contenant 600 millions d'enregistrements générés par IA, pour duper les pirates et rendre les données réellement volées sans valeur Un artiste japonais a créé un site web…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-05T15:45:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+   "title": "GL.iNet admits using reverse shells on routers during breach response",
+   "link": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+   "summary": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T15:05:15Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+   "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+   "link": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+   "summary": "",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T14:10:19Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314686",
+   "title": "Excel world title changes hands with less than a minute on the clock",
+   "link": "https://www.theregister.com/offbeat/2026/12/05/excel-world-title-changes-hands-with-less-than-a-minute-on-the-clock/5314686",
+   "summary": "China's Zhang Yunyi overtakes Andrew Ngai, claiming $20,000 plus spreadsheet esports' championship belt",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-05T14:00:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314332",
+   "title": "In-flight entertainment chickens out halfway to Doha",
+   "link": "https://www.theregister.com/offbeat/2026/12/05/in-flight-entertainment-chickens-out-halfway-to-doha/5314332",
+   "summary": "Seatback game has merely 'stopped,' which sounds much better than crashing at 38,000 feet",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-05T12:33:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+   "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+   "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+   "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T11:17:01Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+   "title": "The State of Cybersecurity in the Age of AI",
+   "link": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+   "summary": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T11:16:48Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+   "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+   "summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-05T11:04:59Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314647",
+   "title": "MPs probe the price of Britain's AI infrastructure ambitions",
+   "link": "https://www.theregister.com/on-prem/2026/12/05/mps-probe-the-price-of-britains-ai-infrastructure-ambitions/5314647",
+   "summary": "Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-05T09:24:00Z"
+  },
+  {
    "id": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
    "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
    "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
@@ -55,6 +165,16 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-05T05:51:09Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
+   "title": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
+   "summary": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie Le modèle Gemini 3.8 Flash de Google arrive en tête d'un…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-04T23:35:00Z"
   },
   {
    "id": "https://javascript.developpez.com/actu/389797/La-version-16-5-de-Next-js-le-celebre-framework-React-arrive-avec-des-builds-Turbopack-nettement-plus-rapides-et-une-prise-en-charge-experimentale-de-Go-se-distinguant-par-des-gains-de-performances/",
@@ -187,16 +307,6 @@
    "published": "2026-12-04T16:00:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314701",
-   "title": "Good news, everyone! Fortnite on Linux is in beta",
-   "link": "https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701",
-   "summary": "Commercial reality pushes for signed, sealed kernels and more",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T15:42:11Z"
-  },
-  {
    "id": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
    "title": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD",
    "link": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
@@ -227,16 +337,6 @@
    "published": "2026-12-04T15:00:10Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314694",
-   "title": "AI-wielding crooks help themselves to DoorDash user data",
-   "link": "https://www.theregister.com/cyber-crime/2026/12/04/ai-wielding-crooks-help-themselves-to-doordash-user-data/5314694",
-   "summary": "Delivery giant turns the same technology against intruders, but won't say how many people were affected",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T14:46:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
    "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
    "link": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
@@ -245,16 +345,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T14:15:23Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314595",
-   "title": "Microsoft 365 phishers make themselves at home in hundreds of corporate networks",
-   "link": "https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595",
-   "summary": "Password resets alone won't evict crooks who've registered their own devices in victims' Entra ID environments",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T14:01:00Z"
   },
   {
    "id": "https://emploi.developpez.com/actu/389790/Goldman-Sachs-constate-les-premiers-signes-de-la-suppression-d-emplois-aux-USA-due-a-l-IA-le-taux-de-chomage-des-jeunes-travailleurs-du-secteur-technologique-depasse-celui-de-l-ensemble-ce-secteur/",
@@ -297,46 +387,6 @@
    "published": "2026-12-04T12:38:00Z"
   },
   {
-   "id": "https://droit.developpez.com/actu/389766/Le-developpeur-du-portage-non-autorise-de-Leonida-Legacy-pour-GTA-6-sur-PC-aurait-ete-arrete-pour-avoir-exploite-une-faille-de-Claude-afin-d-obtenir-plus-de-600-000-en-jetons-pratiquement-illimites/",
-   "title": "Le développeur du portage non autorisé de Leonida Legacy pour GTA 6 sur PC aurait été arrêté pour avoir exploité une faille de Claude, afin d'obtenir plus de 600 000 $ en jetons pratiquement illimités",
-   "link": "https://droit.developpez.com/actu/389766/Le-developpeur-du-portage-non-autorise-de-Leonida-Legacy-pour-GTA-6-sur-PC-aurait-ete-arrete-pour-avoir-exploite-une-faille-de-Claude-afin-d-obtenir-plus-de-600-000-en-jetons-pratiquement-illimites/",
-   "summary": "Le développeur du portage non autorisé de Leonida Legacy pour GTA 6 sur PC aurait été arrêté pour avoir exploité une faille de Claude afin d'obtenir plus de 600 000 $ en jetons pratiquement illimités La communauté des moddeurs travaille…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T12:36:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
-   "title": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
-   "summary": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie Le modèle Gemini 3.8 Flash de Google arrive en tête d'un…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T12:35:00Z"
-  },
-  {
-   "id": "https://go.developpez.com/actu/389774/Actuellement-en-version-beta-Laravel-Go-integre-le-routage-la-validation-les-modeles-les-files-d-attente-les-workflows-et-Inertia-de-Laravel-aux-bibliotheques-net-http-et-aux-goroutines-de-Go/",
-   "title": "Actuellement en version bêta, Laravel Go intègre le routage, la validation, les modèles, les files d'attente, les workflows, et Inertia de Laravel aux bibliothèques net/http et aux goroutines de Go",
-   "link": "https://go.developpez.com/actu/389774/Actuellement-en-version-beta-Laravel-Go-integre-le-routage-la-validation-les-modeles-les-files-d-attente-les-workflows-et-Inertia-de-Laravel-aux-bibliotheques-net-http-et-aux-goroutines-de-Go/",
-   "summary": "Actuellement en version bêta, Laravel Go intègre le routage, la validation, les modèles, les files d'attente, les workflows, et Inertia de Laravel aux bibliothèques net/http et aux goroutines de Go L'équipe chargé du développement de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T12:34:00Z"
-  },
-  {
-   "id": "https://microsoft.developpez.com/actu/389775/Microsoft-publie-Terminal-Intelligent-0-3-33-avec-la-prise-en-charge-de-la-norme-OSC-7501-et-des-ameliorations-en-termes-de-qualite-au-niveau-des-agents-IA-de-la-barre-laterale-et-des-sessions/",
-   "title": "Microsoft publie Terminal Intelligent 0.3.33, avec la prise en charge de la norme OSC 7501 et des améliorations en termes de qualité au niveau des agents IA, de la barre latérale et des sessions",
-   "link": "https://microsoft.developpez.com/actu/389775/Microsoft-publie-Terminal-Intelligent-0-3-33-avec-la-prise-en-charge-de-la-norme-OSC-7501-et-des-ameliorations-en-termes-de-qualite-au-niveau-des-agents-IA-de-la-barre-laterale-et-des-sessions/",
-   "summary": "Microsoft publie Terminal Intelligent 0.3.33, avec la prise en charge de la norme OSC 7501 et des améliorations en termes de qualité au niveau des agents, de la barre latérale et des sessions Microsoft a publié Terminal intelligent 0.3.33…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T12:31:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
    "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
    "link": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
@@ -377,16 +427,6 @@
    "published": "2026-12-04T10:50:25Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-   "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
-   "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-   "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T09:56:39Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
    "title": "Meta faces massive EU fine over Facebook, Instagram scam ads",
    "link": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
@@ -397,26 +437,6 @@
    "published": "2026-12-04T09:44:22Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
-   "title": "Woolworths discloses data breach affecting up to 14 million Australians",
-   "link": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
-   "summary": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T08:38:40Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-   "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
-   "link": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-   "summary": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T07:37:14Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
    "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
    "link": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
@@ -425,26 +445,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-04T07:26:58Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
-   "title": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
-   "link": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
-   "summary": "The U.K. government has announced plans to bar public sector entities and critical national infrastructure (CNI) providers from paying ransomware gangs in an attempt to tackle cybercrime and cut the financial motive that underpins the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T07:08:57Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-   "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-   "link": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T04:19:14Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/",
