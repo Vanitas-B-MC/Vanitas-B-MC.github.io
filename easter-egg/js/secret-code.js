@@ -13,9 +13,9 @@
 //   « terminal »   ouvre un faux terminal Linux par-dessus la page (easter-egg/js/terminal.js)
 //   ↑ ↑ ↓ ↓ ← → ← → B A (code Konami) : mode 8 bits pendant 30 s, avec 30 vies (easter-egg/js/konami.js)
 //   « secrets »    ouvre le tableau des secrets trouvés (easter-egg/js/secrets.js)
+//   « neige »      coupe ou relance la neige néon (elle tombe toute seule du 1er décembre au 6 janvier, easter-egg/js/snow.js)
 //   « capri »      fait apparaître l'engramme de Capri (easter-egg/js/capri-ghost.js), qui passe aussi tout seul parfois
-// Et sans code : un logo ASCII du Blackwall dans la console (F12) avec la fonction blackwall(), le logo du site qui
-// se brise après 10 clics rapides (easter-egg/js/logo-crack.js).
+// Et sans code : un logo ASCII du Blackwall dans la console (F12), avec la fonction blackwall().
 // Chargé sur index.html, veille.html, 404.html et easter-egg/arcade.html.
 
 import { toggleTheme } from "../../js/theme.js";
@@ -197,9 +197,10 @@ function init() {
   const onArcade = document.body.classList.contains("arcade-page");
   const secretsMatcher = createMatcher("secrets");
   const capriMatcher = createMatcher("capri");
+  const snowMatcher = createMatcher("neige");
+  import("./snow.js").then((module) => module.initSnow()).catch((error) => console.error("[neige]", error));
   if (onArcade) markSecret("arcade");
   blackwallConsole();
-  import("./logo-crack.js").then((module) => module.watchLogo()).catch((error) => console.error("[logo]", error));
   // L'engramme de Capri passe parfois de lui-même (voir capri-ghost.js pour la fréquence).
   import("./capri-ghost.js").then((module) => module.scheduleCapri()).catch((error) => console.error("[capri]", error));
   let overlay = null;
@@ -300,6 +301,11 @@ function init() {
     const trail = trailMatcher(event.key);
     const night = nightMatcher(event.key);
     if (secretsMatcher(event.key)) openSecretsBoard();
+    if (snowMatcher(event.key)) {
+      import("./snow.js")
+        .then((module) => { if (module.toggleSnow()) markSecret("snow", { delay: 600 }); })
+        .catch((error) => console.error("[neige]", error));
+    }
     if (capriMatcher(event.key)) import("./capri-ghost.js").then((module) => module.showCapri(true)).catch((error) => console.error("[capri]", error));
     if (terminalMatcher(event.key)) {
       markSecret("terminal");

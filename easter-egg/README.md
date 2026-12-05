@@ -49,8 +49,8 @@ Il suffit de **taper un code au clavier** n'importe où sur le site : sur la pag
 | `terminal` | Ouvre un **faux terminal Linux** par-dessus la page (voir plus bas) |
 | ↑ ↑ ↓ ↓ ← → ← → B A | **Code Konami** : la page passe en mode 8 bits pendant 30 s, avec 30 vies (voir plus bas) |
 | `secrets` | Ouvre le **tableau des secrets trouvés** (voir plus bas) |
+| `neige` | Coupe ou relance la **neige néon**, qui tombe toute seule sur le site du 1er décembre au 6 janvier |
 | `capri` | Fait apparaître l'**engramme de Capri**, une fois qu'on l'a réveillée dans le terminal |
-| 10 clics rapides sur le logo | Le **logo se brise** en morceaux qui tombent, puis se recolle |
 | Console du navigateur (F12) | Un **logo ASCII du Blackwall** et une fonction `blackwall()` à taper |
 | *5 clics sur le code-barres* | La fiche de profil change d'identité pendant 5 secondes |
 
@@ -94,9 +94,12 @@ Le code `cyberpsychosis` fait se disloquer la page de plus en plus pendant envir
 
 Pour ajouter un secret : une ligne dans la liste `SECRETS`, puis un appel à `markSecret("id")` là où il se déclenche.
 
-### Le logo qui se brise, la console et Capri
+### La neige néon (« neige »)
 
-- **Logo** (`easter-egg/js/logo-crack.js`) : en cliquant vite sur le logo, il tremble de plus en plus, se fissure, puis éclate au 10e clic en morceaux qui tombent et rebondissent au bas de l'écran avant de se recoller. Un clic isolé suit toujours le lien, juste avec un court délai.
+`easter-egg/js/snow.js` fait tomber de la neige sur tout le site du 1er décembre au 6 janvier. Les flocons (points lumineux et flocons à six branches) prennent les couleurs du thème actif, dérivent avec un léger vent et s'écartent du curseur. Dans l'arcade, elle ne tombe que sur l'accueil, pas pendant qu'on joue. Taper `neige` la coupe ou la relance (le choix est mémorisé) ; hors saison, ça la lance pour la visite. Elle ne s'affiche pas du tout si le visiteur a demandé de réduire les animations.
+
+### La console et Capri
+
 - **Console** (dans `secret-code.js`) : ouvrir la console (F12) affiche un logo ASCII du Blackwall en rouge et un avertissement de NetWatch. Taper `blackwall()` fait apparaître un œil derrière le mur et un voile rouge sur la page.
 - **Engramme de Capri** (`easter-egg/js/capri-ghost.js`, clin d'œil à *Edgerunners 2*) : elle n'existe sur le site qu'une fois réveillée dans le terminal (`./capri.eng` dans `/root`). Ensuite, de temps en temps (au plus une fois par session), une fenêtre rose apparaît en bas à gauche et Capri commente la page où l'on est ; son visage cligne des yeux, glitche et bouge quand elle parle. « Répondre » la fait parler un peu plus. Taper `capri` la fait venir tout de suite. `kill capri` dans le terminal la supprime du site, jusqu'au prochain réveil. Les textes sont originaux.
 
@@ -643,7 +646,7 @@ easter-egg/
     ├── terminal.js        le faux terminal NET//SH (code « terminal »), chargé à la demande
     ├── konami.js          le mode 8 bits du code Konami, chargé à la demande
     ├── secrets.js         le tableau des secrets trouvés (liste, notifications, fenêtre « secrets »)
-    ├── logo-crack.js      le logo qui se brise après 10 clics rapides
+    ├── snow.js            la neige néon de décembre (code « neige »)
     ├── capri-ghost.js     l'engramme de Capri qui passe de temps en temps (une fois réveillée dans le terminal)
     ├── barcode-egg.js     les 5 clics sur le code-barres
     ├── cyberpsychosis.js  l'effet « cyberpsychosis »
