@@ -117,6 +117,18 @@
 .sd-track-info { font: 13px var(--font-mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sd-track-actions, .sd-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
+/* ---------- Envoi au jukebox ---------- */
+.sd-export { display: grid; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.sd-export .subhead { margin: 0; }
+.sd-name { flex: 1; min-width: 180px; max-width: 360px; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); font: 14px var(--font-mono); }
+.sd-name:focus { outline: none; border-color: var(--cyan); }
+.sd-ok { margin: 0; color: var(--cyan); font: 13px var(--font-mono); }
+.sd-mysongs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sd-mysongs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 10px; background: var(--bg); border: 1px solid var(--line); }
+.sd-mysong-name { font: 700 15px var(--font-display); letter-spacing: .03em; color: var(--yellow); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-mysong-info { color: var(--muted); font: 12px var(--font-mono); }
+@media (max-width: 760px) { .sd-mysongs li { grid-template-columns: 1fr; } }
+
 /* ---------- Défis ---------- */
 .sd-songs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .sd-song { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); }

@@ -686,3 +686,11 @@ export const THEME_TRACKS = {
   balatro:    { bpm: 100, bars: 16, fx: { trim: 0.75, feedback: 0.35, wet: 0.3,  reverb: 0.35 }, play: balatro },
   deadcells:  { bpm: 132, bars: 16, fx: { trim: 0.6,  feedback: 0.25, wet: 0.2,  reverb: 0.25 }, play: deadcells }
 };
+
+// Notes des morceaux, réutilisées par les versions alternatives (music-variants.js) : mêmes accords et mêmes
+// mélodies, jouées avec les instruments du Studio Néon.
+export const THEME_DATA = {
+  ARASAKA_ROOTS, ARASAKA_PLUCK, ARASAKA_LEAD, MIL_ROOTS, MIL_CHORDS, MIL_HORN, AFTER_CHORDS, AFTER_SAX, BD_CHORDS, BD_LEAD,
+  DOG_RIFF, DOG_SCALE, DOG_PLUCK, DOG_LEAD, CAT_ROOTS, CAT_ARP, CAT_LEAD, WILDS_CHORDS, WILDS_HORN, WILDS_STRINGS,
+  TERRA_CHORDS, TERRA_LEAD, ELDEN_CHORDS, ELDEN_VOICE, BALA_CHORDS, BALA_BASS, BALA_LEAD, CELLS_CHORDS, CELLS_OSTINATO, CELLS_LEAD
+};

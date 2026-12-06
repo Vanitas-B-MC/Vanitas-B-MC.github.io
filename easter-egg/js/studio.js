@@ -224,14 +224,28 @@ export function rewardFor(song, stars, previousStars, balance) {
 
 export const MAX_TRACKS = 4;
 export const MAX_EVENTS = 900;           // par piste
+export const MAX_SONGS = 8;              // compositions envoyées au jukebox
+export const MAX_SONG_EVENTS = MAX_TRACKS * MAX_EVENTS;
 
 export function freshStudio() {
   return {
     best: {},                            // id du morceau -> { stars, score, acc }
     tracks: [],                          // pistes de l'enregistreur : { inst, ev: [[t ms, durée ms, inst, midi, vel %, reg]] }
     prefs: { inst: "piano", strings: "acoustique", reg: "musette", octave: 0, vol: 80, verb: 25, bpm: 100, labels: true },
+    songs: [],                           // compositions du jukebox : { id, name, len ms, tracks, verb, ev: [...] }
     played: 0                            // défis terminés
   };
+}
+
+function sanitizeEvents(list, max) {
+  const ev = [];
+  for (const e of (Array.isArray(list) ? list : []).slice(0, max)) {
+    if (!Array.isArray(e) || !isInstCode(e[2])) continue;
+    const reg = typeof e[5] === "string" ? e[5].slice(0, 12) : "";
+    ev.push([Math.max(0, Math.floor(Number(e[0]) || 0)), Math.max(0, Math.floor(Number(e[1]) || 0)), e[2],
+      Math.max(0, Math.min(127, Math.floor(Number(e[3]) || 0))), Math.max(5, Math.min(100, Math.floor(Number(e[4]) || 80))), reg]);
+  }
+  return ev;
 }
 
 const INST_CODES = ["piano", "accordeon", "acoustique", "electrique", "harpe", "violon", "violoncelle", "drum"];
@@ -272,6 +286,21 @@ export function sanitizeStudio(raw) {
   s.prefs.verb = Math.max(0, Math.min(100, Math.floor(Number(p.verb ?? 25))));
   s.prefs.bpm = Math.max(40, Math.min(220, Math.floor(Number(p.bpm) || 100)));
   s.prefs.labels = p.labels !== false;
+  if (Array.isArray(raw.songs)) {
+    for (const sg of raw.songs.slice(0, MAX_SONGS)) {
+      if (!sg || typeof sg.id !== "string") continue;
+      const ev = sanitizeEvents(sg.ev, MAX_SONG_EVENTS).sort((a, b) => a[0] - b[0]);
+      if (!ev.length) continue;
+      s.songs.push({
+        id: sg.id.replace(/[^a-z0-9]/gi, "").slice(0, 16) || String(s.songs.length),
+        name: (typeof sg.name === "string" && sg.name.trim() ? sg.name.trim() : "Ma composition").slice(0, 40),
+        len: Math.max(500, Math.min(30 * 60000, Math.floor(Number(sg.len) || 0) || ev.reduce((m, e) => Math.max(m, e[0] + e[1]), 0) + 250)),
+        tracks: Math.max(1, Math.min(MAX_TRACKS, Math.floor(Number(sg.tracks) || 1))),
+        verb: Math.max(0, Math.min(1, Number(sg.verb ?? 0.2))),
+        ev
+      });
+    }
+  }
   s.played = Math.max(0, Math.floor(Number(raw.played) || 0));
   return s;
 }

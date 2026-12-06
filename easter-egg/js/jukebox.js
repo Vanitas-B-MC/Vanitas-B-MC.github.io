@@ -33,6 +33,7 @@ const STYLE = `
 .jb-list button:disabled { color: #5b6075; cursor: not-allowed; }
 .jb-list small { display: block; color: var(--muted, #8a91a8); font-size: 11px; }
 .jb-list .jb-bpm { color: var(--muted, #8a91a8); font-size: 11px; align-self: center; }
+.jb-sep { padding: 10px 12px 4px; color: var(--cyan, #00f0ff); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; border-top: 1px dashed var(--line-strong, rgba(255,255,255,.15)); margin-top: 4px; }
 `;
 
 export function toggleJukebox(music) {
@@ -74,8 +75,10 @@ function openJukebox(music) {
     if (foundSecrets()[s.secret]) return true;
     return document.documentElement.classList.contains(s.secret.replace("theme-", ""));
   };
-  const available = () => STATIONS.filter(unlocked);
-  const trackInfo = () => STATIONS.find((s) => s.id === music.track) || STATIONS[1];
+  const all = () => [...STATIONS, ...(music.userStations || [])];
+  const available = () => all().filter(unlocked);
+  const trackInfo = () => all().find((s) => s.id === music.track) || STATIONS[1];
+  const fmtLen = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
   function render() {
     const cur = music.station;
@@ -83,11 +86,16 @@ function openJukebox(music) {
     now.replaceChildren(
       el("small", "", music.on ? (cur === "auto" ? "En cours · auto (thème du site)" : "En cours") : "En pause"),
       el("strong", "", info.name),
-      el("small", "", `${info.desc} · ${info.bpm} BPM`));
+      el("small", "", info.user ? `${info.desc} · boucle de ${fmtLen(info.len)}` : `${info.desc} · ${info.bpm} BPM`));
     play.textContent = music.on ? "❚❚" : "▶";
     play.setAttribute("aria-label", music.on ? "Pause" : "Lecture");
     vol.value = String(Math.round(music.volume * 100));
-    list.replaceChildren(...STATIONS.map((s) => {
+    const users = music.userStations || [];
+    const firstVariant = STATIONS.findIndex((s) => s.variant);
+    const base = firstVariant < 0 ? STATIONS : [...STATIONS.slice(0, firstVariant), { heading: "Versions alternatives (instruments du Studio)" }, ...STATIONS.slice(firstVariant)];
+    const items = [...base, ...(users.length ? [{ heading: "Mes compositions (Studio Néon)" }] : []), ...users];
+    list.replaceChildren(...items.map((s) => {
+      if (s.heading) { const li = el("li", "jb-sep", s.heading); li.setAttribute("role", "presentation"); return li; }
       const open = unlocked(s);
       const b = el("button");
       b.type = "button";
@@ -95,8 +103,8 @@ function openJukebox(music) {
       b.setAttribute("aria-pressed", String(s.id === cur));
       const txt = el("span");
       if (open) txt.append(s.name, el("small", "", s.desc));
-      else txt.append("??? · thème secret à trouver");
-      b.append(el("span", "", s.id === cur ? "▸" : open ? "" : "🔒"), txt, el("span", "jb-bpm", open ? (s.bpm ? `${s.bpm} bpm` : "auto") : ""));
+      else txt.append(s.variant ? "??? · trouve d'abord le thème d'origine" : "??? · thème secret à trouver");
+      b.append(el("span", "", s.id === cur ? "▸" : open ? "" : "🔒"), txt, el("span", "jb-bpm", open ? (s.user ? fmtLen(s.len) : s.bpm ? `${s.bpm} bpm` : "auto") : ""));
       b.addEventListener("click", () => { music.setStation(s.id); if (!music.on) music.start(); render(); });
       const li = el("li");
       li.append(b);

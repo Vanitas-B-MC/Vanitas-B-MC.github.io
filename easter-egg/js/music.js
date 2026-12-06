@@ -11,6 +11,7 @@
 // puis une brèche où la musique se déchire (bégaiements, montée) avant le retour du mur.
 
 import { THEME_TRACKS } from "./music-themes.js";
+import { VARIANT_TRACKS, VARIANT_STATIONS } from "./music-variants.js";
 
 // Jukebox (voir jukebox.js) : « auto » suit le thème du site, sinon on force une station précise.
 // Chaque station est un des morceaux ci-dessous ; celles des thèmes secrets se débloquent en trouvant le thème.
@@ -32,7 +33,13 @@ export const STATIONS = [
   { id: "balatro", name: "Table de minuit", desc: "Lounge hypnotique, basse qui groove.", bpm: 100, secret: "theme-balatro" },
   { id: "deadcells", name: "Run sans fin", desc: "Rapide et nerveux : cordes, basse, batterie.", bpm: 132, secret: "theme-deadcells" },
 ];
-let station = (() => { try { const s = JSON.parse(localStorage.getItem("mc-music") || "{}").station; return STATIONS.some((x) => x.id === s) ? s : "auto"; } catch { return "auto"; } })();
+// Versions alternatives (music-variants.js) : jouées avec les instruments du Studio Néon, débloquées avec l'original.
+for (const [of, name, desc] of VARIANT_STATIONS) {
+  const base = STATIONS.find((s) => s.id === of);
+  if (base) STATIONS.push({ id: `v-${of}`, name, desc, bpm: VARIANT_TRACKS[`v-${of}`].bpm, secret: base.secret, variant: true, of });
+}
+// Les stations « user:… » sont les compositions envoyées depuis le Studio Néon (voir setUserSongs plus bas).
+let station = (() => { try { const s = JSON.parse(localStorage.getItem("mc-music") || "{}").station; return STATIONS.some((x) => x.id === s) || /^user:[a-z0-9]+$/i.test(s) ? s : "auto"; } catch { return "auto"; } })();
 // Morceau joué : celui de la station choisie, ou celui du thème actif en mode « auto ».
 const themeTrack = () => {
   const cl = document.documentElement.classList;
@@ -52,7 +59,7 @@ const isEdge = () => playingTrack() === "edgerunners";
 const isNeon = () => playingTrack() === "neon";
 const isBlackwall = () => playingTrack() === "blackwall";
 // Thème secret qui a son propre morceau (voir music-themes.js), ou null.
-const extraTrack = () => THEME_TRACKS[playingTrack()] || null;
+const extraTrack = () => THEME_TRACKS[playingTrack()] || VARIANT_TRACKS[playingTrack()] || null;
 const stepSeconds = () => 60 / (extraTrack()?.bpm ?? (isEdge() ? BPM_EDGE : isNeon() ? BPM_NEON : isBlackwall() ? BPM_BLACKWALL : BPM)) / 4;   // une double-croche, en secondes
 const LOOKAHEAD = 0.25;               // on programme les notes 250 ms à l'avance
 const KEY = "mc-music";
@@ -161,6 +168,64 @@ export function createMusic() {
   const listeners = new Set();
 
   const emit = () => listeners.forEach((fn) => fn({ on, volume, station, track: playingTrack() }));
+
+  /* ---------- Compositions du Studio Néon ----------
+     Une composition est une liste de notes horodatées (les pistes de l'enregistreur, fusionnées). Elle est jouée en
+     boucle par le moteur d'instruments du Studio (studio-audio.js, chargé à la première écoute), branché sur le même
+     volume, le même compresseur et le même visualiseur que les autres stations. */
+  let userSongs = () => [];
+  let studio = null;
+  let studioLoading = null;
+  let playEvent = null;
+  let uSongId = null;
+  let uBase = 0;
+  let uCycle = 0;
+  let uPtr = 0;
+  const isUserTrack = () => playingTrack().startsWith("user:");
+  const userSong = () => { const id = playingTrack().slice(5); return userSongs().find((s) => s.id === id) || null; };
+
+  function loadStudio() {
+    if (studio || studioLoading) return;
+    studioLoading = import("./studio-audio.js").then((mod) => {
+      studio = mod.createStudioAudio({ ctx, out: master });
+      studio.setVolume(1);
+      const v = extraTrack()?.fx?.studioVerb;
+      if (v !== undefined) studio.setReverb(v);
+      playEvent = mod.playEvent;
+    }).catch(() => { studioLoading = null; });
+  }
+
+  function scheduleUser() {
+    const song = userSong();
+    if (!song) {                                   // composition effacée : retour au mode auto
+      station = "auto";
+      writePref({ ...readPref(), station });
+      restartTrack();
+      return;
+    }
+    if (!studio) { loadStudio(); return; }
+    const loopS = song.len / 1000;
+    if (uSongId !== song.id || ctx.currentTime > uBase + (uCycle + 1) * loopS + 1) {
+      uSongId = song.id;
+      uBase = ctx.currentTime + 0.12;
+      uCycle = 0;
+      uPtr = 0;
+      studio.setReverb(song.verb ?? 0.2);
+    }
+    const horizon = ctx.currentTime + LOOKAHEAD;
+    for (;;) {
+      const base = uBase + uCycle * loopS;
+      while (uPtr < song.ev.length && base + song.ev[uPtr][0] / 1000 <= horizon) {
+        const ev = song.ev[uPtr++];
+        const at = base + ev[0] / 1000;
+        if (at >= ctx.currentTime - 0.02) playEvent(studio, ev, at);
+      }
+      if (uPtr < song.ev.length) return;
+      if (base + loopS > horizon) return;
+      uCycle++;
+      uPtr = 0;
+    }
+  }
 
   function note(freq, time, length, type, gain, dest = master, attack = 0.01) {
     const osc = ctx.createOscillator();
@@ -398,9 +463,20 @@ export function createMusic() {
     osc.stop(time + length + 0.05);
   }
 
-  // Trousse transmise aux morceaux de music-themes.js.
+  // Trousse transmise aux morceaux de music-themes.js et music-variants.js.
+  // inst / strum / drum : les instruments du Studio Néon (chargés à la première version alternative jouée).
+  const HOLD = new Set(["piano", "accordeon", "violon", "violoncelle"]);
   const kit = {
     midi, note, lead, bright, kick, hat, drone, riser, impact, wind, pad, snare, taiko, stab, epiano, bassLP, pluck, glide,
+    inst(name, m, time, len, vel = 0.8, reg = "", mute = false) {
+      if (!studio) return;
+      const voice = studio.play({ inst: name, midi: m, vel, reg }, time);
+      if (mute || HOLD.has(name)) voice.release(time + len);
+    },
+    strum(name, notes, time, gap, vel = 0.8, len = 2, mute = false) {
+      notes.forEach((n, i) => kit.inst(name, n, time + i * gap, len, vel * (i ? 0.85 : 1), "", mute));
+    },
+    drum(pad, time, vel = 0.8) { if (studio) studio.play({ inst: "drum", reg: pad, vel }, time); },
     get leadBus() { return leadBus; },
     get master() { return master; }
   };
@@ -656,6 +732,8 @@ export function createMusic() {
   }
 
   function schedule() {
+    if (isUserTrack()) { scheduleUser(); return; }
+    if (!studio && extraTrack()?.fx?.studioVerb !== undefined) loadStudio();
     while (nextTime < ctx.currentTime + LOOKAHEAD) {
       playStep(step, nextTime);
       step = (step + 1) % loopSteps();
@@ -668,6 +746,7 @@ export function createMusic() {
     echo.delayTime.value = stepSeconds() * 3;
     const extra = extraTrack();
     if (extra) {
+      if (studio && extra.fx.studioVerb !== undefined) studio.setReverb(extra.fx.studioVerb);
       trim.gain.value = extra.fx.trim;
       feedback.gain.value = extra.fx.feedback;
       wet.gain.value = extra.fx.wet;
@@ -724,6 +803,7 @@ export function createMusic() {
       master.gain.value = volume * 0.6;
       ctx.resume();
       step = 0;
+      uSongId = null;
       nextTime = ctx.currentTime + 0.1;
       timer = window.setInterval(schedule, 80);
       on = true;
@@ -752,6 +832,7 @@ export function createMusic() {
     if (!ctx) { emit(); return; }
     tune();
     step = 0;
+    uSongId = null;
     if (on) nextTime = ctx.currentTime + 0.15;
     emit();
   }
@@ -760,7 +841,7 @@ export function createMusic() {
   document.addEventListener("visibilitychange", () => {
     if (!on || !ctx) return;
     if (document.hidden) { window.clearInterval(timer); ctx.suspend(); }
-    else { ctx.resume(); nextTime = ctx.currentTime + 0.1; timer = window.setInterval(schedule, 80); }
+    else { ctx.resume(); nextTime = ctx.currentTime + 0.1; uSongId = null; timer = window.setInterval(schedule, 80); }
   });
 
   return {
@@ -781,8 +862,22 @@ export function createMusic() {
     get station() { return station; },
     get track() { return playingTrack(); },
     get analyser() { return on ? analyser : null; },
+    // Compositions du Studio Néon : l'arcade donne une fonction qui renvoie la liste à jour.
+    setUserSongs(fn) {
+      userSongs = typeof fn === "function" ? fn : () => [];
+      if (station.startsWith("user:") && !userSongs().some((s) => `user:${s.id}` === station)) { station = "auto"; restartTrack(); }
+      emit();
+    },
+    get userStations() {
+      return userSongs().map((s) => ({
+        id: `user:${s.id}`, name: s.name, user: true, len: s.len,
+        desc: `Composée au Studio Néon · ${s.tracks} piste${s.tracks > 1 ? "s" : ""}`
+      }));
+    },
+    refresh() { if (isUserTrack()) uSongId = null; emit(); },
     setStation(id) {
-      if (!STATIONS.some((x) => x.id === id) || id === station) return;
+      const known = STATIONS.some((x) => x.id === id) || userSongs().some((s) => `user:${s.id}` === id);
+      if (!known || id === station) return;
       station = id;
       writePref({ ...readPref(), station });
       restartTrack();

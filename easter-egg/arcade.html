@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/legend.css">
   <link rel="stylesheet" href="css/circuit.css">
   <link rel="stylesheet" href="css/artillery.css">
+  <link rel="stylesheet" href="css/bubbles.css">
   <link rel="stylesheet" href="css/studio.css">
   <link rel="stylesheet" href="css/stats.css">
   <link rel="stylesheet" href="css/climb.css">
@@ -67,7 +68,7 @@
     // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
     // À garder égal à BUILD dans js/wallet.js.
     (function () {
-      var EXPECTED = 23;
+      var EXPECTED = 24;
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (window.ARCADE_BUILD === EXPECTED) return;
@@ -498,10 +499,18 @@
           </a>
         </li>
         <li>
-          <a class="game-card chamfer" href="#studio">
+          <a class="game-card chamfer" href="#bubbles">
             <span class="card-index">// 42</span>
+            <span class="card-name">Bulles Néon</span>
+            <span class="card-desc">Tower defense façon BTD6 : des bulles en couches qui se divisent, plomb, céramique, camouflées, dirigeables géants. Les 27 tours de BTD6 (noms originaux) à 3 chemins de 5 améliorations, 4 cartes avec de l'eau, 80 manches, mode libre et bac à sable.</span>
+            <span class="card-meta" id="meta-bubbles">Aucune partie jouée</span>
+          </a>
+        </li>
+        <li>
+          <a class="game-card chamfer" href="#studio">
+            <span class="card-index">// 43</span>
             <span class="card-name">Studio Néon</span>
-            <span class="card-desc">Joue du piano, de l'accordéon, de la batterie, de la guitare, de la harpe, du violon ou du violoncelle au clavier ou au doigt. Enregistre jusqu'à 4 pistes, et relève des défis de rythme où les notes tombent.</span>
+            <span class="card-desc">Joue du piano, de l'accordéon, de la batterie, de la guitare, de la harpe, du violon ou du violoncelle au clavier ou au doigt. Enregistre jusqu'à 4 pistes, envoie-les au jukebox, et relève des défis de rythme où les notes tombent.</span>
             <span class="card-meta" id="meta-studio">Aucun défi joué</span>
           </a>
         </li>
@@ -845,6 +854,12 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-artillery" data-text="Barrage Néon" tabindex="-1">Barrage Néon</h2>
       <div class="game-body" id="artillery-root"></div>
+    </section>
+
+    <section id="game-bubbles" class="game-view" aria-labelledby="title-bubbles" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-bubbles" data-text="Bulles Néon" tabindex="-1">Bulles Néon</h2>
+      <div class="game-body" id="bubbles-root"></div>
     </section>
 
     <!-- ============ STUDIO NÉON (INSTRUMENTS DE MUSIQUE ET DÉFIS DE RYTHME) ============ -->

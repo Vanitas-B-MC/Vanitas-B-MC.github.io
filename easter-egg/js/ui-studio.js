@@ -11,7 +11,7 @@ import { createStudioAudio, ACCORDION_REGISTERS, DRUMS } from "./studio-audio.js
 import {
   INSTRUMENTS, STRINGS, NOTE_KEYS, LOW_NOTE, HIGH_NOTE, DRUM_KEYS, AZERTY_LABELS, DIGITS, GUITAR_CHORDS, BASS_ROOTS,
   bassNotes, noteName, isBlack, SONGS, DRUM_SONGS, songById, judge, MISS_MS, comboMult, accuracy, starsFor, rewardFor,
-  MAX_TRACKS, MAX_EVENTS, totalStars, MAX_STARS
+  MAX_TRACKS, MAX_EVENTS, MAX_SONGS, MAX_SONG_EVENTS, totalStars, MAX_STARS
 } from "./studio.js";
 import { h, fmt, fmtShort, prefersReducedMotion, themeColor } from "./ui.js";
 
@@ -41,6 +41,7 @@ export function createStudioUI(root, wallet) {
   let recording = null;              // { slot, start, ev: [] }
   let playback = null;               // { start, loopLen, ptr: [], cycle }
   let loop = true;
+  let exportMsg = "";                // message après un envoi au jukebox
   const metro = { on: false, next: 0, count: 0 };
   let schedTimer = 0;
   let raf = 0;
@@ -987,13 +988,55 @@ export function createStudioUI(root, wallet) {
             onclick: () => { if (window.confirm(`Effacer la piste ${i + 1} ?`)) { st.tracks.splice(i, 1); stopPlayback(); save(); renderPanel(); } } }, "Effacer") : null)));
     }
     const hasTracks = st.tracks.some((t) => t.ev.length);
+    const audible = st.tracks.some((t) => t.ev.length && !t.muted);
+    const full = st.songs.length >= MAX_SONGS;
+    const nameInput = h("input", { class: "sd-name", type: "text", maxlength: "40", placeholder: `Ma composition ${st.songs.length + 1}`, "aria-label": "Nom de la composition" });
+    const jukebox = h("div", { class: "sd-export" },
+      h("p", { class: "subhead" }, "Envoyer au jukebox"),
+      h("p", { class: "sd-note" }, `Tes pistes (sauf celles en muet) deviennent une musique du jukebox de l'arcade : elle y tourne en boucle comme les autres (bouton ♫ en haut, rubrique « Mes compositions »). Jusqu'à ${MAX_SONGS} compositions.`),
+      h("div", { class: "sd-actions" }, nameInput,
+        h("button", { class: "button button-secondary", type: "button", disabled: !audible || recording || full ? true : undefined,
+          onclick: () => exportSong(nameInput.value) }, "♫ Ajouter au jukebox")),
+      full ? h("p", { class: "sd-note" }, "Le jukebox est plein : supprime une composition pour en ajouter une autre.") : null,
+      exportMsg ? h("p", { class: "sd-ok", role: "status" }, exportMsg) : null,
+      st.songs.length ? h("ul", { class: "sd-mysongs" }, st.songs.map((sg) => h("li", {},
+        h("span", { class: "sd-mysong-name" }, sg.name),
+        h("span", { class: "sd-mysong-info" }, `${fmtDur(sg.len)} · ${sg.tracks} piste${sg.tracks > 1 ? "s" : ""}`),
+        h("span", { class: "sd-track-actions" },
+          h("button", { class: "sd-btn", type: "button", onclick: () => {
+            const n = window.prompt("Nouveau nom :", sg.name);
+            if (n && n.trim()) { sg.name = n.trim().slice(0, 40); save(); window.mcMusic?.refresh?.(); renderPanel(); }
+          } }, "Renommer"),
+          h("button", { class: "sd-btn", type: "button", onclick: () => {
+            if (!window.confirm(`Retirer « ${sg.name} » du jukebox ?`)) return;
+            st.songs.splice(st.songs.indexOf(sg), 1);
+            exportMsg = "";
+            save();
+            window.mcMusic?.refresh?.();
+            renderPanel();
+          } }, "Supprimer"))))) : null);
     return h("div", { class: "sd-recorder" },
       h("p", { class: "sd-note" }, "Enregistre jusqu'à 4 pistes avec des instruments différents : pendant qu'une piste s'enregistre, les autres jouent (en boucle) pour que tu joues par-dessus. Astuce : allume le métronome."),
       h("ol", { class: "sd-tracks" }, rows),
       h("div", { class: "sd-actions" },
         h("button", { class: "button button-primary", type: "button", disabled: !hasTracks || recording ? true : undefined,
           onclick: () => (playback ? stopPlayback() : startPlayback()) }, playback && !recording ? "■ Arrêter" : "▶ Écouter les pistes"),
-        h("button", { class: `sd-btn${loop ? " is-on" : ""}`, type: "button", "aria-pressed": String(loop), onclick: () => { loop = !loop; renderPanel(); } }, `Boucle : ${loop ? "oui" : "non"}`)));
+        h("button", { class: `sd-btn${loop ? " is-on" : ""}`, type: "button", "aria-pressed": String(loop), onclick: () => { loop = !loop; renderPanel(); } }, `Boucle : ${loop ? "oui" : "non"}`)),
+      jukebox);
+  }
+
+  // Fusionne les pistes audibles en une seule composition pour le jukebox.
+  function exportSong(rawName) {
+    const tracks = st.tracks.filter((t) => t.ev.length && !t.muted);
+    if (!tracks.length || st.songs.length >= MAX_SONGS) return;
+    const ev = tracks.flatMap((t) => t.ev.map((e) => [...e])).sort((a, b) => a[0] - b[0]).slice(0, MAX_SONG_EVENTS);
+    const len = Math.max(500, ...tracks.map((t) => trackEnd(t) + 250));
+    const name = (rawName || "").trim().slice(0, 40) || `Ma composition ${st.songs.length + 1}`;
+    st.songs.push({ id: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(0, 16), name, len, tracks: tracks.length, verb: (prefs.verb / 100) * 0.8, ev });
+    save();
+    window.mcMusic?.refresh?.();
+    exportMsg = `« ${name} » est dans le jukebox. Ouvre-le avec le bouton ♫ en haut de l'arcade (la musique reprend quand tu quittes le Studio).`;
+    renderPanel();
   }
 
   function challengePanel() {

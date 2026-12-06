@@ -9,6 +9,8 @@
 //
 // API : play(spec, when?) renvoie une « voix » avec release(when?). spec = { inst, midi, vel, reg }.
 // Les instruments à son tenu (accordéon, violon) sonnent tant qu'on ne les relâche pas.
+// createStudioAudio({ ctx, out }) : le moteur peut aussi jouer dans le contexte audio d'un autre (la musique de
+// l'arcade s'en sert pour passer les compositions du Studio dans le jukebox).
 
 export const midiFreq = (m) => 440 * 2 ** ((m - 69) / 12);
 
@@ -26,7 +28,19 @@ export const DRUMS = [
   { id: "clap", name: "Clap" }, { id: "kick", name: "Grosse caisse" }, { id: "rim", name: "Rimshot" }, { id: "bell", name: "Cloche" }
 ];
 
-export function createStudioAudio() {
+// Instruments dont le son s'arrête quand on relâche la note.
+export const HOLD_INSTS = new Set(["piano", "accordeon", "violon", "violoncelle"]);
+
+// Rejoue un événement enregistré [début ms, durée ms, instrument, midi, vélocité %, registre/pad] à l'instant `at` (s).
+export function playEvent(engine, ev, at) {
+  const [, d, inst, midi, v, reg] = ev;
+  const level = inst === "accordeon" && reg === "basson" ? 0.9 : inst === "accordeon" && reg === "clarinette" && midi < 60 ? 0.5 : 1;
+  const voice = engine.play({ inst, midi, vel: v / 100, reg, level }, at);
+  if (HOLD_INSTS.has(inst)) voice.release(at + Math.max(d, 60) / 1000);
+}
+
+export function createStudioAudio(opts = {}) {
+  const external = Boolean(opts.ctx);
   let ctx = null;
   let master, comp, wet, verb;
   let volume = 0.8;
@@ -38,8 +52,8 @@ export function createStudioAudio() {
   function ensure() {
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      ctx = new AudioCtx({ latencyHint: "interactive" });
+      if (!AudioCtx && !external) return null;
+      ctx = external ? opts.ctx : new AudioCtx({ latencyHint: "interactive" });
       comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14;
       comp.ratio.value = 4;
@@ -53,12 +67,12 @@ export function createStudioAudio() {
       wet.gain.value = reverbAmount;
       master.connect(comp);
       master.connect(verb).connect(wet).connect(comp);
-      comp.connect(ctx.destination);
+      comp.connect(external ? opts.out : ctx.destination);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (!external && ctx.state === "suspended") ctx.resume();
     return ctx;
   }
 
@@ -445,6 +459,6 @@ export function createStudioAudio() {
       if (!ensure()) return;
       for (let m = from; m <= to; m++) ksBuffer(type, m);
     },
-    suspend() { ctx?.suspend(); }
+    suspend() { if (!external) ctx?.suspend(); }
   };
 }
