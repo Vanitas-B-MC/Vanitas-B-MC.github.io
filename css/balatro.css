@@ -1,0 +1,282 @@
+/* =========================================================
+   MODE BALATRO — easter egg (taper « balatro » sur le site)
+   Une table de poker psychédélique : fond en tourbillon de peinture (rouge, bleu, sarcelle) qui tourne
+   lentement, écran CRT, gros boutons arrondis avec une ombre épaisse dessous (bleu « Jouer la main »,
+   rouge « Défausser », orange), et des cartes qui se penchent et brillent au survol.
+
+   Tout est limité à html.balatro : sans cette classe, rien ne change.
+   Pas de police téléchargée : on utilise des polices déjà présentes sur l'ordinateur.
+========================================================= */
+
+html.balatro {
+  --bg: #1d2b2d;
+  --surface: #33464a;
+  --surface-2: #3d5357;
+  --line: #4a6266;
+  --line-strong: #1b2628;
+
+  --text: #ffffff;
+  --muted: #c4d4d4;
+
+  --yellow: #fe5f55;   /* rouge des boutons et des multiplicateurs : l'accent principal */
+  --cyan: #009dff;     /* bleu des jetons */
+  --pink: #fda200;     /* orange */
+  --hot: #fe5f55;
+  --blue: #009dff;
+  --violet: #8a71e1;
+
+  --th-a-rgb: 254, 95, 85;
+  --th-b-rgb: 0, 157, 255;
+  --th-c-rgb: 253, 162, 0;
+  --th-bone-rgb: 255, 255, 255;
+
+  --font-balatro: "m6x11", "Press Start 2P", "Lucida Console", "Courier New", monospace;
+  --chunky: 0 4px 0 rgba(0, 0, 0, .35);
+
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+/* Fond : le tourbillon de peinture, qui tourne lentement derrière la table */
+html.balatro body::before {
+  inset: -50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(29, 43, 45, .2), transparent 30%),
+    conic-gradient(from 0deg at 50% 50%, #2a7a73, #1d4f86, #2a7a73, #a8413b, #1f5f5a, #1d4f86, #a8413b, #2a7a73);
+  opacity: .85;
+  animation: balatro-swirl 60s linear infinite;
+}
+
+/* Voile sombre au centre, pour que le texte reste lisible, puis écran CRT courbé */
+html.balatro::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgba(20, 32, 34, .72), rgba(20, 32, 34, .35) 75%);
+}
+
+html.balatro body::after {
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, .55) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .12) 2px 3px);
+}
+
+/* Titres : gros, gras, avec l'ombre épaisse du jeu */
+html.balatro .hero-name,
+html.balatro .arcade-title,
+html.balatro .vtitle,
+html.balatro .section-heading h2,
+html.balatro .game-title,
+html.balatro .overlay-title,
+html.balatro .secret-unlock-title {
+  font-family: var(--font-balatro);
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, .45);
+}
+html.balatro .hero-name { animation: balatro-wobble 3s ease-in-out infinite; display: inline-block; }
+
+html.balatro .section-number {
+  clip-path: none;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: var(--chunky);
+}
+
+/* Menu : chaque lien devient une pastille arrondie */
+html.balatro .main-nav { gap: 12px; }
+html.balatro .main-nav a {
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-family: var(--font-balatro);
+  letter-spacing: .04em;
+  color: #fff;
+  background: rgba(51, 70, 74, .85);
+  box-shadow: var(--chunky);
+  transition: transform .12s ease, background .12s ease;
+}
+html.balatro .main-nav a span { color: var(--pink); }
+html.balatro .main-nav a::after { display: none; }
+html.balatro .main-nav a:hover,
+html.balatro .main-nav a.is-active { background: var(--cyan); transform: translateY(-3px); }
+
+/* Panneaux : gris-bleu arrondis avec bord sombre, comme les cadres du jeu */
+html.balatro .chamfer {
+  --cut: 0px;
+  clip-path: none;
+  border-radius: 14px;
+  background: var(--line-strong);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .3);
+}
+html.balatro .chamfer::before { clip-path: none; border-radius: 12px; inset: 3px; background: rgba(51, 70, 74, .95); }
+
+html.balatro .button {
+  --cut: 0px;
+  clip-path: none;
+  border-radius: 12px;
+  font-family: var(--font-balatro);
+  color: #fff;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .4);
+}
+html.balatro .button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .4); }
+html.balatro .button-primary { background: var(--cyan); }
+html.balatro .button-primary:hover { background: #33b1ff; transform: translateY(-2px); }
+html.balatro .button-secondary { background: var(--yellow); }
+html.balatro .button-secondary::before { display: none; }
+html.balatro .button-secondary:hover { background: #ff7b72; color: #fff; transform: translateY(-2px); }
+
+html.balatro .skill-tag,
+html.balatro .chip,
+html.balatro .tags li {
+  border: none;
+  border-radius: 8px;
+  background: #24363a;
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .3);
+}
+html.balatro .skill-tag:nth-child(3n + 1) { background: var(--cyan); }
+html.balatro .skill-tag:nth-child(3n + 2) { background: var(--yellow); }
+html.balatro .skill-tag:nth-child(3n) { background: var(--pink); }
+
+/* Projets : des cartes à jouer, qui se penchent et brillent quand on les survole */
+html.balatro .project:hover { transform: translateY(-10px) rotate(-1.5deg); filter: drop-shadow(0 14px 0 rgba(0, 0, 0, .3)); }
+html.balatro .project:hover .project-card { background: var(--line-strong); }
+html.balatro .project:hover .project-card::before {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .5) 45%, transparent 60%) 0 0 / 250% 100%,
+    #f4efe4;
+  animation: balatro-shine 1.4s ease both;
+}
+html.balatro .project:hover .project-card,
+html.balatro .project:hover .project-card p,
+html.balatro .project:hover .project-card h3,
+html.balatro .project:hover .project-status,
+html.balatro .project:hover .project-index,
+html.balatro .project:hover .project-category,
+html.balatro .project:hover .project-link { color: #1d2b2d; }
+html.balatro .project:hover .project-card h3 { color: var(--yellow); }
+html.balatro .project:hover .project-card .tags li { color: #fff; }
+
+html.balatro .banner-lead { color: #e9f1f1; }
+
+html.balatro .game-stage {
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--line-strong), 0 8px 0 rgba(0, 0, 0, .35);
+}
+
+/* Alerte : le titre qui rebondit comme un score qui s'affiche */
+html.balatro .secret-balatro {
+  background: radial-gradient(70% 60% at 50% 50%, rgba(29, 79, 134, .6), rgba(20, 32, 34, .95) 75%);
+  animation: balatro-alert 1.9s ease both;
+}
+html.balatro .secret-balatro .secret-unlock-line { color: #fff; font-family: var(--font-balatro); text-shadow: 0 2px 0 rgba(0, 0, 0, .4); }
+html.balatro .secret-balatro .secret-unlock-title {
+  padding: 8px 22px;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: #fff;
+  box-shadow: 0 6px 0 #a8342c;
+  animation: balatro-pop .5s cubic-bezier(.3, 1.8, .5, 1) both;
+}
+
+@keyframes balatro-alert { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes balatro-pop { from { transform: scale(.3) rotate(-8deg); } to { transform: scale(1) rotate(0); } }
+@keyframes balatro-swirl { to { transform: rotate(360deg); } }
+@keyframes balatro-wobble { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) translateY(-3px); } }
+@keyframes balatro-shine { from { background-position: 100% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.balatro .hero-name,
+  html.balatro .project:hover .project-card::before,
+  html.balatro .secret-balatro .secret-unlock-title { animation: none; }
+}
+
+/* Le glitch est un effet cyberpunk : on le coupe ici */
+html.balatro .glitch::before,
+html.balatro .glitch::after { display: none; }
+
+html.balatro ::selection { background: var(--yellow); color: #fff; }
+
+html.balatro .site-header.is-scrolled {
+  border-bottom-color: rgba(var(--th-a-rgb), .5);
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, .8);
+}
+
+html.balatro .logo img,
+html.balatro .brand img,
+html.balatro .card-head img { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .55)); }
+
+html.balatro .github-link:hover { background: rgba(var(--th-b-rgb), .14); }
+html.balatro .about-seeking { background: rgba(var(--th-a-rgb), .08); }
+html.balatro .timeline li:first-child::before { box-shadow: 0 0 14px rgba(var(--th-a-rgb), .9); }
+html.balatro .contact-list a { border-bottom-color: rgba(var(--th-a-rgb), .5); }
+
+html.balatro .status-dot {
+  box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7);
+  animation-name: pulse-balatro;
+}
+
+@keyframes pulse-balatro {
+  0% { box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(var(--th-a-rgb), 0); }
+}
+
+/* ---------- veille.css ---------- */
+
+html.balatro .hud > div:nth-child(3) { border-left-color: var(--violet); }
+html.balatro .hud > div:nth-child(3) dd { color: var(--violet); }
+
+html.balatro .banner {
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(var(--th-a-rgb), .22), transparent 70%),
+    radial-gradient(50% 80% at 8% 100%, rgba(var(--th-b-rgb), .14), transparent 70%);
+}
+
+html.balatro .field select:focus,
+html.balatro .field input:focus { box-shadow: 0 0 0 2px rgba(var(--th-b-rgb), .45); }
+
+html.balatro .step-num { -webkit-text-stroke-color: rgba(var(--th-a-rgb), .75); }
+
+html.balatro .shard,
+html.balatro .source-token { --accent-rgb: var(--th-b-rgb); }
+html.balatro .shard[data-cat="cybersecurite"],
+html.balatro .source-token[data-cat="cybersecurite"] { --accent-rgb: var(--th-c-rgb); }
+html.balatro .shard[data-cat="developpement"],
+html.balatro .source-token[data-cat="developpement"] { --accent-rgb: var(--th-a-rgb); }
+html.balatro .shard[data-cat="infrastructure"],
+html.balatro .source-token[data-cat="infrastructure"] { --accent-rgb: var(--th-bone-rgb); }
+
+/* Étiquette fixe, collée en bas à droite */
+html.balatro::after {
+  content: "MISE 1 · MAINS 4 · DÉFAUSSES 3 · $4";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 6px 14px;
+  margin: 0 10px 10px 0;
+  background: #3a4a4f;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #1f2a2c;
+  color: #fff;
+  font-family: var(--font-balatro);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+}
+
+@media (max-width: 640px) {
+  html.balatro::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.balatro body::before,
+  html.balatro body::after,
+  html.balatro::before,
+  html.balatro .status-dot,
+  html.balatro .project-card,
+  html.balatro .secret-balatro { animation: none; }
+}

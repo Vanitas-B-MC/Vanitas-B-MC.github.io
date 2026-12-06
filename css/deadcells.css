@@ -1,0 +1,274 @@
+/* =========================================================
+   MODE DEAD CELLS — easter egg (taper « deadcells » sur le site)
+   La prison de l'île : bleu nuit des cachots, brume sarcelle, braises orange qui montent comme la flamme
+   qui sert de tête au Prisonnier, et l'interface du jeu en pixel art : cadres sombres à double bord,
+   accents sarcelle (les cellules) et orange. À l'activation, le texte de retour au début de la run.
+
+   Tout est limité à html.deadcells : sans cette classe, rien ne change.
+   Pas de police téléchargée : on utilise des polices déjà présentes sur l'ordinateur.
+========================================================= */
+
+html.deadcells {
+  --bg: #070c14;
+  --surface: #0e1722;
+  --surface-2: #14202e;
+  --line: #1f3344;
+  --line-strong: #2b4a5c;
+
+  --text: #e6eef2;
+  --muted: #8ea6b4;
+
+  --yellow: #ff8a3d;   /* orange de la flamme : l'accent principal */
+  --cyan: #3fd1c6;     /* sarcelle des cellules */
+  --pink: #e0405a;     /* rouge de la Brutalité */
+  --hot: #ff8a3d;
+  --blue: #3fd1c6;
+  --violet: #8a6cff;   /* violet de la Tactique */
+
+  --th-a-rgb: 255, 138, 61;
+  --th-b-rgb: 63, 209, 198;
+  --th-c-rgb: 224, 64, 90;
+  --th-bone-rgb: 230, 238, 242;
+
+  --font-cells: "Lucida Console", "Courier New", var(--font-mono), monospace;
+
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+/* Fond : cachots bleu nuit, brume sarcelle au sol, lueur de torche à gauche, barreaux de cellule */
+html.deadcells body::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, .35) 46px 52px) 70% 0 / 100% 55% no-repeat,
+    radial-gradient(30vw 30vh at 8% 60%, rgba(255, 138, 61, .14), transparent 70%),
+    radial-gradient(80vw 30vh at 50% 105%, rgba(63, 209, 198, .2), transparent 70%),
+    radial-gradient(50vw 50vh at 90% 10%, rgba(40, 70, 120, .3), transparent 70%),
+    linear-gradient(180deg, #0a1220, #070c14 60%, #05090f);
+  animation: cells-torch 3s ease-in-out infinite;
+}
+
+/* Braises orange et cellules sarcelle qui montent lentement */
+html.deadcells::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #ff9a4d 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 60%, #3fd1c6 1.5px, transparent 2px),
+    radial-gradient(circle at 45% 80%, #ffb066 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 20%, #ff8a3d 1px, transparent 1.5px);
+  background-size: 260px 300px, 340px 380px, 200px 240px, 300px 340px;
+  opacity: .8;
+  animation: cells-rise 18s linear infinite;
+}
+
+html.deadcells body::after {
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 5, .65) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, .1) 3px 4px);
+}
+
+/* Titres : pixel, contour sombre, halo orange */
+html.deadcells .hero-name,
+html.deadcells .arcade-title,
+html.deadcells .vtitle,
+html.deadcells .section-heading h2,
+html.deadcells .game-title,
+html.deadcells .overlay-title,
+html.deadcells .secret-unlock-title {
+  font-family: var(--font-cells);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+html.deadcells .hero-name,
+html.deadcells .arcade-title,
+html.deadcells .vtitle {
+  text-shadow: 3px 3px 0 #000, 0 0 28px rgba(var(--th-a-rgb), .55);
+}
+
+html.deadcells .section-heading h2 { text-shadow: 3px 3px 0 #000; }
+
+html.deadcells .section-number { clip-path: none; color: #1a0b02; box-shadow: 3px 3px 0 #000; }
+
+/* Menu : un petit curseur sarcelle en forme de flèche devant l'élément choisi */
+html.deadcells .main-nav a {
+  padding-left: 16px;
+  font-family: var(--font-cells);
+  letter-spacing: .06em;
+}
+html.deadcells .main-nav a::after {
+  left: 0;
+  top: 50%;
+  bottom: auto;
+  width: 0;
+  height: 0;
+  margin-top: -5px;
+  background: none;
+  border-left: 7px solid var(--cyan);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  transform: scaleX(0);
+}
+html.deadcells .main-nav a:hover,
+html.deadcells .main-nav a.is-active { color: var(--cyan); text-shadow: 0 0 10px rgba(var(--th-b-rgb), .6); }
+
+/* Cadres : pixel, double bord (sombre dehors, bleu dedans) */
+html.deadcells .chamfer {
+  --cut: 0px;
+  clip-path: none;
+  background: #000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .5);
+}
+html.deadcells .chamfer::before {
+  clip-path: none;
+  inset: 2px;
+  background: linear-gradient(180deg, rgba(20, 32, 46, .96), rgba(12, 20, 30, .96));
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+html.deadcells .button {
+  --cut: 0px;
+  clip-path: none;
+  font-family: var(--font-cells);
+  box-shadow: 3px 3px 0 #000;
+}
+html.deadcells .button-primary { color: #1a0b02; }
+html.deadcells .button-primary:hover { background: var(--cyan); }
+html.deadcells .button-secondary::before { clip-path: none; }
+
+html.deadcells .skill-tag { border-left-color: var(--yellow); }
+html.deadcells .skill-tag:nth-child(3n + 1) { border-left-color: var(--pink); }
+html.deadcells .skill-tag:nth-child(3n + 2) { border-left-color: var(--violet); }
+html.deadcells .skill-tag:nth-child(3n) { border-left-color: var(--cyan); }
+
+html.deadcells .profile-card,
+html.deadcells .terminal { filter: drop-shadow(0 0 14px rgba(var(--th-b-rgb), .14)); }
+
+/* Projets : au survol, la carte devient un parchemin d'amélioration (bord orange, fond qui s'éclaire) */
+html.deadcells .project:hover { filter: drop-shadow(0 0 16px rgba(var(--th-a-rgb), .5)); }
+html.deadcells .project:hover .project-card { background: var(--yellow); }
+html.deadcells .project:hover .project-card::before {
+  background: linear-gradient(180deg, rgba(60, 34, 20, .96), rgba(24, 16, 14, .96));
+  box-shadow: inset 0 0 0 2px rgba(var(--th-a-rgb), .55);
+}
+html.deadcells .project:hover .project-card,
+html.deadcells .project:hover .project-card p,
+html.deadcells .project:hover .project-status,
+html.deadcells .project:hover .project-index,
+html.deadcells .project:hover .project-category,
+html.deadcells .project:hover .project-link,
+html.deadcells .project:hover .project-card .tags li { color: #ffe9d6; }
+html.deadcells .project:hover .project-card h3 { color: var(--yellow); }
+
+html.deadcells .banner-lead { color: #d4e2ea; }
+
+html.deadcells .game-stage {
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--line-strong), 0 0 30px -6px rgba(var(--th-b-rgb), .4);
+}
+
+/* Alerte : fondu au noir et texte de début de run */
+html.deadcells .secret-deadcells {
+  background: radial-gradient(40% 40% at 50% 55%, rgba(var(--th-a-rgb), .2), rgba(3, 6, 10, .97) 70%);
+  animation: cells-alert 1.9s ease both;
+}
+html.deadcells .secret-deadcells .secret-unlock-line { color: var(--cyan); font-family: var(--font-cells); }
+html.deadcells .secret-deadcells .secret-unlock-title {
+  color: var(--yellow);
+  text-shadow: 4px 4px 0 #000, 0 0 40px rgba(var(--th-a-rgb), .8);
+}
+
+@keyframes cells-alert { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cells-torch { 0%, 100% { filter: brightness(1); } 40% { filter: brightness(1.08); } 70% { filter: brightness(.95); } }
+@keyframes cells-rise {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 30px -600px, -20px -380px, 10px -480px, -30px -680px; }
+}
+
+/* Le glitch est un effet cyberpunk : on le coupe ici */
+html.deadcells .glitch::before,
+html.deadcells .glitch::after { display: none; }
+
+html.deadcells ::selection { background: var(--yellow); color: #081014; }
+
+html.deadcells .site-header.is-scrolled {
+  border-bottom-color: rgba(var(--th-a-rgb), .5);
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, .8);
+}
+
+html.deadcells .logo img,
+html.deadcells .brand img,
+html.deadcells .card-head img { filter: grayscale(1) sepia(1) hue-rotate(135deg) saturate(3) brightness(1.05) drop-shadow(0 0 6px rgba(63, 209, 198, .6)); }
+
+html.deadcells .github-link:hover { background: rgba(var(--th-b-rgb), .14); }
+html.deadcells .about-seeking { background: rgba(var(--th-a-rgb), .08); }
+html.deadcells .timeline li:first-child::before { box-shadow: 0 0 14px rgba(var(--th-a-rgb), .9); }
+html.deadcells .contact-list a { border-bottom-color: rgba(var(--th-a-rgb), .5); }
+
+html.deadcells .status-dot {
+  box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7);
+  animation-name: pulse-deadcells;
+}
+
+@keyframes pulse-deadcells {
+  0% { box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(var(--th-a-rgb), 0); }
+}
+
+/* ---------- veille.css ---------- */
+
+html.deadcells .hud > div:nth-child(3) { border-left-color: var(--violet); }
+html.deadcells .hud > div:nth-child(3) dd { color: var(--violet); }
+
+html.deadcells .banner {
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(var(--th-a-rgb), .22), transparent 70%),
+    radial-gradient(50% 80% at 8% 100%, rgba(var(--th-b-rgb), .14), transparent 70%);
+}
+
+html.deadcells .field select:focus,
+html.deadcells .field input:focus { box-shadow: 0 0 0 2px rgba(var(--th-b-rgb), .45); }
+
+html.deadcells .step-num { -webkit-text-stroke-color: rgba(var(--th-a-rgb), .75); }
+
+html.deadcells .shard,
+html.deadcells .source-token { --accent-rgb: var(--th-b-rgb); }
+html.deadcells .shard[data-cat="cybersecurite"],
+html.deadcells .source-token[data-cat="cybersecurite"] { --accent-rgb: var(--th-c-rgb); }
+html.deadcells .shard[data-cat="developpement"],
+html.deadcells .source-token[data-cat="developpement"] { --accent-rgb: var(--th-a-rgb); }
+html.deadcells .shard[data-cat="infrastructure"],
+html.deadcells .source-token[data-cat="infrastructure"] { --accent-rgb: var(--th-bone-rgb); }
+
+/* Étiquette fixe, collée en bas à droite */
+html.deadcells::after {
+  content: "◆ 42 CELLULES · QUARTIER DES PRISONNIERS";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 5px 14px;
+  background: #0a1118;
+  border-top: 2px solid #2b4a5c;
+  border-left: 2px solid #2b4a5c;
+  color: var(--cyan);
+  font-family: var(--font-cells);
+  font-size: 11px;
+  letter-spacing: .12em;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 640px) {
+  html.deadcells::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.deadcells body::before,
+  html.deadcells body::after,
+  html.deadcells::before,
+  html.deadcells .status-dot,
+  html.deadcells .project-card,
+  html.deadcells .secret-deadcells { animation: none; }
+}

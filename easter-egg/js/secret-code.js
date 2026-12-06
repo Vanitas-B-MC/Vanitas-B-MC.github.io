@@ -4,6 +4,8 @@
 //   « neon »       active / désactive le style Neon (rose néon, cyan)
 //   « blackwall »  active / désactive le style Blackwall (noir, rouge sang, ambre) avec une brève alerte NetWatch
 //   « chatquipue » : une private joke, un chat en pixel-art sur fond vert néon
+//   « wilds »      : style Monster Hunter Wilds (menus olive et or, parchemin, tempête de sable), avec l'alerte « Quête acceptée »
+//   « terraria », « eldenring », « balatro », « deadcells » : styles inspirés de ces jeux, chacun avec son alerte et sa musique
 //   « arasaka », « militech », « afterlife », « braindance », « dogtown » : autres styles secrets, chacun avec sa propre alerte
 //   et sa propre musique dans l'arcade (voir css/<nom>.css et easter-egg/js/music-themes.js)
 //   « trail »      active / désactive une traînée néon derrière le curseur (mémorisée, easter-egg/js/trail.js)
@@ -58,6 +60,21 @@ export const THEME_CODES = [
   { code: "chatquipue", theme: "chatquipue", label: "chatquipue",
     messages: { on: "> chatquipue : le chat est dans la place", off: "> chatquipue : ça sent déjà moins" },
     alert: ["> odeur suspecte détectée", "Chat qui pue", "> ouvrez une fenêtre, vite"] },
+  { code: "wilds", theme: "wilds", label: "wilds",
+    messages: { on: "> quête acceptée : bonne chasse", off: "> retour au campement" },
+    alert: ["> guilde des chasseurs : quête acceptée", "Wilds", "> une tempête de sable approche"] },
+  { code: "terraria", theme: "terraria", label: "terraria",
+    messages: { on: "> terraria : le monde a été généré", off: "> terraria : sauvegarder et quitter" },
+    alert: ["> l'Œil de Cthulhu vous observe…", "Terraria", "> le monde a été généré"] },
+  { code: "eldenring", theme: "eldenring", label: "eldenring",
+    messages: { on: "> site de grâce découvert", off: "> vous avez péri" },
+    alert: ["> lève-toi, Sans-éclat", "Site de grâce découvert", "> que la grâce te guide"] },
+  { code: "balatro", theme: "balatro", label: "balatro",
+    messages: { on: "> balatro : la partie commence", off: "> balatro : partie terminée" },
+    alert: ["> nouvelle partie · mise blanche", "Balatro", "> joue ta main"] },
+  { code: "deadcells", theme: "deadcells", label: "deadcells",
+    messages: { on: "> dead cells : la run commence", off: "> dead cells : retour à la prison" },
+    alert: ["> les cellules convergent…", "Dead Cells", "> mort ? on recommence."] },
 ];
 
 // Garde les dernières lettres tapées ; renvoie true quand elles forment le code.

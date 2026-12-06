@@ -1,0 +1,276 @@
+/* =========================================================
+   MODE ELDEN RING — easter egg (taper « eldenring » sur le site)
+   L'Entre-terre au crépuscule : noir profond, la lueur dorée de l'Arbre-Monde au loin, des particules
+   d'or qui tombent lentement, des titres à empattements fins, et l'interface sobre du jeu : filets dorés,
+   dégradé pâle sur l'élément choisi. À l'activation : « Site de grâce découvert ».
+
+   Tout est limité à html.eldenring : sans cette classe, rien ne change.
+   Pas de police téléchargée : on utilise des polices déjà présentes sur l'ordinateur.
+========================================================= */
+
+html.eldenring {
+  --bg: #08070a;
+  --surface: #121014;
+  --surface-2: #1b181c;
+  --line: #2b2620;
+  --line-strong: #7d6a42;
+
+  --text: #ece2c6;
+  --muted: #a69d88;
+
+  --yellow: #d6b260;   /* or de la grâce : l'accent principal */
+  --cyan: #e8dcb0;     /* ivoire pâle des menus */
+  --pink: #b3332b;     /* rouge de « Vous avez péri » */
+  --hot: #d6b260;
+  --blue: #e8dcb0;
+  --violet: #8f7bb8;
+
+  --th-a-rgb: 214, 178, 96;
+  --th-b-rgb: 232, 220, 176;
+  --th-c-rgb: 179, 51, 43;
+  --th-bone-rgb: 236, 226, 198;
+
+  --font-elden: "Cormorant Garamond", Garamond, "EB Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+/* Fond : l'Arbre-Monde, une immense lueur dorée qui respire au loin, sur un ciel noir */
+html.eldenring body::before {
+  background:
+    radial-gradient(14vw 40vh at 50% 32%, rgba(255, 220, 140, .16), transparent 70%),
+    radial-gradient(45vw 70vh at 50% 20%, rgba(214, 178, 96, .16), transparent 70%),
+    radial-gradient(90vw 40vh at 50% 110%, rgba(40, 30, 20, .8), transparent 70%),
+    linear-gradient(180deg, #0d0b0c, #08070a 60%, #050405);
+  animation: elden-breathe 8s ease-in-out infinite;
+}
+
+/* Particules d'or (les feuilles de l'Arbre-Monde) qui tombent doucement */
+html.eldenring::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 12% 20%, rgba(255, 214, 120, .8), transparent 70%),
+    radial-gradient(1.5px 1.5px at 38% 60%, rgba(255, 214, 120, .6), transparent 70%),
+    radial-gradient(2px 2px at 66% 35%, rgba(255, 214, 120, .7), transparent 70%),
+    radial-gradient(1.5px 1.5px at 84% 75%, rgba(255, 214, 120, .5), transparent 70%),
+    radial-gradient(1px 1px at 52% 88%, rgba(255, 214, 120, .6), transparent 70%);
+  background-size: 300px 260px, 340px 300px, 280px 320px, 360px 280px, 220px 240px;
+  animation: elden-fall 26s linear infinite;
+}
+
+html.eldenring body::after {
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .7) 100%);
+}
+
+/* Titres : grandes capitales à empattements, très espacées, avec un léger halo doré */
+html.eldenring .hero-name,
+html.eldenring .arcade-title,
+html.eldenring .vtitle,
+html.eldenring .section-heading h2,
+html.eldenring .game-title,
+html.eldenring .overlay-title,
+html.eldenring .secret-unlock-title {
+  font-family: var(--font-elden);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+html.eldenring .hero-name,
+html.eldenring .arcade-title,
+html.eldenring .vtitle {
+  color: var(--text);
+  text-shadow: 0 0 30px rgba(var(--th-a-rgb), .35);
+}
+
+html.eldenring .section-heading h2 { text-shadow: 0 0 22px rgba(var(--th-a-rgb), .25); }
+
+/* Numéro de section : un losange doré, comme les marques des menus */
+html.eldenring .section-number {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  padding: 9px 16px;
+  color: #120e05;
+  font-family: var(--font-elden);
+  font-weight: 700;
+}
+
+/* Menu : sur l'élément choisi, un dégradé pâle qui s'efface, entre deux filets */
+html.eldenring .main-nav a {
+  padding: 6px 16px;
+  font-family: var(--font-elden);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: .1em;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+html.eldenring .main-nav a::after { display: none; }
+html.eldenring .main-nav a:hover,
+html.eldenring .main-nav a.is-active {
+  color: #fff8e6;
+  background: radial-gradient(70% 120% at 50% 50%, rgba(var(--th-b-rgb), .22), transparent 75%);
+  border-top-color: rgba(var(--th-a-rgb), .45);
+  border-bottom-color: rgba(var(--th-a-rgb), .45);
+}
+
+/* Cadres : coins droits, fond presque noir, filet doré très fin */
+html.eldenring .chamfer { --cut: 0px; clip-path: none; background: rgba(var(--th-a-rgb), .35); }
+html.eldenring .chamfer::before { clip-path: none; background: rgba(14, 12, 14, .92); }
+
+html.eldenring .button {
+  --cut: 0px;
+  clip-path: none;
+  font-family: var(--font-elden);
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+html.eldenring .button-primary {
+  background: rgba(var(--th-a-rgb), .14);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(var(--th-a-rgb), .7), 0 0 24px -6px rgba(var(--th-a-rgb), .6);
+}
+html.eldenring .button-primary:hover { background: rgba(var(--th-a-rgb), .28); color: #fff8e6; }
+html.eldenring .button-secondary::before { clip-path: none; }
+html.eldenring .button-secondary:hover { background: rgba(var(--th-a-rgb), .6); color: #fff8e6; }
+
+html.eldenring .skill-tag { border-left-color: var(--yellow); }
+
+html.eldenring .profile-card,
+html.eldenring .terminal { filter: drop-shadow(0 0 22px rgba(var(--th-a-rgb), .12)); }
+
+/* Projets : au survol, la carte prend la lueur de la grâce */
+html.eldenring .project:hover { filter: drop-shadow(0 0 22px rgba(var(--th-a-rgb), .45)); }
+html.eldenring .project:hover .project-card { background: var(--yellow); }
+html.eldenring .project:hover .project-card::before {
+  background: radial-gradient(120% 80% at 50% 0%, rgba(var(--th-a-rgb), .3), rgba(18, 15, 12, .96) 70%);
+}
+html.eldenring .project:hover .project-card,
+html.eldenring .project:hover .project-card p,
+html.eldenring .project:hover .project-card h3,
+html.eldenring .project:hover .project-status,
+html.eldenring .project:hover .project-index,
+html.eldenring .project:hover .project-category,
+html.eldenring .project:hover .project-link,
+html.eldenring .project:hover .project-card .tags li { color: #fff3d6; }
+
+html.eldenring .banner-lead { color: #dcd3bc; }
+
+html.eldenring .game-stage {
+  box-shadow: 0 0 0 1px rgba(var(--th-a-rgb), .4), 0 0 40px -10px rgba(var(--th-a-rgb), .4);
+}
+
+/* Alerte : « Site de grâce découvert », titre doré sur un long bandeau sombre */
+html.eldenring .secret-eldenring {
+  background:
+    linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, .75) 44%, rgba(0, 0, 0, .75) 56%, transparent 62%),
+    radial-gradient(60% 40% at 50% 50%, rgba(var(--th-a-rgb), .14), rgba(5, 4, 5, .9) 80%);
+  animation: elden-alert 1.9s ease both;
+}
+html.eldenring .secret-eldenring .secret-unlock-line {
+  color: var(--muted);
+  font-family: var(--font-elden);
+  letter-spacing: .28em;
+}
+html.eldenring .secret-eldenring .secret-unlock-title {
+  color: #f0d690;
+  font-size: clamp(30px, 6.5vw, 58px);
+  text-shadow: 0 0 22px rgba(var(--th-a-rgb), .9), 0 0 60px rgba(var(--th-a-rgb), .5);
+}
+
+@keyframes elden-alert {
+  0% { opacity: 0; }
+  22%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes elden-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
+@keyframes elden-fall {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 40px 260px, -30px 600px, 20px 320px, -40px 560px, 10px 480px; }
+}
+
+/* Le glitch est un effet cyberpunk : on le coupe ici */
+html.eldenring .glitch::before,
+html.eldenring .glitch::after { display: none; }
+
+html.eldenring ::selection { background: var(--yellow); color: #120e05; }
+
+html.eldenring .site-header.is-scrolled {
+  border-bottom-color: rgba(var(--th-a-rgb), .5);
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, .8);
+}
+
+html.eldenring .logo img,
+html.eldenring .brand img,
+html.eldenring .card-head img { filter: grayscale(1) sepia(1) saturate(1.4) brightness(1.1) drop-shadow(0 0 8px rgba(214, 178, 96, .5)); }
+
+html.eldenring .github-link:hover { background: rgba(var(--th-b-rgb), .14); }
+html.eldenring .about-seeking { background: rgba(var(--th-a-rgb), .08); }
+html.eldenring .timeline li:first-child::before { box-shadow: 0 0 14px rgba(var(--th-a-rgb), .9); }
+html.eldenring .contact-list a { border-bottom-color: rgba(var(--th-a-rgb), .5); }
+
+html.eldenring .status-dot {
+  box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7);
+  animation-name: pulse-eldenring;
+}
+
+@keyframes pulse-eldenring {
+  0% { box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(var(--th-a-rgb), 0); }
+}
+
+/* ---------- veille.css ---------- */
+
+html.eldenring .hud > div:nth-child(3) { border-left-color: var(--violet); }
+html.eldenring .hud > div:nth-child(3) dd { color: var(--violet); }
+
+html.eldenring .banner {
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(var(--th-a-rgb), .22), transparent 70%),
+    radial-gradient(50% 80% at 8% 100%, rgba(var(--th-b-rgb), .14), transparent 70%);
+}
+
+html.eldenring .field select:focus,
+html.eldenring .field input:focus { box-shadow: 0 0 0 2px rgba(var(--th-b-rgb), .45); }
+
+html.eldenring .step-num { -webkit-text-stroke-color: rgba(var(--th-a-rgb), .75); }
+
+html.eldenring .shard,
+html.eldenring .source-token { --accent-rgb: var(--th-b-rgb); }
+html.eldenring .shard[data-cat="cybersecurite"],
+html.eldenring .source-token[data-cat="cybersecurite"] { --accent-rgb: var(--th-c-rgb); }
+html.eldenring .shard[data-cat="developpement"],
+html.eldenring .source-token[data-cat="developpement"] { --accent-rgb: var(--th-a-rgb); }
+html.eldenring .shard[data-cat="infrastructure"],
+html.eldenring .source-token[data-cat="infrastructure"] { --accent-rgb: var(--th-bone-rgb); }
+
+/* Étiquette fixe, collée en bas à droite */
+html.eldenring::after {
+  content: "◇ RUNES  1 337 420";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 6px 18px 6px 30px;
+  background: linear-gradient(90deg, transparent, rgba(8, 7, 4, .92) 35%);
+  color: #ece2c6;
+  font-family: var(--font-elden);
+  font-size: 14px;
+  letter-spacing: .14em;
+}
+
+@media (max-width: 640px) {
+  html.eldenring::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.eldenring body::before,
+  html.eldenring body::after,
+  html.eldenring::before,
+  html.eldenring .status-dot,
+  html.eldenring .project-card,
+  html.eldenring .secret-eldenring { animation: none; }
+}

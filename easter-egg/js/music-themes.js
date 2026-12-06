@@ -364,6 +364,313 @@ function chatquipue(k, index, time, S) {
   }
 }
 
+/* =====================================================================================================
+   WILDS — 116 BPM, ré mineur. Morceau original d'ambiance « chasse aux monstres » : vent de sable, taiko,
+   cordes en ostinato, cuivres et cor héroïque. Aucune mélodie existante n'est reprise.
+   La tempête (1-4) · en marche (5-8) · la chasse (9-14) · le monstre est tombé (15-16)
+===================================================================================================== */
+const WILDS_CHORDS = [
+  { root: 38, notes: [62, 65, 69] },   // ré mineur
+  { root: 34, notes: [58, 62, 65] },   // si bémol
+  { root: 36, notes: [60, 64, 67] },   // do
+  { root: 38, notes: [62, 65, 69] },   // ré mineur
+  { root: 41, notes: [65, 69, 72] },   // fa
+  { root: 36, notes: [60, 64, 67] },   // do
+  { root: 34, notes: [58, 62, 65] },   // si bémol
+  { root: 33, notes: [61, 64, 69] }    // la majeur : la tension avant de reprendre
+];
+const WILDS_HORN = [                                                     // [pas, note, durée] sur 2 mesures
+  [[0, 69, 6], [6, 72, 2], [8, 74, 8], [16, 72, 4], [20, 69, 4], [24, 65, 8]],
+  [[0, 70, 6], [6, 69, 2], [8, 65, 8], [16, 62, 6], [24, 65, 8]],
+  [[0, 67, 6], [6, 69, 2], [8, 72, 8], [16, 76, 6], [24, 74, 8]],
+  [[0, 74, 12], [16, 69, 8], [24, 62, 8]],
+  [[0, 72, 6], [6, 74, 2], [8, 77, 8], [16, 76, 4], [20, 74, 4], [24, 72, 8]],
+  [[0, 76, 6], [6, 74, 2], [8, 72, 8], [16, 67, 6], [24, 72, 8]],
+  [[0, 74, 6], [6, 72, 2], [8, 70, 6], [14, 69, 2], [16, 65, 8], [24, 70, 8]],
+  [[0, 73, 12], [12, 76, 4], [16, 81, 16]]
+];
+const WILDS_STRINGS = [0, 2, 3, 4, 6, 8, 10, 11, 12, 14];               // pas joués par l'ostinato de cordes
+
+function wilds(k, index, time, S) {
+  const { bar, inBar } = bounds(index, 16);
+  const ci = Math.floor(bar / 2) % 8;
+  const chord = WILDS_CHORDS[ci];
+  const section = bar < 4 ? 0 : bar < 8 ? 1 : bar < 14 ? 2 : 3;
+
+  // nappe et bourdon grave sur 2 mesures
+  if (bar % 2 === 0 && inBar === 0) {
+    k.drone(k.midi(chord.root), time, S * 32, section === 0 ? 0.05 : 0.07);
+    for (const n of chord.notes) k.pad(k.midi(n - 12), time, S * 32, 0.012, 1.4, 1200);
+  }
+
+  // vent de sable : des rafales de bruit filtré, surtout au début
+  if (inBar === 0 && (section === 0 || bar % 2 === 0)) {
+    k.wind(time, S * (section === 0 ? 14 : 24), section === 0 ? 0.07 : 0.035, 600 + (bar % 4) * 160);
+  }
+
+  // taiko : la marche des chasseurs, avec un roulement en fin de phrase
+  if (section >= 1 && section <= 2) {
+    if (inBar === 0) k.taiko(time, 0.5, 56);
+    if (inBar === 6 || inBar === 8) k.taiko(time, 0.32, 62);
+    if (inBar === 11) k.taiko(time, 0.24, 68);
+    if (bar % 4 === 3 && inBar >= 12) k.taiko(time, 0.18 + (inBar - 12) * 0.07, 62 + (inBar - 12) * 2);
+  } else if (section === 0 && bar === 3 && inBar >= 8 && inBar % 2 === 0) {
+    k.taiko(time, 0.14 + (inBar - 8) * 0.04, 60);
+  }
+
+  // cordes : ostinato rapide sur les notes de l'accord
+  if (section >= 1 && section <= 2) {
+    const i = WILDS_STRINGS.indexOf(inBar);
+    if (i > -1) k.pluck(k.midi(chord.notes[i % 3] + (section === 2 ? 0 : -12)), time, S * 2, section === 2 ? 0.05 : 0.04, k.master);
+  }
+
+  // basse : fondamentale qui galope
+  if (section >= 1 && section <= 2 && (inBar === 0 || inBar === 3 || inBar === 8 || inBar === 11)) {
+    k.bassLP(k.midi(chord.root), time, S * 2.5, 0.16, 520);
+  }
+
+  // cuivres : accords plaqués sur la chasse
+  if (section === 2 && (inBar === 0 || inBar === 10)) {
+    k.stab(chord.notes.map((n) => k.midi(n - 12)), time, S * (inBar === 0 ? 5 : 3), 0.045, 1700);
+  }
+
+  // cor : le thème, discret en marche, en pleine voix pendant la chasse
+  if (section >= 1 && section <= 2) {
+    const local = (bar % 2) * STEPS + inBar;
+    for (const [at, n, len] of WILDS_HORN[ci]) {
+      if (at === local) k.lead(k.midi(n - (section === 1 ? 12 : 0)), time, S * len, section === 1 ? 0.07 : 0.1);
+    }
+  }
+  if (bar === 13 && inBar === 0) k.riser(time, S * 16);
+
+  // le monstre est tombé : un grand coup, puis l'accord qui s'éteint dans le vent
+  if (section === 3) {
+    if (bar === 14 && inBar === 0) {
+      k.impact(time);
+      k.taiko(time, 0.6, 52);
+      k.stab([62, 65, 69, 74].map((n) => k.midi(n - 12)), time, S * 14, 0.05, 1500);
+      k.lead(k.midi(74), time, S * 24, 0.09);
+    }
+    if (bar === 15 && inBar === 0) k.wind(time, S * 16, 0.06, 650);
+  }
+}
+
+/* =====================================================================================================
+   TERRARIA — 132 BPM, do majeur. Chiptune joyeux de début de partie : arpèges, basse en octaves, mélodie en carré.
+   Réveil (1-4) · exploration (5-12) · tout le monde dehors (13-16)
+===================================================================================================== */
+const TERRA_CHORDS = [
+  { root: 36, notes: [60, 64, 67] },   // do
+  { root: 43, notes: [55, 59, 62] },   // sol
+  { root: 45, notes: [57, 60, 64] },   // la mineur
+  { root: 41, notes: [53, 57, 60] }    // fa
+];
+const TERRA_LEAD = [
+  [[0, 72, 2], [2, 76, 2], [4, 79, 4], [8, 76, 2], [10, 79, 2], [12, 84, 4], [16, 83, 2], [18, 81, 2], [20, 79, 4], [24, 76, 4], [28, 74, 4]],
+  [[0, 74, 2], [2, 79, 2], [4, 83, 4], [8, 81, 2], [10, 79, 2], [12, 74, 4], [16, 71, 4], [20, 74, 4], [24, 79, 8]],
+  [[0, 76, 2], [2, 72, 2], [4, 69, 4], [8, 72, 2], [10, 76, 2], [12, 81, 4], [16, 79, 2], [18, 77, 2], [20, 76, 4], [24, 72, 8]],
+  [[0, 77, 4], [4, 76, 2], [6, 74, 2], [8, 72, 4], [12, 74, 4], [16, 76, 2], [18, 77, 2], [20, 79, 4], [24, 74, 4], [28, 71, 4]]
+];
+
+function terraria(k, index, time, S) {
+  const { bar, inBar } = bounds(index, 16);
+  const ci = Math.floor(bar / 2) % 4;
+  const chord = TERRA_CHORDS[ci];
+  const section = bar < 4 ? 0 : bar < 12 ? 1 : 2;
+
+  // arpège en carré, une note par double-croche paire
+  if (inBar % 2 === 0) {
+    const n = chord.notes[(inBar / 2) % 3] + (inBar >= 8 ? 12 : 0);
+    k.note(k.midi(n + 12), time, S * 1.2, "square", section === 0 ? 0.022 : 0.016, k.master, 0.003);
+  }
+
+  // basse en triangle qui saute d'octave
+  if (inBar % 4 === 0) k.note(k.midi(chord.root + (inBar % 8 === 4 ? 12 : 0)), time, S * 3, "triangle", 0.16, k.master, 0.004);
+
+  // batterie de jeu vidéo : grosse caisse légère, caisse claire, charleston
+  if (section >= 1) {
+    if (inBar === 0 || inBar === 8) k.kick(time, 0.45);
+    if (inBar === 4 || inBar === 12) k.snare(time, 0.1);
+    if (inBar % 2 === 1) k.hat(time, 0.025, 8000, 0.03);
+  }
+
+  // mélodie
+  if (section >= 1) {
+    const local = (bar % 2) * STEPS + inBar;
+    for (const [at, n, len] of TERRA_LEAD[ci]) {
+      if (at === local) k.note(k.midi(n + (section === 2 ? 12 : 0)), time, S * len * 0.9, "square", section === 2 ? 0.04 : 0.05, k.leadBus, 0.004);
+    }
+  }
+}
+
+/* =====================================================================================================
+   ELDEN RING — 66 BPM, ré mineur. Lent et solennel : orgue grave, chœur, harpe qui monte, une voix seule.
+   La brume (1-4) · la harpe (5-8) · l'Arbre-Monde (9-14) · retour au silence (15-16)
+===================================================================================================== */
+const ELDEN_CHORDS = [
+  { root: 38, notes: [62, 65, 69] },   // ré mineur
+  { root: 34, notes: [58, 62, 65] },   // si bémol
+  { root: 41, notes: [60, 65, 69] },   // fa
+  { root: 33, notes: [61, 64, 69] },   // la majeur
+  { root: 43, notes: [62, 67, 70] },   // sol mineur
+  { root: 38, notes: [62, 65, 69] },   // ré mineur
+  { root: 34, notes: [58, 62, 65] },   // si bémol
+  { root: 33, notes: [61, 64, 69] }    // la majeur
+];
+const ELDEN_VOICE = [                                                    // [pas, note, durée] sur 2 mesures
+  [[0, 74, 12], [12, 72, 4], [16, 69, 16]],
+  [[0, 70, 12], [12, 72, 4], [16, 74, 16]],
+  [[0, 77, 16], [16, 76, 8], [24, 72, 8]],
+  [[0, 73, 24], [24, 76, 8]],
+  [[0, 74, 12], [12, 79, 4], [16, 77, 16]],
+  [[0, 77, 8], [8, 76, 8], [16, 74, 16]],
+  [[0, 74, 8], [8, 72, 8], [16, 70, 8], [24, 69, 8]],
+  [[0, 73, 32]]
+];
+
+function eldenring(k, index, time, S) {
+  const { bar, inBar } = bounds(index, 16);
+  const ci = Math.floor(bar / 2) % 8;
+  const chord = ELDEN_CHORDS[ci];
+  const section = bar < 4 ? 0 : bar < 8 ? 1 : bar < 14 ? 2 : 3;
+
+  // orgue grave et chœur : longues notes qui se fondent
+  if (bar % 2 === 0 && inBar === 0) {
+    k.drone(k.midi(chord.root), time, S * 32, section === 3 ? 0.04 : 0.07);
+    for (const n of chord.notes) k.pad(k.midi(n), time, S * 32, section >= 2 ? 0.02 : 0.014, 2.2, 1600);
+  }
+
+  // harpe : l'accord égrené vers le haut, au début de chaque mesure
+  if (section >= 1 && section <= 2 && inBar < 12 && inBar % 2 === 0) {
+    const i = inBar / 2;
+    const n = chord.notes[i % 3] + 12 * Math.floor(i / 3);
+    k.pluck(k.midi(n), time, S * 6, 0.04, k.leadBus);
+  }
+
+  // une cloche lointaine sur le premier temps des phrases
+  if (bar % 4 === 0 && inBar === 0 && section <= 2) k.bright(k.midi(chord.notes[2] + 12), time, S * 12, 0.025);
+
+  // la voix : seulement quand l'Arbre-Monde apparaît
+  if (section === 2) {
+    const local = (bar % 2) * STEPS + inBar;
+    for (const [at, n, len] of ELDEN_VOICE[ci]) {
+      if (at === local) k.lead(k.midi(n), time, S * len, 0.09);
+    }
+  }
+
+  // un coup de timbale grave qui annonce la voix, puis qui la referme
+  if ((bar === 7 && inBar === 12) || (bar === 14 && inBar === 0)) k.taiko(time, 0.4, 46);
+}
+
+/* =====================================================================================================
+   BALATRO — 100 BPM, la mineur. Lounge hypnotique : piano électrique, basse qui groove, une mélodie qui ondule.
+   Le croupier mélange (1-4) · on joue (5-12) · la main finale (13-16)
+===================================================================================================== */
+const BALA_CHORDS = [
+  { root: 33, notes: [60, 64, 67, 71] },   // la mineur 9
+  { root: 38, notes: [60, 65, 69, 72] },   // ré mineur 7
+  { root: 41, notes: [57, 60, 64, 69] },   // fa majeur 7
+  { root: 40, notes: [56, 59, 62, 68] }    // mi 7
+];
+const BALA_BASS = [[0, 0], [3, 12], [6, 0], [8, 7], [10, 12], [14, 10]];   // [pas, intervalle]
+const BALA_LEAD = [
+  [[0, 76, 6], [8, 79, 4], [12, 76, 4], [16, 74, 8], [26, 72, 6]],
+  [[0, 77, 6], [8, 76, 4], [12, 74, 4], [16, 72, 12]],
+  [[0, 72, 4], [4, 76, 4], [8, 81, 8], [16, 79, 6], [24, 76, 8]],
+  [[0, 80, 8], [8, 77, 4], [12, 74, 4], [16, 71, 16]]
+];
+
+function balatro(k, index, time, S) {
+  const { bar, inBar } = bounds(index, 16);
+  const ci = Math.floor(bar / 2) % 4;
+  const chord = BALA_CHORDS[ci];
+  const section = bar < 4 ? 0 : bar < 12 ? 1 : 2;
+
+  // piano électrique : accord syncopé
+  if (inBar === 0 || inBar === 6 || (inBar === 12 && bar % 2 === 1)) {
+    chord.notes.forEach((n, i) => k.epiano(k.midi(n), time + i * 0.01, S * (inBar === 0 ? 5 : 3), 0.035, k.master));
+  }
+
+  // basse qui groove
+  for (const [at, iv] of BALA_BASS) {
+    if (at === inBar) k.bassLP(k.midi(chord.root + iv), time, S * 1.8, section === 0 ? 0.12 : 0.17, 650);
+  }
+
+  // batterie feutrée
+  if (section >= 1) {
+    if (inBar === 0 || inBar === 7 || inBar === 10) k.kick(time, 0.5);
+    if (inBar === 4 || inBar === 12) k.hat(time, 0.07, 1800, 0.08, "bandpass");
+    if (inBar % 2 === 0) k.hat(time, inBar % 4 === 2 ? 0.035 : 0.02, 7500, 0.04);
+  } else if (inBar % 4 === 2) {
+    k.hat(time, 0.02, 7500, 0.04);
+  }
+
+  // mélodie qui ondule (petits glissandos), un peu plus haut pour la main finale
+  if (section >= 1) {
+    const local = (bar % 2) * STEPS + inBar;
+    for (const [at, n, len] of BALA_LEAD[ci]) {
+      if (at === local) {
+        const f = k.midi(n + (section === 2 ? 12 : 0));
+        k.glide("triangle", f * 0.97, f * 1.01, f, time, S * len, section === 2 ? 0.045 : 0.055, k.leadBus, 2400);
+      }
+    }
+  }
+}
+
+/* =====================================================================================================
+   DEAD CELLS — 132 BPM, mi mineur. Rapide et nerveux : cordes en ostinato, basse qui pousse, batterie, thème héroïque.
+   Réveil dans la cellule (1-4) · la course (5-12) · le boss (13-16)
+===================================================================================================== */
+const CELLS_CHORDS = [
+  { root: 40, notes: [64, 67, 71] },   // mi mineur
+  { root: 36, notes: [60, 64, 67] },   // do
+  { root: 38, notes: [62, 66, 69] },   // ré
+  { root: 35, notes: [59, 62, 66] }    // si mineur
+];
+const CELLS_OSTINATO = [0, 1, 2, 1, 0, 1, 2, 1, 0, 2, 1, 2, 0, 1, 2, 1];   // indice de la note de l'accord, pas par pas
+const CELLS_LEAD = [
+  [[0, 76, 4], [4, 79, 4], [8, 83, 6], [14, 81, 2], [16, 79, 8], [24, 76, 8]],
+  [[0, 72, 4], [4, 76, 4], [8, 79, 6], [14, 81, 2], [16, 79, 4], [20, 76, 4], [24, 72, 8]],
+  [[0, 74, 4], [4, 78, 4], [8, 81, 6], [14, 83, 2], [16, 86, 8], [24, 81, 8]],
+  [[0, 83, 8], [8, 81, 4], [12, 78, 4], [16, 71, 16]]
+];
+
+function deadcells(k, index, time, S) {
+  const { bar, inBar } = bounds(index, 16);
+  const ci = Math.floor(bar / 2) % 4;
+  const chord = CELLS_CHORDS[ci];
+  const section = bar < 4 ? 0 : bar < 12 ? 1 : 2;
+
+  // cordes en ostinato : une note par double-croche
+  const n = chord.notes[CELLS_OSTINATO[inBar]] + (section === 2 && inBar % 4 === 3 ? 12 : 0);
+  k.pluck(k.midi(n), time, S * 1.4, section === 0 ? 0.035 : 0.045, k.master);
+
+  // basse en croches, qui pousse
+  if (section >= 1 && inBar % 2 === 0) k.bassLP(k.midi(chord.root + (inBar % 8 === 6 ? 12 : 0)), time, S * 1.6, 0.17, 600);
+
+  // batterie
+  if (section >= 1) {
+    if (inBar % 4 === 0 || (section === 2 && inBar === 14)) k.kick(time, 0.7);
+    if (inBar === 4 || inBar === 12) k.snare(time, 0.16);
+    k.hat(time, inBar % 2 ? 0.018 : 0.03, 8500, 0.03);
+  } else if (bar === 3 && inBar >= 8) {
+    k.snare(time, 0.04 + (inBar - 8) * 0.015);
+  }
+
+  // accents de cuivres sur le boss
+  if (section === 2 && (inBar === 0 || inBar === 10)) k.stab(chord.notes.map((x) => k.midi(x - 12)), time, S * 3, 0.05, 2000);
+  if (bar === 11 && inBar === 0) k.riser(time, S * 16);
+  if (bar === 12 && inBar === 0) k.impact(time);
+
+  // thème héroïque
+  if (section >= 1) {
+    const local = (bar % 2) * STEPS + inBar;
+    for (const [at, note, len] of CELLS_LEAD[ci]) {
+      if (at === local) k.lead(k.midi(note - (section === 1 ? 12 : 0)), time, S * len, section === 1 ? 0.075 : 0.095);
+    }
+  }
+}
+
 /* ===================================================================================================== */
 
 export const THEME_TRACKS = {
@@ -372,5 +679,10 @@ export const THEME_TRACKS = {
   afterlife:  { bpm: 92,  bars: 16, fx: { trim: 0.8,  feedback: 0.35, wet: 0.3,  reverb: 0.45 }, play: afterlife },
   braindance: { bpm: 100, bars: 16, fx: { trim: 0.6,  feedback: 0.5,  wet: 0.5,  reverb: 0.55 }, play: braindance },
   dogtown:    { bpm: 98,  bars: 16, fx: { trim: 0.6,  feedback: 0.4,  wet: 0.35, reverb: 0.3 },  play: dogtown },
-  chatquipue: { bpm: 140, bars: 24, fx: { trim: 1.0,  feedback: 0.3,  wet: 0.25, reverb: 0.15 }, play: chatquipue }
+  chatquipue: { bpm: 140, bars: 24, fx: { trim: 1.0,  feedback: 0.3,  wet: 0.25, reverb: 0.15 }, play: chatquipue },
+  wilds:      { bpm: 116, bars: 16, fx: { trim: 0.65, feedback: 0.3,  wet: 0.3,  reverb: 0.5 },  play: wilds },
+  terraria:   { bpm: 132, bars: 16, fx: { trim: 0.8,  feedback: 0.2,  wet: 0.15, reverb: 0.15 }, play: terraria },
+  eldenring:  { bpm: 66,  bars: 16, fx: { trim: 0.6,  feedback: 0.4,  wet: 0.4,  reverb: 0.7 },  play: eldenring },
+  balatro:    { bpm: 100, bars: 16, fx: { trim: 0.75, feedback: 0.35, wet: 0.3,  reverb: 0.35 }, play: balatro },
+  deadcells:  { bpm: 132, bars: 16, fx: { trim: 0.6,  feedback: 0.25, wet: 0.2,  reverb: 0.25 }, play: deadcells }
 };

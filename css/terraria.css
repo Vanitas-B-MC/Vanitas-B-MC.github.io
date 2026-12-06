@@ -1,0 +1,290 @@
+/* =========================================================
+   MODE TERRARIA — easter egg (taper « terraria » sur le site)
+   Une nuit dans un monde Terraria : ciel bleu nuit étoilé, lune, et en bas de l'écran une bande de terrain
+   en pixels (herbe, terre, pierre). Les panneaux deviennent des emplacements d'inventaire bleus translucides,
+   les textes ont le contour noir des bulles du jeu, et l'or des pièces sert d'accent.
+
+   Tout est limité à html.terraria : sans cette classe, rien ne change.
+   Pas de police téléchargée : on utilise des polices déjà présentes sur l'ordinateur.
+========================================================= */
+
+html.terraria {
+  --bg: #0b1230;
+  --surface: #1a2560;
+  --surface-2: #24317a;
+  --line: #2d3b85;
+  --line-strong: #0a0e26;
+
+  --text: #ffffff;
+  --muted: #c3cbf0;
+
+  --yellow: #ffd94a;   /* or des pièces : l'accent principal */
+  --cyan: #63d24c;     /* vert de l'herbe */
+  --pink: #e8553f;     /* rouge des cœurs de vie */
+  --hot: #ffd94a;
+  --blue: #63d24c;
+  --violet: #7aa8ff;   /* bleu du mana */
+
+  --th-a-rgb: 255, 217, 74;
+  --th-b-rgb: 99, 210, 76;
+  --th-c-rgb: 232, 85, 63;
+  --th-bone-rgb: 255, 255, 255;
+
+  --font-terraria: "Trebuchet MS", "Andy", "Comic Sans MS", Verdana, sans-serif;
+  --outline: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 2px 0 0 #000, 0 2px 0 #000;
+
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+/* Ciel de nuit : dégradé bleu, étoiles en pixels carrés, et une lune pleine en haut à droite */
+html.terraria body::before {
+  background:
+    radial-gradient(circle at 84% 14%, #fffbe0 0 34px, rgba(255, 251, 224, .25) 36px, transparent 90px),
+    linear-gradient(#fff 0 0) 12% 18% / 3px 3px no-repeat,
+    linear-gradient(#fff 0 0) 32% 9% / 2px 2px no-repeat,
+    linear-gradient(#fff 0 0) 47% 27% / 3px 3px no-repeat,
+    linear-gradient(#fff 0 0) 63% 12% / 2px 2px no-repeat,
+    linear-gradient(#cfe0ff 0 0) 72% 33% / 2px 2px no-repeat,
+    linear-gradient(#fff 0 0) 22% 40% / 2px 2px no-repeat,
+    linear-gradient(#fff6c0 0 0) 92% 44% / 3px 3px no-repeat,
+    linear-gradient(#fff 0 0) 6% 58% / 2px 2px no-repeat,
+    linear-gradient(#fff 0 0) 55% 52% / 2px 2px no-repeat,
+    linear-gradient(180deg, #050a22 0%, #0d1a4a 55%, #1d3a7a 100%);
+  animation: terraria-twinkle 4s steps(2, end) infinite;
+}
+
+/* Le sol en pixels, collé en bas : herbe, terre, pierre (blocs de 16 px) */
+html.terraria::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .18) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(rgba(0, 0, 0, .18) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #4fbf3a 0 8px, #2e8a25 8px 16px, #8a5a32 16px 40px, #6c4426 40px 48px, #6f6f78 48px 64px);
+  box-shadow: 0 -2px 0 #1e5c18;
+}
+
+html.terraria body::after {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 10, .55) 100%);
+}
+
+html.terraria body { padding-bottom: 64px; }
+
+/* Titres : contour noir épais, comme les textes du jeu */
+html.terraria .hero-name,
+html.terraria .arcade-title,
+html.terraria .vtitle,
+html.terraria .section-heading h2,
+html.terraria .game-title,
+html.terraria .overlay-title,
+html.terraria .secret-unlock-title {
+  font-family: var(--font-terraria);
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-shadow: var(--outline);
+}
+
+html.terraria .hero-name,
+html.terraria .arcade-title,
+html.terraria .vtitle { text-shadow: 3px 3px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 3px 0 0 #000, 0 3px 0 #000; }
+
+html.terraria .section-heading h2 { text-transform: none; }
+
+html.terraria .section-number {
+  clip-path: none;
+  border-radius: 6px;
+  border: 2px solid #0a0e26;
+  color: #1a1405;
+}
+
+/* Menu : texte qui grossit et devient jaune au survol, comme le menu principal du jeu */
+html.terraria .main-nav a {
+  font-family: var(--font-terraria);
+  text-transform: none;
+  letter-spacing: .02em;
+  color: #fff;
+  text-shadow: var(--outline);
+  transition: color .15s ease, transform .15s ease;
+}
+html.terraria .main-nav a::after { display: none; }
+html.terraria .main-nav a:hover,
+html.terraria .main-nav a.is-active { color: var(--yellow); transform: scale(1.12); }
+
+/* Panneaux : emplacements d'inventaire bleus, coins arrondis, bord sombre */
+html.terraria .chamfer {
+  --cut: 0px;
+  clip-path: none;
+  border-radius: 10px;
+  background: #0a0e26;
+}
+html.terraria .chamfer::before {
+  clip-path: none;
+  border-radius: 8px;
+  inset: 2px;
+  background: linear-gradient(180deg, rgba(63, 81, 181, .86), rgba(38, 50, 130, .9));
+}
+
+html.terraria .button {
+  --cut: 0px;
+  clip-path: none;
+  border-radius: 8px;
+  border: 2px solid #0a0e26;
+  font-family: var(--font-terraria);
+  text-shadow: var(--outline);
+  color: #fff;
+}
+html.terraria .button-primary { background: linear-gradient(180deg, #ffe680, #e0a91c); color: #fff; }
+html.terraria .button-primary:hover { background: linear-gradient(180deg, #8ef06f, #3d9a2a); }
+html.terraria .button-secondary::before { clip-path: none; border-radius: 6px; background: rgba(38, 50, 130, .9); }
+html.terraria .button-secondary:hover { background: #0a0e26; color: var(--yellow); }
+
+html.terraria .skill-tag,
+html.terraria .chip,
+html.terraria .tags li {
+  border: 2px solid #0a0e26;
+  border-radius: 6px;
+  background: rgba(63, 81, 181, .8);
+  color: #fff;
+}
+html.terraria .skill-tag:hover { border-color: var(--yellow); color: var(--yellow); }
+
+html.terraria .profile-card,
+html.terraria .terminal { filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35)); }
+
+/* Projets : au survol, l'emplacement s'illumine comme l'objet sélectionné dans l'inventaire */
+html.terraria .project:hover { filter: drop-shadow(0 0 12px rgba(var(--th-a-rgb), .55)); }
+html.terraria .project:hover .project-card { background: var(--yellow); }
+html.terraria .project:hover .project-card::before { background: linear-gradient(180deg, rgba(90, 110, 220, .95), rgba(55, 70, 170, .95)); }
+html.terraria .project:hover .project-card,
+html.terraria .project:hover .project-card p,
+html.terraria .project:hover .project-card h3,
+html.terraria .project:hover .project-status,
+html.terraria .project:hover .project-index,
+html.terraria .project:hover .project-category,
+html.terraria .project:hover .project-link,
+html.terraria .project:hover .project-card .tags li { color: #fff; }
+
+html.terraria .banner-lead { color: #e2e7ff; }
+
+html.terraria .game-stage {
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px #0a0e26, 0 0 0 5px rgba(63, 81, 181, .8), 0 12px 30px -10px rgba(0, 0, 0, .8);
+}
+
+/* Alerte : le texte violet des boss qui se réveillent */
+html.terraria .secret-terraria {
+  background: radial-gradient(70% 60% at 50% 50%, rgba(80, 60, 160, .35), rgba(5, 10, 34, .96) 75%);
+  animation: terraria-alert 1.9s ease both;
+}
+html.terraria .secret-terraria .secret-unlock-line {
+  color: #c88cff;
+  font-family: var(--font-terraria);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: none;
+  text-shadow: var(--outline);
+}
+html.terraria .secret-terraria .secret-unlock-title { color: #8ef06f; text-transform: none; }
+
+@keyframes terraria-alert {
+  0% { opacity: 0; transform: scale(.9); }
+  10% { opacity: 1; transform: scale(1.04); }
+  16%, 82% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+@keyframes terraria-twinkle { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.12); } }
+
+/* Le glitch est un effet cyberpunk : on le coupe ici */
+html.terraria .glitch::before,
+html.terraria .glitch::after { display: none; }
+
+html.terraria ::selection { background: var(--yellow); color: #1a1405; }
+
+html.terraria .site-header.is-scrolled {
+  border-bottom-color: rgba(var(--th-a-rgb), .5);
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, .8);
+}
+
+html.terraria .logo img,
+html.terraria .brand img,
+html.terraria .card-head img { filter: grayscale(1) sepia(1) hue-rotate(5deg) saturate(3) brightness(1.1) drop-shadow(0 0 0 #000) drop-shadow(2px 2px 0 #000); }
+
+html.terraria .github-link:hover { background: rgba(var(--th-b-rgb), .14); }
+html.terraria .about-seeking { background: rgba(var(--th-a-rgb), .08); }
+html.terraria .timeline li:first-child::before { box-shadow: 0 0 14px rgba(var(--th-a-rgb), .9); }
+html.terraria .contact-list a { border-bottom-color: rgba(var(--th-a-rgb), .5); }
+
+html.terraria .status-dot {
+  box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7);
+  animation-name: pulse-terraria;
+}
+
+@keyframes pulse-terraria {
+  0% { box-shadow: 0 0 0 0 rgba(var(--th-a-rgb), .7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(var(--th-a-rgb), 0); }
+}
+
+/* ---------- veille.css ---------- */
+
+html.terraria .hud > div:nth-child(3) { border-left-color: var(--violet); }
+html.terraria .hud > div:nth-child(3) dd { color: var(--violet); }
+
+html.terraria .banner {
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(var(--th-a-rgb), .22), transparent 70%),
+    radial-gradient(50% 80% at 8% 100%, rgba(var(--th-b-rgb), .14), transparent 70%);
+}
+
+html.terraria .field select:focus,
+html.terraria .field input:focus { box-shadow: 0 0 0 2px rgba(var(--th-b-rgb), .45); }
+
+html.terraria .step-num { -webkit-text-stroke-color: rgba(var(--th-a-rgb), .75); }
+
+html.terraria .shard,
+html.terraria .source-token { --accent-rgb: var(--th-b-rgb); }
+html.terraria .shard[data-cat="cybersecurite"],
+html.terraria .source-token[data-cat="cybersecurite"] { --accent-rgb: var(--th-c-rgb); }
+html.terraria .shard[data-cat="developpement"],
+html.terraria .source-token[data-cat="developpement"] { --accent-rgb: var(--th-a-rgb); }
+html.terraria .shard[data-cat="infrastructure"],
+html.terraria .source-token[data-cat="infrastructure"] { --accent-rgb: var(--th-bone-rgb); }
+
+/* Étiquette fixe, collée en bas à droite */
+html.terraria::after {
+  content: "LE GUIDE : « TU AS ESSAYÉ DE TAPER SECRETS ? »";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 5px 12px;
+  background: rgba(40, 52, 120, .85);
+  border: 2px solid #0b0f2a;
+  border-radius: 6px 0 0 0;
+  color: #fff;
+  font-family: var(--font-terraria);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  bottom: 70px;
+}
+
+@media (max-width: 640px) {
+  html.terraria::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.terraria body::before,
+  html.terraria body::after,
+  html.terraria::before,
+  html.terraria .status-dot,
+  html.terraria .project-card,
+  html.terraria .secret-terraria { animation: none; }
+}

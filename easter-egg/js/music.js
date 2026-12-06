@@ -26,6 +26,11 @@ export const STATIONS = [
   { id: "braindance", name: "Souvenirs d'un autre", desc: "Flou, rêveur, plein d'écho.", bpm: 100, secret: "theme-braindance" },
   { id: "dogtown", name: "Sans foi ni loi", desc: "Rugueux et poussiéreux.", bpm: 98, secret: "theme-dogtown" },
   { id: "chatquipue", name: "Ballade du chat qui pue", desc: "Absurde, rapide, et ça sent fort.", bpm: 140, secret: "theme-chatquipue" },
+  { id: "wilds", name: "Chant des plaines", desc: "Cuivres héroïques, taiko et vent de sable.", bpm: 116, secret: "theme-wilds" },
+  { id: "terraria", name: "Premier jour", desc: "Chiptune joyeux, pioche à la main.", bpm: 132, secret: "theme-terraria" },
+  { id: "eldenring", name: "Lumière de l'Arbre", desc: "Lent et solennel : orgue, harpe et chœur.", bpm: 66, secret: "theme-eldenring" },
+  { id: "balatro", name: "Table de minuit", desc: "Lounge hypnotique, basse qui groove.", bpm: 100, secret: "theme-balatro" },
+  { id: "deadcells", name: "Run sans fin", desc: "Rapide et nerveux : cordes, basse, batterie.", bpm: 132, secret: "theme-deadcells" },
 ];
 let station = (() => { try { const s = JSON.parse(localStorage.getItem("mc-music") || "{}").station; return STATIONS.some((x) => x.id === s) ? s : "auto"; } catch { return "auto"; } })();
 // Morceau joué : celui de la station choisie, ou celui du thème actif en mode « auto ».
@@ -227,6 +232,24 @@ export function createMusic() {
     src.stop(time + length + 0.1);
   }
 
+  // Rafale de vent : un souffle de bruit qui monte puis retombe, avec un filtre qui balaie (thème Wilds).
+  function wind(time, length, gain = 0.05, freq = 700) {
+    const src = noiseSource();
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 2.5;
+    filter.frequency.setValueAtTime(freq * 0.6, time);
+    filter.frequency.exponentialRampToValueAtTime(freq * 1.6, time + length * 0.5);
+    filter.frequency.exponentialRampToValueAtTime(freq * 0.7, time + length);
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(0.0001, time);
+    amp.gain.exponentialRampToValueAtTime(gain, time + length * 0.45);
+    amp.gain.exponentialRampToValueAtTime(0.0001, time + length);
+    src.connect(filter).connect(amp).connect(master);
+    src.start(time);
+    src.stop(time + length + 0.05);
+  }
+
   // Choc : grosse caisse à fond + un grondement de bruit qui s'éteint lentement.
   function impact(time) {
     kick(time, 1);
@@ -377,7 +400,7 @@ export function createMusic() {
 
   // Trousse transmise aux morceaux de music-themes.js.
   const kit = {
-    midi, note, lead, bright, kick, hat, drone, riser, impact, pad, snare, taiko, stab, epiano, bassLP, pluck, glide,
+    midi, note, lead, bright, kick, hat, drone, riser, impact, wind, pad, snare, taiko, stab, epiano, bassLP, pluck, glide,
     get leadBus() { return leadBus; },
     get master() { return master; }
   };

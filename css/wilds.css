@@ -1,0 +1,368 @@
+/* =========================================================
+   MODE WILDS — easter egg (taper « wilds » sur le site)
+   Inspiré de l'interface de Monster Hunter Wilds : menus sombres et translucides couleur olive,
+   texte crème, barre de sélection vert-lime avec une petite lueur dorée, cadres de parchemin
+   façon carnet de terrain, et une tempête de sable qui balaie l'écran en fond.
+
+   Tout est limité à html.wilds : sans cette classe, rien ne change.
+   Même principe que les autres thèmes : on remplace les variables de couleur du site,
+   puis on corrige ce qui est écrit en dur dans style.css et veille.css.
+   Pas de police téléchargée : les titres utilisent une police à empattements déjà présente sur l'ordinateur.
+========================================================= */
+
+html.wilds {
+  --bg: #12110b;
+  --surface: #1c1a11;
+  --surface-2: #26231a;
+  --line: #3a3624;
+  --line-strong: #8c7d48;
+
+  --text: #f0e6c6;
+  --muted: #b5a983;
+
+  /* rôles repris des thèmes (index : yellow/cyan/pink, veille : hot/blue/violet) */
+  --yellow: #e0c169;   /* or des cadres et des titres : l'accent principal */
+  --cyan: #b4c95c;     /* vert-lime de la barre de sélection */
+  --pink: #c8603d;     /* rouge rouille des bandeaux du carnet */
+  --hot: #e0c169;
+  --blue: #b4c95c;
+  --violet: #d68f4f;
+
+  --th-a-rgb: 224, 193, 105;
+  --th-b-rgb: 180, 201, 92;
+  --th-c-rgb: 200, 96, 61;
+  --th-bone-rgb: 240, 230, 198;
+  --parchment: #e9dcb4;
+  --leather: #4a3220;
+
+  --font-wilds: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, serif;
+
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+/* Fond : ciel de sable, sol plus sombre, et un grand sceau gravé en filigrane à gauche (comme le menu du jeu) */
+html.wilds body::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23e0c169' stroke-opacity='.09'%3E%3Ccircle cx='100' cy='100' r='97'/%3E%3Ccircle cx='100' cy='100' r='90' stroke-dasharray='1 5'/%3E%3Ccircle cx='100' cy='100' r='72'/%3E%3Cpath d='M100 3v30M100 167v30M3 100h30M167 100h30M31 31l21 21M148 148l21 21M169 31l-21 21M52 148l-21 21'/%3E%3Cpath d='M100 40c22 14 22 46 0 60c-22 14-22 46 0 60M40 100c14-22 46-22 60 0c14 22 46 22 60 0'/%3E%3Ccircle cx='100' cy='100' r='16'/%3E%3C/g%3E%3C/svg%3E") -14vmin 50% / 74vmin 74vmin no-repeat,
+    radial-gradient(70vw 40vh at 70% 0%, rgba(214, 190, 128, .2), transparent 70%),
+    radial-gradient(90vw 50vh at 50% 110%, rgba(60, 46, 24, .65), transparent 70%),
+    linear-gradient(180deg, #2a261a 0%, #1a180f 45%, #100f09 100%);
+  animation: wilds-sky 14s ease-in-out infinite;
+}
+
+/* Écran : pas de lignes de balayage ici, seulement une brume chaude et une vignette */
+html.wilds body::after {
+  background:
+    linear-gradient(180deg, rgba(214, 190, 128, .05), transparent 40%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(10, 8, 3, .6) 100%);
+}
+
+/* Tempête de sable : des grains qui filent en travers de l'écran, sous le contenu */
+html.wilds::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(240, 220, 160, .5), transparent 60%),
+    radial-gradient(1px 1px at 70% 60%, rgba(240, 220, 160, .45), transparent 60%),
+    radial-gradient(1.5px 1px at 45% 85%, rgba(240, 220, 160, .4), transparent 60%),
+    radial-gradient(1px 1px at 85% 15%, rgba(240, 220, 160, .35), transparent 60%),
+    radial-gradient(60% 18% at 30% 40%, rgba(200, 170, 110, .07), transparent 70%),
+    radial-gradient(50% 14% at 70% 70%, rgba(200, 170, 110, .06), transparent 70%);
+  background-size: 140px 90px, 190px 120px, 230px 150px, 110px 80px, 100% 100%, 100% 100%;
+  transform: rotate(-8deg);
+  animation: wilds-sand 9s linear infinite;
+}
+
+/* Étiquette fixe, collée en bas à droite : la quête en cours */
+html.wilds::after {
+  content: "◈ QUÊTE EN COURS · PORTFOLIO ★★★ · 50:00";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 5px 14px 5px 16px;
+  background: linear-gradient(90deg, rgba(18, 17, 11, .6), rgba(18, 17, 11, .94) 30%);
+  border-top: 1px solid var(--line-strong);
+  color: var(--text);
+  font-family: var(--font-wilds);
+  font-size: 11px;
+  letter-spacing: .18em;
+  opacity: .9;
+}
+
+/* ---------- Titres : police à empattements, or doux ---------- */
+
+html.wilds .hero-name,
+html.wilds .arcade-title,
+html.wilds .vtitle,
+html.wilds .section-heading h2,
+html.wilds .game-title,
+html.wilds .overlay-title,
+html.wilds .secret-unlock-title {
+  font-family: var(--font-wilds);
+  letter-spacing: .03em;
+}
+
+html.wilds .hero-name,
+html.wilds .arcade-title,
+html.wilds .vtitle {
+  color: var(--text);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 26px rgba(var(--th-a-rgb), .35);
+}
+
+html.wilds .game-title,
+html.wilds .overlay-title {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 16px rgba(var(--th-a-rgb), .3);
+}
+
+html.wilds .section-heading h2 {
+  text-transform: none;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
+}
+
+/* Le glitch est un effet cyberpunk : on le coupe ici */
+html.wilds .glitch::before,
+html.wilds .glitch::after { display: none; }
+
+/* Numéro de section : une petite plaque dorée, coins arrondis */
+html.wilds .section-number {
+  clip-path: none;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ecd48a, #b8973f);
+  color: #231a0b;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 12px rgba(var(--th-a-rgb), .25);
+}
+
+html.wilds ::selection {
+  background: var(--cyan);
+  color: #141207;
+}
+
+/* ---------- Menu : la barre de sélection du jeu ---------- */
+
+html.wilds .site-header.is-scrolled {
+  border-bottom-color: rgba(var(--th-a-rgb), .45);
+  box-shadow: 0 6px 28px -12px rgba(0, 0, 0, .8);
+}
+
+html.wilds .main-nav a {
+  padding: 6px 14px 6px 26px;
+  font-family: var(--font-wilds);
+  text-transform: none;
+  letter-spacing: .06em;
+  transition: color .2s ease, background .2s ease;
+}
+
+html.wilds .main-nav a::after { display: none; }
+
+/* La petite lueur ronde à gauche de l'élément choisi */
+html.wilds .main-nav a::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff7c8, #e8d061 55%, #8a7a22);
+  box-shadow: 0 0 8px 2px rgba(var(--th-a-rgb), .7);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+html.wilds .main-nav a:hover,
+html.wilds .main-nav a.is-active {
+  color: #fffbe6;
+  background: linear-gradient(90deg, rgba(150, 175, 50, .8), rgba(150, 175, 50, .35) 70%, rgba(150, 175, 50, 0));
+}
+
+html.wilds .main-nav a:hover::before,
+html.wilds .main-nav a.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Logo (une image jaune et cyan) : passé à l'or, avec un halo */
+html.wilds .logo img,
+html.wilds .brand img,
+html.wilds .card-head img {
+  filter: grayscale(1) sepia(1) saturate(1.8) brightness(1.05) drop-shadow(0 0 6px rgba(var(--th-a-rgb), .4));
+}
+
+html.wilds .logo:hover img,
+html.wilds .brand:hover img {
+  filter: grayscale(1) sepia(1) saturate(1.8) brightness(1.15) drop-shadow(0 0 12px rgba(var(--th-a-rgb), .8));
+}
+
+html.wilds .github-link:hover {
+  background: rgba(var(--th-b-rgb), .14);
+}
+
+/* ---------- Cadres : coins moins tranchants, fonds translucides ---------- */
+
+html.wilds .chamfer { --cut: 8px; }
+html.wilds .chamfer::before { background: rgba(28, 26, 17, .9); }
+
+html.wilds .button { --cut: 0px; border-radius: 2px; font-family: var(--font-wilds); letter-spacing: .08em; }
+
+html.wilds .button-primary {
+  background: linear-gradient(180deg, #ecd48a, #b8973f);
+  color: #1f170a;
+  box-shadow: 0 0 18px -4px rgba(var(--th-a-rgb), .7);
+}
+
+html.wilds .button-primary:hover {
+  background: linear-gradient(90deg, #a6c043, #7f9a2c);
+  color: #fffbe6;
+}
+
+html.wilds .about-seeking {
+  background: rgba(var(--th-a-rgb), .08);
+}
+
+html.wilds .timeline li:first-child::before {
+  box-shadow: 0 0 14px rgba(var(--th-a-rgb), .9);
+}
+
+html.wilds .skill-tag { border-left-color: var(--yellow); }
+
+html.wilds .profile-card,
+html.wilds .terminal {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
+}
+
+/* Projets : au survol, la carte devient une page du carnet de terrain (parchemin, bandeau rouille) */
+html.wilds .project:hover {
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .6));
+}
+
+html.wilds .project:hover .project-card {
+  background: var(--leather);
+}
+
+html.wilds .project:hover .project-card::before {
+  background:
+    linear-gradient(180deg, rgba(200, 96, 61, .9) 0 4px, transparent 4px),
+    radial-gradient(120% 90% at 50% 40%, #efe4c0, var(--parchment) 60%, #d6c493);
+}
+
+/* Encre brune plutôt que noir pur sur le parchemin */
+html.wilds .project:hover .project-card,
+html.wilds .project:hover .project-card p,
+html.wilds .project:hover .project-card h3,
+html.wilds .project:hover .project-status,
+html.wilds .project:hover .project-index,
+html.wilds .project:hover .project-category,
+html.wilds .project:hover .project-link,
+html.wilds .project:hover .project-card .tags li { color: #2b1d0f; }
+
+html.wilds .contact-list a {
+  border-bottom-color: rgba(var(--th-a-rgb), .5);
+}
+
+html.wilds .status-dot {
+  box-shadow: 0 0 0 0 rgba(var(--th-b-rgb), .7);
+  animation-name: pulse-wilds;
+}
+
+@keyframes pulse-wilds {
+  0% { box-shadow: 0 0 0 0 rgba(var(--th-b-rgb), .7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(var(--th-b-rgb), 0); }
+}
+
+/* ---------- veille.css ---------- */
+
+html.wilds .hud > div:nth-child(3) { border-left-color: var(--violet); }
+html.wilds .hud > div:nth-child(3) dd { color: var(--violet); }
+
+html.wilds .banner {
+  background:
+    radial-gradient(60% 90% at 88% 15%, rgba(var(--th-a-rgb), .2), transparent 70%),
+    radial-gradient(50% 80% at 8% 100%, rgba(var(--th-b-rgb), .14), transparent 70%);
+}
+
+html.wilds .banner-lead { color: #e6dcbc; }
+
+html.wilds .field select:focus,
+html.wilds .field input:focus {
+  box-shadow: 0 0 0 2px rgba(var(--th-b-rgb), .45);
+}
+
+html.wilds .step-num {
+  -webkit-text-stroke-color: rgba(var(--th-a-rgb), .75);
+}
+
+/* Couleur d'accent des articles et des sources, par catégorie. */
+html.wilds .shard,
+html.wilds .source-token { --accent-rgb: var(--th-b-rgb); }
+
+html.wilds .shard[data-cat="cybersecurite"],
+html.wilds .source-token[data-cat="cybersecurite"] { --accent-rgb: var(--th-c-rgb); }
+
+html.wilds .shard[data-cat="developpement"],
+html.wilds .source-token[data-cat="developpement"] { --accent-rgb: var(--th-a-rgb); }
+
+html.wilds .shard[data-cat="infrastructure"],
+html.wilds .source-token[data-cat="infrastructure"] { --accent-rgb: var(--th-bone-rgb); }
+
+/* ---------- Arcade ---------- */
+
+html.wilds .game-stage {
+  box-shadow: inset 0 0 40px rgba(var(--th-a-rgb), .06), 0 0 0 1px rgba(var(--th-a-rgb), .35), 0 10px 30px -8px rgba(0, 0, 0, .8);
+}
+
+/* ---------- Alerte plein écran à l'activation : « Quête acceptée » ---------- */
+
+html.wilds .secret-wilds {
+  background:
+    radial-gradient(70% 50% at 50% 50%, rgba(var(--th-a-rgb), .18), transparent 70%),
+    linear-gradient(180deg, rgba(40, 34, 20, .95), rgba(14, 12, 7, .97));
+  animation: wilds-alert 1.9s ease both;
+}
+
+html.wilds .secret-wilds .secret-unlock-line {
+  color: var(--text);
+  font-family: var(--font-wilds);
+  letter-spacing: .3em;
+}
+
+/* Le titre entre deux filets dorés, comme les bandeaux de début de quête */
+html.wilds .secret-wilds .secret-unlock-title {
+  padding: 10px 0.6em;
+  color: var(--yellow);
+  text-transform: none;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .6), 0 0 30px rgba(var(--th-a-rgb), .6);
+  border-top: 1px solid rgba(var(--th-a-rgb), .7);
+  border-bottom: 1px solid rgba(var(--th-a-rgb), .7);
+  background: linear-gradient(90deg, transparent, rgba(var(--th-a-rgb), .12) 20%, rgba(var(--th-a-rgb), .12) 80%, transparent);
+}
+
+@keyframes wilds-alert {
+  0% { opacity: 0; letter-spacing: .3em; }
+  12%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  html.wilds::after { display: none; }
+  html.wilds body::before { background-size: 110vmin 110vmin, auto, auto, auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.wilds body::before,
+  html.wilds::before,
+  html.wilds .status-dot,
+  html.wilds .secret-wilds { animation: none; }
+}
+
+@keyframes wilds-sky { 0%, 100% { opacity: 1; } 50% { opacity: .9; } }
+@keyframes wilds-sand {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 700px 90px, 760px 120px, 690px 150px, 770px 80px, 0 0, 0 0; }
+}
