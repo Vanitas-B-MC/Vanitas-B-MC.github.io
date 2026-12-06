@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 41 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 42 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -136,7 +136,7 @@ Taper `terminal` sur le portfolio, la page Veille ou l'arcade ouvre **NET//SH**,
 - **Confort** : Tab complète les commandes et les fichiers, ↑ / ↓ parcourent l'historique (mémorisé), Ctrl + C interrompt, Ctrl + L efface l'écran.
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **41 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **42 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -159,7 +159,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **41 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 41 jeux
+### Les 42 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -204,6 +204,7 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 39 | **La Légende des Éclats** | Aventure + Randomizer | Façon *A Link to the Past* et son Randomizer : voir le détail plus bas. |
 | 40 | **Coupe-Circuit** | Infiltration | Façon *Intravenous* : voir le détail plus bas. |
 | 41 | **Barrage Néon** | Artillerie au tour par tour | Façon *Worms* : voir le détail plus bas. |
+| 42 | **Studio Néon** | Musique | Piano, accordéon, batterie et cordes jouables, enregistreur 4 pistes, défis de rythme : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -471,6 +472,17 @@ Artillerie au tour par tour façon *Worms* (`js/artillery.js` pour le terrain, l
 - **L'IA** essaie des centaines de tirs en simulation, avec exactement la même physique que le jeu, et garde celui qui fait le plus de dégâts aux ennemis sans toucher son équipe. Elle se rapproche si elle ne trouve rien. Plus la difficulté est basse, plus elle se trompe d'angle et de puissance.
 - **Modes** : contre l'IA (Facile, Normal, Difficile) ou à deux joueurs sur le même écran ; de 1 à 4 mercenaires par équipe. La « vue d'ensemble » (V) montre toute la carte. Des boutons tactiles apparaissent sur téléphone.
 - **Récompenses** : une victoire contre l'IA rapporte des crédits (plus en Difficile et avec de grandes équipes) ; la première victoire dans chaque difficulté donne 1, 2 ou 3 pièces bleues.
+
+### Studio Néon (en détail)
+
+Des instruments de musique jouables, et des défis de rythme (`js/studio-audio.js` pour le son, `js/studio.js` pour les données et le score, `js/ui-studio.js` pour l'interface ; `css/studio.css`). Aucun fichier audio : tout est synthétisé en direct avec Web Audio.
+
+- **Les instruments** : **piano** (6 partiels par note, coup de marteau, pédale avec Espace), **accordéon** (4 registres : Clarinette, Basson, Musette, Bandonéon, et 16 boutons de basses avec accord majeur ou mineur pour la main gauche), **batterie** (12 pads : grosse caisse, caisse claire, charleston fermé/ouvert, crash, ride, 3 toms, clap, rimshot, cloche), et **cordes** : guitare acoustique, guitare électrique (avec saturation) et harpe, simulées par l'algorithme de Karplus-Strong (une vraie corde pincée calculée échantillon par échantillon), violon et violoncelle (archet, vibrato qui s'installe). Réglages : octave, volume, réverbération, métronome.
+- **Jouer** : au clavier d'ordinateur (rangée du milieu = notes blanches à partir de do, rangée du haut = dièses, rangée du bas = l'octave en dessous ; ← → pour changer d'octave ; chiffres = accords de guitare ou basses de l'accordéon), ou à la souris et au doigt, avec plusieurs doigts à la fois et des glissandos. Les touches sont lues par leur position : AZERTY et QWERTY marchent pareil, et les étiquettes suivent la disposition réelle quand le navigateur la donne. Le Studio garde pour lui les touches qu'il utilise : les codes secrets ne se déclenchent pas en jouant.
+- **Enregistreur** : 4 pistes, chacune avec son instrument ; pendant qu'une piste s'enregistre, les autres jouent en boucle. Les pistes sont gardées dans la sauvegarde.
+- **Défis** : 6 mélodies du domaine public (*Au clair de la lune*, *Frère Jacques*, *Ode à la joie*, le *Canon* de Pachelbel, *Greensleeves*, *Lettre à Élise*) et 4 rythmes de batterie (rock, disco, roulement de toms, funk). Les notes tombent vers une ligne : Parfait, Bien ou OK selon la précision, combo jusqu'à ×4. 95 % de précision = 3 étoiles. Un bouton « Écouter » joue le morceau avant de l'essayer.
+- **Récompenses** : des crédits selon le morceau et les étoiles (plus un petit pourcentage de la fortune), en entier quand on gagne une étoile de plus, un dixième sinon. Trois étoiles pour la première fois : des pièces bleues.
+- La musique de fond de l'arcade se coupe dans le Studio et reprend en sortant.
 
 ### Coupe-Circuit (en détail)
 

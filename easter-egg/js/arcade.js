@@ -13,6 +13,7 @@ import { createMusic } from "./music.js";
 import { fmt, fmtShort, fmtRate } from "./ui.js";
 
 import { FISH } from "./fishing.js";
+import { MAX_STARS as STUDIO_MAX_STARS } from "./studio.js";
 
 // Version du code réellement chargée : arcade.html la compare à celle qu'il attend (voir le garde-fou du cache).
 window.ARCADE_BUILD = BUILD;
@@ -129,7 +130,7 @@ const GAMES = {
   legend: lazy("La Légende des Éclats", () => import("./ui-legend.js"), "createLegendUI", "#legend-root"),
   circuit: lazy("Coupe-Circuit", () => import("./ui-circuit.js"), "createCircuitUI", "#circuit-root"),
   artillery: lazy("Barrage Néon", () => import("./ui-artillery.js"), "createArtilleryUI", "#artillery-root"),
-  bubbles: lazy("Bulles Néon", () => import("./ui-bubbles.js"), "createBubblesUI", "#bubbles-root"),
+  studio: lazy("Studio Néon", () => import("./ui-studio.js"), "createStudioUI", "#studio-root"),
   stats: lazy("Statistiques", () => import("./ui-stats.js"), "createStatsUI", "#stats-root"),
   avatar: lazy("Personnage", () => import("./ui-avatar.js"), "createAvatarUI", "#avatar-root")
 };
@@ -260,12 +261,18 @@ function renderWallet() {
     const m = Math.floor(total / 60), hr = Math.floor(m / 60);
     stm.textContent = `Temps de jeu : ${total < 60 ? `${total} s` : hr < 1 ? `${m} min` : `${hr} h ${String(m % 60).padStart(2, "0")}`}`;
   }
+  const sd = wallet.data.studio;
+  const metaSd = $("#meta-studio");
+  if (metaSd && sd) {
+    const stars = Object.values(sd.best).reduce((n, b) => n + b.stars, 0);
+    const tracks = sd.tracks.filter((t) => t.ev.length).length;
+    metaSd.textContent = sd.played || tracks
+      ? `★ ${stars} / ${STUDIO_MAX_STARS} · ${tracks} piste${tracks > 1 ? "s" : ""} enregistrée${tracks > 1 ? "s" : ""}`
+      : "Aucun défi joué";
+  }
   const ar = wallet.data.artillery;
   const metaAr = $("#meta-artillery");
   if (metaAr && ar) metaAr.textContent = ar.games ? `Victoires : ${ar.wins} / ${ar.games} parties${ar.bestStreak > 1 ? ` · série ${ar.bestStreak}` : ""}` : "Aucune partie jouée";
-  const bn = wallet.data.bubbles;
-  const metaBn = $("#meta-bubbles");
-  if (metaBn && bn) { const best = Math.max(0, ...Object.values(bn.best)); const w = Object.keys(bn.wins).length; metaBn.textContent = bn.resume ? `Partie en cours · manche ${bn.resume.round}` : best ? `Record : manche ${best}${w ? ` · ${w} victoire${w > 1 ? "s" : ""}` : ""}` : "Aucune partie jouée"; }
   const cc = wallet.data.circuit;
   const metaCc = $("#meta-circuit");
   if (metaCc && cc) { const n = Object.keys(cc.best).length; const gh = Object.keys(cc.ghosts).length; metaCc.textContent = n ? `Missions réussies : ${n} / 5${gh ? ` · ${gh} en Fantôme` : ""}` : "Aucune mission réussie"; }
@@ -335,11 +342,13 @@ const sections = {
   legend: $("#game-legend"),
   circuit: $("#game-circuit"),
   artillery: $("#game-artillery"),
-  bubbles: $("#game-bubbles"),
+  studio: $("#game-studio"),
   stats: $("#game-stats"),
   avatar: $("#game-avatar")
 };
 let current = null;
+// Branché plus bas, une fois la musique créée : coupe la musique de fond dans le Studio Néon (on y joue soi-même).
+let onGameChange = () => {};
 
 const NOT_GAMES = new Set(["avatar", "stats"]);
 
@@ -355,6 +364,7 @@ function show(id) {
     else GAMES[name].ui.deactivate();
   }
 
+  onGameChange(id);
   document.title = id ? `${GAMES[id].title} — ARCADE` : HUB_TITLE;
   // statistiques : le jeu affiché reçoit le temps de jeu et les gains (pas le Personnage ni les Statistiques)
   if (!wallet.locked) wallet.setSource(id && !NOT_GAMES.has(id) ? id : null);
@@ -419,6 +429,12 @@ window.addEventListener("pagehide", () => { if (!wallet.locked) wallet.saveStats
 /* ---------- Musique (désactivée au départ : le navigateur exige un clic pour lancer le son) ---------- */
 
 const music = createMusic();
+// Studio Néon : la musique de fond se tait pendant qu'on joue d'un instrument, et reprend en sortant.
+let musicPausedForStudio = false;
+onGameChange = (id) => {
+  if (id === "studio" && music.on) { musicPausedForStudio = true; music.toggle(); }
+  else if (id !== "studio" && musicPausedForStudio) { musicPausedForStudio = false; if (!music.on) music.toggle(); }
+};
 const musicButton = $("#music-toggle");
 const volumeInput = $("#music-volume");
 

@@ -1,0 +1,155 @@
+/* css/studio.css — « Studio Néon » (instruments de musique et défis de rythme). Préfixe sd-.
+   Les couleurs viennent des variables du site : le Studio suit les thèmes secrets. */
+
+.sd-root { display: grid; gap: 12px; text-align: left; }
+
+/* ---------- Choix de l'instrument ---------- */
+.sd-top { display: grid; gap: 8px; }
+.sd-tabs, .sd-sub, .sd-ptabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sd-tab, .sd-ptab {
+  padding: 8px 16px; color: var(--muted); background: var(--surface); border: 1px solid var(--line-strong);
+  font: 700 15px var(--font-display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+}
+.sd-tab:hover:not(:disabled), .sd-ptab:hover { color: var(--text); border-color: var(--cyan); }
+.sd-tab.is-on, .sd-ptab.is-on { color: #000; background: var(--yellow); border-color: var(--yellow); }
+.sd-tab:disabled { opacity: .45; cursor: not-allowed; }
+.sd-chip {
+  padding: 4px 12px; color: var(--text); background: transparent; border: 1px solid var(--line-strong);
+  font: 13px var(--font-mono); cursor: pointer;
+}
+.sd-chip:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.sd-chip.is-on { border-color: var(--cyan); color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.sd-chip:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Réglages ---------- */
+.sd-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
+.sd-group { display: inline-flex; align-items: center; gap: 6px; }
+.sd-label { color: var(--muted); font: 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sd-oct { min-width: 26px; text-align: center; font: 700 15px var(--font-mono); color: var(--yellow); }
+.sd-controls input[type="range"] { width: 110px; accent-color: var(--cyan); }
+.sd-bpm { width: 64px; padding: 4px 6px; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); font: 14px var(--font-mono); }
+.sd-btn {
+  padding: 5px 12px; min-height: 30px; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong);
+  font: 13px var(--font-mono); cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.sd-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.sd-btn.is-on { color: #000; background: var(--cyan); border-color: var(--cyan); }
+.sd-btn:disabled { opacity: .4; cursor: not-allowed; }
+.sd-rec.is-on { background: var(--pink); border-color: var(--pink); color: #fff; animation: sd-blink 1s steps(1, end) infinite; }
+
+/* ---------- Scène : les notes qui montent ou qui tombent ---------- */
+.sd-stage { position: relative; background: var(--bg); border: 1px solid var(--line); border-bottom: none; }
+.sd-canvas { display: block; width: 100%; height: clamp(170px, 30vh, 320px); }
+.sd-hud {
+  position: absolute; left: 8px; top: 8px; right: 8px; padding: 4px 10px; width: fit-content; max-width: calc(100% - 16px);
+  background: rgba(0, 0, 0, .55); color: var(--text); font: 13px var(--font-mono); pointer-events: none;
+}
+.sd-hud[hidden] { display: none; }
+
+/* ---------- Clavier de piano ---------- */
+.sd-keys {
+  --bw: calc(var(--ww) * .62);
+  position: relative; height: clamp(130px, 22vh, 210px); margin-top: -12px;
+  user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer;
+}
+.sd-key { position: absolute; top: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; transition: background .06s, transform .06s; }
+.sd-key.is-white {
+  width: var(--ww); height: 100%; z-index: 1;
+  background: linear-gradient(180deg, #f4f4f8, #d6d7e2); border: 1px solid #0a0a12; border-radius: 0 0 6px 6px;
+  color: #3a3a4a;
+}
+.sd-key.is-black {
+  width: var(--bw); height: 62%; z-index: 2;
+  background: linear-gradient(180deg, #24242e, #0c0c12); border: 1px solid #000; border-radius: 0 0 4px 4px;
+  color: #c9c9d6; box-shadow: 0 3px 0 rgba(0, 0, 0, .5);
+}
+.sd-key-label { font: 700 clamp(10px, 1.2vw, 14px) var(--font-mono); pointer-events: none; }
+.sd-key-c { margin-top: 2px; font: 10px var(--font-mono); opacity: .6; pointer-events: none; }
+.sd-key.is-white.is-auto { background: linear-gradient(180deg, #f4f4f8, var(--cyan)); }
+.sd-key.is-black.is-auto { background: linear-gradient(180deg, #24242e, var(--cyan)); }
+.sd-key.is-white.is-down { background: linear-gradient(180deg, #fff, var(--yellow)); transform: translateY(2px); }
+.sd-key.is-black.is-down { background: linear-gradient(180deg, #3a1020, var(--pink)); transform: translateY(2px); color: #fff; }
+
+/* ---------- Batterie ---------- */
+.sd-pads {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.sd-pad {
+  position: relative; min-height: clamp(64px, 11vh, 110px); padding: 8px; display: grid; place-content: center; gap: 4px;
+  color: var(--text); background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface));
+  border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; font: inherit;
+}
+.sd-pad:hover { border-color: var(--cyan); }
+.sd-pad-name { font: 700 15px var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.sd-pad kbd, .sd-chord kbd, .sd-bass kbd { justify-self: center; padding: 0 6px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 3px; font: 12px var(--font-mono); }
+.sd-pad-kick, .sd-pad-snare { border-color: var(--yellow); }
+.sd-pad-crash, .sd-pad-ride, .sd-pad-hat, .sd-pad-open { border-color: color-mix(in srgb, var(--cyan) 60%, var(--line-strong)); }
+.sd-pad.is-hit { animation: sd-hit .18s ease-out; }
+.sd-pad.is-auto { box-shadow: 0 0 0 2px var(--cyan) inset, 0 0 18px -4px var(--cyan); }
+
+/* ---------- Accords de guitare, basses de l'accordéon, pédale ---------- */
+.sd-extra { display: grid; gap: 8px; }
+.sd-extra:empty { display: none; }
+.sd-chords { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sd-chord, .sd-bass {
+  display: grid; gap: 2px; justify-items: center; padding: 8px 4px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 6px; font: 700 15px var(--font-display); cursor: pointer;
+}
+.sd-chord:hover, .sd-bass:hover { border-color: var(--cyan); }
+.sd-chord.is-hit { animation: sd-hit .2s ease-out; border-color: var(--yellow); }
+.sd-basses { display: grid; gap: 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sd-bass-row { display: grid; grid-template-columns: 150px repeat(8, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.sd-bass { border-radius: 50px; padding: 6px 2px; font-size: 14px; }
+.sd-bass.is-down { color: #000; background: var(--yellow); border-color: var(--yellow); }
+.sd-pedal { justify-self: start; min-width: 160px; }
+
+.sd-help, .sd-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+/* ---------- Enregistreur ---------- */
+.sd-panel { padding: 14px; background: var(--surface); border: 1px solid var(--line); }
+.sd-recorder, .sd-defis { display: grid; gap: 12px; }
+.sd-tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sd-track { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); }
+.sd-track.is-rec { border-color: var(--pink); }
+.sd-track.is-muted .sd-track-info { opacity: .5; text-decoration: line-through; }
+.sd-track-n { font: 700 14px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); }
+.sd-track-info { font: 13px var(--font-mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-track-actions, .sd-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ---------- Défis ---------- */
+.sd-songs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sd-song { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); }
+.sd-song-main { display: grid; gap: 2px; }
+.sd-song-main strong { font: 700 17px var(--font-display); letter-spacing: .03em; }
+.sd-song-main small { color: var(--muted); font: 12px var(--font-mono); }
+.sd-song-best { color: var(--yellow); font: 13px var(--font-mono); white-space: nowrap; }
+.sd-song-actions { display: flex; gap: 6px; }
+.sd-song-actions .button { padding: 8px 16px; font-size: 13px; }
+.sd-challenge-live { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.sd-challenge-live p { margin: 0; }
+
+.sd-result { display: grid; gap: 8px; padding: 14px; background: var(--bg); border: 1px solid var(--yellow); }
+.sd-result .subhead { margin: 0; }
+.sd-result-stars { margin: 0; color: var(--yellow); font-size: 34px; letter-spacing: .1em; line-height: 1; text-shadow: 0 0 18px currentColor; }
+.sd-score { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font: 14px var(--font-mono); }
+.sd-score li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line-strong); }
+.sd-score strong { color: var(--yellow); text-align: right; }
+
+@keyframes sd-hit { 0% { transform: scale(.94); background: var(--yellow); color: #000; } 100% { transform: scale(1); } }
+@keyframes sd-blink { 50% { opacity: .6; } }
+
+@media (max-width: 760px) {
+  .sd-chords { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sd-bass-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sd-bass-row .sd-label { grid-column: 1 / -1; }
+  .sd-song { grid-template-columns: 1fr; }
+  .sd-track { grid-template-columns: 1fr; }
+  .sd-key-c { display: none; }
+  .sd-canvas { height: clamp(110px, 20vh, 180px); }
+  .sd-controls input[type="range"] { width: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-pad.is-hit, .sd-chord.is-hit, .sd-rec.is-on { animation: none; }
+}
