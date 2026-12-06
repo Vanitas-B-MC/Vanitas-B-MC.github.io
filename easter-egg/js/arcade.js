@@ -129,6 +129,7 @@ const GAMES = {
   legend: lazy("La Légende des Éclats", () => import("./ui-legend.js"), "createLegendUI", "#legend-root"),
   circuit: lazy("Coupe-Circuit", () => import("./ui-circuit.js"), "createCircuitUI", "#circuit-root"),
   artillery: lazy("Barrage Néon", () => import("./ui-artillery.js"), "createArtilleryUI", "#artillery-root"),
+  bubbles: lazy("Bulles Néon", () => import("./ui-bubbles.js"), "createBubblesUI", "#bubbles-root"),
   stats: lazy("Statistiques", () => import("./ui-stats.js"), "createStatsUI", "#stats-root"),
   avatar: lazy("Personnage", () => import("./ui-avatar.js"), "createAvatarUI", "#avatar-root")
 };
@@ -262,6 +263,9 @@ function renderWallet() {
   const ar = wallet.data.artillery;
   const metaAr = $("#meta-artillery");
   if (metaAr && ar) metaAr.textContent = ar.games ? `Victoires : ${ar.wins} / ${ar.games} parties${ar.bestStreak > 1 ? ` · série ${ar.bestStreak}` : ""}` : "Aucune partie jouée";
+  const bn = wallet.data.bubbles;
+  const metaBn = $("#meta-bubbles");
+  if (metaBn && bn) { const best = Math.max(0, ...Object.values(bn.best)); const w = Object.keys(bn.wins).length; metaBn.textContent = bn.resume ? `Partie en cours · manche ${bn.resume.round}` : best ? `Record : manche ${best}${w ? ` · ${w} victoire${w > 1 ? "s" : ""}` : ""}` : "Aucune partie jouée"; }
   const cc = wallet.data.circuit;
   const metaCc = $("#meta-circuit");
   if (metaCc && cc) { const n = Object.keys(cc.best).length; const gh = Object.keys(cc.ghosts).length; metaCc.textContent = n ? `Missions réussies : ${n} / 5${gh ? ` · ${gh} en Fantôme` : ""}` : "Aucune mission réussie"; }
@@ -331,6 +335,7 @@ const sections = {
   legend: $("#game-legend"),
   circuit: $("#game-circuit"),
   artillery: $("#game-artillery"),
+  bubbles: $("#game-bubbles"),
   stats: $("#game-stats"),
   avatar: $("#game-avatar")
 };

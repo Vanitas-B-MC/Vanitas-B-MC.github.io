@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/legend.css">
   <link rel="stylesheet" href="css/circuit.css">
   <link rel="stylesheet" href="css/artillery.css">
+  <link rel="stylesheet" href="css/bubbles.css">
   <link rel="stylesheet" href="css/stats.css">
   <link rel="stylesheet" href="css/climb.css">
   <link rel="stylesheet" href="css/doom.css">
@@ -61,7 +62,7 @@
     // navigateur à retélécharger tous les modules (et leurs imports), puis on recharge la page, une seule fois.
     // À garder égal à BUILD dans js/wallet.js.
     (function () {
-      var EXPECTED = 22;
+      var EXPECTED = 23;
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (window.ARCADE_BUILD === EXPECTED) return;
@@ -491,6 +492,14 @@
             <span class="card-meta" id="meta-artillery">Aucune partie jouée</span>
           </a>
         </li>
+        <li>
+          <a class="game-card chamfer" href="#bubbles">
+            <span class="card-index">// 42</span>
+            <span class="card-name">Bulles Néon</span>
+            <span class="card-desc">Tower defense façon BTD6 : des bulles en couches qui se divisent, plomb, céramique, camouflées, dirigeables géants. Les 27 tours de BTD6 (noms originaux) à 3 chemins de 5 améliorations, 4 cartes avec de l'eau, 80 manches, mode libre et bac à sable.</span>
+            <span class="card-meta" id="meta-bubbles">Aucune partie jouée</span>
+          </a>
+        </li>
       </ul>
 
       <p class="hub-note">Ta progression est enregistrée dans ce navigateur (avec une copie automatique toutes les 10 minutes).
@@ -831,6 +840,12 @@
       <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
       <h2 class="game-title glitch" id="title-artillery" data-text="Barrage Néon" tabindex="-1">Barrage Néon</h2>
       <div class="game-body" id="artillery-root"></div>
+    </section>
+
+    <section id="game-bubbles" class="game-view" aria-labelledby="title-bubbles" hidden>
+      <a class="back-hub" href="#"><span aria-hidden="true">←</span> Tous les jeux</a>
+      <h2 class="game-title glitch" id="title-bubbles" data-text="Bulles Néon" tabindex="-1">Bulles Néon</h2>
+      <div class="game-body" id="bubbles-root"></div>
     </section>
 
     <!-- ============ CITÉ DES ÂGES (CITY BUILDER) ============ -->

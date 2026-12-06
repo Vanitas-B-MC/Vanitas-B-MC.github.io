@@ -38,6 +38,7 @@ import { freshBackpack, sanitizeBackpack } from "./backpack.js";
 import { freshLegend, sanitizeLegend } from "./legend.js";
 import { freshCircuit, sanitizeCircuit } from "./circuit.js";
 import { freshArtillery, sanitizeArtillery } from "./artillery.js";
+import { freshBubbles, sanitizeBubbles } from "./bubbles.js";
 import { freshAvatar, sanitizeAvatar, CATALOG as AVATAR_CATALOG, owns as avatarOwns, lookKey as avatarLookKey } from "./avatar.js";
 import { CLASS_IDS, FREE_CLASS, META, META_IDS, freshRanks, metaCost, classById, WEAPONS, WEAPON_IDS, FREE_WEAPONS, weaponById, ULT_IDS, FREE_ULTS, ultById } from "./dungeon.js";
 
@@ -52,7 +53,7 @@ const MAX_BACKUPS = 6;
 // écrite par une version plus récente : il passe en lecture seule au lieu d'écraser ce qu'il ne connaît pas.
 // ⚠️ Ne jamais redescendre ce numéro, même après un revert : les sauvegardes déjà écrites en build 8 verrouilleraient
 // l'arcade (« Nouvelle version disponible »). Après un revert on garde le numéro, la prochaine mise à jour passe à 9.
-export const BUILD = 22;
+export const BUILD = 23;
 const START_CREDITS = 100;
 const MAX = MAX_CREDITS;
 
@@ -121,6 +122,7 @@ function freshData() {
     rogue: freshRogue(),     // Le Puits : partie en cours, meilleurs scores
     backpack: freshBackpack(), // Sac de Contrebande : partie en cours, statistiques
     artillery: freshArtillery(), // Barrage Néon : victoires, réglages de partie
+    bubbles: freshBubbles(),     // Bulles Néon : records par carte, victoires, partie en cours
     stats: freshStats(),         // statistiques de l'arcade : temps de jeu, ouvertures, gains par jeu, temps par jour
     circuit: freshCircuit(),   // Coupe-Circuit : missions débloquées, records, notes, équipement choisi
     legend: freshLegend(),     // La Légende des Éclats : partie en cours (graine, objets), victoires, records
@@ -231,6 +233,7 @@ export function sanitize(raw) {
   data.legend = sanitizeLegend(raw.legend);
   data.circuit = sanitizeCircuit(raw.circuit);
   data.artillery = sanitizeArtillery(raw.artillery);
+  data.bubbles = sanitizeBubbles(raw.bubbles);
   data.stats = sanitizeStats(raw.stats);
   // ancienne sauvegarde (avant la refonte) : le record compte pour la carte de départ
   if (!raw.sv && data.bestSurvivor) data.sv.best.alley = Math.max(data.sv.best.alley, data.bestSurvivor);
@@ -483,6 +486,7 @@ export function createWallet(storage = defaultStorage()) {
     saveLegend() { commit(); },
     saveCircuit() { commit(); },
     saveArtillery() { commit(); },
+    saveBubbles() { commit(); },
 
     // --- Statistiques de l'arcade ---
     // Jeu affiché en ce moment (null sur le hub) : les crédits et pièces bleues gagnés lui sont attribués.

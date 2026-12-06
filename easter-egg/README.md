@@ -2,7 +2,7 @@
 
 > ⚠️ **Ce fichier divulgue tous les secrets du site.** Si tu veux les trouver toi-même, arrête-toi ici.
 
-Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 41 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
+Le portfolio cache des codes secrets, des thèmes de couleur, des effets, une **salle d'arcade de 42 jeux** et un **jeu d'action caché**. Tout est fait en JavaScript natif et dessiné au canvas, sans bibliothèque ni image externe (sauf quelques icônes).
 
 ---
 
@@ -126,7 +126,7 @@ Taper `terminal` sur le portfolio, la page Veille ou l'arcade ouvre **NET//SH**,
 - **Confort** : Tab complète les commandes et les fichiers, ↑ / ↓ parcourent l'historique (mémorisé), Ctrl + C interrompt, Ctrl + L efface l'écran.
 ## 5. L'arcade (« awesome »)
 
-Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **41 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
+Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **42 jeux**, avec un portefeuille commun, des succès et une **musique synthwave générée en direct** (bouton « Musique », coupée au départ).
 
 ### Les monnaies
 
@@ -149,7 +149,7 @@ Taper `awesome` ouvre **`easter-egg/arcade.html`** : une salle d'arcade de **41 
 Le **gain passif du Clicker** continue de tourner pendant qu'on joue aux autres jeux (et même arcade fermée si l'arbre du formatage le permet). Les gros montants s'affichent en abrégé (K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud…) jusqu'à 1e66.
 Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour que les gains restent intéressants même quand on est très riche.
 
-### Les 41 jeux
+### Les 42 jeux
 
 | # | Jeu | Type | En bref |
 | --- | --- | --- | --- |
@@ -194,6 +194,7 @@ Plusieurs jeux donnent des récompenses **proportionnelles à ta fortune**, pour
 | 39 | **La Légende des Éclats** | Aventure + Randomizer | Façon *A Link to the Past* et son Randomizer : voir le détail plus bas. |
 | 40 | **Coupe-Circuit** | Infiltration | Façon *Intravenous* : voir le détail plus bas. |
 | 41 | **Barrage Néon** | Artillerie au tour par tour | Façon *Worms* : voir le détail plus bas. |
+| 42 | **Bulles Néon** | Tower defense à bulles | Façon *Bloons TD* : voir le détail plus bas. |
 
 ### Survivor Arena (en détail)
 
@@ -462,6 +463,28 @@ Artillerie au tour par tour façon *Worms* (`js/artillery.js` pour le terrain, l
 - **Modes** : contre l'IA (Facile, Normal, Difficile) ou à deux joueurs sur le même écran ; de 1 à 4 mercenaires par équipe. La « vue d'ensemble » (V) montre toute la carte. Des boutons tactiles apparaissent sur téléphone.
 - **Récompenses** : une victoire contre l'IA rapporte des crédits (plus en Difficile et avec de grandes équipes) ; la première victoire dans chaque difficulté donne 1, 2 ou 3 pièces bleues.
 
+### Bulles Néon (en détail)
+
+Un tower defense façon *Bloons TD 6* (`js/bubbles-data.js` pour les bulles, les tours, les cartes et les manches ; `js/bubbles.js` pour le moteur ; `js/bubbles-art.js` pour les dessins (l'apparence de chaque tour change avec ses améliorations) ; `js/ui-bubbles.js` pour le rendu et l'interface ; `css/bubbles.css`). Les 27 tours de BTD6 avec leurs rôles, leurs prix et leur équilibrage approchés, mais des noms originaux.
+
+- **Les bulles en couches** : chaque coup retire une couche (rose → jaune → vert → bleu → rouge). Les dégâts en trop passent aux bulles qui en sortent. Les grosses se divisent : noire et blanche en 2 roses, plomb en 2 noires, zébrée en noire + blanche, arc-en-ciel en 2 zébrées, céramique (10 PV) en 2 arcs-en-ciel.
+- **Les résistances**, comme dans BTD6 : le plomb résiste aux tirs tranchants et au froid, la noire aux explosions, la blanche au froid, la zébrée aux deux, et une bulle gelée résiste aux tirs tranchants. Les **camouflées** ne sont visibles que par les tours qui les détectent, les **régénérantes** reprennent leurs couches, et à partir de la manche 50 certaines sont **renforcées**. Après la manche 50, une couche éclatée rapporte de moins en moins (comme dans BTD6).
+- **Les dirigeables** : Dirigeable (200 PV, 4 céramiques), Bombardier (700 PV, 4 dirigeables), Forteresse (4 000 PV, 4 bombardiers).
+- **27 tours en 4 familles** : primaires (lance-fléchettes, lanceur de lames, canon à bombes, lance-clous, cryo-tour, pistolet à glu, pistolero à tirs directs), militaires (sniper, sous-marin et flibustier qui se posent sur l'eau, hélico qui suit les bulles, mortier qu'on fait viser, mitrailleur qui tire vers la souris, as du ciel qui tourne autour de sa piste), magie (sorcier, super-héros, ninja, alchimiste, druide, gardien du ciel, sirène amphibie) et soutien (ferme, usine à pointes, village, ingénieur, dresseur dont les bêtes de mer, de terre et du ciel se renforcent par fusion comme dans BTD6, broyeur qui aspire les bulles). Chacune a **3 chemins de 5 améliorations** (deux chemins au plus, un seul au-delà du palier 2), soit 405 améliorations.
+- **Les mécaniques** : glu qui ralentit et ronge, gel, fragilisation, acide, brûlure, étourdissement, recul, tas de pointes, mines, pièges, murs de feu, nécromancie, lianes, rayons, éclairs en chaîne, tourelles et mini-hélicos invoqués, phénix, bonus de portée, de cadence et de perçage donnés par le village et l'alchimiste, réductions de prix, banque et prêt de la ferme.
+- **Les capacités** n'existent que là où BTD6 en a (surtout aux paliers 4 et 5 du chemin du milieu) : elles s'affichent dans la barre « Capacités » et se déclenchent avec les touches 1 à 9.
+- **L'interface** : la carte et une barre latérale (boutique par famille, puis panneau d'améliorations quand on clique une tour) tiennent dans l'écran sous l'en-tête ; bouton plein écran. Le menu montre un **aperçu animé** de chaque carte. Les tours se choisissent à la souris ; raccourcis : `,` `.` `/` pour les chemins, Tab pour le ciblage, Espace pour lancer la manche, 1 à 9 pour les capacités.
+- **4 cartes** (Circuit, Serpent, Spirale, Port) ; chacune a un petit plan d'eau pour les navires, le Port en a plus.
+- **Modes de BTD6** : primaires, militaires ou magie seulement, inversé, manches alternatives, apopalypse, PV doubles, demi-crédits, déflation, impoppable et CHIMPS (1 vie, pas de vente, pas de revenus hors éclatements), avec des récompenses plus grosses.
+- **Bulles de fin de partie** : violettes (insensibles au feu, à l'énergie et à la magie), Furtifs (dirigeables camouflés aux propriétés du plomb et de la noire) dès la manche 90, Colosses (insensibles aux ralentissements et au recul) dès la manche 100.
+- **Mécaniques de BTD6 reprises** : un seul palier 5 par chemin et par type de tour ; fermes qui font tomber des cristaux à ramasser à la souris (le Marché les ramasse tout seul) ; Mégapole qui absorbe les fermes ; Temple solaire qui sacrifie les tours à portée ; deuxième bras du Robot avec son ciblage ; téléportation du Chevalier noir ; plateformes du Vaisseau amiral ; eau gelée par le Vent arctique ; Chinook qui déplace une tour ; brasier de l'Incinération ; Obus fracassants ; cimetière du Nécromancien (point d'apparition au choix) ; Défenseur d'élite ; flaques de la Glu implacable ; attaques bonus de l'Archimage.
+- **16 héros** (un seul par partie) : 20 niveaux gagnés avec l'XP de fin de manche (formule de BTD6) ou achetés (1 crédit par XP manquant), 2 ou 3 capacités chacun ; le marchand a la boutique de Geraldo : 16 objets débloqués selon son niveau, chacun avec son stock qui remonte au fil des manches (tourelle, clous, idole, cornichons, figurine qui prend de la valeur, potions, super-colle, pierre à aiguiser, cape, piège à lames, feu, engrais, lapins, génie, totem de puissance).
+- **14 parangons** (ceux de BTD6, sniper compris) avec leurs attaques, capacités et passifs : quand les trois paliers 5 d'une tour sont sur la carte, l'un d'eux devient parangon, absorbe les tours de son type et prend un degré de 1 à 100 (puissance et bonus calculés comme dans BTD6, curseur de crédits plafonné avec les crédits absorbés à 60 000).
+- **Compteur d'éclatements** comme dans BTD6 : chaque point de dégât compte (céramiques et dirigeables compris), et les invocations comptent pour la tour qui les a créées.
+- **Vitesse** de ×0,5 à ×10. **Bac à sable** : crédits et vies infinis, on envoie les bulles qu'on veut (type, nombre, camouflées, régénérantes, renforcées) et on choisit la manche ; ni récompense ni sauvegarde.
+- **Les manches** sont tirées de façon reproductible à partir de leur numéro. On gagne à la manche 40 (Facile), 60 (Normal) ou 80 (Difficile), puis le **mode libre** continue sans fin. La partie est **sauvegardée entre deux manches**.
+- **Récompenses** : une victoire rapporte des crédits (doublés la première fois sur chaque carte) ; la première victoire dans chaque difficulté donne 1, 2 ou 3 pièces bleues. En mode libre, une prime toutes les 10 manches.
+
 ### Coupe-Circuit (en détail)
 
 Un jeu d'infiltration en vue de dessus façon *Intravenous* (`js/circuit-data.js` pour les missions et l'équipement, `js/circuit.js` pour la lumière, les gardes et les règles, `js/ui-circuit.js` pour le rendu et l'interface, `css/circuit.css`). Lieux et personnages originaux.
@@ -688,6 +711,7 @@ easter-egg/
     ├── legend-data.js, legend.js, ui-legend.js   La Légende des Éclats : monde et emplacements, moteur et randomizer, dessin et interface
     ├── circuit-data.js, circuit.js, ui-circuit.js   Coupe-Circuit : missions et équipement, lumière, gardes et règles ; rendu et interface
     ├── artillery.js, ui-artillery.js   Barrage Néon : terrain destructible, physique, armes et IA ; rendu et interface
+    ├── bubbles-data.js, bubbles.js, bubbles-art.js, ui-bubbles.js   Bulles Néon : bulles, tours et manches ; moteur ; dessins des tours et projectiles ; interface
     ├── sfx.js             petits bruitages synthétisés partagés par les jeux d'action (Ronin Néon, Essaim, Mode Combat, Coupe-Circuit…)
     └── supersecret.js     tout Crypte Néon (un seul fichier, canvas)
 ```
