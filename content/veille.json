@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:13:02Z",
+ "updated": "2026-12-06T17:58:14Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+   "title": "FBI urges automated defenses against AI-powered cyberattacks",
+   "link": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+   "summary": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-06T17:23:14Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+   "title": "Monash IVF data breach exposes fertility, patient data",
+   "link": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+   "summary": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-06T15:13:25Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314377",
+   "title": "Lisp machines refuse to stay consigned to the parentheses of history",
+   "link": "https://www.theregister.com/os-platforms/2026/12/06/lisp-machines-refuse-to-stay-consigned-to-the-parentheses-of-history/5314377",
+   "summary": "Genera development resumes while AI-assisted emulators give vintage Symbolics software another life",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-06T11:45:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
    "title": "Mixpanel discloses new security breach impacting customers",
@@ -337,16 +367,6 @@
    "published": "2026-12-04T16:15:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5312571",
-   "title": "Your coding agents are burying you in pull requests. Now what?",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/partner-content-your-coding-agents-are-burying-you-in-pull-requests-now-what/5312571",
-   "summary": "PARTNER CONTENT: Code review and functional testing need to keep pace with AI coding agents if faster code generation is going to translate to faster releases",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T16:00:00Z"
-  },
-  {
    "id": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
    "title": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD",
    "link": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
@@ -377,16 +397,6 @@
    "published": "2026-12-04T15:00:10Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
-   "title": "Hackers use 820 YouTube videos to spread Roblox-themed malware",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/",
-   "summary": "A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T14:15:23Z"
-  },
-  {
    "id": "https://emploi.developpez.com/actu/389790/Goldman-Sachs-constate-les-premiers-signes-de-la-suppression-d-emplois-aux-USA-due-a-l-IA-le-taux-de-chomage-des-jeunes-travailleurs-du-secteur-technologique-depasse-celui-de-l-ensemble-ce-secteur/",
    "title": "Goldman Sachs constate les premiers signes de la suppression d'emplois aux USA due à l'IA, le taux de chômage des jeunes travailleurs du secteur technologique dépasse celui de l'ensemble ce secteur",
    "link": "https://emploi.developpez.com/actu/389790/Goldman-Sachs-constate-les-premiers-signes-de-la-suppression-d-emplois-aux-USA-due-a-l-IA-le-taux-de-chomage-des-jeunes-travailleurs-du-secteur-technologique-depasse-celui-de-l-ensemble-ce-secteur/",
@@ -395,16 +405,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-04T13:37:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
-   "title": "OpenEMR healthcare software bugs exploited for credential theft",
-   "link": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
-   "summary": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T13:05:24Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43360",
