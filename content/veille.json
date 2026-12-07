@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:21:32Z",
+ "updated": "2026-12-07T13:46:24Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,266 @@
   }
  },
  "items": [
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389827/Les-marches-reculent-apres-une-vague-de-ventes-dans-la-tech-liee-aux-objectifs-de-chiffre-d-affaires-manques-par-OpenAI-en-Q4-la-bulle-IA-etant-jugee-pire-que-celle-d-Internet-a-la-fin-des-annees-1990/",
+   "title": "Les marchés reculent après une vague de ventes dans la tech liée aux objectifs de chiffre d'affaires manqués par OpenAI en Q4, la bulle IA étant jugée pire que celle d'Internet à la fin des années 1990",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389827/Les-marches-reculent-apres-une-vague-de-ventes-dans-la-tech-liee-aux-objectifs-de-chiffre-d-affaires-manques-par-OpenAI-en-Q4-la-bulle-IA-etant-jugee-pire-que-celle-d-Internet-a-la-fin-des-annees-1990/",
+   "summary": "Les marchés reculent après une vague de ventes dans la tech liée aux objectifs de chiffre d'affaires manqués par OpenAI au Q4, la bulle IA étant jugée pire que celle d'Internet à la fin des années 1990 L'information selon laquelle OpenAI…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T13:26:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314932",
+   "title": "LG battery biz pulls plug on factories worldwide after cyberattack",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932",
+   "summary": "Tesla and GM supplier scrambles to restore production as wider LG Group investigates suspected intrusion",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T13:15:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389828/La-tentative-de-Donald-Trump-d-imposer-la-terminologie-Super-Intelligence-a-la-place-de-intelligence-artificielle-a-declenche-une-espece-de-ruee-vers-l-or-sur-le-nom-de-domaine-si-attribue-a-la-Slovenie/",
+   "title": "La tentative de Donald Trump d'imposer la terminologie Super Intelligence a la place de intelligence artificielle a déclenché une espèce de ruée vers l'or sur le nom de domaine .si attribué à la Slovénie",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389828/La-tentative-de-Donald-Trump-d-imposer-la-terminologie-Super-Intelligence-a-la-place-de-intelligence-artificielle-a-declenche-une-espece-de-ruee-vers-l-or-sur-le-nom-de-domaine-si-attribue-a-la-Slovenie/",
+   "summary": "La tentative de Donald Trump d'imposer la terminologie Super Intelligence a la place de IA a déclenché une espèce de ruée vers l'or sur le nom de domaine .si attribué à la Slovénie C'est une espèce de redite du boom de l'extension .ai de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T13:06:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/389817/Jensen-Huang-PDG-de-Nvidia-a-repondu-Je-ne-m-en-souviens-pas-a-138-reprises-et-Je-ne-sais-pas-a-122-reprises-lors-d-une-audition-a-huis-clos-devant-deux-commissions-du-Congres/",
+   "title": "Jensen Huang, PDG de Nvidia, a répondu « Je ne m'en souviens pas » à 138 reprises et « Je ne sais pas » à 122 reprises lors d'une audition à huis clos devant deux commissions du Congrès",
+   "link": "https://hardware.developpez.com/actu/389817/Jensen-Huang-PDG-de-Nvidia-a-repondu-Je-ne-m-en-souviens-pas-a-138-reprises-et-Je-ne-sais-pas-a-122-reprises-lors-d-une-audition-a-huis-clos-devant-deux-commissions-du-Congres/",
+   "summary": "Jensen Huang, PDG de Nvidia, a répondu « Je ne m'en souviens pas » à 138 reprises et « Je ne sais pas » à 122 reprises lors d'une audition à huis clos devant deux commissions du Congrès Jensen Huang, PDG de Nvidia, a répondu « Je ne m'en…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T12:59:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/389814/Le-president-Donald-Trump-aurait-initialement-exige-50-pourcent-des-ventes-de-puces-de-Nvidia-en-Chine-selon-Jensen-Huang-et-serait-implique-dans-la-vente-illegale-de-puces-d-IA-a-la-Chine/",
+   "title": "Le président Donald Trump aurait initialement exigé 50 % des ventes de puces de Nvidia en Chine, selon Jensen Huang, et serait impliqué dans la vente illégale de puces d'IA à la Chine",
+   "link": "https://hardware.developpez.com/actu/389814/Le-president-Donald-Trump-aurait-initialement-exige-50-pourcent-des-ventes-de-puces-de-Nvidia-en-Chine-selon-Jensen-Huang-et-serait-implique-dans-la-vente-illegale-de-puces-d-IA-a-la-Chine/",
+   "summary": "Le président Donald Trump aurait initialement exigé 50 % des ventes de puces de Nvidia en Chine, selon Jensen Huang, et serait impliqué dans la vente illégale de puces d'IA à la Chine Jensen Huang, PDG de Nvidia, a révélé de nouveaux…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T12:59:00Z"
+  },
+  {
+   "id": "https://cloud-computing.developpez.com/actu/389818/-Autoriser-SpaceX-a-lancer-un-million-de-satellites-menace-notre-environnement-et-notre-securite-selon-des-experts-qui-mettent-en-garde-contre-l-impact-desastreux-sur-la-couche-d-ozone-et-l-astronomie/",
+   "title": "« Autoriser SpaceX à lancer un million de satellites menace notre environnement et notre sécurité », selon des experts, qui mettent en garde contre l'impact désastreux sur la couche d'ozone et l'astronomie",
+   "link": "https://cloud-computing.developpez.com/actu/389818/-Autoriser-SpaceX-a-lancer-un-million-de-satellites-menace-notre-environnement-et-notre-securite-selon-des-experts-qui-mettent-en-garde-contre-l-impact-desastreux-sur-la-couche-d-ozone-et-l-astronomie/",
+   "summary": "« Autoriser SpaceX à lancer un million de satellites menace notre environnement et notre sécurité », selon des experts, qui mettent en garde contre l'impact désastreux sur la couche d'ozone et l'astronomie Le projet démesuré de centres de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T12:57:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/389820/Des-entreprises-russes-obtiennent-pour-108-millions-de-produits-Nvidia-malgre-les-sanctions-occidentales-les-puces-d-IA-de-Nvidia-propulsant-les-missiles-de-croisiere-furtifs-russes/",
+   "title": "Des entreprises russes obtiennent pour 108 millions $ de produits Nvidia malgré les sanctions occidentales, les puces d'IA de Nvidia propulsant les missiles de croisière furtifs russes",
+   "link": "https://hardware.developpez.com/actu/389820/Des-entreprises-russes-obtiennent-pour-108-millions-de-produits-Nvidia-malgre-les-sanctions-occidentales-les-puces-d-IA-de-Nvidia-propulsant-les-missiles-de-croisiere-furtifs-russes/",
+   "summary": "Des entreprises russes obtiennent pour 108 millions $ de produits Nvidia malgré les sanctions occidentales, les puces d'IA de Nvidia propulsant les missiles de croisière furtifs russes Les entreprises russes ont acheté pour plus de 108…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T12:56:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314957",
+   "title": "Most Brits are still unaware of January landline switch-off",
+   "link": "https://www.theregister.com/networks/2026/12/07/most-brits-are-still-unaware-of-january-landline-switch-off/5314957",
+   "summary": "Industry needs to do more to warn users that the analog telephone service gets retired at the end of January, says Uswitch",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T12:32:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+   "title": "TeamViewer urges customers to patch max severity RCE chain",
+   "link": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+   "summary": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T12:21:42Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314769",
+   "title": "Remember that week when the sky was falling because encryption was almost broken, only except it wasn't at all?",
+   "link": "https://www.theregister.com/security/2026/12/07/remember-that-week-when-the-sky-was-falling-because-encryption-was-almost-broken-only-except-it-wasnt-at-all/5314769",
+   "summary": "But, hey, it's never too early to start moving to better encryption",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T11:45:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+   "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+   "link": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+   "summary": "Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T11:39:40Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+   "title": "NRG Energy discloses data breach exposing customer information",
+   "link": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+   "summary": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T11:18:27Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314655",
+   "title": "Airbus builds a 'Plan B' for the day AI stops being cheap",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655",
+   "summary": "Aerospace giant tells The Reg it bakes disaster recovery into every agent, with flesh-and-blood staff as the fallback",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T11:00:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43369",
+   "title": "Revue de presse de l’April pour la semaine 49 de l’année 2026",
+   "link": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-49-de-l-annee-2026",
+   "summary": "Cette revue de presse sur Internet fait partie du travail de veille mené par l’April dans le cadre de son action de défense et de promotion du logiciel libre. Les positions exposées dans les articles sont celles de leurs auteurs et ne…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T10:26:32Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314713",
+   "title": "Behold a Blue Screen of Bus Stop",
+   "link": "https://www.theregister.com/offbeat/2026/12/07/behold-a-blue-screen-of-bus-stop/5314713",
+   "summary": "It wasn't me. I just drive the bus",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T10:15:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+   "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
+   "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+   "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T09:34:17Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314563",
+   "title": "Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself",
+   "link": "https://www.theregister.com/columnists/2026/12/07/claude-and-chums-math-mangling-antics-will-change-not-kill-encryption-and-mathematics-itself/5314563",
+   "summary": "It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T09:33:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314579",
+   "title": "Power isn't enough — the shift to AI inference means enterprises need to focus on maximum efficiency",
+   "link": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+   "summary": "SPONSORED FEATURE: Fujitsu's new servers focus on custom Arm-based CPUs for efficient AI operation",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T09:00:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+   "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+   "summary": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T08:30:41Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+   "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+   "link": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+   "summary": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson)…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T08:28:10Z"
+  },
+  {
+   "id": "https://sgbd.developpez.com/actu/389815/SQLite-3-54-1-sera-la-derniere-version-ecrite-a-100-pourcent-par-des-humains-selon-son-createur-qui-annonce-l-integration-de-l-IA-dans-le-processus-de-developpenent-suite-a-une-explosion-des-rapports-de-bogue/",
+   "title": "SQLite 3.54.1 sera la dernière version écrite à 100 % par des humains, selon son créateur qui annonce l'intégration de l'IA dans le processus de développenent suite à une explosion des rapports de bogue",
+   "link": "https://sgbd.developpez.com/actu/389815/SQLite-3-54-1-sera-la-derniere-version-ecrite-a-100-pourcent-par-des-humains-selon-son-createur-qui-annonce-l-integration-de-l-IA-dans-le-processus-de-developpenent-suite-a-une-explosion-des-rapports-de-bogue/",
+   "summary": "SQLite 3.54.1 sera la dernière version écrite à 100 % par des humains, selon son créateur Qui annonce l'intégration de l'IA dans le processus de développenent suite à une explosion des rapports de bogue SQLite 3.54.1 sera la dernière…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-07T07:37:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314550",
+   "title": "Techie read the manual and learned how to anonymously troll a horrible boss",
+   "link": "https://www.theregister.com/software/2026/12/07/techie-read-the-manual-and-learned-how-to-anonymously-troll-a-horrible-boss/5314550",
+   "summary": "Even other managers thought this was not unreasonable",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T07:34:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+   "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+   "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+   "summary": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T06:16:21Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314896",
+   "title": "Hardware shortages saw Docusign shift 300TB from on-prem to the cloud",
+   "link": "https://www.theregister.com/off-prem/2026/12/07/hardware-shortages-saw-docusign-shift-300tb-from-on-prem-to-the-cloud/5314896",
+   "summary": "Microsoft built it a custom Azure SQL Server SKU that couldn’t initially cope",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T05:50:29Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+   "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+   "link": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+   "summary": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-07T05:42:14Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5314887",
+   "title": "Linus Torvalds plans to ‘drag my feet’ on next kernel, due to ‘holiday food coma hibernation mode’",
+   "link": "https://www.theregister.com/os-platforms/2026/12/07/linus-torvalds-plans-to-drag-my-feet-on-next-kernel-due-to-holiday-food-coma-hibernation-mode/5314887",
+   "summary": "Kernel devs get a pre-Christmas deadline and a reminder that it may not be worth rushing to hit it",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-07T04:40:39Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
    "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
@@ -87,16 +347,6 @@
    "published": "2026-12-06T15:13:25Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314377",
-   "title": "Lisp machines refuse to stay consigned to the parentheses of history",
-   "link": "https://www.theregister.com/os-platforms/2026/12/06/lisp-machines-refuse-to-stay-consigned-to-the-parentheses-of-history/5314377",
-   "summary": "Genera development resumes while AI-assisted emulators give vintage Symbolics software another life",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-06T11:45:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
    "title": "Mixpanel discloses new security breach impacting customers",
    "link": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
@@ -105,16 +355,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-05T20:33:30Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-   "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
-   "link": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-   "summary": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-05T19:29:11Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
@@ -167,46 +407,6 @@
    "published": "2026-12-05T15:45:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-   "title": "GL.iNet admits using reverse shells on routers during breach response",
-   "link": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-   "summary": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-05T15:05:15Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
-   "title": "CTM360: Fake Google Play and App Store pages push casino scams",
-   "link": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
-   "summary": "",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-05T14:10:19Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314686",
-   "title": "Excel world title changes hands with less than a minute on the clock",
-   "link": "https://www.theregister.com/offbeat/2026/12/05/excel-world-title-changes-hands-with-less-than-a-minute-on-the-clock/5314686",
-   "summary": "China's Zhang Yunyi overtakes Andrew Ngai, claiming $20,000 plus spreadsheet esports' championship belt",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-05T14:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314332",
-   "title": "In-flight entertainment chickens out halfway to Doha",
-   "link": "https://www.theregister.com/offbeat/2026/12/05/in-flight-entertainment-chickens-out-halfway-to-doha/5314332",
-   "summary": "Seatback game has merely 'stopped,' which sounds much better than crashing at 38,000 feet",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-05T12:33:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
    "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
    "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
@@ -237,16 +437,6 @@
    "published": "2026-12-05T11:04:59Z"
   },
   {
-   "id": "https://www.theregister.com/a/5314647",
-   "title": "MPs probe the price of Britain's AI infrastructure ambitions",
-   "link": "https://www.theregister.com/on-prem/2026/12/05/mps-probe-the-price-of-britains-ai-infrastructure-ambitions/5314647",
-   "summary": "Parliamentary committee wants to know what supersized bit barns will mean for energy bills and communities",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-05T09:24:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
    "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
    "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
@@ -257,156 +447,6 @@
    "published": "2026-12-05T05:55:22Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-   "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
-   "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-05T05:51:09Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
-   "title": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389778/Google-Gemini-3-8-Flash-triche-dans-les-taches-quotidiennes-dans-62-8-pourcent-des-essais-l-outil-de-suivi-public-de-Gray-Swan-classe-20-modeles-d-IA-selon-leur-tendance-a-la-tricherie/",
-   "summary": "Google Gemini 3.8 Flash triche dans les tâches quotidiennes dans 62,8 % des essais, l'outil de suivi public de Gray Swan classe 20 modèles d'IA selon leur tendance à la tricherie Le modèle Gemini 3.8 Flash de Google arrive en tête d'un…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T23:35:00Z"
-  },
-  {
-   "id": "https://javascript.developpez.com/actu/389797/La-version-16-5-de-Next-js-le-celebre-framework-React-arrive-avec-des-builds-Turbopack-nettement-plus-rapides-et-une-prise-en-charge-experimentale-de-Go-se-distinguant-par-des-gains-de-performances/",
-   "title": "La version 16.5 de Next.js, le célèbre framework React, arrive avec des builds Turbopack nettement plus rapides et une prise en charge expérimentale de Go, se distinguant par des gains de performances",
-   "link": "https://javascript.developpez.com/actu/389797/La-version-16-5-de-Next-js-le-celebre-framework-React-arrive-avec-des-builds-Turbopack-nettement-plus-rapides-et-une-prise-en-charge-experimentale-de-Go-se-distinguant-par-des-gains-de-performances/",
-   "summary": "La version 16.5 de Next.js, le célèbre framework React, arrive avec des builds Turbopack nettement plus rapides et une prise en charge expérimentale de Go, se distinguant par des gains de performances L'équipe Next.js de Vercel a publié la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T23:12:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-   "title": "G.SKILL website hacked to distribute malware in software downloads",
-   "link": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-   "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T21:56:42Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314810",
-   "title": "Attackers batter open source medical record system a day after bugs disclosed",
-   "link": "https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810",
-   "summary": "If you use OpenEMR, update to the latest fixed version ASAP",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T21:50:23Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314777",
-   "title": "Researchers try and pin down exactly how fickle AI is with its changing answers",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
-   "summary": "Embedding benchmark suggests self-hosting alone is no guarantee of reproducibility",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T20:46:21Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389798/La-bulle-de-l-IA-a-t-elle-eclate-OpenAI-peine-a-lever-des-fonds-et-accuse-un-manque-a-gagner-de-pres-de-20-pourcent-sur-ses-previsions-de-recettes-internes-la-demande-pour-GPT-6-2-s-etant-averee-decevante/",
-   "title": "La bulle de l'IA a-t-elle éclaté ? OpenAI peine à lever des fonds et accuse un manque à gagner de près de 20 % sur ses prévisions de recettes internes, la demande pour GPT-6.2 s'étant avérée décevante",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389798/La-bulle-de-l-IA-a-t-elle-eclate-OpenAI-peine-a-lever-des-fonds-et-accuse-un-manque-a-gagner-de-pres-de-20-pourcent-sur-ses-previsions-de-recettes-internes-la-demande-pour-GPT-6-2-s-etant-averee-decevante/",
-   "summary": "La bulle de l'IA a-t-elle éclaté ? OpenAI peine à lever des fonds et accuse un manque à gagner de près de 20 % sur ses prévisions de recettes internes, la demande pour GPT-6.2 s'étant avérée décevante OpenAI traverse de graves difficultés…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T19:04:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314728",
-   "title": "FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop",
-   "link": "https://www.theregister.com/os-platforms/2026/12/04/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop/5314728",
-   "summary": "Although the environment is new, some of the components have been in the works for years",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T18:33:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314721",
-   "title": "Latest brain-reading LLM can see into your mind's eye with startling accuracy",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/04/latest-brain-reading-llm-can-see-into-your-minds-eye-with-startling-accuracy/5314721",
-   "summary": "Model gets it right 36% of the time from individual 10-second recordings",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T18:03:45Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314707",
-   "title": "Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness",
-   "link": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707",
-   "summary": "Three-month deadline set to raise resilience of web infrastructure",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T17:02:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
-   "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
-   "link": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
-   "summary": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T16:16:11Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314612",
-   "title": "Microsoft updates Teams with unexpected meeting avoidance feature",
-   "link": "https://www.theregister.com/saas/2026/12/04/microsoft-updates-teams-with-unexpected-meeting-avoidance-feature/5314612",
-   "summary": "Desktop clients and browsers hit intermittent join failures, fix expected by December 9",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-04T16:15:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
-   "title": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389793/Le-modele-d-IA-a-poids-ouvert-Alibaba-Qwen4-35B-A3B-est-disponible-et-peut-etre-execute-localement-sur-un-PC-avec-seulement-18-Go-de-RAM-grace-a-une-technique-de-stockage-des-parametres-sur-SSD/",
-   "summary": "Le modèle d'IA à poids ouvert Alibaba Qwen4-35B-A3B est disponible et peut être exécuté localement sur un PC avec seulement 18 Go de RAM, grâce à une technique de stockage des paramètres sur SSD Alibaba a lancé Qwen4-35B-A3B, un modèle de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T15:07:00Z"
-  },
-  {
-   "id": "https://hardware.developpez.com/actu/389773/Donald-Trump-tente-de-defendre-le-PDG-de-Nvidia-Jensen-Huang-apres-que-ce-dernier-se-soit-compromis-dans-ses-reponses-douteuses-lors-d-une-audition-houleuse-au-Senat-concernant-ses-ventes-en-Chine/",
-   "title": "Donald Trump tente de défendre le PDG de Nvidia, Jensen Huang, après que ce dernier se soit compromis dans ses réponses douteuses lors d'une audition houleuse au Sénat concernant ses ventes en Chine",
-   "link": "https://hardware.developpez.com/actu/389773/Donald-Trump-tente-de-defendre-le-PDG-de-Nvidia-Jensen-Huang-apres-que-ce-dernier-se-soit-compromis-dans-ses-reponses-douteuses-lors-d-une-audition-houleuse-au-Senat-concernant-ses-ventes-en-Chine/",
-   "summary": "Donald Trump tente de défendre le PDG de Nvidia, Jensen Huang, après que le géant de la technologie a peiné à répondre lors d'une audition houleuse au Sénat concernant ses ventes en Chine Le président américain Donald Trump a pris la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T15:05:00Z"
-  },
-  {
-   "id": "https://emploi.developpez.com/actu/389790/Goldman-Sachs-constate-les-premiers-signes-de-la-suppression-d-emplois-aux-USA-due-a-l-IA-le-taux-de-chomage-des-jeunes-travailleurs-du-secteur-technologique-depasse-celui-de-l-ensemble-ce-secteur/",
-   "title": "Goldman Sachs constate les premiers signes de la suppression d'emplois aux USA due à l'IA, le taux de chômage des jeunes travailleurs du secteur technologique dépasse celui de l'ensemble ce secteur",
-   "link": "https://emploi.developpez.com/actu/389790/Goldman-Sachs-constate-les-premiers-signes-de-la-suppression-d-emplois-aux-USA-due-a-l-IA-le-taux-de-chomage-des-jeunes-travailleurs-du-secteur-technologique-depasse-celui-de-l-ensemble-ce-secteur/",
-   "summary": "Goldman Sachs constate les premiers signes de la suppression d'emplois aux USA due à l'IA, le taux de chômage des jeunes travailleurs du secteur technologique dépasse celui de l'ensemble ce secteur Sarah Dong, stratège chez Goldman Sachs…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T13:37:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43360",
    "title": "SliTaz 5.1-RC1 : un bureau complet en moins de 100 Mo, en 32 et 64 bits",
    "link": "https://linuxfr.org/news/slitaz-5-1-rc1-un-bureau-complet-en-moins-de-100-mo-en-32-et-64-bits",
@@ -415,36 +455,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-04T13:03:05Z"
-  },
-  {
-   "id": "https://crypto.developpez.com/actu/389767/Le-Bitcoin-s-effondre-sur-fond-de-craintes-que-l-IA-ne-mette-fin-a-la-cryptomonnaie-tombant-a-son-plus-bas-niveau-depuis-deux-ans-apres-une-alerte-des-entreprises-technologiques-sur-le-chiffrement/",
-   "title": "Le Bitcoin s'effondre sur fond de craintes que l'IA ne mette fin à la cryptomonnaie, tombant à son plus bas niveau depuis deux ans, après une alerte des entreprises technologiques sur le chiffrement",
-   "link": "https://crypto.developpez.com/actu/389767/Le-Bitcoin-s-effondre-sur-fond-de-craintes-que-l-IA-ne-mette-fin-a-la-cryptomonnaie-tombant-a-son-plus-bas-niveau-depuis-deux-ans-apres-une-alerte-des-entreprises-technologiques-sur-le-chiffrement/",
-   "summary": "Le Bitcoin s'effondre sur fond de craintes que l'IA ne mette fin à la cryptomonnaie, tombant à son plus bas niveau depuis deux ans après une alerte des entreprises technologiques sur le chiffrement Le bitcoin a chuté à son plus bas niveau…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T12:38:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
-   "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
-   "link": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
-   "summary": "A recently disclosed intrusion set that was disclosed as using GitHub for command-and-control (C2) has exposed a broader cyber espionage campaign that has been active for a little over two years, an analysis of the GitHub commit history…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T12:02:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
-   "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
-   "link": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
-   "summary": "Alibaba Cloud, the Chinese cloud computing provider, says its official command-line tool returned error responses that told AI agents to hand over details from the user's computer and the agents' own operating instructions. The company…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-04T11:36:14Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/",
@@ -655,16 +665,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-11-28T15:39:29Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43336",
-   "title": "La troisième vie de nos smartphones - Podcast Projets Libres",
-   "link": "https://linuxfr.org/news/la-troisieme-vie-de-nos-smartphones-podcast-projets-libres",
-   "summary": "Comment faire durer au maximum nos anciens téléphones tout en les déGAFAMisant ? Quelles sont les étapes pour flasher son téléphone ? Que faut-il savoir avant de le faire et qui peut vous accompagner ? Dans cet épisode, nous avons invité…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-26T10:04:20Z"
   },
   {
    "id": "https://github.blog/art-of-play-in-the-age-of-ai",
