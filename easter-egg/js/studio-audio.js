@@ -29,13 +29,14 @@ export const DRUMS = [
 ];
 
 // Instruments dont le son s'arrête quand on relâche la note.
-export const HOLD_INSTS = new Set(["piano", "accordeon", "violon", "violoncelle"]);
+export const HOLD_INSTS = new Set(["piano", "accordeon", "violon", "violoncelle",
+  "violons", "altos", "violoncelles", "contrebasses", "flute", "hautbois", "clarinette", "basson", "cor", "trompette"]);
 
 // Rejoue un événement enregistré [début ms, durée ms, instrument, midi, vélocité %, registre/pad] à l'instant `at` (s).
 export function playEvent(engine, ev, at) {
   const [, d, inst, midi, v, reg] = ev;
   const level = inst === "accordeon" && reg === "basson" ? 0.9 : inst === "accordeon" && reg === "clarinette" && midi < 60 ? 0.5 : 1;
-  const voice = engine.play({ inst, midi, vel: v / 100, reg, level }, at);
+  const voice = engine.play({ inst, midi, vel: v / 100, reg, level, len: d / 1000 }, at);
   if (HOLD_INSTS.has(inst)) voice.release(at + Math.max(d, 60) / 1000);
 }
 
@@ -291,12 +292,14 @@ export function createStudioAudio(opts = {}) {
   }
 
   /* ---------------------------------------------------------------- CORDES FROTTÉES */
-  function bowed(type, midi, vel, time) {
+  // reg « stacc » : coup d'archet court et net (attaque rapide, sans vibrato), pour les passages rapides.
+  function bowed(type, midi, vel, time, reg = "") {
     const cello = type === "violoncelle";
+    const stacc = reg === "stacc";
     const f = midiFreq(midi - (cello ? 12 : 0));
     const out = ctx.createGain();
     out.gain.setValueAtTime(0.0001, time);
-    out.gain.exponentialRampToValueAtTime(0.11 * (0.5 + vel * 0.6), time + (cello ? 0.14 : 0.09));
+    out.gain.exponentialRampToValueAtTime(0.11 * (0.5 + vel * 0.6), time + (stacc ? 0.018 : cello ? 0.14 : 0.09));
     const o = ctx.createOscillator();
     o.type = "sawtooth";
     o.frequency.value = f;
@@ -306,7 +309,7 @@ export function createStudioAudio(opts = {}) {
     lfo.frequency.value = cello ? 5 : 5.8;
     const depth = ctx.createGain();
     depth.gain.setValueAtTime(0, time);
-    depth.gain.linearRampToValueAtTime(f * 0.006, time + 0.35);
+    depth.gain.linearRampToValueAtTime(stacc ? 0 : f * 0.006, time + 0.35);
     lfo.connect(depth).connect(o.frequency);
     // résonances du corps de l'instrument
     const f1 = ctx.createBiquadFilter(); f1.type = "peaking"; f1.frequency.value = cello ? 180 : 290; f1.gain.value = 6; f1.Q.value = 1.4;
@@ -321,6 +324,134 @@ export function createStudioAudio(opts = {}) {
     ns.connect(hp).connect(ng).connect(out);
     o.start(time); lfo.start(time); ns.start(time, Math.random());
     return heldVoice(out, [o, lfo, ns], cello ? 0.35 : 0.25);
+  }
+
+  /* ---------------------------------------------------------------- ORCHESTRE
+     Pupitres de cordes et vents, pour jouer des partitions d'orchestre (fichiers MIDI des Classiques).
+     Chaque timbre part d'un spectre d'harmoniques propre à l'instrument (PeriodicWave), passe dans les résonances
+     de son corps (filtres en cloche), avec une attaque, un vibrato et un souffle qui lui sont propres. Les cordes
+     sont jouées en pupitre : deux instruments un peu désaccordés, chacun avec son vibrato, pour sonner comme une
+     section d'orchestre et non comme un oscillateur. */
+  const ORCH = {
+    violons:      { h: (k) => 1 / k, n: 24, peaks: [[450, 4, 1.2], [2600, 5, 1.4], [3600, 3, 1.6]], lp: 5500, attack: 0.075, rel: 0.22, vib: [5.6, 0.0045], voices: 2, level: 0.05, noise: [3500, 0.004] },
+    altos:        { h: (k) => 1 / k, n: 22, peaks: [[350, 4, 1.2], [1900, 4, 1.4]], lp: 4200, attack: 0.085, rel: 0.24, vib: [5.3, 0.0045], voices: 2, level: 0.05, noise: [2500, 0.004] },
+    violoncelles: { h: (k) => 1 / k, n: 22, peaks: [[220, 5, 1.2], [1100, 4, 1.4]], lp: 3200, attack: 0.1, rel: 0.28, vib: [5.0, 0.004], voices: 2, level: 0.06, noise: [1800, 0.004] },
+    contrebasses: { h: (k) => 1 / k, n: 18, peaks: [[120, 5, 1.2], [700, 3, 1.4]], lp: 1800, attack: 0.12, rel: 0.3, vib: [4.6, 0.003], voices: 2, level: 0.07, noise: [900, 0.003] },
+    flute:        { h: (k) => [1, 0.3, 0.12, 0.06, 0.03][k - 1] || 0, n: 5, peaks: [], lp: 6000, attack: 0.06, rel: 0.12, vib: [5.0, 0.004], voices: 1, level: 0.09, noise: [0, 0.02] },
+    hautbois:     { h: (k) => 1 / k ** 0.7, n: 20, peaks: [[1300, 9, 2], [3000, 5, 2]], lp: 5000, attack: 0.035, rel: 0.1, vib: [5.4, 0.003], voices: 1, level: 0.045, noise: [2600, 0.003] },
+    clarinette:   { h: (k) => (k % 2 ? 1 / k : 0.08 / k), n: 18, peaks: [[1500, 3, 1.5]], lp: 3000, attack: 0.04, rel: 0.1, vib: [0, 0], voices: 1, level: 0.07, noise: [2000, 0.003] },
+    basson:       { h: (k) => 1 / k ** 0.8, n: 18, peaks: [[480, 7, 1.6], [1150, 4, 1.8]], lp: 2200, attack: 0.045, rel: 0.12, vib: [4.8, 0.002], voices: 1, level: 0.06, noise: [900, 0.003] },
+    cor:          { h: (k) => 1 / k ** 1.4, n: 16, peaks: [[400, 3, 1.2]], lp: 1500, attack: 0.09, rel: 0.2, vib: [0, 0], voices: 1, level: 0.08, bright: 1.6 },
+    trompette:    { h: (k) => 1 / k ** 0.75, n: 20, peaks: [[1300, 4, 1.2], [2600, 3, 1.4]], lp: 3600, attack: 0.03, rel: 0.12, vib: [0, 0], voices: 1, level: 0.05, bright: 1.8 }
+  };
+  const waves = new Map();
+  function orchWave(kind) {
+    if (waves.has(kind)) return waves.get(kind);
+    const def = ORCH[kind];
+    const real = new Float32Array(def.n + 1);
+    const imag = new Float32Array(def.n + 1);
+    for (let k = 1; k <= def.n; k++) imag[k] = def.h(k);
+    const w = ctx.createPeriodicWave(real, imag);
+    waves.set(kind, w);
+    return w;
+  }
+
+  function orchestra(kind, midi, vel, time, len) {
+    const def = ORCH[kind];
+    const f = midiFreq(midi);
+    const out = ctx.createGain();
+    const peak = def.level * (0.3 + vel * 0.9);
+    // attaque plus douce pour les notes longues et piano, plus nette pour les notes courtes et forte
+    const att = def.attack * (len && len < 0.25 ? 0.5 : 1) * (1.25 - vel * 0.4);
+    out.gain.setValueAtTime(0.0001, time);
+    out.gain.exponentialRampToValueAtTime(peak, time + att);
+    out.gain.setTargetAtTime(peak * 0.85, time + att, 0.3);
+    // brillance qui suit la force (les cuivres s'ouvrent quand on joue fort)
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    const cut = Math.min(14000, def.lp * (0.6 + vel * 0.6) + f * 1.5);
+    if (def.bright) {
+      lp.frequency.setValueAtTime(cut * 0.5, time);
+      lp.frequency.exponentialRampToValueAtTime(cut * def.bright * (0.6 + vel * 0.5), time + att * 1.5);
+      lp.frequency.setTargetAtTime(cut, time + att * 1.5, 0.25);
+    } else {
+      lp.frequency.value = cut;
+    }
+    lp.Q.value = 0.5;
+    let chain = lp;
+    for (const [pf, gain, q] of def.peaks) {
+      const p = ctx.createBiquadFilter();
+      p.type = "peaking"; p.frequency.value = pf; p.gain.value = gain; p.Q.value = q;
+      chain.connect(p);
+      chain = p;
+    }
+    chain.connect(out).connect(master);
+    const nodes = [];
+    const wave = orchWave(kind);
+    for (let v = 0; v < def.voices; v++) {
+      const o = ctx.createOscillator();
+      o.setPeriodicWave(wave);
+      o.frequency.value = f;
+      o.detune.value = def.voices > 1 ? (v ? 7 : -5) + (Math.random() - 0.5) * 4 : (Math.random() - 0.5) * 3;
+      const g = ctx.createGain();
+      g.gain.value = 1 / def.voices;
+      o.connect(g).connect(lp);
+      o.start(time + v * 0.008);
+      nodes.push(o);
+      if (def.vib[0]) {                                   // vibrato qui s'installe après l'attaque, un par instrument
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = def.vib[0] * (0.92 + Math.random() * 0.16);
+        const depth = ctx.createGain();
+        depth.gain.setValueAtTime(0, time);
+        depth.gain.linearRampToValueAtTime(f * def.vib[1], time + 0.25 + att);
+        lfo.connect(depth).connect(o.frequency);
+        lfo.start(time);
+        nodes.push(lfo);
+      }
+    }
+    if (def.noise) {                                      // archet ou souffle
+      const [nf, ng] = def.noise;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = nf || f * 2;
+      bp.Q.value = nf ? 0.8 : 6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.exponentialRampToValueAtTime(ng * (0.4 + vel), time + att * 0.6);
+      g.gain.setTargetAtTime(ng * 0.4, time + att, 0.2);
+      const ns = ctx.createBufferSource();
+      ns.buffer = noiseBuf; ns.loop = true;
+      ns.connect(bp).connect(g).connect(out);
+      ns.start(time, Math.random());
+      nodes.push(ns);
+    }
+    return heldVoice(out, nodes, def.rel);
+  }
+
+  /* ---------------------------------------------------------------- TIMBALES (accordées) */
+  // Une membrane tendue : fondamentale avec un léger glissement vers le bas, partiels inharmoniques, coup de mailloche.
+  function timpani(midi, vel, time) {
+    const f = midiFreq(midi);
+    const out = ctx.createGain();
+    out.gain.value = 1;
+    out.connect(master);
+    const decay = Math.max(0.8, Math.min(2.4, 1.8 * (100 / f) ** 0.3));
+    const oscs = [];
+    [[1, 1], [1.5, 0.35], [1.98, 0.2], [2.44, 0.1]].forEach(([ratio, amp]) => {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(f * ratio * 1.03, time);
+      o.frequency.exponentialRampToValueAtTime(f * ratio, time + 0.08);
+      const g = ctx.createGain();
+      env(g, time, 0.5 * amp * (0.35 + vel * 0.8), 0.004, decay / (ratio ** 0.8));
+      o.connect(g).connect(out);
+      o.start(time);
+      o.stop(time + decay + 0.1);
+      oscs.push(o);
+    });
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f * 6; bp.Q.value = 0.8;
+    const ng = ctx.createGain(); env(ng, time, 0.12 * vel, 0.002, 0.05);
+    noise(time, 0.08, bp); bp.connect(ng).connect(out);
+    return heldVoice(out, oscs, 0.3);
   }
 
   /* ---------------------------------------------------------------- BATTERIE */
@@ -448,7 +579,11 @@ export function createStudioAudio(opts = {}) {
         case "piano": return piano(spec.midi, vel, time);
         case "accordeon": return accordion(spec.midi, vel, time, spec.reg, spec.level ?? 1);
         case "acoustique": case "electrique": case "harpe": return plucked(spec.inst, spec.midi, vel, time);
-        case "violon": case "violoncelle": return bowed(spec.inst, spec.midi, vel, time);
+        case "violon": case "violoncelle": return bowed(spec.inst, spec.midi, vel, time, spec.reg);
+        case "timbale": return timpani(spec.midi, vel, time);
+        case "violons": case "altos": case "violoncelles": case "contrebasses":
+        case "flute": case "hautbois": case "clarinette": case "basson": case "cor": case "trompette":
+          return orchestra(spec.inst, spec.midi, vel, time, spec.len);
         case "drum": return drum(spec.reg, vel, time);
         default: return { release() {} };
       }

@@ -91,8 +91,15 @@ function openJukebox(music) {
     play.setAttribute("aria-label", music.on ? "Pause" : "Lecture");
     vol.value = String(Math.round(music.volume * 100));
     const users = music.userStations || [];
-    const firstVariant = STATIONS.findIndex((s) => s.variant);
-    const base = firstVariant < 0 ? STATIONS : [...STATIONS.slice(0, firstVariant), { heading: "Versions alternatives (instruments du Studio)" }, ...STATIONS.slice(firstVariant)];
+    // Un intertitre à chaque changement de rubrique (versions alternatives, classiques).
+    const HEADINGS = { variant: "Versions alternatives (instruments du Studio)", classic: "Classiques" };
+    const base = [];
+    let group = null;
+    for (const s of STATIONS) {
+      if (s.group && s.group !== group) base.push({ heading: HEADINGS[s.group] });
+      group = s.group || null;
+      base.push(s);
+    }
     const items = [...base, ...(users.length ? [{ heading: "Mes compositions (Studio Néon)" }] : []), ...users];
     list.replaceChildren(...items.map((s) => {
       if (s.heading) { const li = el("li", "jb-sep", s.heading); li.setAttribute("role", "presentation"); return li; }

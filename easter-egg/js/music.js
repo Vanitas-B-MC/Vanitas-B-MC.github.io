@@ -12,6 +12,7 @@
 
 import { THEME_TRACKS } from "./music-themes.js";
 import { VARIANT_TRACKS, VARIANT_STATIONS } from "./music-variants.js";
+import { CLASSIC_TRACKS, CLASSIC_STATIONS, MIDI_CLASSICS, loadMidiClassic } from "./music-classics.js";
 
 // Jukebox (voir jukebox.js) : « auto » suit le thème du site, sinon on force une station précise.
 // Chaque station est un des morceaux ci-dessous ; celles des thèmes secrets se débloquent en trouvant le thème.
@@ -36,8 +37,11 @@ export const STATIONS = [
 // Versions alternatives (music-variants.js) : jouées avec les instruments du Studio Néon, débloquées avec l'original.
 for (const [of, name, desc] of VARIANT_STATIONS) {
   const base = STATIONS.find((s) => s.id === of);
-  if (base) STATIONS.push({ id: `v-${of}`, name, desc, bpm: VARIANT_TRACKS[`v-${of}`].bpm, secret: base.secret, variant: true, of });
+  if (base) STATIONS.push({ id: `v-${of}`, name, desc, bpm: VARIANT_TRACKS[`v-${of}`].bpm, secret: base.secret, variant: true, group: "variant", of });
 }
+// Classiques (music-classics.js) : Mozart et Beethoven, domaine public, disponibles d'emblée.
+for (const [id, name, desc] of CLASSIC_STATIONS) STATIONS.push({ id, name, desc, bpm: CLASSIC_TRACKS[id].shownBpm ?? CLASSIC_TRACKS[id].bpm, group: "classic" });
+for (const m of MIDI_CLASSICS) STATIONS.push({ id: m.id, name: m.name, desc: m.desc, bpm: m.tempo, group: "classic" });
 // Les stations « user:… » sont les compositions envoyées depuis le Studio Néon (voir setUserSongs plus bas).
 let station = (() => { try { const s = JSON.parse(localStorage.getItem("mc-music") || "{}").station; return STATIONS.some((x) => x.id === s) || /^user:[a-z0-9]+$/i.test(s) ? s : "auto"; } catch { return "auto"; } })();
 // Morceau joué : celui de la station choisie, ou celui du thème actif en mode « auto ».
@@ -59,7 +63,7 @@ const isEdge = () => playingTrack() === "edgerunners";
 const isNeon = () => playingTrack() === "neon";
 const isBlackwall = () => playingTrack() === "blackwall";
 // Thème secret qui a son propre morceau (voir music-themes.js), ou null.
-const extraTrack = () => THEME_TRACKS[playingTrack()] || VARIANT_TRACKS[playingTrack()] || null;
+const extraTrack = () => THEME_TRACKS[playingTrack()] || VARIANT_TRACKS[playingTrack()] || CLASSIC_TRACKS[playingTrack()] || null;
 const stepSeconds = () => 60 / (extraTrack()?.bpm ?? (isEdge() ? BPM_EDGE : isNeon() ? BPM_NEON : isBlackwall() ? BPM_BLACKWALL : BPM)) / 4;   // une double-croche, en secondes
 const LOOKAHEAD = 0.25;               // on programme les notes 250 ms à l'avance
 const KEY = "mc-music";
@@ -156,6 +160,7 @@ export function createMusic() {
   let ctx = null;
   let master = null;
   let trim = null;                    // niveau du morceau en cours (le Blackwall est mixé plus fort : on le ramène au niveau des autres)
+  let compressor = null;              // plus doux pour les classiques (on garde les nuances)
   let leadBus = null;                 // mélodie du morceau Edgerunners : filtre passe-bas + écho
   let echo = null;
   let feedback = null;
@@ -181,8 +186,21 @@ export function createMusic() {
   let uBase = 0;
   let uCycle = 0;
   let uPtr = 0;
-  const isUserTrack = () => playingTrack().startsWith("user:");
-  const userSong = () => { const id = playingTrack().slice(5); return userSongs().find((s) => s.id === id) || null; };
+  // Morceaux joués « note par note » : les compositions du Studio (user:…) et les classiques tirés de fichiers MIDI (m-…).
+  const isUserTrack = () => playingTrack().startsWith("user:") || playingTrack().startsWith("m-");
+  const midiMeta = () => MIDI_CLASSICS.find((m) => m.id === playingTrack()) || null;
+  const midiCache = new Map();
+  const LOADING = { loading: true };
+  const userSong = () => {
+    const id = playingTrack();
+    if (id.startsWith("m-")) {
+      if (midiCache.has(id)) return midiCache.get(id);
+      midiCache.set(id, LOADING);
+      loadMidiClassic(id).then((song) => midiCache.set(id, song)).catch(() => midiCache.delete(id));
+      return LOADING;
+    }
+    return userSongs().find((s) => s.id === id.slice(5)) || null;
+  };
 
   function loadStudio() {
     if (studio || studioLoading) return;
@@ -197,6 +215,7 @@ export function createMusic() {
 
   function scheduleUser() {
     const song = userSong();
+    if (song === LOADING) return;                  // fichier en cours de chargement
     if (!song) {                                   // composition effacée : retour au mode auto
       station = "auto";
       writePref({ ...readPref(), station });
@@ -744,15 +763,30 @@ export function createMusic() {
   // Écho (croche pointée) et réverbération : longs et enveloppants pour Edgerunners, courts et nets pour Neon.
   function tune() {
     echo.delayTime.value = stepSeconds() * 3;
+    const mc = midiMeta();
+    if (mc) {                                      // classiques MIDI : niveau propre, compression douce, aucun effet synthé
+      trim.gain.value = mc.trim;
+      compressor.threshold.value = -10;
+      compressor.ratio.value = 2;
+      feedback.gain.value = 0;
+      wet.gain.value = 0;
+      reverbLevel.gain.value = 0;
+      return;
+    }
     const extra = extraTrack();
     if (extra) {
       if (studio && extra.fx.studioVerb !== undefined) studio.setReverb(extra.fx.studioVerb);
       trim.gain.value = extra.fx.trim;
+      // Classiques : compression légère, pour garder les nuances (piano, forte) de l'œuvre.
+      compressor.threshold.value = extra.fx.gentle ? -10 : -24;
+      compressor.ratio.value = extra.fx.gentle ? 2 : 12;
       feedback.gain.value = extra.fx.feedback;
       wet.gain.value = extra.fx.wet;
       reverbLevel.gain.value = extra.fx.reverb;
       return;
     }
+    compressor.threshold.value = -24;
+    compressor.ratio.value = 12;
     const neon = isNeon();
     const dark = isBlackwall();
     trim.gain.value = dark ? 0.42 : 1;
@@ -769,7 +803,7 @@ export function createMusic() {
       if (!ctx) {
         ctx = new AudioCtx();
         master = ctx.createGain();
-        const compressor = ctx.createDynamicsCompressor();
+        compressor = ctx.createDynamicsCompressor();
         trim = ctx.createGain();                       // réglage de niveau propre à chaque morceau (voir tune)
         analyser = ctx.createAnalyser();
         analyser.fftSize = 128;
