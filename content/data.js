@@ -124,6 +124,16 @@ export const portfolio = {
       image: "",
       github: "https://github.com/Vanitas-B-MC/portfolio-creator",
       site: "https://vanitas-b-mc.github.io/portfolio-creator/"
+    },
+    {
+      name: "PolyEazi",
+      description: "Jeu de survie en 3D low poly dans le navigateur : vagues d'ennemis, boss toutes les 5 vagues, 12 améliorations à choisir entre les vagues et record à battre. Le rendu passe par un moteur 3D écrit à la main en WebGL (matrices, formes générées, éclairage, brouillard), sans aucune bibliothèque.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "WebGL", "GLSL", "3D", "HTML5", "CSS3"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/PolyEazi",
+      site: "https://vanitas-b-mc.github.io/PolyEazi/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
