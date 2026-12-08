@@ -86,13 +86,14 @@ export const portfolio = {
       github: "https://github.com/Vanitas-B-MC/Gourmetise"
     },
     {
-      name: "CancerB.",
-      description: "Projet personnel en cours de développement. Le dépôt est privé pour l'instant.",
+      name: "Kakera.",
+      description: "Jeu de cartes à collectionner de personnages d'anime, façon Kyara : packs à thème, raretés selon la popularité sur AniList, garantie Mythique, collection numérotée, albums et profil. Données de l'API GraphQL d'AniList (une requête par ouverture, même pour 10 packs).",
       category: "perso",
       status: "in-progress",
-      tags: ["C#", "JavaScript", "HTML5", "CSS3"],
+      tags: ["JavaScript", "GraphQL", "API AniList", "Web Audio", "HTML5", "CSS3"],
       image: "",
-      github: ""
+      github: "https://github.com/Vanitas-B-MC/Kakera",
+      site: "https://vanitas-b-mc.github.io/Kakera/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
@@ -102,7 +103,8 @@ export const portfolio = {
     //   status: "in-progress",
     //   tags: ["…"],
     //   image: "",
-    //   github: ""
+    //   github: "",
+    //   site: ""   // lien « Voir le site » (facultatif)
     // }
   ]
 };
