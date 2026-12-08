@@ -104,6 +104,26 @@ export const portfolio = {
       image: "",
       github: "https://github.com/Vanitas-B-MC/Atelier-Wilds",
       site: "https://vanitas-b-mc.github.io/Atelier-Wilds/"
+    },
+    {
+      name: "Guilde des Chasseurs",
+      description: "Jeu de gestion idle : recrute des chasseurs (4 classes, 4 raretés), envoie-les traquer des monstres dans 10 zones et fais grandir ta guilde avec améliorations, renommée, héritages et succès. Progression hors ligne et sauvegarde locale exportable.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "HTML5", "CSS3", "LocalStorage"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/guilde-chasseurs",
+      site: "https://vanitas-b-mc.github.io/guilde-chasseurs/"
+    },
+    {
+      name: "Folio",
+      description: "Générateur de portfolios : un éditeur avec aperçu en direct (ordinateur et mobile), deux thèmes au choix (Minimal élégant et Pastel kawaii) avec plusieurs palettes, et l'export d'un site prêt pour GitHub Pages en .zip, créé directement dans le navigateur sans bibliothèque.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "HTML5", "CSS3", "Générateur de sites"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/portfolio-creator",
+      site: "https://vanitas-b-mc.github.io/portfolio-creator/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
