@@ -993,6 +993,15 @@ body::after {
   text-transform: uppercase;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.project-links .project-link { margin-top: 0; padding-top: 0; }
+
 .project-link span { transition: transform .2s ease; }
 .project-link:hover span { transform: translate(3px, -3px); }
 

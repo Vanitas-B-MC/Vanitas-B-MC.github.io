@@ -136,12 +136,20 @@ function projectCard(project, index) {
       h("p", {}, project.description || "Description à venir."),
       project.tags?.length > 0 && h("ul", { class: "tags" }, project.tags.map((t) => h("li", {}, t))),
       status && h("span", { class: "project-status", "data-status": project.status }, status),
-      project.github && h("a", {
-        class: "project-link",
-        href: project.github,
-        target: "_blank",
-        rel: "noopener noreferrer"
-      }, "Accéder au dépôt", h("span", { "aria-hidden": "true" }, "↗"))
+      (project.site || project.github) && h("div", { class: "project-links" },
+        project.site && h("a", {
+          class: "project-link",
+          href: project.site,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        }, "Voir le site", h("span", { "aria-hidden": "true" }, "↗")),
+        project.github && h("a", {
+          class: "project-link",
+          href: project.github,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        }, "Accéder au dépôt", h("span", { "aria-hidden": "true" }, "↗"))
+      )
     )
   );
 }
