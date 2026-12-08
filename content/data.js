@@ -94,6 +94,16 @@ export const portfolio = {
       image: "",
       github: "https://github.com/Vanitas-B-MC/Kakera",
       site: "https://vanitas-b-mc.github.io/Kakera/"
+    },
+    {
+      name: "Atelier de builds",
+      description: "Planificateur de builds pour Monster Hunter Wilds : arme, armures, talisman et joyaux, total des talents et bonus de set, calculateur de dégâts attaque par attaque (mode démon, munitions, fioles), recherche automatique de builds selon les talents voulus et partage par lien. Données de l'API wilds.mhdb.io, thème Wilds ou néon.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "API REST", "HTML5", "CSS3"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/Atelier-Wilds",
+      site: "https://vanitas-b-mc.github.io/Atelier-Wilds/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
