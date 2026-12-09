@@ -144,6 +144,16 @@ export const portfolio = {
       image: "",
       github: "https://github.com/Vanitas-B-MC/brume",
       site: "https://vanitas-b-mc.github.io/brume/"
+    },
+    {
+      name: "ABYSSE",
+      description: "Jeu d'exploration sous-marine en 3D en monde ouvert : pilote un sous-marin dans un océan bioluminescent de 4 km, récolte des ressources dans 6 biomes, améliore ton engin et descends jusqu'au fond de la Grande Fosse. Au-delà du Grand Vide, la Zone morte abrite des Colosses translucides et un Titan de 2 km. Faune vivante (bancs de poissons, poissons-lanternes, pieuvre géante, léviathans), moteur WebGL fait main, monde et sons générés par le code.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "WebGL", "GLSL", "Web Audio", "IA"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/Abyss",
+      site: "https://vanitas-b-mc.github.io/Abyss/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
