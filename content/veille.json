@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T18:43:08Z",
+ "updated": "2026-12-09T05:54:46Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,186 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+   "title": "Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+   "link": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+   "summary": "Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography. \"Starting today, our Usage…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-09T04:52:38Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315457",
+   "title": "AI may have become dangerously radioactive, Microsoft president warns",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/09/ai-may-have-become-dangerously-radioactive-microsoft-president-warns/5315457",
+   "summary": "Calls for government to take over research and cloudy rivals to vet users",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-09T01:55:55Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315398",
+   "title": "Disgruntled Claude user gins up benchmark to nab nerfing AIs",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/08/disgruntled-claude-user-gins-up-benchmark-to-nab-nerfing-ais/5315398",
+   "summary": "Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T23:50:58Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315434",
+   "title": "Anthropic forbids Claude from being used to conjure hostile math",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/08/anthropic-forbids-claude-from-being-used-to-conjure-hostile-math/5315434",
+   "summary": "The math police / They live inside of my head / The math police / They come to me in my bed",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T23:42:50Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
+   "title": "Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
+   "summary": "Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T22:56:57Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+   "title": "AI-assisted hackers stole auth secrets in Apereo CAS attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+   "summary": "A threat actor using an LLM-assisted attack framework compromised three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T22:26:09Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+   "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+   "link": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+   "summary": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T21:55:55Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315419",
+   "title": "Final Patch Tuesday of 2026 puts Microsoft on the naughty list with 1,329 CVEs, 2 zero-days",
+   "link": "https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419",
+   "summary": "Record-setting year for Redmond's security flaws",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T21:46:25Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+   "title": "ExtendThemes supply chain attack creates rogue WordPress admins",
+   "link": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+   "summary": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T20:55:48Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315394",
+   "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
+   "link": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+   "summary": "Maybe threats, tariffs, and capricious policies aren't great for business",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T20:42:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315388",
+   "title": "DoJ adds Megaspeed associate to Supermicro chip smuggling case",
+   "link": "https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388",
+   "summary": "Shuwei 'Sam' Shao allegedly helped Megaspeed procure Nvidia GPU-equipped servers and arrange their shipment to China",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T20:11:00Z"
+  },
+  {
+   "id": "https://github.blog/secure-your-repository-in-two-minutes-gh-secure",
+   "title": "Secure your repository in two minutes with gh secure",
+   "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+   "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-08T20:06:26Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/",
+   "title": "Microsoft releases Windows 10 KB5134642 extended security update",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/",
+   "summary": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T19:55:16Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+   "title": "Texas Workforce Commission down for days amid account hijack reports",
+   "link": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+   "summary": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T19:34:56Z"
+  },
+  {
+   "id": "https://solutions-entreprise.developpez.com/actu/389894/LibreOffice-bat-des-records-il-atteint-6-millions-de-telechargements-mensuels-et-plus-de-22-000-donateurs-porte-par-la-version-26-8-sans-IA-et-le-rejet-croissant-des-technologies-americaines/",
+   "title": "LibreOffice bat des records : il atteint 6 millions de téléchargements mensuels et plus de 22 000 donateurs, porté par la version 26.8 « sans IA » et le rejet croissant des technologies américaines",
+   "link": "https://solutions-entreprise.developpez.com/actu/389894/LibreOffice-bat-des-records-il-atteint-6-millions-de-telechargements-mensuels-et-plus-de-22-000-donateurs-porte-par-la-version-26-8-sans-IA-et-le-rejet-croissant-des-technologies-americaines/",
+   "summary": "LibreOffice bat des records : il atteint 6 millions de téléchargements mensuels et plus de 22 000 donateurs, porté par la version 26.8 « sans IA » et le rejet croissant des technologies américaines Le logiciel libre et open source…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-08T19:29:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+   "title": "Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+   "summary": "Today is Microsoft's December 2026 Patch Tuesday, with security updates addressing a record-breaking 1,541 vulnerabilities, including two publicly disclosed flaws and two zero-days exploited in attacks.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T19:03:53Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/",
+   "title": "New macOS malware hides remote access behind virtual display",
+   "link": "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/",
+   "summary": "A new Rust-based macOS info-stealing malware called LawfulRAT mimics system components to let its operators control infected computers and remotely manipulate installed browsers.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T18:55:03Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315371",
+   "title": "Nine-year-old Linux kernel bug could let attackers snoop, hijack network traffic",
+   "link": "https://www.theregister.com/security/2026/12/08/nine-year-old-linux-kernel-bug-could-let-attackers-snoop-hijack-network-traffic/5315371",
+   "summary": "Here's hoping you're in a kernel update-level holiday lull right about now",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-08T18:46:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/",
    "title": "Windows 11 KB5135566 & KB5131087 cumulative updates released",
@@ -107,14 +287,14 @@
    "published": "2026-12-08T16:41:24Z"
   },
   {
-   "id": "https://www.theregister.com/a/5315175",
-   "title": "AI companies are trying to avoid scrutiny by banning benchmark tests",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/08/ai-companies-are-trying-to-avoid-scrutiny-by-banning-benchmark-tests/5315175",
-   "summary": "Academic researchers say the prevalence of benchmark gag clauses has surged",
-   "source": "The Register",
-   "category": "Infrastructure",
+   "id": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+   "title": "531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories",
+   "link": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+   "summary": "Cybersecurity researchers have disclosed details of an indirect prompt injection (IDPI) campaign spanning 531 domains that transmits Git repository data from a developer machine to a third-party domain. The campaign \"tries to trick AI…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
    "lang": "en",
-   "published": "2026-12-08T16:00:00Z"
+   "published": "2026-12-08T16:41:03Z"
   },
   {
    "id": "https://intelligence-artificielle.developpez.com/actu/389891/La-bulle-de-l-IA-repose-sur-un-vaste-systeme-de-financements-circulaires-dont-l-opacite-et-l-ampleur-croissante-suscitent-l-inquietude-des-institutions-financieres-L-argent-quitte-Nvidia-pour-y-revenir/",
@@ -137,16 +317,6 @@
    "published": "2026-12-08T15:33:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
-   "title": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
-   "summary": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T15:01:11Z"
-  },
-  {
    "id": "https://jetbrains.developpez.com/actu/389860/JetBrains-annonce-TeamCity-2026-3-la-derniere-version-de-son-serveur-de-gestion-des-builds-et-d-integration-CI-CD-avec-l-IA-dans-les-builds-des-caches-multinoeuds-et-des-ameliorations-des-pipelines/",
    "title": "JetBrains annonce TeamCity 2026.3, la dernière version de son serveur de gestion des builds et d'intégration CI/CD, avec l'IA dans les builds, des caches multinuds, et des améliorations des pipelines",
    "link": "https://jetbrains.developpez.com/actu/389860/JetBrains-annonce-TeamCity-2026-3-la-derniere-version-de-son-serveur-de-gestion-des-builds-et-d-integration-CI-CD-avec-l-IA-dans-les-builds-des-caches-multinoeuds-et-des-ameliorations-des-pipelines/",
@@ -154,16 +324,6 @@
    "source": "Developpez.com",
    "category": "Développement",
    "lang": "fr",
-   "published": "2026-12-08T14:45:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315276",
-   "title": "Oak Ridge motor gives rare earth magnets the brush-off",
-   "link": "https://www.theregister.com/science/2026/12/08/oak-ridge-motor-gives-rare-earth-magnets-the-brush-off/5315276",
-   "summary": "Wireless power system promises a smaller design with fewer parts to wear out",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
    "published": "2026-12-08T14:45:00Z"
   },
   {
@@ -227,54 +387,24 @@
    "published": "2026-12-08T14:07:00Z"
   },
   {
-   "id": "https://securite.developpez.com/actu/389866/Google-Chrome-cessera-de-reconnaitre-certains-certificats-HTTPS-en-mars-2027-les-sites-n-ayant-pas-mis-a-jour-leurs-certificats-afficheront-des-avertissements-de-securite-en-pleine-page/",
-   "title": "Google Chrome cessera de reconnaître certains certificats HTTPS en mars 2027, les sites n'ayant pas mis à jour leurs certificats afficheront des avertissements de sécurité en pleine page",
-   "link": "https://securite.developpez.com/actu/389866/Google-Chrome-cessera-de-reconnaitre-certains-certificats-HTTPS-en-mars-2027-les-sites-n-ayant-pas-mis-a-jour-leurs-certificats-afficheront-des-avertissements-de-securite-en-pleine-page/",
-   "summary": "Google Chrome cessera de reconnaître certains certificats HTTPS en mars 2027, les sites n'ayant pas mis à jour leurs certificats afficheront des avertissements de sécurité en pleine page Google a annoncé un changement majeur en matière de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-08T14:05:00Z"
+   "id": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+   "title": "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
+   "link": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+   "summary": "Fortra has taken the step of revoking all current Cobalt Strike license keys following what it described as an artificial intelligence (AI)-driven \"cybersecurity event.\" Although an investigation into the incident is ongoing, the company…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-08T13:31:48Z"
   },
   {
-   "id": "https://www.theregister.com/a/5315268",
-   "title": "Brussels slaps AWS and Azure with cloud gatekeeper status",
-   "link": "https://www.theregister.com/paas-and-iaas/2026/12/08/brussels-slaps-aws-and-azure-with-cloud-gatekeeper-status/5315268",
-   "summary": "Hyperscalers given six months to comply with Digital Markets Act as EU takes aim at vendor lock-in",
-   "source": "The Register",
-   "category": "Infrastructure",
+   "id": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+   "title": "Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident",
+   "link": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+   "summary": "Cloud infrastructure provider Latitude.sh has suspended customer access to its virtual machines and taken its management services offline while it investigates a security incident. The company has told every customer to change root…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
    "lang": "en",
-   "published": "2026-12-08T14:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315242",
-   "title": "Raspberry Pi can now enter suspended animation",
-   "link": "https://www.theregister.com/personal-tech/2026/12/08/raspberry-pi-can-now-enter-suspended-animation/5315242",
-   "summary": "Can we set a wake-up call for when RAM prices go down?",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-08T13:15:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315100",
-   "title": "Alpine Linux lets AI-assisted code climb aboard",
-   "link": "https://www.theregister.com/os-platforms/2026/12/08/alpine-linux-lets-ai-assisted-code-climb-aboard/5315100",
-   "summary": "New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-08T12:29:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315236",
-   "title": "ECC you later: SAP users prepare to sail past 2027 support deadline",
-   "link": "https://www.theregister.com/databases/2026/12/08/ecc-you-later-sap-users-prepare-to-sail-past-2027-support-deadline/5315236",
-   "summary": "Paying a bit more for support beats botching a mammoth migration, says user group chief",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-08T11:52:50Z"
+   "published": "2026-12-08T12:50:20Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
@@ -287,16 +417,6 @@
    "published": "2026-12-08T11:39:46Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
-   "title": "CISA orders feds to mitigate exploited Exchange flaw by Thursday",
-   "link": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
-   "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T11:35:20Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
    "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
    "link": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
@@ -305,16 +425,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-08T11:20:18Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315248",
-   "title": "UK gives social media giants until May 26 to boot out under-16s",
-   "link": "https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248",
-   "summary": "Discord and Pinterest among platforms facing restrictions, with many adults set to undergo age checks too",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-08T11:03:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html",
@@ -327,16 +437,6 @@
    "published": "2026-12-08T10:49:13Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
-   "title": "Australia Post discloses data breach affecting 5 million customers",
-   "link": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
-   "summary": "Australia Post has disclosed a data breach after attackers stole the data of 5 million customers and 335,000 current and former employees.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T09:57:06Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
    "title": "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack",
    "link": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
@@ -345,16 +445,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-08T08:48:17Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
-   "title": "Woolworths shuts down website, online shopping after new breach",
-   "link": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
-   "summary": "Retail giant Woolworths, which operates Australia's largest supermarket chain, has shut down its website and online shopping after a new security breach.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T08:38:40Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
@@ -367,16 +457,6 @@
    "published": "2026-12-08T07:44:42Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
-   "title": "Fortra revokes all Cobalt Strike license keys after cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
-   "summary": "Fortra has taken the Cobalt Strike download server offline and revoked all license keys after what it described as an \"AI-driven cybersecurity event.\"",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T07:36:09Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
    "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts",
    "link": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
@@ -385,16 +465,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-08T06:10:57Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/",
-   "title": "AARP takes systems offline over AI-related security concerns",
-   "link": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/",
-   "summary": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-08T01:25:53Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1690/",
@@ -467,36 +537,6 @@
    "published": "2026-12-08T00:00:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
-   "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
-   "summary": "Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware in ClickFix attacks.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T22:32:02Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
-   "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
-   "summary": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T22:15:18Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
-   "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
-   "link": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
-   "summary": "An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack \"faster and more technically complex than the last.\" According to CrowdStrike Counter…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T17:50:04Z"
-  },
-  {
    "id": "https://github.blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
    "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
    "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
@@ -505,36 +545,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-07T16:54:29Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-   "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
-   "link": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-   "summary": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T16:12:42Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
-   "title": "The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It",
-   "link": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
-   "summary": "Attackers using AI only have to change one thing to beat a single-stage detection. An AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T13:44:30Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
-   "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
-   "link": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
-   "summary": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-07T12:56:26Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43369",
@@ -725,16 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-11-17T18:29:29Z"
-  },
-  {
-   "id": "https://github.blog/building-the-agent-host-protocol-for-sessions-that-continue-across-devices",
-   "title": "Building the Agent Host Protocol for sessions that continue across devices",
-   "link": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
-   "summary": "Discover how we built the open Agent Host Protocol to keep your agent sessions accessible across editors, apps, phones, and the cloud.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-11-17T18:20:40Z"
   }
  ]
 }
