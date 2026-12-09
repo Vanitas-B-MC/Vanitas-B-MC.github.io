@@ -134,6 +134,16 @@ export const portfolio = {
       image: "",
       github: "https://github.com/Vanitas-B-MC/PolyEazi",
       site: "https://vanitas-b-mc.github.io/PolyEazi/"
+    },
+    {
+      name: "BRUME",
+      description: "Jeu d'horreur et d'exploration en 3D façon PlayStation 1 : échappe-toi d'une école abandonnée dans la brume, traqué par le Guetteur, une silhouette qui t'observe depuis les coins et se cache quand tu la regardes. Moteur WebGL fait main (240 lignes, textures affines, lampe torche), textures et sons générés par le code.",
+      category: "perso",
+      status: "in-progress",
+      tags: ["JavaScript", "WebGL", "GLSL", "Web Audio", "IA"],
+      image: "",
+      github: "https://github.com/Vanitas-B-MC/brume",
+      site: "https://vanitas-b-mc.github.io/brume/"
     }
     // Modèle pour ton projet de stage (enlève les // et remplis) :
     // ,{
