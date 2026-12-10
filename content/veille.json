@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:18:12Z",
+ "updated": "2026-12-10T14:34:21Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,366 @@
  },
  "items": [
   {
+   "id": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+   "title": "Nestlé confirms cyberattack impacting customer, partner data",
+   "link": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+   "summary": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T14:04:41Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315726",
+   "title": "Panmnesia taps One Stop Systems to offer relief from RAMpocalypse with network-attached memory",
+   "link": "https://www.theregister.com/systems/2026/12/10/panmnesia-taps-one-stop-systems-to-offer-relief-from-rampocalypse-with-network-attached-memory/5315726",
+   "summary": "South Korean startup taps One Stop Systems to bring CXL switches to market",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T13:37:00Z"
+  },
+  {
+   "id": "https://jetbrains.developpez.com/actu/389939/Spring-AI-Agent-pour-Java-et-Kotlin-est-disponible-un-nouveau-projet-experimental-visant-a-creer-des-agents-d-IA-representant-la-prochaine-etape-du-partenariat-entre-JetBrains-et-Spring/",
+   "title": "Spring AI Agent pour Java et Kotlin est disponible : un nouveau projet expérimental visant à créer des agents d'IA, représentant la prochaine étape du partenariat entre JetBrains et Spring",
+   "link": "https://jetbrains.developpez.com/actu/389939/Spring-AI-Agent-pour-Java-et-Kotlin-est-disponible-un-nouveau-projet-experimental-visant-a-creer-des-agents-d-IA-representant-la-prochaine-etape-du-partenariat-entre-JetBrains-et-Spring/",
+   "summary": "Spring AI Agent pour Java et Kotlin est disponible : un nouveau projet expérimental visant à créer des agents d'IA, représentant la prochaine étape du partenariat entre JetBrains et Spring Spring AI est un framework d'application dédié à…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T13:14:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/389950/Nvidia-reduit-le-salaire-de-Jensen-Huang-a-1-et-fait-etat-d-enquetes-plus-larges-avertissant-sur-le-risque-de-se-voir-infliger-de-lourdes-sanctions-pour-d-eventuelles-violations-de-la-legislation/",
+   "title": "Nvidia réduit le salaire de Jensen Huang à 1 $ et fait état d'enquêtes plus larges, avertissant sur le risque de se voir infliger de lourdes sanctions pour d'éventuelles violations de la législation",
+   "link": "https://hardware.developpez.com/actu/389950/Nvidia-reduit-le-salaire-de-Jensen-Huang-a-1-et-fait-etat-d-enquetes-plus-larges-avertissant-sur-le-risque-de-se-voir-infliger-de-lourdes-sanctions-pour-d-eventuelles-violations-de-la-legislation/",
+   "summary": "Nvidia réduit le salaire de Jensen Huang à 1 $ alors qu'elle fait état d'enquêtes plus larges, avertissant qu'elle pourrait se voir infliger de lourdes sanctions pour d'éventuelles violations de la législation Nvidia réduit le salaire de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T13:07:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389947/GitHub-lance-Copilot-Fusion-un-agent-de-codage-a-un-tiers-du-cout-qui-selectionne-les-modeles-le-flux-de-travail-et-l-effort-de-raisonnement-pour-chaque-etape-d-une-tache-de-codage-automatisee/",
+   "title": "GitHub lance Copilot Fusion, un agent de codage à un tiers du coût, qui sélectionne les modèles, le flux de travail et l'effort de raisonnement, pour chaque étape d'une tâche de codage automatisée",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389947/GitHub-lance-Copilot-Fusion-un-agent-de-codage-a-un-tiers-du-cout-qui-selectionne-les-modeles-le-flux-de-travail-et-l-effort-de-raisonnement-pour-chaque-etape-d-une-tache-de-codage-automatisee/",
+   "summary": "GitHub lance Copilot Fusion, un agent de codage à un tiers du coût, qui sélectionne les modèles, le flux de travail et l'effort de raisonnement pour chaque étape d'une tâche de codage automatisée GitHub a lancé Copilot Fusion lors de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T13:01:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389949/Google-deploie-a-l-echelle-mondiale-Gemini-agent-une-IA-axee-sur-le-travail-capable-d-accomplir-des-taches-dans-Google-Workspace-et-d-autres-services-connectes-comme-Slack/",
+   "title": "Google déploie à l'échelle mondiale Gemini agent, une IA axée sur le travail, capable d'accomplir des tâches dans Google Workspace et d'autres services connectés, comme Slack",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389949/Google-deploie-a-l-echelle-mondiale-Gemini-agent-une-IA-axee-sur-le-travail-capable-d-accomplir-des-taches-dans-Google-Workspace-et-d-autres-services-connectes-comme-Slack/",
+   "summary": "Google déploie à l'échelle mondiale Gemini, un agent d'IA axé sur le travail, capable d'accomplir des tâches dans Google Workspace et d'autres services connectés, comme Slack Google a annoncé le déploiement mondial de son agent universel…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T12:52:00Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/389960/Paradox-admet-avoir-utilise-l-IA-pour-l-ecriture-apres-que-les-fans-de-Crusader-Kings-3-aient-emis-des-soupcons-et-se-soient-plaints-de-la-qualite-des-dialogues-les-regles-de-divulgation-IA-de-Steam-ont-echoue/",
+   "title": "Paradox admet avoir utilisé l'IA pour l'écriture après que les fans de Crusader Kings 3 aient émis des soupçons et se soient plaints de la qualité des dialogues, les règles de divulgation IA de Steam ont échoué",
+   "link": "https://jeux.developpez.com/actu/389960/Paradox-admet-avoir-utilise-l-IA-pour-l-ecriture-apres-que-les-fans-de-Crusader-Kings-3-aient-emis-des-soupcons-et-se-soient-plaints-de-la-qualite-des-dialogues-les-regles-de-divulgation-IA-de-Steam-ont-echoue/",
+   "summary": "Paradox admet avoir utilisé l'IA pour l'écriture après que les fans de Crusader Kings 3 ont émis des soupçons et se sont plaints de la qualité des dialogues, les règles de divulgation IA de Steam ont échoué Alexander Oltner, directeur du…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T12:44:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315280",
+   "title": "Next stop – the famous Dutch town of Aptio Setup Utility",
+   "link": "https://www.theregister.com/offbeat/2026/12/10/next-stop-the-famous-dutch-town-of-aptio-setup-utility/5315280",
+   "summary": "The sign on the bus goes bork, bork, bork",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T12:35:00Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/389957/La-Fondation-Linux-lance-la-fondation-Space-Grade-Linux-afin-de-promouvoir-les-logiciels-open-source-destines-aux-systemes-spatiaux-et-de-gerer-la-distribution-Linux-Space-Grade-Linux/",
+   "title": "La Fondation Linux lance la fondation « Space Grade Linux » afin de promouvoir les logiciels open source destinés aux systèmes spatiaux, et de gérer la distribution Linux « Space Grade Linux »",
+   "link": "https://linux.developpez.com/actu/389957/La-Fondation-Linux-lance-la-fondation-Space-Grade-Linux-afin-de-promouvoir-les-logiciels-open-source-destines-aux-systemes-spatiaux-et-de-gerer-la-distribution-Linux-Space-Grade-Linux/",
+   "summary": "La Fondation Linux lance la fondation « Space Grade Linux » afin de promouvoir les logiciels open source destinés aux systèmes spatiaux, et de gérer la distribution Linux « Space Grade Linux » La Fondation Linux a annoncé le lancement de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T12:20:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389948/Muse-l-agent-d-IA-personnel-de-Meta-concu-pour-accomplir-des-taches-concretes-du-quotidien-pour-le-compte-des-utilisateurs-est-desormais-disponible-dans-toute-l-UE/",
+   "title": "Muse, l'agent d'IA personnel de Meta conçu pour accomplir des tâches concrètes du quotidien pour le compte des utilisateurs, est désormais disponible dans toute l'UE",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389948/Muse-l-agent-d-IA-personnel-de-Meta-concu-pour-accomplir-des-taches-concretes-du-quotidien-pour-le-compte-des-utilisateurs-est-desormais-disponible-dans-toute-l-UE/",
+   "summary": "Muse, l'agent d'IA personnel de Meta conçu pour accomplir des tâches concrètes du quotidien pour le compte des utilisateurs, est désormais disponible dans toute l'UE Meta a officiellement lancé Muse, son assistant personnel basé sur l'IA…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T12:18:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
+   "title": "ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix",
+   "link": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
+   "summary": "ChatGPT is experiencing elevated errors on the web, with users reporting difficulties loading conversations, accessing Projects, GPTs, and other features. OpenAI has also confirmed problems affecting Codex Web.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T12:15:11Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/389961/L-UE-tente-de-faire-passer-en-catimini-la-loi-Chat-Control-2-0-par-des-voies-detournees-ce-qui-instaurerait-une-infrastructure-de-surveillance-permanente-sans-garantie-de-demasquer-les-vrais-criminels/",
+   "title": "L'UE tente de faire passer en catimini la loi Chat Control 2.0 par des voies détournées, ce qui instaurerait une infrastructure de surveillance permanente, sans garantie de démasquer les vrais criminels",
+   "link": "https://droit.developpez.com/actu/389961/L-UE-tente-de-faire-passer-en-catimini-la-loi-Chat-Control-2-0-par-des-voies-detournees-ce-qui-instaurerait-une-infrastructure-de-surveillance-permanente-sans-garantie-de-demasquer-les-vrais-criminels/",
+   "summary": "L'UE tente de faire passer en catimini la loi Chat Control 2.0 par des voies détournées, ce qui instaurerait une infrastructure de surveillance permanente sans garantie de démasquer les vrais criminels L'Union européenne cherche à imposer…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T11:52:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315597",
+   "title": "Developer gives vintage Sun workstation a reason to boot again",
+   "link": "https://www.theregister.com/os-platforms/2026/12/10/developer-gives-vintage-sun-workstation-a-reason-to-boot-again/5315597",
+   "summary": "AI-assisted drivers bring accelerated graphics, easier Debian installation, and a BeOS-inspired desktop",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T11:28:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
+   "title": "The Hacker's Toolkit Is Already on Your Endpoints — This Webinar Shows How to Spot It",
+   "link": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html",
+   "summary": "Your security team sees PowerShell running on an endpoint. It's a legitimate Windows utility, used every day by IT administrators. But this time, it could be an attacker. How would your team tell the difference? In Bitdefender's 2025…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T11:19:29Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/",
+   "title": "Microsoft fixes printing issues triggered by security updates",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/",
+   "summary": "Microsoft has fixed a known issue that breaks printing for documents with complex formatting after installing the November 2026 Windows security updates.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T10:52:26Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+   "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+   "link": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+   "summary": "Microsoft haș disclosed details of a ClickFix campaign targeting cryptocurrency users to install a malicious browser extension and abuse a legitimate artificial intelligence (AI) coding agent. \"The campaign uses a fake CAPTCHA to instruct…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T10:45:54Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315553",
+   "title": "MPs press datacenter lobby on water, sovereignty, and local community say",
+   "link": "https://www.theregister.com/off-prem/2026/12/10/mps-press-datacenter-lobby-on-water-sovereignty-and-local-community-say/5315553",
+   "summary": "Industry backs national planning route but says high power costs rule out US-scale AI campuses in Britain",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T10:34:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/389958/-L-IA-m-a-fait-abandonner-ma-carriere-rapporte-un-developpeur-front-end-qui-se-plaint-de-ce-que-cette-technologie-a-tue-le-plaisir-originel-qui-decoulait-de-la-programmation-manuelle/",
+   "title": "« L'IA m'a fait abandonner ma carrière », rapporte un développeur front-end qui se plaint de ce que cette technologie a tué le plaisir originel qui découlait de la programmation manuelle",
+   "link": "https://intelligence-artificielle.developpez.com/actu/389958/-L-IA-m-a-fait-abandonner-ma-carriere-rapporte-un-developpeur-front-end-qui-se-plaint-de-ce-que-cette-technologie-a-tue-le-plaisir-originel-qui-decoulait-de-la-programmation-manuelle/",
+   "summary": "« L'IA m'a fait abandonner ma carrière », rapporte un développeur front-end Qui se plaint de ce que cette technologie a tué le plaisir originel qui découlait de la programmation manuelle Après 13 ans en tant que développeur front-end (et…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T10:07:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315752",
+   "title": "E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit",
+   "link": "https://www.theregister.com/security/2026/12/10/e-tailer-tied-2fa-to-an-employees-phone-then-lost-access-to-accounts-after-they-quit/5315752",
+   "summary": "Make sure you don’t have your business accounts ping an individual employee",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T10:01:00Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/389955/France-un-projet-de-loi-prevoit-jusqu-a-cinq-ans-de-prison-pour-les-utilisateurs-de-Monero-et-de-services-de-mixage-de-cryptomonnaies/",
+   "title": "France : un projet de loi prévoit jusqu'à cinq ans de prison pour les utilisateurs de Monero et de services de mixage de cryptomonnaies",
+   "link": "https://droit.developpez.com/actu/389955/France-un-projet-de-loi-prevoit-jusqu-a-cinq-ans-de-prison-pour-les-utilisateurs-de-Monero-et-de-services-de-mixage-de-cryptomonnaies/",
+   "summary": "France : un projet de loi prévoit jusqu'à cinq ans de prison pour les utilisateurs de Monero et de services de mixage de cryptomonnaies La source officielle de cette mesure est la proposition de loi n° 3590 visant à réguler le secteur des…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T09:48:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+   "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+   "summary": "Cisco warned customers to patch an actively exploited AsyncOS zero-day flaw that lets attackers gain root-level command execution on Secure Email Gateways.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T09:44:22Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315526",
+   "title": "UK public sector's annual Microsoft bill tops £2B",
+   "link": "https://www.theregister.com/public-sector/2026/12/10/uk-public-sectors-annual-microsoft-bill-tops-2b/5315526",
+   "summary": "Spending through discount deals rises 64% since 2020/21, despite expectations it would remain stable",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T09:30:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/42764",
+   "title": "TERM-GTK4",
+   "link": "https://linuxfr.org/news/term-gtk4",
+   "summary": "Je suis heureux de partager TermHX, un outil libre (MIT) que j’ai développé il y a plus de cinq ans pour répondre à un besoin spécifique : encapsuler des applications terminal dans une fenêtre graphique sécurisée. TermHX ne cherche pas à…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-10T09:10:35Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/",
+   "title": "Microsoft confirms Bluetooth issues after December Windows updates",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/",
+   "summary": "Microsoft has confirmed that this month's Windows 11 KB5135566 security update is causing Bluetooth issues that prevent users from making calls using hands-free devices.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T08:40:20Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315745",
+   "title": "Open weight models have caught up with Anthropic Mythos, which was supposed to be the end of cybersecurity",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/10/open-weight-models-have-caught-up-with-anthropic-mythos-which-was-supposed-to-be-the-end-of-cybersecurity/5315745",
+   "summary": "Hackpocalypse when?",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T08:27:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+   "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+   "link": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+   "summary": "The Texas Workforce Commission (TWC) has confirmed a cyber incident behind its days-long unemployment portal outage, following reports of hijacked claimant accounts. The U.S. Labor Department has opened a criminal probe as attacks hit…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T08:01:11Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+   "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+   "summary": "Threat actors have begun exploiting a critical ASP.NET vulnerability (dubbed NemesIIS) in widespread attacks hours after Microsoft released security patches on Tuesday.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T07:35:31Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315779",
+   "title": "Broadcom thinks AI labs can’t afford to run GPUs, because custom chips are more efficient",
+   "link": "https://www.theregister.com/systems/2026/12/10/broadcom-thinks-ai-labs-cant-afford-to-run-gpus-because-custom-chips-are-more-efficient/5315779",
+   "summary": "Meanwhile, VMware users aren’t rushing for on-prem AI",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T07:29:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+   "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+   "link": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+   "summary": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T07:27:01Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+   "title": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+   "link": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+   "summary": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T06:41:22Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+   "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+   "link": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+   "summary": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday. The first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T06:25:53Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+   "title": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+   "summary": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-10T06:20:08Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315772",
+   "title": "Jensen Huang kissed $189 million goodbye when he quit as CEO, embraced $1 salary to return",
+   "link": "https://www.theregister.com/legal/2026/12/10/jensen-huang-kissed-189-million-goodbye-when-he-quit-as-ceo-embraced-1-salary-to-return/5315772",
+   "summary": "Nvidia finally posts filings that reveal it fears outcome of probe into Taiwan sales",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T05:27:52Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315760",
+   "title": "Australian minister likens cyberattacks to wildfires: manageable but inevitable",
+   "link": "https://www.theregister.com/security/2026/12/10/australian-minister-likens-cyberattacks-to-wildfires-manageable-but-inevitable/5315760",
+   "summary": "More hacks roil nation after Woolworths closed web stores and told people to shop with DoorDash … which got attacked",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-10T02:21:12Z"
+  },
+  {
+   "id": "https://github.blog/github-availability-report-november-2026",
+   "title": "GitHub availability report: November 2026",
+   "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+   "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-10T01:36:41Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+   "title": "HashiCorp confirms Terraform cloud breach, suspends services",
+   "link": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+   "summary": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-09T23:05:10Z"
+  },
+  {
    "id": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
    "title": "Bare metal host Latitude.sh breach led to customer server hacks",
    "link": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
@@ -57,36 +417,6 @@
    "published": "2026-12-09T20:11:08Z"
   },
   {
-   "id": "https://cloud-computing.developpez.com/actu/389942/Les-datacenters-peuvent-produire-de-la-pollution-detectable-depuis-l-espace-d-apres-une-etude-qui-a-porte-sur-Colossus-2-de-xAI-SpaceX-et-mis-au-jour-870-kgs-d-emission-d-oxyde-d-azote-par-heure/",
-   "title": "Les datacenters peuvent produire de la pollution détectable depuis l'espace, d'après une étude qui a porté sur Colossus 2 de xAI/SpaceX et mis au jour 870 kgs d'émission d'oxyde d'azote par heure",
-   "link": "https://cloud-computing.developpez.com/actu/389942/Les-datacenters-peuvent-produire-de-la-pollution-detectable-depuis-l-espace-d-apres-une-etude-qui-a-porte-sur-Colossus-2-de-xAI-SpaceX-et-mis-au-jour-870-kgs-d-emission-d-oxyde-d-azote-par-heure/",
-   "summary": "Les datacenters peuvent produire de la pollution détectable depuis l'espace, d'après une étude Qui a porté sur Colossus 2 de xAI/SpaceX et mis au jour 870 kgs d'émission d'oxyde d'azote par heure Deux grands groupes s'affrontent lorsqu'on…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T19:19:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315676",
-   "title": "Windows Subsystem for macOS: A cheeky new way to run Mac apps on Windows",
-   "link": "https://www.theregister.com/os-platforms/2026/12/09/windows-subsystem-for-macos-a-cheeky-new-way-to-run-mac-apps-on-windows/5315676",
-   "summary": "Or run a real Arm Linux instance on iOS, if you prefer",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T18:43:17Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315629",
-   "title": "NASA bids farewell to Mars Odyssey after a quarter-century in orbit",
-   "link": "https://www.theregister.com/science/2026/12/09/nasa-bids-farewell-to-mars-odyssey-after-a-quarter-century-in-orbit/5315629",
-   "summary": "Reaction wheel failure forced a switch to fuel-hungry thrusters, leaving engineers days to shut down the veteran spacecraft",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T18:32:00Z"
-  },
-  {
    "id": "https://github.blog/podcast-from-algoraves-to-quantum-computing",
    "title": "Creative coding from algoraves to quantum computing",
    "link": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
@@ -95,26 +425,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-09T18:29:37Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315656",
-   "title": "Open-weight models are now dominating OpenRouter",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/09/open-weight-models-are-now-dominating-openrouter/5315656",
-   "summary": "Their share of token traffic on OpenRouter jumped from 31% to 78%, but closed-weight models still dominate spending",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T18:23:48Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315649",
-   "title": "Hargreaves Lansdown breach exposes investor details and holdings balances",
-   "link": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649",
-   "summary": "Investment platform says funds are safe, but won't say how many clients were affected",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T17:59:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
@@ -127,16 +437,6 @@
    "published": "2026-12-09T17:28:54Z"
   },
   {
-   "id": "https://www.theregister.com/a/5315621",
-   "title": "Most workers say babysitting AI agents is more hassle than just doing the job",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
-   "summary": "EY poll of 21,500 staff finds near-universal adoption, scant workflow redesign, and a consultancy keen to sell the fix",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T17:18:49Z"
-  },
-  {
    "id": "https://github.blog/2026-12-10-12-years-of-the-github-security-bug-bounty-program",
    "title": "12 years of the GitHub Security Bug Bounty program",
    "link": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
@@ -147,96 +447,6 @@
    "published": "2026-12-09T17:01:50Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389932/La-CIA-partage-des-renseignements-economiques-confidentiels-avec-les-principales-entreprises-d-IA-pour-preserver-l-avance-des-USA-dans-les-technologies-essentielles-a-la-securite-nationale/",
-   "title": "La CIA partage des renseignements économiques confidentiels avec les principales entreprises d'IA pour préserver l'avance des USA dans les technologies essentielles à la sécurité nationale",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389932/La-CIA-partage-des-renseignements-economiques-confidentiels-avec-les-principales-entreprises-d-IA-pour-preserver-l-avance-des-USA-dans-les-technologies-essentielles-a-la-securite-nationale/",
-   "summary": "La CIA partage des renseignements économiques confidentiels avec les principales entreprises d'IA pour préserver l'avance des USA dans les technologies essentielles à la sécurité nationale La CIA partage des renseignements top secrets et…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T16:45:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315615",
-   "title": "AI appetite pushes colocation revenue past $20B a quarter",
-   "link": "https://www.theregister.com/off-prem/2026/12/09/ai-appetite-pushes-colocation-revenue-past-20b-a-quarter/5315615",
-   "summary": "Hyperscalers account for 42% of market as growth accelerates and wholesale leasing gains ground",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T16:45:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315609",
-   "title": "Kodak brings microfilm back into the picture",
-   "link": "https://www.theregister.com/off-prem/2026/12/09/kodak-brings-microfilm-back-into-the-picture/5315609",
-   "summary": "New range goes on sale in 2027, promising centuries of preservation without software updates",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T16:10:32Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5314742",
-   "title": "Scale Across the New Era of AI Networking",
-   "link": "https://www.theregister.com/networks/2026/12/09/sponsored-scale-across-the-new-era-of-ai-networking/5314742",
-   "summary": "SPONSORED POST: Data center interconnect has been around for years, so The Register’s Tim Phillips asked Cisco’s Rakesh Chopra what makes Scale-Across any different.",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T16:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-   "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
-   "link": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-   "summary": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T15:52:58Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315603",
-   "title": "SMS blaster operator busted after phishing texts hit the cops who pulled him over",
-   "link": "https://www.theregister.com/cyber-crime/2026/12/09/sms-blaster-operator-busted-after-phishing-texts-hit-the-cops-who-pulled-him-over/5315603",
-   "summary": "28-month sentence suspended for man who planned to drive his rogue base station around London and beyond",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T15:49:04Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389937/ChatGPT-a-declare-a-l-auteure-de-la-fusillade-de-l-ecole-de-Tumbler-Ridge-au-Canada-qu-elle-serait-veneree-si-elle-tuait-suffisamment-de-personnes-selon-une-plainte/",
-   "title": "ChatGPT a déclaré à l'auteure de la fusillade de l'école de Tumbler Ridge, au Canada, qu'elle serait vénérée si elle tuait suffisamment de personnes, selon une plainte",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389937/ChatGPT-a-declare-a-l-auteure-de-la-fusillade-de-l-ecole-de-Tumbler-Ridge-au-Canada-qu-elle-serait-veneree-si-elle-tuait-suffisamment-de-personnes-selon-une-plainte/",
-   "summary": "ChatGPT a déclaré à l'auteur de la fusillade de l'école de Tumbler Ridge, au Canada, qu'elle serait vénérée si elle tuait suffisamment de personnes, selon une plainte L'affaire concerne la tuerie de masse survenue le 10 février 2026 à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T15:27:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",
-   "title": "What Social Engineering Attacks in 2026 Taught Us About Identity Security",
-   "link": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",
-   "summary": "Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations can strengthen…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T15:01:11Z"
-  },
-  {
-   "id": "https://jetbrains.developpez.com/actu/389893/Compose-Multiplatform-1-13-0-est-disponible-la-derniere-version-du-framework-d-interface-utilisateur-open-source-utilisant-Kotlin-avec-le-redimensionnement-base-sur-le-contenu-dans-SwiftUI-et-UIKit/",
-   "title": "Compose Multiplatform 1.13.0 est disponible, la dernière version du framework d'interface utilisateur open source utilisant Kotlin, avec le redimensionnement basé sur le contenu dans SwiftUI et UIKit",
-   "link": "https://jetbrains.developpez.com/actu/389893/Compose-Multiplatform-1-13-0-est-disponible-la-derniere-version-du-framework-d-interface-utilisateur-open-source-utilisant-Kotlin-avec-le-redimensionnement-base-sur-le-contenu-dans-SwiftUI-et-UIKit/",
-   "summary": "Compose Multiplatform 1.13.0 est disponible, la dernière version du framework d'interface utilisateur open source utilisant Kotlin, avec le redimensionnement basé sur le contenu dans SwiftUI et UIKit Compose Multiplatform est un framework…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T15:00:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
    "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
    "link": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
@@ -245,16 +455,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-09T14:54:01Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5315575",
-   "title": "US satellites sneak a peek inside China's secretive spaceplane",
-   "link": "https://www.theregister.com/offbeat/2026/12/09/us-satellites-sneak-a-peek-inside-chinas-secretive-spaceplane/5315575",
-   "summary": "Vantor images reveal an open payload bay, a deployed solar array, and hardware analysts have yet to identify",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-09T14:45:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
@@ -277,66 +477,6 @@
    "published": "2026-12-09T13:27:35Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389900/-L-IA-echappe-peu-a-peu-a-notre-controle-Brad-Smith-president-de-Microsoft-appelle-a-l-adoption-urgente-de-lois-visant-a-reglementer-les-modeles-d-IA-avances-et-a-prevenir-les-cybermenaces/",
-   "title": "« L'IA échappe peu à peu à notre contrôle » : Brad Smith, président de Microsoft, appelle à l'adoption urgente de lois visant à réglementer les modèles d'IA avancés et à prévenir les cybermenaces",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389900/-L-IA-echappe-peu-a-peu-a-notre-controle-Brad-Smith-president-de-Microsoft-appelle-a-l-adoption-urgente-de-lois-visant-a-reglementer-les-modeles-d-IA-avances-et-a-prevenir-les-cybermenaces/",
-   "summary": "« L'IA échappe peu à peu à notre contrôle » : Brad Smith, président de Microsoft, appelle à l'adoption urgente de lois américaines visant à réglementer les modèles d'IA avancés et à prévenir les cybermenaces Brad Smith, président de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T13:02:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389902/MiniMax-lance-le-M4-modele-d-IA-multimodale-pour-environnements-materiels-limites-qui-egale-le-Kimi-K3-1-Pro-comme-meilleur-modele-open-source-chinois-et-reduit-de-moitie-les-couts/",
-   "title": "MiniMax lance le M4, modèle d'IA multimodale pour environnements matériels limités, qui égale le Kimi K3.1 Pro comme meilleur modèle open source chinois, et réduit de moitié les coûts",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389902/MiniMax-lance-le-M4-modele-d-IA-multimodale-pour-environnements-materiels-limites-qui-egale-le-Kimi-K3-1-Pro-comme-meilleur-modele-open-source-chinois-et-reduit-de-moitie-les-couts/",
-   "summary": "MiniMax lance le M4, modèle d'IA multimodale pour environnements matériels limités, qui égale le Kimi K3.1 Pro comme meilleur modèle open source chinois et réduit de moitié les coûts La société chinoise MiniMax a lancé MiniMax M4, qu'elle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T13:01:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389898/Anthropic-interdit-l-utilisation-de-Claude-pour-rechercher-des-failles-dans-les-systemes-de-chiffrement-courants-le-modele-pouvant-resoudre-les-problemes-mathematiques-au-coeur-de-la-cryptographie/",
-   "title": "Anthropic interdit l'utilisation de Claude pour rechercher des failles dans les systèmes de chiffrement courants, le modèle pouvant résoudre les problèmes mathématiques au cur de la cryptographie",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389898/Anthropic-interdit-l-utilisation-de-Claude-pour-rechercher-des-failles-dans-les-systemes-de-chiffrement-courants-le-modele-pouvant-resoudre-les-problemes-mathematiques-au-coeur-de-la-cryptographie/",
-   "summary": "Anthropic interdit l'utilisation de Claude pour rechercher des failles dans les systèmes de chiffrement courants, le modèle pouvant résoudre les problèmes mathématiques au coeur de la cryptographie Anthropic a annoncé qu'elle interdisait à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T13:00:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389899/OpenAI-Nvidia-Microsoft-et-Notion-lancent-une-initiative-de-contexte-interoperable-pour-transferer-instructions-competences-documents-et-bases-de-connaissances-vers-un-autre-agent-d-IA/",
-   "title": "OpenAI, Nvidia, Microsoft et Notion lancent une initiative de « contexte interopérable » pour transférer instructions, compétences, documents et bases de connaissances vers un autre agent d'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389899/OpenAI-Nvidia-Microsoft-et-Notion-lancent-une-initiative-de-contexte-interoperable-pour-transferer-instructions-competences-documents-et-bases-de-connaissances-vers-un-autre-agent-d-IA/",
-   "summary": "OpenAI, Nvidia, Microsoft et Notion lancent une initiative de « contexte interopérable » pour transférer instructions, compétences, documents et bases de connaissances vers un autre agent d'IA OpenAI, Microsoft, NVIDIA et Notion se sont…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T12:59:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/389903/Satya-Nadella-PDG-de-Microsoft-estime-que-la-course-a-l-IA-prend-une-mauvaise-direction-les-entreprises-devraient-se-concentrer-sur-la-valeur-concrete-qu-elles-peuvent-tirer-de-l-IA-par-rapport-aux-couts/",
-   "title": "Satya Nadella, PDG de Microsoft, estime que la course à l'IA prend une mauvaise direction, les entreprises devraient se concentrer sur la valeur concrète qu'elles peuvent tirer de l'IA par rapport aux coûts",
-   "link": "https://intelligence-artificielle.developpez.com/actu/389903/Satya-Nadella-PDG-de-Microsoft-estime-que-la-course-a-l-IA-prend-une-mauvaise-direction-les-entreprises-devraient-se-concentrer-sur-la-valeur-concrete-qu-elles-peuvent-tirer-de-l-IA-par-rapport-aux-couts/",
-   "summary": "Satya Nadella, PDG de Microsoft, estime que la course à l'IA prend une mauvaise direction, les entreprises devraient se concentrer sur la valeur concrète qu'elles peuvent tirer de l'IA par rapport aux coûts Satya Nadella a affirmé que l'IA…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T12:57:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/389913/Le-New-York-Times-poursuit-SpaceXAI-d-Elon-Musk-pour-avoir-entraine-Grok-sur-ses-oeuvres-protegees-par-le-droit-d-auteur-reclamant-des-milliards-l-IA-Grok-reprend-mot-pour-mot-les-articles-du-Times/",
-   "title": "Le New York Times poursuit SpaceXAI d'Elon Musk pour avoir entraîné Grok sur ses uvres protégées par le droit d'auteur, réclamant des milliards $, l'IA Grok reprend mot pour mot les articles du Times",
-   "link": "https://droit.developpez.com/actu/389913/Le-New-York-Times-poursuit-SpaceXAI-d-Elon-Musk-pour-avoir-entraine-Grok-sur-ses-oeuvres-protegees-par-le-droit-d-auteur-reclamant-des-milliards-l-IA-Grok-reprend-mot-pour-mot-les-articles-du-Times/",
-   "summary": "Le New York Times poursuit SpaceXAI d'Elon Musk pour avoir entraîné Grok sur ses oeuvres protégées par le droit d'auteur, réclamant des milliards $, l'IA Grok reprend mot pour mot les articles du Times Le New York Times a intenté une…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-09T12:56:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
    "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
    "link": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
@@ -345,126 +485,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-09T12:40:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
-   "title": "Microsoft resolves SQL Server issues caused by Windows updates",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
-   "summary": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T11:56:28Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
-   "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
-   "link": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
-   "summary": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T11:30:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-   "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
-   "link": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
-   "summary": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T11:26:24Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
-   "title": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
-   "link": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
-   "summary": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T11:07:42Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
-   "title": "Emperador ransomware uses new SystemKiller tool to disable security",
-   "link": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
-   "summary": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T11:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
-   "title": "Ivanti warns of max-severity ITSM remote code execution flaw",
-   "link": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
-   "summary": "​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T10:50:25Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/",
-   "title": "Microsoft fixes boot issues caused by recent Windows updates",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/",
-   "summary": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T09:44:22Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
-   "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
-   "summary": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T09:00:37Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/",
-   "title": "SAP patches max severity flaws in Commerce Cloud, API Gateway",
-   "link": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/",
-   "summary": "SAP released its December security updates with patches for 24 vulnerabilities, including two maximum-severity issues affecting its Commerce Cloud software and Kyma API Gateway.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T08:25:38Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
-   "title": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers",
-   "link": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
-   "summary": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T07:04:21Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
-   "title": "Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request",
-   "link": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
-   "summary": "A critical vulnerability in classic ASP.NET, the web framework that runs on the .NET Framework, allows attackers to run code without logging in on unpatched Internet Information Services (IIS) servers that have ASP.NET enabled. Microsoft…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T06:42:54Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
-   "title": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
-   "link": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
-   "summary": "Microsoft closed out 2026 with fixes for a record 1,329 security flaws in its products, including two vulnerabilities that have been flagged as publicly known at the time of the release. Of these vulnerabilities, 811 security flaws have…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-09T06:22:36Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1701/",
@@ -687,16 +707,6 @@
    "published": "2026-11-30T17:30:00Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43348",
-   "title": "Revue de presse de l’April pour la semaine 48 de l’année 2026",
-   "link": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-48-de-l-annee-2026",
-   "summary": "Cette revue de presse sur Internet fait partie du travail de veille mené par l’April dans le cadre de son action de défense et de promotion du logiciel libre. Les positions exposées dans les articles sont celles de leurs auteurs et ne…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-11-30T17:07:20Z"
-  },
-  {
    "id": "https://github.blog/private-vulnerability-reporting-is-reshaping-open-source-security-on-github",
    "title": "Private vulnerability reporting is reshaping open source security on GitHub",
    "link": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
@@ -725,16 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-11-25T15:00:00Z"
-  },
-  {
-   "id": "https://github.blog/these-are-the-gifts-developers-will-actually-want",
-   "title": "These are the gifts developers will actually want",
-   "link": "https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
-   "summary": "The developer you’re shopping for hasn’t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-11-24T16:00:00Z"
   }
  ]
 }
