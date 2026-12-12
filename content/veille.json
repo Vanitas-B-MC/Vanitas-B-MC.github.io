@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:35:03Z",
+ "updated": "2026-12-12T18:29:50Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,106 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "title": "EVE Online data breach exposes players' real-world identities",
+   "link": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T17:50:56Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+   "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+   "link": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+   "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T15:16:54Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+   "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+   "link": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+   "summary": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T14:10:19Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390051/Gitlab-injecte-des-prompts-sur-chaque-instance-Le-service-en-ligne-justifie-la-manoeuvre-sujette-a-controverse-par-la-necessite-d-orienter-le-comportement-des-agents-d-intelligence-artificielle/",
+   "title": "Gitlab injecte des prompts sur chaque instance. Le service en ligne justifie la manuvre sujette à controverse par la nécessité d'orienter le comportement des agents d'intelligence artificielle",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390051/Gitlab-injecte-des-prompts-sur-chaque-instance-Le-service-en-ligne-justifie-la-manoeuvre-sujette-a-controverse-par-la-necessite-d-orienter-le-comportement-des-agents-d-intelligence-artificielle/",
+   "summary": "Gitlab injecte des prompts sur chaque instance. Le service en ligne justifie la manoeuvre sujette à controverse par la nécessité d'orienter le comportement des agents d'intelligence artificielle Depuis GitLab 19.2 ( déployé en juillet 2026…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-12T12:15:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+   "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
+   "link": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+   "summary": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T11:48:35Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+   "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+   "link": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+   "summary": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T10:53:27Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+   "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+   "link": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+   "summary": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T10:10:06Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43383",
+   "title": "Sortie du noyau Linux 7.3",
+   "link": "https://linuxfr.org/news/sortie-du-noyau-linux-7-3",
+   "summary": "Linus Torvalds a annoncé la sortie de Linux 7.3 le 18 octobre 2026, après sept versions candidates. Un programme qui fabrique des miniatures peut désormais renoncer à parcourir le disque et travailler avec les seuls fichiers qu’on lui a…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-12T09:57:40Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+   "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+   "link": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+   "summary": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-12T09:44:28Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316030",
+   "title": "Rustifarians or cRustacean? Rust grows ever more important in Linux",
+   "link": "https://www.theregister.com/columnists/2026/12/12/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/5316030",
+   "summary": "Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-12T08:33:00Z"
+  },
   {
    "id": "https://droit.developpez.com/actu/390048/Dario-Amodei-PDG-d-Anthropic-chercherait-a-interdire-les-modeles-d-IA-a-poids-ouverts-par-le-biais-de-la-loi-controversee-TRACE-un-ultime-pari-pour-empecher-l-eclatement-de-la-bulle-de-l-IA/",
    "title": "Dario Amodei, PDG d'Anthropic, chercherait à interdire les modèles d'IA à poids ouverts par le biais de la loi controversée « TRACE », un ultime pari pour empêcher l'éclatement de la bulle de l'IA",
@@ -287,16 +387,6 @@
    "published": "2026-12-11T13:34:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316095",
-   "title": "Server industry revenue nearly doubles as AI sucks the life out of everything else",
-   "link": "https://www.theregister.com/systems/2026/12/11/server-industry-revenue-nearly-doubles-as-ai-sucks-the-life-out-of-everything-else/5316095",
-   "summary": "Buyers spent $227.6B in Q3, with GPU-accelerated systems accounting for 57%",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T13:26:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
    "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
    "link": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
@@ -315,16 +405,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-11T12:00:03Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-   "title": "GitHub says hackers breached 4,300 internal repos in May incident",
-   "link": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-   "summary": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T10:58:58Z"
   },
   {
    "id": "https://quantique.developpez.com/actu/390023/Google-mettra-en-service-un-ordinateur-quantique-au-MIT-en-2028-L-entreprise-percoit-une-somme-dont-le-montant-n-a-pas-ete-divulgue-pour-construire-et-exploiter-cet-ordinateur-pour-le-compte-du-MIT/",
@@ -347,16 +427,6 @@
    "published": "2026-12-11T09:40:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-   "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-   "summary": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T09:34:17Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
    "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
    "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
@@ -377,16 +447,6 @@
    "published": "2026-12-11T09:18:23Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
-   "title": "Microsoft confirms Windows Hello issues after December updates",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
-   "summary": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T08:23:15Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
    "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
    "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
@@ -395,56 +455,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-11T08:13:21Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390019/Un-ingenieur-de-Google-demissionne-en-raison-du-rythme-effrene-du-developpement-de-l-IA-et-de-la-decision-de-l-entreprise-de-lever-l-interdiction-de-developpement-d-armes-basees-sur-l-IA/",
-   "title": "Un ingénieur de Google démissionne en raison du rythme effréné du développement de l'IA et de la décision de l'entreprise de lever l'interdiction de développement d'armes basées sur l'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390019/Un-ingenieur-de-Google-demissionne-en-raison-du-rythme-effrene-du-developpement-de-l-IA-et-de-la-decision-de-l-entreprise-de-lever-l-interdiction-de-developpement-d-armes-basees-sur-l-IA/",
-   "summary": "Un ingénieur de Google démissionne en raison du rythme effréné du développement de l'IA et de la décision de l'entreprise de lever l'interdiction de développement d'armes basées sur l'IA Les premières démissions d'employés de Google pour…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T08:12:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
-   "title": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
-   "link": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
-   "summary": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T07:19:57Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
-   "title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
-   "link": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
-   "summary": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T07:06:30Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
-   "title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
-   "link": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
-   "summary": "Attackers are using a malicious Chrome extension to take over online banking sessions and quietly reroute victims' money, the Milan-based fraud-prevention company Cleafy said this week. The kit, which the company calls WalletLink, runs…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T06:35:13Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-   "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
-   "link": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-   "summary": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T05:03:54Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1725/",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-03T17:10:47Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43340",
-   "title": "Virtum, des labs de machines virtuelles KVM décrits dans un fichier YAML",
-   "link": "https://linuxfr.org/news/virtum-des-labs-de-machines-virtuelles-kvm-decrits-dans-un-fichier-yaml",
-   "summary": "Virtum est un logiciel libre (licence Apache-2.0) qui lance des machines virtuelles (VM) KVM sur un poste Linux, seules ou en « labs » de plusieurs machines décrits dans un fichier YAML, le Virtumfile . Les commandes s'inspirent de Docker…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-03T10:56:24Z"
   },
   {
    "id": "https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
