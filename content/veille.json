@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:29:50Z",
+ "updated": "2026-12-13T09:09:20Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.theregister.com/a/5316115",
+   "title": "Voyager 1 resumes talking to engineers after a computer reset",
+   "link": "https://www.theregister.com/offbeat/2026/12/13/voyager-1-resumes-talking-to-engineers-after-a-computer-reset/5316115",
+   "summary": "Have you tried turning it off and on again? Allow two days for a reply",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-13T08:33:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+   "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+   "link": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+   "summary": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-13T06:14:43Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43384",
+   "title": "Je soutiens l'April, j'adopte un lama !",
+   "link": "https://linuxfr.org/news/je-soutiens-l-april-j-adopte-un-lama",
+   "summary": "2026 marque les 30 ans de promotion et de défense du logiciel libre pour l'April. Alors même si, comme d'autres associations, nous (NdM: l'April donc) traversons depuis trois ans une situation financière tendue, on ne se laisse pas abattre…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-12T20:01:37Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
    "title": "EVE Online data breach exposes players' real-world identities",
@@ -327,16 +357,6 @@
    "published": "2026-12-11T15:01:11Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316083",
-   "title": "VIP passports exposed by Swiss cheese border security",
-   "link": "https://www.theregister.com/security/2026/12/11/vip-passports-exposed-by-swiss-cheese-border-security/5316083",
-   "summary": "Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T14:01:00Z"
-  },
-  {
    "id": "https://jetbrains.developpez.com/actu/390008/JetBrains-annonce-la-disponibilite-de-l-application-mobile-Air-sur-iOS-et-Android-permettant-de-controler-les-agents-IA-dans-les-EDI-JetBrains-directement-depuis-votre-telephone/",
    "title": "JetBrains annonce la disponibilité de l'application mobile Air sur iOS et Android, permettant de contrôler les agents IA dans les EDI JetBrains directement depuis votre téléphone",
    "link": "https://jetbrains.developpez.com/actu/390008/JetBrains-annonce-la-disponibilite-de-l-application-mobile-Air-sur-iOS-et-Android-permettant-de-controler-les-agents-IA-dans-les-EDI-JetBrains-directement-depuis-votre-telephone/",
@@ -445,16 +465,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-11T09:18:23Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-   "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
-   "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-   "summary": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T08:13:21Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1725/",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-04T13:03:05Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43359",
-   "title": "XWiki et CryptPad : la gestion des identifiants CVE passe sous l'égide de l'ENISA",
-   "link": "https://linuxfr.org/news/xwiki-et-cryptpad-la-gestion-des-identifiants-cve-passe-sous-l-egide-de-l-enisa",
-   "summary": "Depuis le 2 décembre 2026, XWiki SAS fait partie des autorités de numérotation CVE (CVE Numbering Authorities, ou CNA) rattachées à l'Agence de l'Union européenne chargée de la cybersécurité (ENISA). L'éditeur français de logiciels libres…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-03T17:10:47Z"
   },
   {
    "id": "https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
