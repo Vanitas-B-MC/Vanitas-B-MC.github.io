@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:09:20Z",
+ "updated": "2026-12-14T01:04:51Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.theregister.com/a/5316267",
+   "title": "Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services",
+   "link": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
+   "summary": "Looks like a bad update is the cause rather than an AI-powered cyberattack",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-13T22:22:10Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+   "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+   "link": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+   "summary": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-13T15:26:13Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43387",
+   "title": "Agenda du Libre pour la semaine 51 de l'année 2026",
+   "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-51-de-l-annee-2026",
+   "summary": "Calendrier Web, regroupant des événements liés au Libre (logiciel, salon, atelier, install party , conférence), annoncés par leurs organisateurs. Voici un récapitulatif de la semaine à venir. Le détail de chacun de ces 72 événements…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-13T10:19:06Z"
+  },
   {
    "id": "https://www.theregister.com/a/5316115",
    "title": "Voyager 1 resumes talking to engineers after a computer reset",
@@ -335,26 +365,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-11T16:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316143",
-   "title": "ShinyHunters FBI data raid affected 100,000+ people, congressman reveals",
-   "link": "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143",
-   "summary": "Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T15:48:14Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
-   "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot",
-   "link": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
-   "summary": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot. Learn why businesses need to treat mobile connectivity as critical infrastructure…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T15:01:11Z"
   },
   {
    "id": "https://jetbrains.developpez.com/actu/390008/JetBrains-annonce-la-disponibilite-de-l-application-mobile-Air-sur-iOS-et-Android-permettant-de-controler-les-agents-IA-dans-les-EDI-JetBrains-directement-depuis-votre-telephone/",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-07T10:26:32Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43360",
-   "title": "SliTaz 5.1-RC1 : un bureau complet en moins de 100 Mo, en 32 et 64 bits",
-   "link": "https://linuxfr.org/news/slitaz-5-1-rc1-un-bureau-complet-en-moins-de-100-mo-en-32-et-64-bits",
-   "summary": "SliTaz GNU/Linux, la petite distribution qui tourne entièrement en RAM, publie SliTaz 5.1-RC1, la release candidate de SliTaz 5.1 et la première nouvelle version de SliTaz depuis des années. L'ISO de bureau pèse 89 Mo en x86_64 (BIOS et…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-04T13:03:05Z"
   },
   {
    "id": "https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
