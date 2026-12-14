@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:04:51Z",
+ "updated": "2026-12-14T19:34:33Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,14 +37,414 @@
  },
  "items": [
   {
-   "id": "https://www.theregister.com/a/5316267",
-   "title": "Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services",
-   "link": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267",
-   "summary": "Looks like a bad update is the cause rather than an AI-powered cyberattack",
+   "id": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+   "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+   "link": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+   "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T19:32:22Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316510",
+   "title": "DeepSeek hasn't kicked its Nvidia habit yet, but it's spreading the wealth to Huawei NPUs",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510",
+   "summary": "Chinese model house reveals DeepSeek V4.1-Flash trained on combination of Nvidia GPUs, Huawei NPUs",
    "source": "The Register",
    "category": "Infrastructure",
    "lang": "en",
-   "published": "2026-12-13T22:22:10Z"
+   "published": "2026-12-14T19:15:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316436",
+   "title": "Windows Task Manager loses track of CPU speed after update",
+   "link": "https://www.theregister.com/systems/2026/12/14/windows-task-manager-loses-track-of-cpu-speed-after-update/5316436",
+   "summary": "Actual performance is unaffected, but the tool's original developer says the bug makes him wince",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T18:41:58Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316490",
+   "title": "Windows Server 2016, Win 10 LTSC 2021 reach end of support next month, says Microsoft",
+   "link": "https://www.theregister.com/software/2026/12/14/windows-server-2016-win-10-ltsc-2021-reach-end-of-support-next-month-says-microsoft/5316490",
+   "summary": "Redmond would like you to upgrade, but paid security updates are available for up to three years for eligible systems",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T18:10:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316466",
+   "title": "Memory price relief could arrive in early 2027 as device demand slumps",
+   "link": "https://www.theregister.com/personal-tech/2026/12/14/memory-price-relief-could-arrive-in-early-2027-as-device-demand-slumps/5316466",
+   "summary": "Korean outfit forecasts NAND declines in Q1 and DRAM in Q2, but cheaper PCs and phones may take longer",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T17:40:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316342",
+   "title": "NASA explains how to stop Mars Odyssey coming back from the dead",
+   "link": "https://www.theregister.com/science/2026/12/14/nasa-explains-how-to-stop-mars-odyssey-coming-back-from-the-dead/5316342",
+   "summary": "Mission scientist walks us through a shutdown with no second chances",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T17:29:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316494",
+   "title": "Cops seize $3M in ransoms, disrupt 300+ servers and domains in Akira crackdown dubbed 'Operation Dystopia'",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/14/cops-seize-3m-in-ransoms-disrupt-300-servers-and-domains-in-akira-crackdown-dubbed-operation-dystopia/5316494",
+   "summary": "Law enforcement across the globe involved in years-long effort - with Russia notably absent, of course",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T17:10:38Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+   "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+   "link": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+   "summary": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users'…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T17:01:55Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+   "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+   "link": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+   "summary": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T16:52:05Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+   "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+   "link": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+   "summary": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T16:36:17Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390115/-En-sursis-pour-Brad-Smith-president-de-Microsoft-un-incident-lie-a-l-IA-pourrait-affecter-des-infrastructures-critiques-d-ici-60-jours-la-recherche-en-IA-devant-etre-surveillee-par-le-gouvernement/",
+   "title": "« En sursis », pour Brad Smith, président de Microsoft, un incident lié à l'IA pourrait affecter des infrastructures critiques d'ici 60 jours, la recherche en IA devant être surveillée par le gouvernement",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390115/-En-sursis-pour-Brad-Smith-president-de-Microsoft-un-incident-lie-a-l-IA-pourrait-affecter-des-infrastructures-critiques-d-ici-60-jours-la-recherche-en-IA-devant-etre-surveillee-par-le-gouvernement/",
+   "summary": "« En sursis » pour Brad Smith, président de Microsoft, un incident lié à l'IA pourrait affecter des infrastructures critiques d'ici 60 jours, la recherche en IA devant être surveillée par le gouvernement Brad Smith, président de Microsoft…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T16:34:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316424",
+   "title": "'Without them, Predator was useless': Researchers finger US vendor as spyware strain's 0-day source",
+   "link": "https://www.theregister.com/security/2026/12/14/without-them-predator-was-useless-researchers-finger-us-vendor-as-spyware-strains-0-day-source/5316424",
+   "summary": "Predator spyware has been central to egregious digital privacy violations worldwide",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T16:34:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5315796",
+   "title": "There’s a swarm of agents at work in your enterprise — who they are and what are they doing?",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/14/sponsored-theres-a-swarm-of-agents-at-work-in-your-enterprise-who-they-are-and-what-are-they-doing/5315796",
+   "summary": "SPONSORED FEATURE: Agentic AI sprawl is the new threa",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T16:00:00Z"
+  },
+  {
+   "id": "https://typescript.developpez.com/actu/390111/Microsoft-publie-la-version-Release-Candidate-de-TypeScript-7-1-avec-des-ameliorations-de-l-API-et-un-paquet-WebAssembly-experimental-qui-facilite-l-execution-de-TypeScript-dans-les-navigateurs/",
+   "title": "Microsoft publie la version Release Candidate de TypeScript 7.1 avec des améliorations de l'API et un paquet WebAssembly expérimental qui facilite l'exécution de TypeScript dans les navigateurs",
+   "link": "https://typescript.developpez.com/actu/390111/Microsoft-publie-la-version-Release-Candidate-de-TypeScript-7-1-avec-des-ameliorations-de-l-API-et-un-paquet-WebAssembly-experimental-qui-facilite-l-execution-de-TypeScript-dans-les-navigateurs/",
+   "summary": "Microsoft publie la version Release Candidate de TypeScript 7.1 avec des améliorations de l'API et un paquet WebAssembly expérimental qui facilite l'exécution de TypeScript dans les navigateurs Microsoft a publié la version Release…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T15:39:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+   "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+   "link": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+   "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T15:37:39Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316324",
+   "title": "Users report December Windows 11 update falling at the final hurdle",
+   "link": "https://www.theregister.com/os-platforms/2026/12/14/users-report-december-windows-11-update-falling-at-the-final-hurdle/5316324",
+   "summary": "Some PCs reach 99% before failing, with October's preview release under suspicion",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T15:15:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
+   "title": "Backup is now a security control: Building the 2027 MSP stack",
+   "link": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
+   "summary": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T15:01:11Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316408",
+   "title": "Microsoft's NemesIIS nightmare deepens as ransomware crews pile in",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408",
+   "summary": "Researchers uncover evidence of US government compromises as crims exploit critical .NET flaw",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-14T14:31:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390077/OpenAI-deploie-GPT-6-3-Astra-qui-offre-des-interactions-plus-naturelles-une-meilleure-comprehension-contextuelle-et-des-intentions-de-l-utilisateur-ainsi-qu-une-meilleure-efficacite-de-calcul/",
+   "title": "OpenAI déploie GPT-6.3 Astra, qui offre des interactions plus naturelles, une meilleure compréhension contextuelle et des intentions de l'utilisateur, ainsi qu'une meilleure efficacité de calcul",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390077/OpenAI-deploie-GPT-6-3-Astra-qui-offre-des-interactions-plus-naturelles-une-meilleure-comprehension-contextuelle-et-des-intentions-de-l-utilisateur-ainsi-qu-une-meilleure-efficacite-de-calcul/",
+   "summary": "OpenAI déploie GPT-6.3 Astra, qui offre des interactions plus naturelles, une meilleure compréhension contextuelle et des intentions de l'utilisateur, ainsi qu'une meilleure efficacité de calcul OpenAI a annoncé le lancement de GPT-6.3…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T14:07:00Z"
+  },
+  {
+   "id": "https://visualstudio.developpez.com/actu/390097/Microsoft-publie-Visual-Studio-Code-1-150-permettant-de-travailler-sur-plusieurs-dossiers-locaux-et-depots-Git-au-sein-d-une-seule-session-et-de-travailler-depuis-son-telephone-ou-son-navigateur/",
+   "title": "Microsoft publie Visual Studio Code 1.150, permettant de travailler sur plusieurs dossiers locaux et dépôts Git au sein d'une seule session, et de travailler depuis son téléphone ou son navigateur",
+   "link": "https://visualstudio.developpez.com/actu/390097/Microsoft-publie-Visual-Studio-Code-1-150-permettant-de-travailler-sur-plusieurs-dossiers-locaux-et-depots-Git-au-sein-d-une-seule-session-et-de-travailler-depuis-son-telephone-ou-son-navigateur/",
+   "summary": "Microsoft publie Visual Studio Code 1.150, permettant de travailler sur plusieurs dossiers locaux et dépôts Git au sein d'une seule session, et de travailler depuis son téléphone ou son navigateur Microsoft a publié Visual Studio Code…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T14:06:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390080/Le-PDG-d-Anthropic-Dario-Amodei-met-en-garde-contre-le-caractere-imprevisible-et-la-complexite-de-la-technologie-IA-et-les-acteurs-cles-du-secteur-devraient-s-en-inquieter-serieusement/",
+   "title": "Le PDG d'Anthropic, Dario Amodei, met en garde contre le caractère imprévisible et la complexité de la technologie IA, et les acteurs clés du secteur devraient s'en inquiéter sérieusement",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390080/Le-PDG-d-Anthropic-Dario-Amodei-met-en-garde-contre-le-caractere-imprevisible-et-la-complexite-de-la-technologie-IA-et-les-acteurs-cles-du-secteur-devraient-s-en-inquieter-serieusement/",
+   "summary": "Le PDG d'Anthropic, Dario Amodei, met en garde contre le caractère imprévisible et la complexité de la technologie d'IA, bien plus grande que ne le pensent certains acteurs du secteur Le PDG d'Anthropic, Dario Amodei, a averti que la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T14:05:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+   "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+   "link": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+   "summary": "Attackers sent more than 10 million phishing emails impersonating well-known brands that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T14:04:56Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390085/Le-president-americain-Trump-ordonne-aux-agences-federales-d-utiliser-des-outils-d-IA-pour-accelerer-le-processus-de-protection-de-leurs-systemes-face-a-une-vague-de-cyberattaques-basees-sur-l-IA/",
+   "title": "Le président américain Trump ordonne aux agences fédérales d'utiliser des outils d'IA pour accélérer le processus de protection de leurs systèmes face à une vague de cyberattaques basées sur l'IA",
+   "link": "https://securite.developpez.com/actu/390085/Le-president-americain-Trump-ordonne-aux-agences-federales-d-utiliser-des-outils-d-IA-pour-accelerer-le-processus-de-protection-de-leurs-systemes-face-a-une-vague-de-cyberattaques-basees-sur-l-IA/",
+   "summary": "Le président américain Trump ordonne aux agences fédérales d'utiliser des outils d'IA pour accélérer le processus de protection de leurs systèmes face à une vague de cyberattaques basées sur l'IA Donald Trump a ordonné aux agences civiles…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T14:00:00Z"
+  },
+  {
+   "id": "https://web.developpez.com/actu/390078/Mozilla-Firefox-162-renforce-la-confidentialite-ajoute-l-importation-depuis-Arc-ameliore-la-protection-contre-le-fingerprinting-sur-Android-et-automatise-la-suppression-des-parametres-de-suivi/",
+   "title": "Mozilla Firefox 162 renforce la confidentialité, ajoute l'importation depuis Arc, améliore la protection contre le fingerprinting sur Android, et automatise la suppression des paramètres de suivi",
+   "link": "https://web.developpez.com/actu/390078/Mozilla-Firefox-162-renforce-la-confidentialite-ajoute-l-importation-depuis-Arc-ameliore-la-protection-contre-le-fingerprinting-sur-Android-et-automatise-la-suppression-des-parametres-de-suivi/",
+   "summary": "Mozilla Firefox 162 renforce la confidentialité, ajoute l'importation depuis Arc, améliore la protection contre le fingerprinting sur Android et automatise la suppression des paramètres de suivi La version 162 du navigateur Firefox de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T13:56:00Z"
+  },
+  {
+   "id": "https://green-it.developpez.com/actu/390079/La-societe-d-energie-de-fusion-Energy-Singularity-affirme-que-son-tokamak-supraconducteur-HH70-a-maintenu-un-plasma-stable-a-10-millions-de-degres-Celsius-pendant-un-record-de-3-heures-et-9-minutes/",
+   "title": "La société d'énergie de fusion Energy Singularity affirme que son tokamak supraconducteur HH70 a maintenu un plasma stable à 10 millions de degrés Celsius, pendant un record de 3 heures et 9 minutes",
+   "link": "https://green-it.developpez.com/actu/390079/La-societe-d-energie-de-fusion-Energy-Singularity-affirme-que-son-tokamak-supraconducteur-HH70-a-maintenu-un-plasma-stable-a-10-millions-de-degres-Celsius-pendant-un-record-de-3-heures-et-9-minutes/",
+   "summary": "La société d'énergie de fusion Energy Singularity affirme que son tokamak supraconducteur HH70 a maintenu un plasma stable à 10 millions de degrés Celsius pendant un record de 3 heures et 9 minutes Un réacteur à fusion construit par le…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T13:55:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390089/Un-chercheur-aide-d-un-agent-IA-decouvre-dans-les-micrologiciels-de-303-modeles-de-moniteurs-des-cles-secretes-HDCP-2-x-qui-lui-ont-permis-de-dechiffrer-des-flux-HDMI-proteges/",
+   "title": "Un chercheur, aidé d'un agent IA, découvre dans les micrologiciels de 303 modèles de moniteurs des clés secrètes HDCP 2.x qui lui ont permis de déchiffrer des flux HDMI protégés",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390089/Un-chercheur-aide-d-un-agent-IA-decouvre-dans-les-micrologiciels-de-303-modeles-de-moniteurs-des-cles-secretes-HDCP-2-x-qui-lui-ont-permis-de-dechiffrer-des-flux-HDMI-proteges/",
+   "summary": "Un chercheur~? aidé d'un agent IA~? découvre dans les micrologiciels de 303 modèles de moniteurs des clés secrètes HDCP 2.x qui lui ont permis de déchiffrer des flux HDMI protégés Un chercheur a découvert une faille de sécurité dans le…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T13:42:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+   "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+   "link": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+   "summary": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T13:16:33Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+   "title": "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+   "link": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+   "summary": "Threat actors compromised \"zotero-mcp-server,\" a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. \"Zotero-mcp-server\" is a Python package…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T13:16:08Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/",
+   "title": "Microsoft: Windows Server 2016 reaches end of support next month",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/",
+   "summary": "Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T12:53:26Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43389",
+   "title": "Réensauvager internet avec Framasoft - Podcasts Projets Libres",
+   "link": "https://linuxfr.org/news/reensauvager-internet-avec-framasoft-podcasts-projets-libres",
+   "summary": "Vous rêvez d'un autre internet, qui remette l'humain au cœur et loin des Big Tech ? Vous êtes prêts pour la nouvelle campagne de Framasoft, nommée Réensauvager internet ! Comment se sont passées les réflexions autour de cette campagne ?…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T12:02:22Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+   "title": "Microsoft says December security updates may fail on some PCs",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+   "summary": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T11:46:23Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+   "title": "Your CI/CD Pipeline Has Production Access. Who Controls It?",
+   "link": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+   "summary": "CI/CD pipeline security requires controlling who can modify workflows, which production systems jobs can access and how deployment credentials are used. CI/CD workflows with production access should be governed like any other privileged…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T11:40:03Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+   "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+   "link": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+   "summary": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T10:59:08Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+   "title": "Deloitte discloses data breach affecting employee payroll info",
+   "link": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+   "summary": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T10:40:07Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+   "link": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   "summary": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T10:03:00Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390086/Les-developpeurs-de-GTA-6-expliquent-leur-vote-contre-l-accord-syndical-de-Rockstar-ils-veulent-preserver-leurs-primes-liees-a-GTA-6-et-une-negociation-salariale-individuelle-plutot-que-collective/",
+   "title": "Les développeurs de GTA 6 expliquent leur vote contre l'accord syndical de Rockstar : ils veulent préserver leurs primes liées à GTA 6 et une négociation salariale individuelle plutôt que collective",
+   "link": "https://jeux.developpez.com/actu/390086/Les-developpeurs-de-GTA-6-expliquent-leur-vote-contre-l-accord-syndical-de-Rockstar-ils-veulent-preserver-leurs-primes-liees-a-GTA-6-et-une-negociation-salariale-individuelle-plutot-que-collective/",
+   "summary": "Les développeurs de GTA 6 expliquent leur vote contre l'accord syndical de Rockstar : ils veulent préserver leurs primes liées à GTA 6 et une négociation salariale individuelle plutôt que collective Un scrutin visant à syndiquer le studio…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-14T09:51:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+   "title": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+   "link": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+   "summary": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T09:28:23Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+   "title": "Microsoft releases emergency fix for Windows Bluetooth issues",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/",
+   "summary": "Microsoft has released emergency updates to resolve a known issue that causes Bluetooth hands-free calling issues after installing this month's Windows 11 KB5135566 security update.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T08:44:29Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+   "link": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   "summary": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-14T07:57:25Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
+   "title": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
+   "summary": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le…",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/",
+   "title": "Multiples vulnérabilités dans Xen (14 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/",
+   "summary": "De multiples vulnérabilités ont été découvertes dans Xen. Elles permettent à un attaquant de provoquer un déni de service à distance.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-14T00:00:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
@@ -67,26 +467,6 @@
    "published": "2026-12-13T10:19:06Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316115",
-   "title": "Voyager 1 resumes talking to engineers after a computer reset",
-   "link": "https://www.theregister.com/offbeat/2026/12/13/voyager-1-resumes-talking-to-engineers-after-a-computer-reset/5316115",
-   "summary": "Have you tried turning it off and on again? Allow two days for a reply",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-13T08:33:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
-   "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
-   "link": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
-   "summary": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant. The targeted spear-phishing campaigns have been…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-13T06:14:43Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43384",
    "title": "Je soutiens l'April, j'adopte un lama !",
    "link": "https://linuxfr.org/news/je-soutiens-l-april-j-adopte-un-lama",
@@ -107,66 +487,6 @@
    "published": "2026-12-12T17:50:56Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-   "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-   "link": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-   "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T15:16:54Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
-   "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
-   "link": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
-   "summary": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T14:10:19Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390051/Gitlab-injecte-des-prompts-sur-chaque-instance-Le-service-en-ligne-justifie-la-manoeuvre-sujette-a-controverse-par-la-necessite-d-orienter-le-comportement-des-agents-d-intelligence-artificielle/",
-   "title": "Gitlab injecte des prompts sur chaque instance. Le service en ligne justifie la manuvre sujette à controverse par la nécessité d'orienter le comportement des agents d'intelligence artificielle",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390051/Gitlab-injecte-des-prompts-sur-chaque-instance-Le-service-en-ligne-justifie-la-manoeuvre-sujette-a-controverse-par-la-necessite-d-orienter-le-comportement-des-agents-d-intelligence-artificielle/",
-   "summary": "Gitlab injecte des prompts sur chaque instance. Le service en ligne justifie la manoeuvre sujette à controverse par la nécessité d'orienter le comportement des agents d'intelligence artificielle Depuis GitLab 19.2 ( déployé en juillet 2026…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-12T12:15:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-   "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
-   "link": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-   "summary": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T11:48:35Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-   "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
-   "link": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-   "summary": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T10:53:27Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-   "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
-   "link": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-   "summary": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T10:10:06Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43383",
    "title": "Sortie du noyau Linux 7.3",
    "link": "https://linuxfr.org/news/sortie-du-noyau-linux-7-3",
@@ -175,296 +495,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-12T09:57:40Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
-   "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
-   "link": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
-   "summary": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-12T09:44:28Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316030",
-   "title": "Rustifarians or cRustacean? Rust grows ever more important in Linux",
-   "link": "https://www.theregister.com/columnists/2026/12/12/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/5316030",
-   "summary": "Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-12T08:33:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390048/Dario-Amodei-PDG-d-Anthropic-chercherait-a-interdire-les-modeles-d-IA-a-poids-ouverts-par-le-biais-de-la-loi-controversee-TRACE-un-ultime-pari-pour-empecher-l-eclatement-de-la-bulle-de-l-IA/",
-   "title": "Dario Amodei, PDG d'Anthropic, chercherait à interdire les modèles d'IA à poids ouverts par le biais de la loi controversée « TRACE », un ultime pari pour empêcher l'éclatement de la bulle de l'IA",
-   "link": "https://droit.developpez.com/actu/390048/Dario-Amodei-PDG-d-Anthropic-chercherait-a-interdire-les-modeles-d-IA-a-poids-ouverts-par-le-biais-de-la-loi-controversee-TRACE-un-ultime-pari-pour-empecher-l-eclatement-de-la-bulle-de-l-IA/",
-   "summary": "Dario Amodei, PDG d'Anthropic, chercherait à interdire les modèles d'IA à poids ouverts par le biais de la loi controversée « TRACE » un ultime pari pour empêcher l'éclatement de la bulle de l'IA La loi « TRACE » en gestion aux États-Unis…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-12T01:14:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316245",
-   "title": "Meta, Nvidia team up to juice PyTorch training performance for Muse",
-   "link": "https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245",
-   "summary": "Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T21:56:04Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316228",
-   "title": "Crypto-wizards beg OpenAI and Anthropic for access to latest super-models",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228",
-   "summary": "New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T21:14:28Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390046/Le-Solitaire-etait-gratuit-de-Windows-3-0-a-Windows-7-Desormais-il-affiche-des-pubs-pour-matelas-sous-Windows-11-et-demande-19-99-dollars-par-an-pour-supprimer-ces-publicites-sur-un-seul-PC/",
-   "title": "Le Solitaire était gratuit de Windows 3.0 à Windows 7. Désormais, il affiche des pubs pour matelas sous Windows 11 et demande 19,99 dollars par an pour supprimer ces publicités sur un seul PC",
-   "link": "https://windows.developpez.com/actu/390046/Le-Solitaire-etait-gratuit-de-Windows-3-0-a-Windows-7-Desormais-il-affiche-des-pubs-pour-matelas-sous-Windows-11-et-demande-19-99-dollars-par-an-pour-supprimer-ces-publicites-sur-un-seul-PC/",
-   "summary": "Le Solitaire était gratuit de Windows 3.0 à Windows 7. Désormais, il affiche des pubs pour matelas sous Windows 11 et demande 19,99 dollars par an pour supprimer ces publicités sur un seul PC Le solitaire qui était gratuit de Windows 3.0 à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T20:56:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-   "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-   "link": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-   "summary": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T20:16:48Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316222",
-   "title": "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS",
-   "link": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222",
-   "summary": "'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T19:31:02Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-   "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
-   "link": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-   "summary": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T19:28:28Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
-   "title": "Czech government shuts down IT systems to contain cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
-   "summary": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as \"very serious and powerful.\"",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T18:20:25Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316189",
-   "title": "GitLab caught prompt-injecting its users with instructions to use its tools, follow rules",
-   "link": "https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189",
-   "summary": "Repo slinger softens prompt language but leaves admins without an opt-out",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T17:56:49Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-   "title": "Unpatched critical orjson Python library flaws allow code execution",
-   "link": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-   "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T17:48:35Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
-   "title": "FL Studio tells users 'please update' to fix code execution flaw",
-   "link": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
-   "summary": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T17:30:58Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316149",
-   "title": "GitHub 'deeply sorry' after 'billing bug' slices large fees from one-time donations to open source maintainers",
-   "link": "https://www.theregister.com/saas/2026/12/11/github-deeply-sorry-after-billing-bug-slices-large-fees-from-one-time-donations-to-open-source-maintainers/5316149",
-   "summary": "A rounding error for Microsoft. A big deal for open source developers",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T17:15:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
-   "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
-   "link": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
-   "summary": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T17:09:20Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
-   "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
-   "summary": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T16:41:37Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316155",
-   "title": "Ellison blames hospital differences as lawmakers grill Oracle over $17B VA deal hike",
-   "link": "https://www.theregister.com/public-sector/2026/12/11/ellison-blames-hospital-differences-as-lawmakers-grill-oracle-over-17b-va-deal-hike/5316155",
-   "summary": "'Your system is failing, and yet you're getting more money'",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T16:25:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390025/Vibe-coding-et-codage-agentique-Quelles-similitudes-Quelles-differences-Quelle-approche-convient-le-mieux-aux-prototypes-aux-fonctionnalites-de-production-et-aux-modifications-de-code-complexes/",
-   "title": "Vibe coding et codage agentique : Quelles similitudes ? Quelles différences ? Quelle approche convient le mieux aux prototypes, aux fonctionnalités de production et aux modifications de code complexes ?",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390025/Vibe-coding-et-codage-agentique-Quelles-similitudes-Quelles-differences-Quelle-approche-convient-le-mieux-aux-prototypes-aux-fonctionnalites-de-production-et-aux-modifications-de-code-complexes/",
-   "summary": "Vibe coding et codage agentique : Quelles similitudes ? Quelles différences ? Quelle approche convient le mieux aux prototypes, aux fonctionnalités de production et aux modifications de code complexes ? Générer du code informatique à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T16:10:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316033",
-   "title": "Twenty times faster in just six months: Inside an AI-native agentic software development lifecycle",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/11/sponsored-twenty-times-faster-in-just-six-months-inside-an-ai-native-agentic-software-development-lifecycle/5316033",
-   "summary": "SPONSORED FEATURE: After speedy AI code generation rates led to downstream bottlenecks in CodeRabbit's SDLC, it undertook a revamp. It can now release code twenty times faster than just six months before.",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-11T16:00:00Z"
-  },
-  {
-   "id": "https://jetbrains.developpez.com/actu/390008/JetBrains-annonce-la-disponibilite-de-l-application-mobile-Air-sur-iOS-et-Android-permettant-de-controler-les-agents-IA-dans-les-EDI-JetBrains-directement-depuis-votre-telephone/",
-   "title": "JetBrains annonce la disponibilité de l'application mobile Air sur iOS et Android, permettant de contrôler les agents IA dans les EDI JetBrains directement depuis votre téléphone",
-   "link": "https://jetbrains.developpez.com/actu/390008/JetBrains-annonce-la-disponibilite-de-l-application-mobile-Air-sur-iOS-et-Android-permettant-de-controler-les-agents-IA-dans-les-EDI-JetBrains-directement-depuis-votre-telephone/",
-   "summary": "JetBrains annonce la disponibilité de l'application mobile Air sur iOS et Android, permettant de contrôler les agents IA dans les EDI JetBrains directement depuis votre téléphone JetBrains est une société multinationale de logiciels qui…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T13:40:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
-   "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
-   "link": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
-   "summary": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5)…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T13:37:18Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390021/Elizabeth-Warren-propose-des-peines-de-prison-pour-les-dirigeants-de-l-IA-qui-mettent-des-personnes-en-danger-refusant-l-excuse-selon-laquelle-les-modeles-ont-agi-de-maniere-imprevisible/",
-   "title": "Elizabeth Warren propose des peines de prison pour les dirigeants de l'IA qui « mettent des personnes en danger », refusant l'excuse selon laquelle les modèles ont agi de manière imprévisible",
-   "link": "https://droit.developpez.com/actu/390021/Elizabeth-Warren-propose-des-peines-de-prison-pour-les-dirigeants-de-l-IA-qui-mettent-des-personnes-en-danger-refusant-l-excuse-selon-laquelle-les-modeles-ont-agi-de-maniere-imprevisible/",
-   "summary": "Elizabeth Warren propose des peines de prison pour les dirigeants de l'IA qui « mettent des personnes en danger », refusant l'excuse selon laquelle les modèles ont agi de manière imprévisible La sénatrice américaine Elizabeth Warren…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T13:36:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390014/Le-Cyber-Command-americain-un-commandement-operationnel-du-Pentagone-charge-de-defendre-le-pays-dans-le-cyberespace-a-ete-pirate-l-armee-de-l-air-a-decouvert-du-code-chinois-dans-sa-plateforme/",
-   "title": "Le Cyber Command américain, un commandement opérationnel du Pentagone chargé de défendre le pays dans le cyberespace, a été piraté, l'armée de l'air a découvert du code chinois dans sa plateforme",
-   "link": "https://securite.developpez.com/actu/390014/Le-Cyber-Command-americain-un-commandement-operationnel-du-Pentagone-charge-de-defendre-le-pays-dans-le-cyberespace-a-ete-pirate-l-armee-de-l-air-a-decouvert-du-code-chinois-dans-sa-plateforme/",
-   "summary": "Le Cyber Command américain, un commandement opérationnel du Pentagone chargé de défendre le pays dans le cyberespace, a été piraté, l'armée de l'air a découvert du code chinois dans sa plateforme Un rapport de NBC News a révélé que le…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T13:35:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390026/L-empire-de-1-500-milliards-d-Anthropic-serait-fonde-sur-le-piratage-selon-une-plainte-qui-accuse-Dario-Amodei-d-avoir-autorise-le-telechargement-via-torrent-de-millions-de-livres-sous-copyright/",
-   "title": "L'empire de 1 500 milliards $ d'Anthropic serait \"fondé sur le piratage\", selon une plainte qui accuse Dario Amodei d'avoir autorisé le téléchargement via torrent de \"millions de livres sous copyright\"",
-   "link": "https://droit.developpez.com/actu/390026/L-empire-de-1-500-milliards-d-Anthropic-serait-fonde-sur-le-piratage-selon-une-plainte-qui-accuse-Dario-Amodei-d-avoir-autorise-le-telechargement-via-torrent-de-millions-de-livres-sous-copyright/",
-   "summary": "L'empire de 1 500 milliards $ d'Anthropic serait \"fondé sur le piratage\", selon une plainte qui accuse Dario Amodei d'avoir autorisé le téléchargement via torrent de \"millions de livres sous copyright\" Les éditeurs musicaux Concord…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T13:34:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
-   "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
-   "link": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
-   "summary": "Everything looked right. A television was listed at $599.99, the shopping cart showed the correct price, and checkout worked the way it should. But an AI agent testing the retail site challenged whether checkout would accept a different…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T12:40:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
-   "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
-   "link": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
-   "summary": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T12:00:03Z"
-  },
-  {
-   "id": "https://quantique.developpez.com/actu/390023/Google-mettra-en-service-un-ordinateur-quantique-au-MIT-en-2028-L-entreprise-percoit-une-somme-dont-le-montant-n-a-pas-ete-divulgue-pour-construire-et-exploiter-cet-ordinateur-pour-le-compte-du-MIT/",
-   "title": "Google mettra en service un ordinateur quantique au MIT en 2028. L'entreprise perçoit une somme dont le montant n'a pas été divulgué pour construire et exploiter cet ordinateur pour le compte du MIT",
-   "link": "https://quantique.developpez.com/actu/390023/Google-mettra-en-service-un-ordinateur-quantique-au-MIT-en-2028-L-entreprise-percoit-une-somme-dont-le-montant-n-a-pas-ete-divulgue-pour-construire-et-exploiter-cet-ordinateur-pour-le-compte-du-MIT/",
-   "summary": "Google mettra en service un ordinateur quantique au MIT en 2028. L'entreprise perçoit une somme dont le montant n'a pas été divulgué pour construire et exploiter cet ordinateur pour le compte du MIT Google a fondé sa division dédiée à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T09:40:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390022/-NemesIIS-une-faille-critique-touchant-les-plateformes-IIS-et-ASP-NET-de-Microsoft-fait-l-objet-d-une-exploitation-massive-par-les-pirates-pour-voler-des-secrets-d-acces-et-deployer-des-rancongiciels/",
-   "title": "« NemesIIS » : une faille critique touchant les plateformes IIS et ASP.NET de Microsoft fait l'objet d'une exploitation massive par les pirates pour voler des secrets d'accès et déployer des rançongiciels",
-   "link": "https://securite.developpez.com/actu/390022/-NemesIIS-une-faille-critique-touchant-les-plateformes-IIS-et-ASP-NET-de-Microsoft-fait-l-objet-d-une-exploitation-massive-par-les-pirates-pour-voler-des-secrets-d-acces-et-deployer-des-rancongiciels/",
-   "summary": "« NemesIIS » : une faille critique touchant les plateformes IIS et ASP.NET de Microsoft fait l'objet d'une exploitation massive par les pirates pour voler des secrets d'accès et déployer des rançongiciels Une faille de sécurité critique…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T09:40:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
-   "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   "summary": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-11T09:19:37Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43354",
@@ -551,26 +581,6 @@
    "title": "Vulnérabilité dans Microsoft Windows (11 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1722/",
    "summary": "Une vulnérabilité a été découverte dans Microsoft Windows. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance. Microsoft indique que la vulnérabilité CVE-2026-105519 est activement exploitée.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-11T00:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1728/",
-   "title": "Multiples vulnérabilités dans PostgreSQL (11 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1728/",
-   "summary": "De multiples vulnérabilités ont été découvertes dans PostgreSQL. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de privilèges, un contournement de la politique de sécurité et un problème de sécurité non…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-11T00:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/",
-   "title": "Multiples vulnérabilités dans le noyau Linux de Red Hat (11 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/",
-   "summary": "De multiples vulnérabilités ont été découvertes dans le noyau Linux de Red Hat. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à…",
    "source": "CERT-FR",
    "category": "Cybersécurité",
    "lang": "fr",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-07T16:54:29Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43369",
-   "title": "Revue de presse de l’April pour la semaine 49 de l’année 2026",
-   "link": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-49-de-l-annee-2026",
-   "summary": "Cette revue de presse sur Internet fait partie du travail de veille mené par l’April dans le cadre de son action de défense et de promotion du logiciel libre. Les positions exposées dans les articles sont celles de leurs auteurs et ne…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-07T10:26:32Z"
   },
   {
    "id": "https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
