@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:28:54Z",
+ "updated": "2026-12-16T08:40:55Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "not well-formed (invalid token): line 7, column 22"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,176 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+   "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+   "link": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+   "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T08:29:14Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+   "title": "Insurance giant MetLife discloses breach of groups benefits portals",
+   "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+   "summary": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T07:19:18Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
+   "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data",
+   "link": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
+   "summary": "A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible Firmware Interface (UEFI) wiper called RandReaper with an aim to render systems…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T07:14:09Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390167/Les-responsables-d-Epic-Games-suscitent-la-polemique-en-affirmant-que-l-intelligence-artificielle-pourrait-creer-un-jeu-comme-GTA-6-en-quelques-mois/",
+   "title": "Les responsables d'Epic Games suscitent la polémique en affirmant que l'intelligence artificielle pourrait créer un jeu comme GTA 6 en quelques mois",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390167/Les-responsables-d-Epic-Games-suscitent-la-polemique-en-affirmant-que-l-intelligence-artificielle-pourrait-creer-un-jeu-comme-GTA-6-en-quelques-mois/",
+   "summary": "Les responsables d'Epic Games suscitent la polémique en affirmant que l'intelligence artificielle pourrait créer un jeu comme GTA 6 en quelques mois La polémique trouve son origine dans les déclarations publiques sur le réseau X de Daniel…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-16T06:56:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+   "title": "24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login",
+   "link": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+   "summary": "A flaw in Oracle Database allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database. Oracle fixed the flaw yesterday in its monthly security update…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T06:26:32Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+   "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+   "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T05:46:48Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390161/Des-medecins-gagnent-500-de-l-heure-pour-former-des-repliques-IA-d-eux-memes-que-les-laboratoires-pharmaceutiques-peuvent-interroger-sur-les-choix-therapeutiques-et-l-efficacite-des-medicaments/",
+   "title": "Des médecins gagnent 500 $ de l'heure pour former des répliques IA d'eux-mêmes que les laboratoires pharmaceutiques peuvent interroger sur les choix thérapeutiques et l'efficacité des médicaments",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390161/Des-medecins-gagnent-500-de-l-heure-pour-former-des-repliques-IA-d-eux-memes-que-les-laboratoires-pharmaceutiques-peuvent-interroger-sur-les-choix-therapeutiques-et-l-efficacite-des-medicaments/",
+   "summary": "Des médecins gagnent 500 $ de l'heure pour former des répliques IA d'eux-mêmes que les laboratoires pharmaceutiques peuvent interroger sur les choix thérapeutiques et l'efficacité des médicaments Un reportage récent du MIT Technology…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-16T04:31:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+   "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+   "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+   "summary": "Spanish payment processor Redsys disclosed that attackers breached part of its e-commerce payment gateway, reportedly exposing data for 500,000 payment cards.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T20:53:52Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390162/OpenAI-ferait-face-a-un-net-ralentissement-de-son-chiffre-d-affaires-ses-ventes-aux-entreprises-seraient-inferieures-de-42-pourcent-a-l-objectif-et-ses-abonnements-grand-public-resteraient-sous-les-previsions/",
+   "title": "OpenAI ferait face à un net ralentissement de son chiffre d'affaires : ses ventes aux entreprises seraient inférieures de 42 % à l'objectif, et ses abonnements grand public resteraient sous les prévisions",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390162/OpenAI-ferait-face-a-un-net-ralentissement-de-son-chiffre-d-affaires-ses-ventes-aux-entreprises-seraient-inferieures-de-42-pourcent-a-l-objectif-et-ses-abonnements-grand-public-resteraient-sous-les-previsions/",
+   "summary": "OpenAI ferait face à un net ralentissement de son chiffre d'affaires : ses ventes aux entreprises seraient inférieures de 42 % à l'objectif, et ses abonnements grand public resteraient sous les prévisions De récentes informations indiquent…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-15T20:02:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+   "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+   "link": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+   "summary": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T20:00:03Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43353",
+   "title": "🏆 Meilleures contributions LinuxFr.org : les primées de novembre 2026",
+   "link": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-de-novembre-2026",
+   "summary": "Nous continuons sur notre lancée de récompenser celles et ceux qui chaque mois contribuent au site LinuxFr.org (dépêches, commentaires, logo, journaux, correctifs, etc.). Vous n’êtes pas sans risquer de gagner un livre des éditions…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-15T17:52:38Z"
+  },
+  {
+   "id": "https://onlyoffice.developpez.com/actu/390157/Apprendre-comment-generer-une-application-d-integration-ONLYOFFICE-Docs-avec-Create-App/",
+   "title": "Apprendre comment générer une application d'intégration ONLYOFFICE Docs avec Create App",
+   "link": "https://onlyoffice.developpez.com/actu/390157/Apprendre-comment-generer-une-application-d-integration-ONLYOFFICE-Docs-avec-Create-App/",
+   "summary": "Apprendre comment générer une application d'intégration ONLYOFFICE Docs avec Create App ONLYOFFICE publie un nouvel exemple, « Create App integration », qui génère en une commande une application Next.js connectée à ONLYOFFICE Docs. Ce…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-15T16:38:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+   "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+   "link": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+   "summary": "Cybersecurity researchers have identified a software supply chain attack targeting the \"bex-co/bex\" repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository \"plant…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T16:22:43Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
+   "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
+   "summary": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T16:18:25Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+   "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+   "link": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+   "summary": "Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T16:10:25Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+   "title": "Trend Micro discloses data breach after NemesIIS attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+   "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-15T16:00:30Z"
+  },
+  {
+   "id": "https://github.blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
+   "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+   "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+   "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-15T16:00:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/",
    "title": "Cloud security: Credentials can be rotated, but trust can't",
@@ -137,26 +308,6 @@
    "published": "2026-12-15T13:34:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390130/-L-IA-a-triple-nos-factures-de-materiel-en-un-an-on-est-passe-de-4-a-5-millions-a-13-millions-se-lamente-la-Fondation-Wikimedia/",
-   "title": "« L'IA a triplé nos factures de matériel en un an », on est passé de 4 à 5 millions $ à 13 millions, se lamente la Fondation Wikimedia",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390130/-L-IA-a-triple-nos-factures-de-materiel-en-un-an-on-est-passe-de-4-a-5-millions-a-13-millions-se-lamente-la-Fondation-Wikimedia/",
-   "summary": "« L'IA a triplé nos factures de matériel en un an », on est passé de 4 à 5 millions $ à 13 millions, se lamente la Fondation Wikimedia La Fondation Wikimedia indique que ses dépenses en matériel informatique ont triplé au cours de l'année…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T13:30:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390129/L-entreprise-de-recherches-Web-basee-sur-l-IA-Perplexity-boucle-un-tour-de-table-sur-la-base-d-une-valorisation-de-35-milliards-avec-un-nouvel-investissement-circulaire-de-Nvidia/",
-   "title": "L'entreprise de recherches Web basée sur l'IA Perplexity boucle un tour de table sur la base d'une valorisation de 35 milliards $, avec un nouvel investissement circulaire de Nvidia",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390129/L-entreprise-de-recherches-Web-basee-sur-l-IA-Perplexity-boucle-un-tour-de-table-sur-la-base-d-une-valorisation-de-35-milliards-avec-un-nouvel-investissement-circulaire-de-Nvidia/",
-   "summary": "L'entreprise américaine de recherche basée sur l'IA Perplexity boucle un tour de table sur la base d'une valorisation de 35 milliards $, avec un nouvel investissement de Nvidia Perplexity, la société spécialisée dans la recherche basée sur…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T13:29:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5316672",
    "title": "Brit competition cops order Meta to let rival AI agents back into WhatsApp",
    "link": "https://www.theregister.com/applications/2026/12/15/brit-competition-cops-order-meta-to-let-rival-ai-agents-back-into-whatsapp/5316672",
@@ -165,16 +316,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-15T13:29:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390136/Des-chatbots-d-IA-suggerent-avec-une-assurance-trompeuse-des-itineraires-errones-qui-menent-des-randonneurs-au-sommet-de-montagnes-dont-ils-ne-peuvent-plus-redescendre-les-secours-alertent-sur-le-danger/",
-   "title": "Des chatbots d'IA suggèrent avec une assurance trompeuse des itinéraires erronés qui mènent des randonneurs au sommet de montagnes dont ils ne peuvent plus redescendre, les secours alertent sur le danger",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390136/Des-chatbots-d-IA-suggerent-avec-une-assurance-trompeuse-des-itineraires-errones-qui-menent-des-randonneurs-au-sommet-de-montagnes-dont-ils-ne-peuvent-plus-redescendre-les-secours-alertent-sur-le-danger/",
-   "summary": "Des chatbots d'IA suggèrent avec une assurance trompeuse des itinéraires erronés qui mènent des randonneurs au sommet de montagnes dont ils ne peuvent plus redescendre les secours alertent sur le danger Un nombre croissant de randonneurs…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T13:15:00Z"
   },
   {
    "id": "https://www.theregister.com/a/5316631",
@@ -247,16 +388,6 @@
    "published": "2026-12-15T11:00:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390132/Le-streameur-connu-sous-le-pseudo-Twitch-Ninja-qualifie-d-ecoeurante-l-utilisation-de-l-intelligence-artificielle-par-Epic-Games-dans-Fortnite-a-la-suite-de-licenciements-massifs/",
-   "title": "Le streameur connu sous le pseudo Twitch « Ninja » qualifie d'écurante l'utilisation de l'intelligence artificielle par Epic Games dans Fortnite, à la suite de licenciements massifs",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390132/Le-streameur-connu-sous-le-pseudo-Twitch-Ninja-qualifie-d-ecoeurante-l-utilisation-de-l-intelligence-artificielle-par-Epic-Games-dans-Fortnite-a-la-suite-de-licenciements-massifs/",
-   "summary": "Le streameur connu sous le pseudo Twitch « Ninja » qualifie d'écoeurante l'utilisation de l'intelligence artificielle par Epic Games dans Fortnite, à la suite de licenciements massifs C'est le débat sur la pertinence de la mise à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T10:45:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43390",
    "title": "Au café libre - « Libre à vous ! » du 1er décembre 2026 - Podcasts et références",
    "link": "https://linuxfr.org/news/au-cafe-libre-libre-a-vous-du-1er-decembre-2026-podcasts-et-references",
@@ -317,36 +448,6 @@
    "published": "2026-12-15T08:55:30Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
-   "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
-   "summary": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-15T08:47:51Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
-   "title": "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
-   "link": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
-   "summary": "Cybersecurity researchers have discovered a set of 19 malicious add-ons for Mozilla Firefox that's designed to steal banking credentials from Banco do Brasil corporate customers. The add-ons, available on the official add-ons site, pose as…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-15T08:46:42Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-   "title": "Barnes & Noble discloses data breach exposing customer info",
-   "link": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-   "summary": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-15T07:29:12Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5316610",
    "title": "Red Hat’s latest VM migration kit targets Microsoft's Hyper-V",
    "link": "https://www.theregister.com/virtualization/2026/12/15/red-hats-latest-vm-migration-kit-targets-microsofts-hyper-v/5316610",
@@ -365,86 +466,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-15T03:44:55Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-   "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-   "summary": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T21:56:54Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-   "title": "Official Windows Mailbird installer compromised to push malware",
-   "link": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-   "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T20:59:49Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-   "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-   "link": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-   "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T19:32:22Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
-   "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
-   "link": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
-   "summary": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users'…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T17:01:55Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
-   "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
-   "link": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
-   "summary": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T16:52:05Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-   "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-   "link": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-   "summary": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T16:36:17Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
-   "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
-   "link": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
-   "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T15:37:39Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
-   "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
-   "link": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
-   "summary": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-14T13:16:33Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43389",
@@ -677,16 +698,6 @@
    "published": "2026-12-08T20:06:26Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43367",
-   "title": "Grammalecte Android : un correcteur grammatical libre et hors ligne pour Android",
-   "link": "https://linuxfr.org/news/grammalecte-android-un-correcteur-grammatical-libre-et-hors-ligne-pour-android",
-   "summary": "Grammalecte Android est une intégration libre, indépendante et non officielle du correcteur grammatical et typographique Grammalecte pour Android. La première version stable, numérotée 1.0.0, est disponible sous licence GPL-3.0-only pour…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-08T17:35:01Z"
-  },
-  {
    "id": "https://github.blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
    "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
    "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
@@ -725,16 +736,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-11-30T16:00:00Z"
-  },
-  {
-   "id": "https://github.blog/art-of-play-in-the-age-of-ai",
-   "title": "Art of play in the age of AI",
-   "link": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
-   "summary": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here’s what we can learn through that process as developers.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-11-25T16:00:00Z"
   }
  ]
 }
