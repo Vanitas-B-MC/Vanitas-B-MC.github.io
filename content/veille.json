@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:49:00Z",
+ "updated": "2026-12-17T10:01:30Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,146 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+   "title": "New GhostBroker Android malware uses 133 exploits to root devices",
+   "link": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+   "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T10:00:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317049",
+   "title": "Kids' card details caught up in HyperJar payment processor breach",
+   "link": "https://www.theregister.com/security/2026/12/17/kids-card-details-caught-up-in-hyperjar-payment-processor-breach/5317049",
+   "summary": "Prepaid provider won't name affected partner or say how many customers were exposed",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-17T09:30:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43396",
+   "title": "Halte à l'Obsolescence Programmée : « Libre à vous ! » du 8 décembre 2026 - Podcasts et références",
+   "link": "https://linuxfr.org/news/halte-a-l-obsolescence-programmee-libre-a-vous-du-8-decembre-2026-podcasts-et-references",
+   "summary": "292e émission « Libre à vous ! » de l’April. Podcast et programme : Sujet principal : échange avec Halte à l’Obsolescence Programmée sur son actualité : un livre blanc avec 40 mesures pour l’environnement en vue de 2027, et un procès…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-17T09:27:56Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
+   "title": "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
+   "link": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
+   "summary": "The maintainer of the PHP programming language issued an advisory on Wednesday announcing an upcoming critical security release. The security release, per the PHP Foundation, is scheduled for December 17, 2026, between 2:00 and 2:30 p.m…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T08:47:35Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+   "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+   "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T08:36:28Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html",
+   "title": "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
+   "link": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html",
+   "summary": "Cybersecurity researchers have disclosed details of an espionage-motivated threat cluster called TA393 that mainly singles out government, investment, and energy organizations in the United Arab Emirates and Saudi Arabia, as well as…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T08:30:11Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+   "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+   "link": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+   "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T08:01:26Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390222/Electronic-Arts-fusionne-avec-le-groupe-saoudien-Savvy-Games-pour-creer-Savvy-Entertainment-les-Etats-Unis-considerent-cette-fusion-comme-une-menace-pour-leur-securite-nationale/",
+   "title": "Electronic Arts fusionne avec le groupe saoudien Savvy Games pour créer Savvy Entertainment, les Etats-Unis considèrent cette fusion comme une menace pour leur sécurité nationale",
+   "link": "https://jeux.developpez.com/actu/390222/Electronic-Arts-fusionne-avec-le-groupe-saoudien-Savvy-Games-pour-creer-Savvy-Entertainment-les-Etats-Unis-considerent-cette-fusion-comme-une-menace-pour-leur-securite-nationale/",
+   "summary": "Electronic Arts fusionne avec le groupe saoudien Savvy Games pour créer Savvy Entertainment Les USA considèrent cette fusion comme une menace pour leur sécurité nationale L'information est tombée entre autres par le canal du Fonds public…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-17T07:59:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390220/Ce-chauffe-eau-a-15-000-utilise-des-processeurs-graphiques-Nvidia-pour-l-inference-d-IA-et-pour-chauffer-l-eau-de-votre-douche-mais-son-modele-economique-fait-l-objet-de-controverses/",
+   "title": "Ce chauffe-eau à 15 000 $ utilise des processeurs graphiques Nvidia pour l'inférence d'IA et pour chauffer l'eau de votre douche, mais son modèle économique fait l'objet de controverses",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390220/Ce-chauffe-eau-a-15-000-utilise-des-processeurs-graphiques-Nvidia-pour-l-inference-d-IA-et-pour-chauffer-l-eau-de-votre-douche-mais-son-modele-economique-fait-l-objet-de-controverses/",
+   "summary": "Ce chauffe-eau à 15 000 $ utilise des processeurs graphiques Nvidia pour l'inférence d'IA et pour chauffer l'eau de votre douche, mais son modèle économique fait l'objet de controverses Le Superheat I2C (pour Intelligence to Consumer) est…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-17T07:26:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+   "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+   "link": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+   "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T07:14:15Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+   "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+   "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T05:16:22Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317186",
+   "title": "Redis recovering after attackers creamed creds, boosted backups",
+   "link": "https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186",
+   "summary": "Database outfit confident this didn’t escalate to a supply chain attack",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-17T03:56:04Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390216/C-est-du-vol-Des-documents-judiciaires-revelent-le-plan-de-Meta-visant-a-numeriser-et-a-detruire-des-millions-de-livres-pour-entrainer-son-intelligence-artificielle/",
+   "title": "C'est du vol : Des documents judiciaires révèlent le plan de Meta visant à numériser et à détruire des millions de livres pour entraîner son intelligence artificielle",
+   "link": "https://droit.developpez.com/actu/390216/C-est-du-vol-Des-documents-judiciaires-revelent-le-plan-de-Meta-visant-a-numeriser-et-a-detruire-des-millions-de-livres-pour-entrainer-son-intelligence-artificielle/",
+   "summary": "C'est du vol : Des documents judiciaires révèlent le plan de Meta visant à numériser et à détruire des millions de livres pour entraîner son intelligence artificielle « Project Vellum » est le nom de cette initiative secrète révélée dans…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-17T03:44:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390209/Etat-de-l-IA-en-2026-ce-que-revelent-3-100-000-milliards-de-jetons-sur-l-utilisation-de-l-IA-dans-le-monde-cette-annee-un-rapport-d-openrouter-ai/",
+   "title": "État de l'IA en 2026 : ce que révèlent 3 100 000 milliards de jetons sur l'utilisation de l'IA dans le monde cette année, un rapport d'openrouter.ai",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390209/Etat-de-l-IA-en-2026-ce-que-revelent-3-100-000-milliards-de-jetons-sur-l-utilisation-de-l-IA-dans-le-monde-cette-annee-un-rapport-d-openrouter-ai/",
+   "summary": "État de l'IA en 2026 : ce que révèlent 3 100 000 milliards de jetons sur l'utilisation de l'IA dans le monde cette année, un rapport d'openrouter.ai Un rapport d'OpenRouter montre que les agents IA utilisent les modèles de langage d'une…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-17T02:21:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
    "title": "US Justice Department confirms cyberattack amid AI hacking wave",
@@ -287,26 +427,6 @@
    "published": "2026-12-16T15:28:51Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
-   "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
-   "link": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
-   "summary": "Cybersecurity researchers have disclosed details of a new Rust backdoor called Pendlock that executes only on machines the operator has approved. The backdoor, according to Bitdefender, has been detected in two intrusions at a U.K. and an…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T15:16:11Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
-   "title": "The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure",
-   "link": "https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/",
-   "summary": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T15:00:10Z"
-  },
-  {
    "id": "https://intelligence-artificielle.developpez.com/actu/390204/Nvidia-rejoint-le-nombre-croissant-d-entreprises-tech-qui-lancent-un-modele-de-decision-Nvidia-Nemotron-3-5-Decision-un-modele-IA-a-poids-ouvert-personnalisable-avec-8-milliards-de-parametres/",
    "title": "Nvidia rejoint le nombre croissant d'entreprises tech qui lancent un modèle de décision : Nvidia Nemotron 3.5 Decision, un modèle IA à poids ouvert, personnalisable, avec 8 milliards de paramètres",
    "link": "https://intelligence-artificielle.developpez.com/actu/390204/Nvidia-rejoint-le-nombre-croissant-d-entreprises-tech-qui-lancent-un-modele-de-decision-Nvidia-Nemotron-3-5-Decision-un-modele-IA-a-poids-ouvert-personnalisable-avec-8-milliards-de-parametres/",
@@ -315,26 +435,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-16T14:56:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316972",
-   "title": "Autonomy for the Europeans: ESA given the go for astro launching",
-   "link": "https://www.theregister.com/offbeat/2026/12/16/autonomy-for-the-europeans-esa-given-the-go-for-astro-launching/5316972",
-   "summary": "European Space Agency clambers into the pilot's seat. Or at least starts thinking about it",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T14:44:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317008",
-   "title": "Microsoft extends classic Outlook's life support to at least 2035",
-   "link": "https://www.theregister.com/saas/2026/12/16/microsoft-extends-classic-outlooks-life-support-to-at-least-2035/5317008",
-   "summary": "Automatic migration shelved as Redmond insists new client enjoys 'strong adoption'",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T14:00:00Z"
   },
   {
    "id": "https://linux.developpez.com/actu/390195/Canonical-accelere-le-deploiement-de-la-cryptographie-post-quantique-sur-Ubuntu-24-04-LTS-conformement-aux-recentes-recommandations-du-gouvernement-US/",
@@ -357,16 +457,6 @@
    "published": "2026-12-16T12:56:00Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
-   "title": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
-   "link": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
-   "summary": "An attacker used two Redis engineers' GitHub accounts on Monday to push secret-dumping workflows to nine of Redis's code repositories, according to two security firms. Redis confirmed the attack on December 16. Two of those workflows…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T12:54:08Z"
-  },
-  {
    "id": "https://intelligence-artificielle.developpez.com/actu/390172/Google-presente-le-nouvel-agent-IA-Gemini-gratuit-une-avancee-majeure-vers-la-transformation-de-Gemini-en-assistant-IA-universel-qui-s-integre-dans-une-conversation-unique-et-continue-sur-mobile/",
    "title": "Google présente le nouvel agent IA Gemini gratuit, « une avancée majeure vers la transformation de Gemini en assistant IA universel », qui s'intègre dans une conversation unique et continue sur mobile",
    "link": "https://intelligence-artificielle.developpez.com/actu/390172/Google-presente-le-nouvel-agent-IA-Gemini-gratuit-une-avancee-majeure-vers-la-transformation-de-Gemini-en-assistant-IA-universel-qui-s-integre-dans-une-conversation-unique-et-continue-sur-mobile/",
@@ -375,86 +465,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-16T12:53:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390178/Anthropic-Claude-permet-desormais-de-creer-des-widgets-pour-iOS-et-Android-a-l-aide-de-l-IA-sans-avoir-a-les-soumettre-a-une-boutique-d-applications-preparez-vos-reunions-suivez-les-commandes-en-ligne/",
-   "title": "Anthropic Claude permet désormais de créer des widgets pour iOS et Android à l'aide de l'IA, sans avoir à les soumettre à une boutique d'applications : préparez vos réunions, suivez les commandes en ligne",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390178/Anthropic-Claude-permet-desormais-de-creer-des-widgets-pour-iOS-et-Android-a-l-aide-de-l-IA-sans-avoir-a-les-soumettre-a-une-boutique-d-applications-preparez-vos-reunions-suivez-les-commandes-en-ligne/",
-   "summary": "Claude d'Anthropic permet désormais de créer des widgets pour iOS et Android à l'aide de l'IA, sans avoir à les soumettre à une boutique d'applications : préparez vos réunions, suivez les commandes en ligne Qu'il s'agisse de répondre à des…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-16T12:52:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390180/Google-lance-Gemini-Decision-2-un-modele-de-decision-multimodal-plus-rapide-qui-obtient-un-score-superieur-de-13-points-a-celui-de-son-predecesseur-sur-le-Decision-Index/",
-   "title": "Google lance Gemini Decision 2, un modèle de décision multimodal plus rapide qui obtient un score supérieur de 13 points à celui de son prédécesseur sur le Decision Index",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390180/Google-lance-Gemini-Decision-2-un-modele-de-decision-multimodal-plus-rapide-qui-obtient-un-score-superieur-de-13-points-a-celui-de-son-predecesseur-sur-le-Decision-Index/",
-   "summary": "Google lance Gemini Decision 2, un modèle de décision multimodal plus rapide qui obtient un score supérieur de 13 points à celui de son prédécesseur sur le Decision Index Google a lancé « Gemini Decision 2 », un modèle de prise de décision…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-16T12:50:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/rebuild-planet.html",
-   "title": "Rebuild the planet",
-   "link": "https://thehackernews.com/2026/12/rebuild-planet.html",
-   "summary": "For the last twelve months, I’ve worried that I was overestimating how fast this would change. Every time I looked back, I’d underestimated it. I hope I’m not making that mistake again right now. Every single person and company I’ve talked…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T11:46:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-   "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
-   "link": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-   "summary": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T11:24:34Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390176/81-serveurs-d-agences-publiques-americaines-victimes-d-une-cyberattaque-par-intelligence-artificielle-exploitant-une-faille-de-securite-de-Microsoft/",
-   "title": "81 serveurs d'agences publiques américaines victimes d'une cyberattaque par intelligence artificielle exploitant une faille de sécurité de Microsoft",
-   "link": "https://securite.developpez.com/actu/390176/81-serveurs-d-agences-publiques-americaines-victimes-d-une-cyberattaque-par-intelligence-artificielle-exploitant-une-faille-de-securite-de-Microsoft/",
-   "summary": "81 serveurs d'agences publiques américaines victimes d'une cyberattaque par intelligence artificielle exploitant une faille de sécurité de Microsoft Ladite attaque visant 81 serveurs et agences gouvernementales américaines est documentée…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-16T10:52:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
-   "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
-   "summary": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis. The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T10:24:02Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390173/Sans-reponse-d-Apple-144-jours-apres-son-signalement-un-chercheur-divulgue-une-faille-zero-day-qui-permet-de-contourner-le-mecanisme-d-isolation-des-applications-sur-iOS-et-d-acceder-aux-donnees-privees/",
-   "title": "Sans réponse d'Apple 144 jours après son signalement, un chercheur divulgue une faille zero-day qui permet de contourner le mécanisme d'isolation des applications sur iOS et d'accéder aux données privées",
-   "link": "https://securite.developpez.com/actu/390173/Sans-reponse-d-Apple-144-jours-apres-son-signalement-un-chercheur-divulgue-une-faille-zero-day-qui-permet-de-contourner-le-mecanisme-d-isolation-des-applications-sur-iOS-et-d-acceder-aux-donnees-privees/",
-   "summary": "Sans réponse d'Apple 144 jours après son signalement, un chercheur divulgue une faille zero-day qui permet de contourner le mécanisme d'isolation des applications sur iOS et d'accéder aux données privées Une faille de sécurité baptisée «…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-16T10:20:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
-   "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data",
-   "link": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
-   "summary": "A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible Firmware Interface (UEFI) wiper called RandReaper with an aim to render systems…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T07:14:09Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/",
@@ -655,16 +665,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-10T15:21:51Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/42764",
-   "title": "TERM-GTK4",
-   "link": "https://linuxfr.org/news/term-gtk4",
-   "summary": "Je suis heureux de partager TermHX, un outil libre (MIT) que j’ai développé il y a plus de cinq ans pour répondre à un besoin spécifique : encapsuler des applications terminal dans une fenêtre graphique sécurisée. TermHX ne cherche pas à…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-10T09:10:35Z"
   },
   {
    "id": "https://github.blog/github-availability-report-november-2026",
