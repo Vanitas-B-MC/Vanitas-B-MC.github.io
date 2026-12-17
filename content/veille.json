@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:30:08Z",
+ "updated": "2026-12-17T01:49:00Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,106 @@
  },
  "items": [
   {
+   "id": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+   "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+   "link": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+   "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-17T01:34:34Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317171",
+   "title": "HPE displaces VMware at Japanese managed cloud provider iNet",
+   "link": "https://www.theregister.com/virtualization/2026/12/17/hpe-displaces-vmware-at-japanese-managed-cloud-provider-inet/5317171",
+   "summary": "After cost increases hurt margins, move brings 'a sustainable cloud service infrastructure'",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-17T00:29:16Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+   "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+   "link": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+   "summary": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T22:32:21Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317165",
+   "title": "AI's leading labs are acting unsafely, 4 state AGs say in group lawsuit",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/16/ais-leading-labs-are-acting-unsafely-4-state-ags-say-in-group-lawsuit/5317165",
+   "summary": "If OpenAI, Anthropic, and others can't manage 'high-risk AI' themselves, perhaps a court can make them",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-16T22:06:52Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+   "title": "Hostelworld data breach exposes guest bookings, contact details",
+   "link": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+   "summary": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T21:37:40Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317155",
+   "title": "Merry Chipmas — TSMC, Samsung, Micron cap off banner year with massive US investments",
+   "link": "https://www.theregister.com/public-sector/2026/12/16/merry-chipmas-tsmc-samsung-micron-cap-off-banner-year-with-massive-us-investments/5317155",
+   "summary": "Chipmakers earmark nearly $100B for new fab capacity",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-16T21:21:28Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317146",
+   "title": "Undertext promises to record whether work came from humans or bots",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/16/undertext-promises-to-record-whether-work-came-from-humans-or-bots/5317146",
+   "summary": "Instead of detecting AI, we could document human work",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-16T21:03:34Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+   "title": "Resy dining reservation service taken offline after security incident",
+   "link": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+   "summary": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T20:46:03Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+   "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+   "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+   "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T20:42:34Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+   "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+   "link": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+   "summary": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T19:26:51Z"
+  },
+  {
    "id": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
    "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
    "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
@@ -45,6 +145,16 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-16T19:04:36Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+   "link": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "summary": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-16T18:49:03Z"
   },
   {
    "id": "https://intelligence-artificielle.developpez.com/actu/390210/L-action-Nvidia-a-perdu-pres-de-50-pourcent-en-deux-mois-effacant-2-900-milliards-de-dollars-de-capitalisation-boursiere-sur-fond-de-scandale-visant-le-PDG-Jensen-Huang-et-d-inquietudes-liees-a-la-bulle-de-l-IA/",
@@ -227,16 +337,6 @@
    "published": "2026-12-16T14:00:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317017",
-   "title": "NHS board's 5-character password minimum earns it a £103k telling off",
-   "link": "https://www.theregister.com/cyber-crime/2026/12/16/nhs-boards-5-character-password-minimum-earns-it-a-103k-telling-off/5317017",
-   "summary": "No MFA, poor monitoring, and 4.7TB of data gone proved too much for even the ICO, usually shy about fining public sector orgs",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T13:15:00Z"
-  },
-  {
    "id": "https://linux.developpez.com/actu/390195/Canonical-accelere-le-deploiement-de-la-cryptographie-post-quantique-sur-Ubuntu-24-04-LTS-conformement-aux-recentes-recommandations-du-gouvernement-US/",
    "title": "Canonical accélère le déploiement de la cryptographie post-quantique sur Ubuntu 24.04 LTS, conformément aux récentes recommandations du gouvernement US",
    "link": "https://linux.developpez.com/actu/390195/Canonical-accelere-le-deploiement-de-la-cryptographie-post-quantique-sur-Ubuntu-24-04-LTS-conformement-aux-recentes-recommandations-du-gouvernement-US/",
@@ -245,16 +345,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-16T13:12:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
-   "title": "Webinar: How browser-based attacks bypass traditional security defenses",
-   "link": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
-   "summary": "Join BleepingComputer and Nord Security for a live webinar exploring how browser-based attacks bypass traditional EDR and SSE defenses, and how organizations can better protect their users, sessions, and credentials.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T13:01:09Z"
   },
   {
    "id": "https://jetbrains.developpez.com/actu/390179/JetBrains-presente-les-principales-conclusions-du-rapport-State-of-PHP-2026-permettant-de-comprendre-comment-les-developpeurs-utilisent-le-langage-de-programmation-PHP/",
@@ -270,7 +360,7 @@
    "id": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
    "title": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
    "link": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
-   "summary": "An attacker used two Redis engineers' GitHub accounts on Monday to push secret-dumping workflows to nine of Redis's code repositories, according to two security firms. Two of those workflows reached for the part of Redis's build system…",
+   "summary": "An attacker used two Redis engineers' GitHub accounts on Monday to push secret-dumping workflows to nine of Redis's code repositories, according to two security firms. Redis confirmed the attack on December 16. Two of those workflows…",
    "source": "The Hacker News",
    "category": "Cybersécurité",
    "lang": "en",
@@ -307,16 +397,6 @@
    "published": "2026-12-16T12:50:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316996",
-   "title": "UK government clears BT's TalkTalk takeover despite competition alarm bells",
-   "link": "https://www.theregister.com/networks/2026/12/16/uk-government-clears-bts-talktalk-takeover-despite-competition-alarm-bells/5316996",
-   "summary": "Ministers cite risks to vital services, while watchdog says other buyers offered a realistic alternative",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T12:33:49Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/rebuild-planet.html",
    "title": "Rebuild the planet",
    "link": "https://thehackernews.com/2026/12/rebuild-planet.html",
@@ -327,16 +407,6 @@
    "published": "2026-12-16T11:46:04Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316969",
-   "title": "Cybercrooks go shopping for customer data at The Range, Homebase, and Wilko",
-   "link": "https://www.theregister.com/security/2026/12/16/cybercrooks-go-shopping-for-customer-data-at-the-range-homebase-and-wilko/5316969",
-   "summary": "Retail group urges password changes as breach exposes personal, order, and limited card details",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T11:45:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
    "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
    "link": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
@@ -345,26 +415,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-16T11:24:34Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316757",
-   "title": "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs",
-   "link": "https://www.theregister.com/offbeat/2026/12/16/uk-awards-rolls-royce-600m-to-design-reactor-factories-for-british-and-australian-subs/5316757",
-   "summary": "Three-year deal covers four new manufacturing facilities at Derby site as part of wider £6B program",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-16T11:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
-   "title": "Microsoft fixes Windows Hello issues caused by December updates",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
-   "summary": "Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T10:54:04Z"
   },
   {
    "id": "https://securite.developpez.com/actu/390176/81-serveurs-d-agences-publiques-americaines-victimes-d-une-cyberattaque-par-intelligence-artificielle-exploitant-une-faille-de-securite-de-Microsoft/",
@@ -397,36 +447,6 @@
    "published": "2026-12-16T10:20:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-   "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-   "link": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-   "summary": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\"",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T09:34:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-   "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-   "link": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-   "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T08:29:14Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-   "title": "Insurance giant MetLife discloses breach of groups benefits portals",
-   "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-   "summary": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T07:19:18Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
    "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data",
    "link": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html",
@@ -435,26 +455,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-16T07:14:09Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
-   "title": "24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login",
-   "link": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
-   "summary": "A flaw in Oracle Database allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database. Oracle fixed the flaw yesterday in its monthly security update…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T06:26:32Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-   "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-   "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-16T05:46:48Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/",
