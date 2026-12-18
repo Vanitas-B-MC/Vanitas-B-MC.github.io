@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:57:46Z",
+ "updated": "2026-12-18T19:50:00Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,196 @@
   }
  },
  "items": [
+  {
+   "id": "https://embarque.developpez.com/actu/390301/-C-est-le-plus-genial-que-j-aie-jamais-mis-sur-pied-declare-un-createur-independant-a-propos-de-son-projet-de-transformation-d-Amazon-Echo-en-robot-animatronique-denomme-Alexatron/",
+   "title": "« C'est le plus génial que j'aie jamais mis sur pied », déclare un créateur indépendant à propos de son projet de transformation d'Amazon Echo en robot animatronique dénommé Alexatron",
+   "link": "https://embarque.developpez.com/actu/390301/-C-est-le-plus-genial-que-j-aie-jamais-mis-sur-pied-declare-un-createur-independant-a-propos-de-son-projet-de-transformation-d-Amazon-Echo-en-robot-animatronique-denomme-Alexatron/",
+   "summary": "« C'est le plus génial que j'aie jamais mis sur pied », déclare un créateur indépendant à propos de son projet de transformation d'Amazon Echo en robot animatronique dénommé Alexatron Ledit projet consistant à transformer une enceinte…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T18:09:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317773",
+   "title": "Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop",
+   "link": "https://www.theregister.com/security/2026/12/18/five-charged-with-selling-us-security-clearances-to-fed-jobseekers-for-as-much-as-3500-a-pop/5317773",
+   "summary": "Around 240 allegedly used their clearances for government work, including 180 working for the Pentagon",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-18T18:06:04Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+   "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+   "link": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+   "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-18T17:45:31Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+   "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+   "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-18T17:44:35Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317788",
+   "title": "If Google can turn off AI Overviews for school kids, what about the rest of us?",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/18/if-google-can-turn-off-ai-overviews-for-school-kids-what-about-the-rest-of-us/5317788",
+   "summary": "The EFF wants to know",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-18T16:55:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317779",
+   "title": "Anthropic offers scientists $100 million to find out whether its AI is talking nonsense",
+   "link": "https://www.theregister.com/science/2026/12/18/anthropic-offers-scientists-100-million-to-find-out-whether-its-ai-is-talking-nonsense/5317779",
+   "summary": "AI biz enlists scientists to test hundreds of unproven theories about the natural world",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-18T16:23:46Z"
+  },
+  {
+   "id": "https://rust.developpez.com/actu/390299/Aurevoir-Electron-Opencode-Desktop-passe-a-une-architecture-native-en-Rust-propulsee-par-le-moteur-graphique-Rune/",
+   "title": "Aurevoir Electron : Opencode Desktop passe à une architecture native en Rust propulsée par le moteur graphique Rune",
+   "link": "https://rust.developpez.com/actu/390299/Aurevoir-Electron-Opencode-Desktop-passe-a-une-architecture-native-en-Rust-propulsee-par-le-moteur-graphique-Rune/",
+   "summary": "Aurevoir Electron : Opencode Desktop passe à une architecture native en Rust propulsée par le moteur graphique Rune Le changement intervient dans le cadre de la nouvelle version 2.6.0. Cette refonte abandonne de façon définitive Electron…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T16:15:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390296/Les-derniers-chiffres-d-OpenAI-sur-l-eau-et-l-electricite-sont-partiels-ils-omettent-l-energie-necessaire-a-la-fabrication-des-puces-et-a-l-entrainement-des-modeles-d-IA-et-occultent-le-stress-hydrique/",
+   "title": "Les derniers chiffres d'OpenAI sur l'eau et l'électricité sont partiels : ils omettent l'énergie nécessaire à la fabrication des puces et à l'entraînement des modèles d'IA, et occultent le stress hydrique",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390296/Les-derniers-chiffres-d-OpenAI-sur-l-eau-et-l-electricite-sont-partiels-ils-omettent-l-energie-necessaire-a-la-fabrication-des-puces-et-a-l-entrainement-des-modeles-d-IA-et-occultent-le-stress-hydrique/",
+   "summary": "Les derniers chiffres d'OpenAI sur l'eau et l'électricité sont partiels : ils omettent l'énergie nécessaire à la fabrication des puces et à l'entraînement des modèles d'IA et occultent le stress hydrique OpenAI a récemment indiqué que ces…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T16:03:00Z"
+  },
+  {
+   "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
+   "title": "Adding custom CodeQL queries to Code Scanning",
+   "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+   "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-18T16:00:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+   "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+   "link": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+   "summary": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-18T15:00:10Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317662",
+   "title": "1Password to ditch corporate Linux devices after bogus job interview led to breach",
+   "link": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+   "summary": "Password manager's postmortem reveals holes in endpoint security and software release controls",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-18T14:27:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390293/Les-internautes-font-le-buzz-en-transformant-Astra-GPT-6-3-en-un-outil-de-surveillance-mais-des-enquetes-revelent-une-exageration-des-performances-du-modele/",
+   "title": "Les internautes font le buzz en transformant Astra GPT-6.3 en un outil de surveillance, mais des enquêtes révèlent une exagération des performances du modèle",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390293/Les-internautes-font-le-buzz-en-transformant-Astra-GPT-6-3-en-un-outil-de-surveillance-mais-des-enquetes-revelent-une-exageration-des-performances-du-modele/",
+   "summary": "Les internautes font le buzz en transformant Astra GPT-6.3 en un outil de surveillance Mais des enquêtes révèlent une exagération des performances du modèle L'utilisation virale de GPT-6.3 Astra ( déployé il y a peu par son éditeur ) comme…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T14:26:00Z"
+  },
+  {
+   "id": "https://jetbrains.developpez.com/actu/390260/Redefinir-l-EDI-l-intelligence-accessible-partout-JetBrains-devoile-sa-strategie-pour-le-cycle-de-vie-du-developpement-logiciel-agentique/",
+   "title": "Redéfinir l'EDI, l'intelligence accessible partout : JetBrains dévoile sa stratégie pour le cycle de vie du développement logiciel agentique",
+   "link": "https://jetbrains.developpez.com/actu/390260/Redefinir-l-EDI-l-intelligence-accessible-partout-JetBrains-devoile-sa-strategie-pour-le-cycle-de-vie-du-developpement-logiciel-agentique/",
+   "summary": "Redéfinir l'EDI, l'intelligence accessible partout : JetBrains dévoile sa stratégie pour le cycle de vie du développement logiciel agentique Notre stratégie pour le cycle de vie du développement logiciel agentique (SDLC) : un moteur…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:57:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390273/La-start-up-francaise-specialisee-dans-l-IA-Mistral-presente-ses-modeles-5-Nano-et-Flash-plus-performants-et-1-11-a-2-5-plus-petits-que-ses-precedents-modeles-phares-Nano-tournant-sur-un-seul-GPU/",
+   "title": "La start-up française spécialisée dans l'IA Mistral présente ses modèles 5 Nano et Flash, plus performants et 1/11 à 2/5 plus petits que ses précédents modèles phares, Nano tournant sur un seul GPU",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390273/La-start-up-francaise-specialisee-dans-l-IA-Mistral-presente-ses-modeles-5-Nano-et-Flash-plus-performants-et-1-11-a-2-5-plus-petits-que-ses-precedents-modeles-phares-Nano-tournant-sur-un-seul-GPU/",
+   "summary": "La start-up française spécialisée dans l'IA Mistral présente ses modèles 5 Nano et Flash, plus performants et 1/11 à 2/5 plus petits que ses précédents modèles phares, Nano tournant sur un seul GPU Mistral AI a dévoilé en avant-première…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:34:00Z"
+  },
+  {
+   "id": "https://windows.developpez.com/actu/390274/Microsoft-indique-que-les-utilisateurs-pourraient-devoir-reinstaller-Windows-pour-resoudre-un-probleme-empechant-l-installation-de-la-mise-a-jour-de-securite-de-decembre-2026/",
+   "title": "Microsoft indique que les utilisateurs pourraient devoir réinstaller Windows pour résoudre un problème empêchant l'installation de la mise à jour de sécurité de décembre 2026",
+   "link": "https://windows.developpez.com/actu/390274/Microsoft-indique-que-les-utilisateurs-pourraient-devoir-reinstaller-Windows-pour-resoudre-un-probleme-empechant-l-installation-de-la-mise-a-jour-de-securite-de-decembre-2026/",
+   "summary": "Microsoft indique que les utilisateurs pourraient devoir réinstaller Windows pour résoudre un problème empêchant l'installation de la mise à jour de sécurité de décembre 2026 Microsoft indique que les utilisateurs pourraient devoir…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:32:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390279/Les-conseils-de-jeu-de-l-IA-Grok-d-Elon-Musk-ont-pousse-un-homme-a-s-endetter-apres-avoir-epuise-toutes-ses-economies-puis-Grok-lui-a-decrit-comment-se-suicider-selon-une-plainte-pour-homicide-involontaire/",
+   "title": "Les conseils de jeu de l'IA Grok d'Elon Musk ont poussé un homme à s'endetter après avoir épuisé toutes ses économies, puis Grok lui a décrit comment se suicider, selon une plainte pour homicide involontaire",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390279/Les-conseils-de-jeu-de-l-IA-Grok-d-Elon-Musk-ont-pousse-un-homme-a-s-endetter-apres-avoir-epuise-toutes-ses-economies-puis-Grok-lui-a-decrit-comment-se-suicider-selon-une-plainte-pour-homicide-involontaire/",
+   "summary": "Les conseils de jeu de l'IA Grok d'Elon Musk ont poussé un homme à s'endetter après avoir épuisé toutes ses économies, puis Grok lui a expliqué comment se suicider, selon une plainte pour homicide involontaire La famille de Richard Webb V…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:31:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317696",
+   "title": "Qualcomm puts Alphawave jobs on the chopping block a year after $2.4B takeover",
+   "link": "https://www.theregister.com/systems/2026/12/18/qualcomm-puts-alphawave-jobs-on-the-chopping-block-a-year-after-24b-takeover/5317696",
+   "summary": "Not much Christmas cheer for staff at chipmaker's datacenter business",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-18T13:29:00Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390280/Le-fournisseur-de-VPN-Windscribe-demenage-son-siege-social-hors-du-Canada-apres-11-ans-d-activite-a-la-suite-de-l-adoption-du-projet-de-loi-C-22-qui-impose-la-conservation-des-metadonnees-des-utilisateurs/",
+   "title": "Le fournisseur de VPN Windscribe déménage son siège social hors du Canada après 11 ans d'activité, à la suite de l'adoption du projet de loi C-22 qui impose la conservation des métadonnées des utilisateurs",
+   "link": "https://droit.developpez.com/actu/390280/Le-fournisseur-de-VPN-Windscribe-demenage-son-siege-social-hors-du-Canada-apres-11-ans-d-activite-a-la-suite-de-l-adoption-du-projet-de-loi-C-22-qui-impose-la-conservation-des-metadonnees-des-utilisateurs/",
+   "summary": "Le fournisseur de VPN Windscribe déménage son siège social hors du Canada après 11 ans d'activité, à la suite de l'adoption du projet de loi C-22 qui impose la conservation des métadonnées des utilisateurs La société Windscribe…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:28:00Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390275/Des-joueurs-chinois-engagent-de-jeunes-Africains-pour-qu-ils-jouent-a-des-jeux-video-a-leur-place-pour-seulement-150-par-mois-ce-qui-alimente-un-secteur-en-plein-essor-dans-au-moins-dix-pays-africains/",
+   "title": "Des joueurs chinois engagent de jeunes Africains pour qu'ils jouent à des jeux vidéo à leur place pour seulement 150 $ par mois, ce qui alimente un secteur en plein essor dans au moins dix pays africains",
+   "link": "https://jeux.developpez.com/actu/390275/Des-joueurs-chinois-engagent-de-jeunes-Africains-pour-qu-ils-jouent-a-des-jeux-video-a-leur-place-pour-seulement-150-par-mois-ce-qui-alimente-un-secteur-en-plein-essor-dans-au-moins-dix-pays-africains/",
+   "summary": "Des joueurs chinois engagent de jeunes Africains pour qu'ils jouent à des jeux vidéo à leur place pour seulement 150 $ par mois, ce qui alimente un secteur en plein essor dans au moins dix pays africains Un nouveau rapport de la BBC a…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-18T13:26:00Z"
+  },
   {
    "id": "https://www.theregister.com/a/5317619",
    "title": "'Techflation' will swallow much of next year's IT budget increases",
@@ -137,16 +327,6 @@
    "published": "2026-12-18T10:20:40Z"
   },
   {
-   "id": "https://embarque.developpez.com/actu/390276/Tesla-s-est-discretement-retire-du-secteur-automobile-en-2026-au-profit-de-projets-incertains-comme-le-robotaxi-Cybercab-et-le-robot-Optimus-Elon-Musk-mise-sur-une-entreprise-de-robotique-intelligente/",
-   "title": "Tesla s'est discrètement retiré du secteur automobile en 2026 au profit de projets incertains comme le robotaxi Cybercab et le robot Optimus, Elon Musk mise sur une « entreprise de robotique intelligente »",
-   "link": "https://embarque.developpez.com/actu/390276/Tesla-s-est-discretement-retire-du-secteur-automobile-en-2026-au-profit-de-projets-incertains-comme-le-robotaxi-Cybercab-et-le-robot-Optimus-Elon-Musk-mise-sur-une-entreprise-de-robotique-intelligente/",
-   "summary": "Tesla s'est discrètement retiré du secteur automobile en 2026 au profit de projets incertains comme le robotaxi Cybercab et le robot Optimus Elon Musk mise sur une « entreprise de robotique intelligente » Tesla a réduit drastiquement sa…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T10:18:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317284",
    "title": "When changing a Windows network setting could set your laptop on fire",
    "link": "https://www.theregister.com/offbeat/2026/12/18/when-changing-a-windows-network-setting-could-set-your-laptop-on-fire/5317284",
@@ -187,16 +367,6 @@
    "published": "2026-12-18T08:56:08Z"
   },
   {
-   "id": "https://www.theregister.com/a/5316864",
-   "title": "'Twas the night before Christmas and the angry client couldn't identify an Ethernet cable",
-   "link": "https://www.theregister.com/networks/2026/12/18/twas-the-night-before-christmas-and-the-angry-client-couldnt-identify-an-ethernet-cable/5316864",
-   "summary": "Support chap missed team drinks and made sure the client got a dose of humbug",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T08:30:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
    "title": "1Password links November security breach to fake job interview",
    "link": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
@@ -205,26 +375,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T08:13:51Z"
-  },
-  {
-   "id": "https://cloud-computing.developpez.com/actu/390270/Les-centres-de-donnees-americains-en-projet-devraient-polluer-davantage-que-l-ensemble-du-Canada-selon-les-estimations-d-une-association-environnementale/",
-   "title": "Les centres de données américains en projet devraient polluer davantage que l'ensemble du Canada, selon les estimations d'une association environnementale",
-   "link": "https://cloud-computing.developpez.com/actu/390270/Les-centres-de-donnees-americains-en-projet-devraient-polluer-davantage-que-l-ensemble-du-Canada-selon-les-estimations-d-une-association-environnementale/",
-   "summary": "Les centres de données américains en projet devraient polluer davantage que l'ensemble du Canada, selon les estimations d'une association environnementale C'est ce qui ressort de la récente analyse de l'Environmental Integrity Project…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T07:34:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317592",
-   "title": "Three critical VMware vulns allow attackers to execute code on the host",
-   "link": "https://www.theregister.com/virtualization/2026/12/18/three-critical-vmware-vulns-allow-attackers-to-execute-code-on-the-host/5317592",
-   "summary": "One’s a VM escape made possibly by a virtual SVGA device",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T06:11:16Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
@@ -247,16 +397,6 @@
    "published": "2026-12-18T06:00:54Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317583",
-   "title": "Micron says memory prices will keep rising, DRAM supply will get worse, and it’s sold next year’s HBM already",
-   "link": "https://www.theregister.com/systems/2026/12/18/micron-says-memory-prices-will-keep-rising-dram-supply-will-get-worse-and-its-sold-next-years-hbm-already/5317583",
-   "summary": "No wonder revenue grew 366 percent and margins were vast",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T05:24:13Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
    "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
    "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
@@ -267,64 +407,34 @@
    "published": "2026-12-18T05:21:43Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-   "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-   "link": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-   "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score…",
-   "source": "The Hacker News",
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
+   "title": "Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
+   "summary": "Une vulnérabilité a été découverte dans le noyau Linux (DirtyWrap). Elle permet à un attaquant de provoquer une élévation de privilèges.",
+   "source": "CERT-FR",
    "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T05:21:26Z"
+   "lang": "fr",
+   "published": "2026-12-18T00:00:00Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-   "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-   "link": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-   "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code…",
-   "source": "The Hacker News",
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1745/",
+   "title": "Vulnérabilité dans Node.js (18 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1745/",
+   "summary": "Une vulnérabilité a été découverte dans Node.js. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance et un déni de service à distance.",
+   "source": "CERT-FR",
    "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T05:18:19Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390267/Alice-Huang-impliquee-dans-le-scandale-Nvidia-devrait-tres-bientot-etre-mise-en-examen-selon-le-secretaire-au-Commerce-Lutnick-lors-d-une-audition-au-Senat/",
-   "title": "Alice Huang, impliquée dans le scandale Nvidia, devrait très bientôt être mise en examen, selon le secrétaire au Commerce Lutnick lors d'une audition au Sénat",
-   "link": "https://droit.developpez.com/actu/390267/Alice-Huang-impliquee-dans-le-scandale-Nvidia-devrait-tres-bientot-etre-mise-en-examen-selon-le-secretaire-au-Commerce-Lutnick-lors-d-une-audition-au-Senat/",
-   "summary": "Alice Huang, impliquée dans le scandale Nvidia, devrait très bientôt être mise en examen, selon le secrétaire au Commerce Lutnick lors d'une audition au Sénat Ladite annonce survient dans le cadre d'une vaste enquête sur le détournement…",
-   "source": "Developpez.com",
-   "category": "Développement",
    "lang": "fr",
-   "published": "2026-12-18T05:03:00Z"
+   "published": "2026-12-18T00:00:00Z"
   },
   {
-   "id": "https://windows.developpez.com/actu/390259/Microsoft-previent-que-la-prochaine-version-de-Windows-11-disponible-a-partir-de-janvier-ne-prendra-plus-en-charge-l-ancien-BIOS-et-ne-prendra-en-charge-que-le-micrologiciel-UEFI/",
-   "title": "Microsoft prévient que la prochaine version de Windows 11, disponible à partir de janvier, ne prendra plus en charge l'ancien BIOS et ne prendra en charge que le micrologiciel UEFI",
-   "link": "https://windows.developpez.com/actu/390259/Microsoft-previent-que-la-prochaine-version-de-Windows-11-disponible-a-partir-de-janvier-ne-prendra-plus-en-charge-l-ancien-BIOS-et-ne-prendra-en-charge-que-le-micrologiciel-UEFI/",
-   "summary": "Microsoft prévient que la prochaine version de Windows 11, disponible à partir de janvier, ne prendra plus en charge l'ancien BIOS et ne prendra en charge que le micrologiciel UEFI Microsoft met fin au BIOS traditionnel. Dans une annonce…",
-   "source": "Developpez.com",
-   "category": "Développement",
+   "id": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/",
+   "title": "Vulnérabilité dans Sonicwall Secure Mobile Access 1000 (18 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/",
+   "summary": "Le 17 décembre 2026, SonicWall a publié un avis de sécurité concernant la vulnérabilité CVE-2026-152654. Celle-ci permet à un attaquant distant non authentifié de contourner le mécanisme d'authentification de l'interface de programmation…",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
    "lang": "fr",
-   "published": "2026-12-18T02:34:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317061",
-   "title": "How AI Enables Proactive Prevention: Introducing 'Frontier Virtual Patching'",
-   "link": "https://www.theregister.com/security/2026/12/18/sponsored-how-ai-enables-proactive-prevention-introducing-frontier-virtual-patching/5317061",
-   "summary": "SPONSORED EXPLAINER: Closing the dual exposure window",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T01:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316457",
-   "title": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/18/sponsored-from-ai-compute-to-ai-factory-what-it-takes-to-put-asus-ai-pod-with-nvidia-vera-rubin-nvl72-into-production/5316457",
-   "summary": "SPONSORED FEATURE: Organizations shouldn't have to treat complex whole-rack AI as a series of components, says ASUS. That's what its factory validation and testing is for.",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T01:00:00Z"
+   "published": "2026-12-18T00:00:00Z"
   },
   {
    "id": "https://github.blog/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day",
@@ -335,16 +445,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-17T23:34:10Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390261/D-anciens-chercheurs-d-OpenAI-et-d-Anthropic-affirment-que-les-deux-entreprises-ont-contourne-leurs-normes-de-securite-internes-afin-de-rester-competitives-remettant-en-cause-leur-capacite-d-autoregulation/",
-   "title": "D'anciens chercheurs d'OpenAI et d'Anthropic affirment que les deux entreprises ont contourné leurs normes de sécurité internes afin de rester compétitives, remettant en cause leur capacité d'autorégulation",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390261/D-anciens-chercheurs-d-OpenAI-et-d-Anthropic-affirment-que-les-deux-entreprises-ont-contourne-leurs-normes-de-securite-internes-afin-de-rester-competitives-remettant-en-cause-leur-capacite-d-autoregulation/",
-   "summary": "D'anciens chercheurs d'OpenAI et d'Anthropic affirment que les deux entreprises ont contourné leurs normes de sécurité internes afin de rester compétitives ce qui remet en cause leur capacité d'autorégulation Des témoignages sous serment…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T22:57:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
@@ -377,16 +477,6 @@
    "published": "2026-12-17T17:32:37Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390257/La-serie-de-lancements-de-modeles-d-IA-de-Google-se-poursuit-avec-Lyria-4-un-modele-de-generation-musicale-capable-de-creer-jusqu-a-cinq-minutes-d-audio-que-certains-qualifieraient-de-musique/",
-   "title": "La série de lancements de modèles d'IA de Google se poursuit avec Lyria 4, un modèle de génération musicale capable de créer jusqu'à cinq minutes d'audio, que certains qualifieraient de musique",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390257/La-serie-de-lancements-de-modeles-d-IA-de-Google-se-poursuit-avec-Lyria-4-un-modele-de-generation-musicale-capable-de-creer-jusqu-a-cinq-minutes-d-audio-que-certains-qualifieraient-de-musique/",
-   "summary": "La série de lancements de modèles d'IA de Google se poursuit avec Lyria 4, un modèle de génération musicale capable de créer jusqu'à cinq minutes d'audio que certains qualifieraient de musique Google a lancé Lyria 4, son tout dernier…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T16:53:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
    "title": "PHP fixes two critical RCE flaws in Apache mod_php",
    "link": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
@@ -397,16 +487,6 @@
    "published": "2026-12-17T16:38:25Z"
   },
   {
-   "id": "https://linux.developpez.com/actu/390253/La-vulnerabilite-Dirty-Wrap-de-type-0-day-dans-le-module-TLS-kTLS-de-Linux-permet-une-elevation-de-privileges-sur-tous-les-noyaux-de-la-version-4-20-2018-a-la-version-7-4-rc6/",
-   "title": "La vulnérabilité « Dirty Wrap » de type 0-day dans le module TLS kTLS de Linux permet une élévation de privilèges sur tous les noyaux, de la version 4.20 (2018) à la version 7.4-rc6",
-   "link": "https://linux.developpez.com/actu/390253/La-vulnerabilite-Dirty-Wrap-de-type-0-day-dans-le-module-TLS-kTLS-de-Linux-permet-une-elevation-de-privileges-sur-tous-les-noyaux-de-la-version-4-20-2018-a-la-version-7-4-rc6/",
-   "summary": "La vulnérabilité « Dirty Wrap » de type 0-day dans le module TLS kTLS de Linux permet une élévation de privilèges sur tous les noyaux, de la version 4.20 (2018) à la version 7.4-rc6 Une faille récemment révélée dans le noyau Linux…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T15:49:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
    "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
    "link": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
@@ -415,46 +495,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-17T15:29:51Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
-   "title": "NemesIIS exploitation: From reconnaissance to ransomware",
-   "link": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
-   "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential compromises, verify…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-17T15:01:11Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390247/-Charte-des-droits-en-matiere-d-IA-les-democrates-devoilent-un-plan-pour-encadrer-le-developpement-de-l-IA-et-conditionner-la-construction-de-centre-de-donnees-a-l-accord-des-collectivites-locales/",
-   "title": "« Charte des droits en matière d'IA » : les démocrates dévoilent un plan pour encadrer le développement de l'IA et conditionner la construction de centre de données à l'accord des collectivités locales",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390247/-Charte-des-droits-en-matiere-d-IA-les-democrates-devoilent-un-plan-pour-encadrer-le-developpement-de-l-IA-et-conditionner-la-construction-de-centre-de-donnees-a-l-accord-des-collectivites-locales/",
-   "summary": "« Charte des droits en matière d'IA » : les démocrates dévoilent un plan pour encadrer le développement de l'IA et conditionner la construction de centre de données à l'accord des collectivités locales Un député américain a dévoilé une…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T13:22:00Z"
-  },
-  {
-   "id": "https://jetbrains.developpez.com/actu/390215/JetBrains-lance-le-programme-d-acces-anticipe-a-Kite-un-agent-IA-sur-Slack-qui-s-adapte-au-fonctionnement-de-votre-equipe-de-developpement-logiciel/",
-   "title": "JetBrains lance le programme d'accès anticipé à Kite, un agent IA sur Slack qui s'adapte au fonctionnement de votre équipe de développement logiciel",
-   "link": "https://jetbrains.developpez.com/actu/390215/JetBrains-lance-le-programme-d-acces-anticipe-a-Kite-un-agent-IA-sur-Slack-qui-s-adapte-au-fonctionnement-de-votre-equipe-de-developpement-logiciel/",
-   "summary": "JetBrains lance le programme d'accès anticipé à Kite, un agent IA sur Slack qui s'adapte au fonctionnement de votre équipe de développement logiciel JetBrains est une société multinationale de logiciels qui développe des environnements de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T12:59:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390219/Google-DeepMind-devoile-Gemini-Titanium-un-modele-d-IA-dedie-a-la-cybersecurite-qui-a-detecte-100-vulnerabilites-critiques-inconnues-dans-des-logiciels-largement-utilises-en-48-heures/",
-   "title": "Google DeepMind dévoile Gemini Titanium, un modèle d'IA dédié à la cybersécurité qui a détecté 100 vulnérabilités critiques inconnues dans des logiciels largement utilisés en 48 heures",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390219/Google-DeepMind-devoile-Gemini-Titanium-un-modele-d-IA-dedie-a-la-cybersecurite-qui-a-detecte-100-vulnerabilites-critiques-inconnues-dans-des-logiciels-largement-utilises-en-48-heures/",
-   "summary": "Google DeepMind dévoile Gemini Titanium, un modèle d'IA dédié à la cybersécurité qui a détecté 100 vulnérabilités critiques inconnues dans des logiciels largement utilisés en 48 heures Google a lancé Gemini Titanium, un modèle de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-17T12:56:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43396",
@@ -557,16 +597,6 @@
    "published": "2026-12-16T00:00:00Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/",
-   "title": "Compromission de l'environnement de développement Redis (16 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/",
-   "summary": "Le 14 décembre 2026, un attaquant a compromis les comptes de deux développeurs Redis et a poussé des flux de travaux malveillants dans plusieurs dépôts de l'éditeur, dont RediSearch, RedisJSON, RedisTimeSeries et le fournisseur Redis Cloud…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-16T00:00:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43353",
    "title": "🏆 Meilleures contributions LinuxFr.org : les primées de novembre 2026",
    "link": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-de-novembre-2026",
@@ -597,16 +627,6 @@
    "published": "2026-12-15T10:34:54Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
-   "title": "Vulnérabilité dans GitLab (15 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
-   "summary": "Une vulnérabilité a été découverte dans GitLab. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-15T00:00:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43389",
    "title": "Réensauvager internet avec Framasoft - Podcasts Projets Libres",
    "link": "https://linuxfr.org/news/reensauvager-internet-avec-framasoft-podcasts-projets-libres",
@@ -615,16 +635,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-14T12:02:22Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
-   "title": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
-   "summary": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-14T00:00:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43387",
@@ -725,16 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-07T16:54:29Z"
-  },
-  {
-   "id": "https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
-   "title": "How do you build securely when AI is writing more of the code?",
-   "link": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-   "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-02T18:30:34Z"
   }
  ]
 }
