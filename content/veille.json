@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:38:54Z",
+ "updated": "2026-12-19T09:23:37Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "HTTP Error 403: Forbidden"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,66 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "link": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-19T07:23:54Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43382",
+   "title": "MEM Courrier 26.10 : double authentification, module RGPD et IA sur site",
+   "link": "https://linuxfr.org/news/mem-courrier-26-10-double-authentification-module-rgpd-et-ia-sur-site",
+   "summary": "Nous, Edissyum Consulting, publions la version 26.10 de MEM Courrier, notre logiciel libre de gestion électronique du courrier (GEC). Cette version ajoute l'authentification multifacteur, un module de gestion des traitements RGPD, une…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T07:11:47Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+   "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+   "link": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+   "summary": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-19T06:57:04Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+   "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-19T06:49:06Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-integre-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
+   "title": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant intègre le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live",
+   "link": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-integre-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
+   "summary": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant intègre le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live Linux Mint 27 « Adrien » est désormais disponible…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T00:44:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390295/Anthropic-offre-100-millions-pour-tester-des-centaines-d-idees-en-biologie-decouvertes-par-des-agents-IA-Claude-le-catalogue-Claude-Conjectures-repose-sur-des-preuves-mais-n-a-pas-encore-ete-teste/",
+   "title": "Anthropic offre 100 millions $ pour tester des centaines d'idées en biologie découvertes par des agents IA Claude, le catalogue \"Claude Conjectures\" repose sur des preuves, mais n'a pas encore été testé",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390295/Anthropic-offre-100-millions-pour-tester-des-centaines-d-idees-en-biologie-decouvertes-par-des-agents-IA-Claude-le-catalogue-Claude-Conjectures-repose-sur-des-preuves-mais-n-a-pas-encore-ete-teste/",
+   "summary": "Anthropic offre 100 millions $ pour tester des centaines d'idées en biologie découvertes par l'IA Claude, le catalogue \"Claude Conjectures\" repose sur des preuves, mais n'a pas encore été testé Anthropic a publié « Claude Conjectures », un…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T00:43:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
    "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
@@ -267,26 +328,6 @@
    "published": "2026-12-18T13:29:00Z"
   },
   {
-   "id": "https://droit.developpez.com/actu/390280/Le-fournisseur-de-VPN-Windscribe-demenage-son-siege-social-hors-du-Canada-apres-11-ans-d-activite-a-la-suite-de-l-adoption-du-projet-de-loi-C-22-qui-impose-la-conservation-des-metadonnees-des-utilisateurs/",
-   "title": "Le fournisseur de VPN Windscribe déménage son siège social hors du Canada après 11 ans d'activité, à la suite de l'adoption du projet de loi C-22 qui impose la conservation des métadonnées des utilisateurs",
-   "link": "https://droit.developpez.com/actu/390280/Le-fournisseur-de-VPN-Windscribe-demenage-son-siege-social-hors-du-Canada-apres-11-ans-d-activite-a-la-suite-de-l-adoption-du-projet-de-loi-C-22-qui-impose-la-conservation-des-metadonnees-des-utilisateurs/",
-   "summary": "Le fournisseur de VPN Windscribe déménage son siège social hors du Canada après 11 ans d'activité, à la suite de l'adoption du projet de loi C-22 qui impose la conservation des métadonnées des utilisateurs La société Windscribe…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:28:00Z"
-  },
-  {
-   "id": "https://jeux.developpez.com/actu/390275/Des-joueurs-chinois-engagent-de-jeunes-Africains-pour-qu-ils-jouent-a-des-jeux-video-a-leur-place-pour-seulement-150-par-mois-ce-qui-alimente-un-secteur-en-plein-essor-dans-au-moins-dix-pays-africains/",
-   "title": "Des joueurs chinois engagent de jeunes Africains pour qu'ils jouent à des jeux vidéo à leur place pour seulement 150 $ par mois, ce qui alimente un secteur en plein essor dans au moins dix pays africains",
-   "link": "https://jeux.developpez.com/actu/390275/Des-joueurs-chinois-engagent-de-jeunes-Africains-pour-qu-ils-jouent-a-des-jeux-video-a-leur-place-pour-seulement-150-par-mois-ce-qui-alimente-un-secteur-en-plein-essor-dans-au-moins-dix-pays-africains/",
-   "summary": "Des joueurs chinois engagent de jeunes Africains pour qu'ils jouent à des jeux vidéo à leur place pour seulement 150 $ par mois, ce qui alimente un secteur en plein essor dans au moins dix pays africains Un nouveau rapport de la BBC a…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:26:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317619",
    "title": "'Techflation' will swallow much of next year's IT budget increases",
    "link": "https://www.theregister.com/on-prem/2026/12/18/techflation-will-swallow-much-of-next-years-it-budget-increases/5317619",
@@ -415,36 +456,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T08:13:51Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-   "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-   "link": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-   "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T06:04:58Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-   "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-   "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T06:00:54Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-   "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-   "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-   "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3)…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T05:21:43Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
@@ -665,16 +676,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-12T09:57:40Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43354",
-   "title": "🪶 Les journaux LinuxFr.org les mieux notés de novembre 2026",
-   "link": "https://linuxfr.org/news/les-journaux-linuxfr-org-les-mieux-notes-de-novembre-2026",
-   "summary": "LinuxFr.org propose des dépêches et articles, soumis par tout un chacun, puis revus et corrigés par l’équipe de modération avant publication. C’est la partie la plus visible de LinuxFr.org, ce sont les dépêches qui sont le plus lues et…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-11T09:18:23Z"
   },
   {
    "id": "https://github.blog/update-on-the-may-2026-github-security-incident",
