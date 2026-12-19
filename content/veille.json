@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:23:37Z",
+ "updated": "2026-12-19T17:10:56Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -37,6 +36,96 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+   "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+   "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+   "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-19T15:26:32Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390306/Le-gestionnaire-de-mots-de-passe-1Password-remplit-automatiquement-votre-nom-e-mail-et-une-partie-de-numero-de-carte-bancaire-sur-les-pages-Web-visitees-lorsque-votre-coffre-fort-etait-deverrouille/",
+   "title": "Le gestionnaire de mots de passe 1Password remplit automatiquement votre nom, e-mail et une partie de numéro de carte bancaire sur les pages Web visitées, lorsque votre coffre-fort était déverrouillé",
+   "link": "https://securite.developpez.com/actu/390306/Le-gestionnaire-de-mots-de-passe-1Password-remplit-automatiquement-votre-nom-e-mail-et-une-partie-de-numero-de-carte-bancaire-sur-les-pages-Web-visitees-lorsque-votre-coffre-fort-etait-deverrouille/",
+   "summary": "Le gestionnaire de mots de passe 1Password remplit automatiquement votre nom, e-mail et une partie de numéro de carte bancaire sur les pages Web visitées lorsque votre coffre-fort était déverrouillé Des chercheurs ont constaté que le menu…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T15:20:00Z"
+  },
+  {
+   "id": "https://web.developpez.com/actu/390310/La-version-alpha-du-navigateur-web-Ladybird-developpe-en-Rust-prend-desormais-en-charge-les-extensions-ainsi-que-les-service-workers-et-le-DNS-sur-HTTPS/",
+   "title": "La version alpha du navigateur web Ladybird, développé en Rust, prend désormais en charge les extensions, ainsi que les service workers et le DNS sur HTTPS",
+   "link": "https://web.developpez.com/actu/390310/La-version-alpha-du-navigateur-web-Ladybird-developpe-en-Rust-prend-desormais-en-charge-les-extensions-ainsi-que-les-service-workers-et-le-DNS-sur-HTTPS/",
+   "summary": "La version alpha du navigateur web Ladybird, développé en Rust, prend désormais en charge les extensions, ainsi que les service workers et le DNS sur HTTPS Le navigateur web Ladybird a publié une nouvelle version marquant l'une des étapes…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T15:19:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390309/Google-lance-Gemini-Live-1-et-Duplex-1-une-IA-vocale-en-temps-reel-capable-de-voir-d-entendre-et-de-parler-simultanement-avec-plus-de-70-langues-et-un-mode-duplex-integral/",
+   "title": "Google lance Gemini Live 1 et Duplex 1, une IA vocale en temps réel capable de voir, d'entendre et de parler simultanément, avec plus de 70 langues et un mode duplex intégral",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390309/Google-lance-Gemini-Live-1-et-Duplex-1-une-IA-vocale-en-temps-reel-capable-de-voir-d-entendre-et-de-parler-simultanement-avec-plus-de-70-langues-et-un-mode-duplex-integral/",
+   "summary": "Google lance Gemini Live 1 et Duplex 1, une IA vocale en temps réel capable de voir, d'entendre et de parler simultanément, avec plus de 70 langues et un mode duplex intégral Google a annoncé Gemini Live 1 et Gemini Live Duplex 1, deux…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T15:18:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+   "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+   "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+   "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-19T15:17:34Z"
+  },
+  {
+   "id": "https://emploi.developpez.com/actu/390307/Quels-sont-selon-vous-les-metiers-d-avenir-Des-internautes-ironisent-en-citant-des-metiers-absurdes-de-l-ere-de-l-intelligence-artificielle-comme-psychologue-pour-serveurs-en-surchauffe/",
+   "title": "Quels sont selon vous les métiers d'avenir ? Des internautes ironisent en citant des métiers absurdes de l'ère de l'intelligence artificielle comme « psychologue pour serveurs en surchauffe »",
+   "link": "https://emploi.developpez.com/actu/390307/Quels-sont-selon-vous-les-metiers-d-avenir-Des-internautes-ironisent-en-citant-des-metiers-absurdes-de-l-ere-de-l-intelligence-artificielle-comme-psychologue-pour-serveurs-en-surchauffe/",
+   "summary": "Quels sont selon vous les métiers d'avenir ? Des internautes ironisent en citant des métiers absurdes de l'ère de l'intelligence artificielle comme « psychologue pour serveurs en surchauffe » La question se pose en particulier pour les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T11:53:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317848",
+   "title": "Never-before-seen cyberweapon used in US water system attacks",
+   "link": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
+   "summary": "Turntag is the tenth known strain of ICS malware",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-19T10:39:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43362",
+   "title": "FADAcore, Local First Software",
+   "link": "https://linuxfr.org/news/fadacore-local-first-software",
+   "summary": "Je voudrais vous présenter le logiciel FADAcore et les raisons politiques qui ont motivé son développement. FADAcore est unenvironnement de dév SQL et un runtime pour créer et utiliser des applications de gestion de données. FADAcore essai…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-19T09:32:46Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317706",
+   "title": "British space worms splash down to help long-term space missions",
+   "link": "https://www.theregister.com/science/2026/12/19/british-space-worms-splash-down-to-help-long-term-space-missions/5317706",
+   "summary": "Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-19T09:19:00Z"
+  },
   {
    "id": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
    "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
@@ -78,9 +167,9 @@
    "published": "2026-12-19T06:49:06Z"
   },
   {
-   "id": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-integre-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
-   "title": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant intègre le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live",
-   "link": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-integre-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
+   "id": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
+   "title": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live",
+   "link": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
    "summary": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant intègre le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live Linux Mint 27 « Adrien » est désormais disponible…",
    "source": "Developpez.com",
    "category": "Développement",
@@ -278,46 +367,6 @@
    "published": "2026-12-18T14:26:00Z"
   },
   {
-   "id": "https://jetbrains.developpez.com/actu/390260/Redefinir-l-EDI-l-intelligence-accessible-partout-JetBrains-devoile-sa-strategie-pour-le-cycle-de-vie-du-developpement-logiciel-agentique/",
-   "title": "Redéfinir l'EDI, l'intelligence accessible partout : JetBrains dévoile sa stratégie pour le cycle de vie du développement logiciel agentique",
-   "link": "https://jetbrains.developpez.com/actu/390260/Redefinir-l-EDI-l-intelligence-accessible-partout-JetBrains-devoile-sa-strategie-pour-le-cycle-de-vie-du-developpement-logiciel-agentique/",
-   "summary": "Redéfinir l'EDI, l'intelligence accessible partout : JetBrains dévoile sa stratégie pour le cycle de vie du développement logiciel agentique Notre stratégie pour le cycle de vie du développement logiciel agentique (SDLC) : un moteur…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:57:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390273/La-start-up-francaise-specialisee-dans-l-IA-Mistral-presente-ses-modeles-5-Nano-et-Flash-plus-performants-et-1-11-a-2-5-plus-petits-que-ses-precedents-modeles-phares-Nano-tournant-sur-un-seul-GPU/",
-   "title": "La start-up française spécialisée dans l'IA Mistral présente ses modèles 5 Nano et Flash, plus performants et 1/11 à 2/5 plus petits que ses précédents modèles phares, Nano tournant sur un seul GPU",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390273/La-start-up-francaise-specialisee-dans-l-IA-Mistral-presente-ses-modeles-5-Nano-et-Flash-plus-performants-et-1-11-a-2-5-plus-petits-que-ses-precedents-modeles-phares-Nano-tournant-sur-un-seul-GPU/",
-   "summary": "La start-up française spécialisée dans l'IA Mistral présente ses modèles 5 Nano et Flash, plus performants et 1/11 à 2/5 plus petits que ses précédents modèles phares, Nano tournant sur un seul GPU Mistral AI a dévoilé en avant-première…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:34:00Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390274/Microsoft-indique-que-les-utilisateurs-pourraient-devoir-reinstaller-Windows-pour-resoudre-un-probleme-empechant-l-installation-de-la-mise-a-jour-de-securite-de-decembre-2026/",
-   "title": "Microsoft indique que les utilisateurs pourraient devoir réinstaller Windows pour résoudre un problème empêchant l'installation de la mise à jour de sécurité de décembre 2026",
-   "link": "https://windows.developpez.com/actu/390274/Microsoft-indique-que-les-utilisateurs-pourraient-devoir-reinstaller-Windows-pour-resoudre-un-probleme-empechant-l-installation-de-la-mise-a-jour-de-securite-de-decembre-2026/",
-   "summary": "Microsoft indique que les utilisateurs pourraient devoir réinstaller Windows pour résoudre un problème empêchant l'installation de la mise à jour de sécurité de décembre 2026 Microsoft indique que les utilisateurs pourraient devoir…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:32:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390279/Les-conseils-de-jeu-de-l-IA-Grok-d-Elon-Musk-ont-pousse-un-homme-a-s-endetter-apres-avoir-epuise-toutes-ses-economies-puis-Grok-lui-a-decrit-comment-se-suicider-selon-une-plainte-pour-homicide-involontaire/",
-   "title": "Les conseils de jeu de l'IA Grok d'Elon Musk ont poussé un homme à s'endetter après avoir épuisé toutes ses économies, puis Grok lui a décrit comment se suicider, selon une plainte pour homicide involontaire",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390279/Les-conseils-de-jeu-de-l-IA-Grok-d-Elon-Musk-ont-pousse-un-homme-a-s-endetter-apres-avoir-epuise-toutes-ses-economies-puis-Grok-lui-a-decrit-comment-se-suicider-selon-une-plainte-pour-homicide-involontaire/",
-   "summary": "Les conseils de jeu de l'IA Grok d'Elon Musk ont poussé un homme à s'endetter après avoir épuisé toutes ses économies, puis Grok lui a expliqué comment se suicider, selon une plainte pour homicide involontaire La famille de Richard Webb V…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T13:31:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317696",
    "title": "Qualcomm puts Alphawave jobs on the chopping block a year after $2.4B takeover",
    "link": "https://www.theregister.com/systems/2026/12/18/qualcomm-puts-alphawave-jobs-on-the-chopping-block-a-year-after-24b-takeover/5317696",
@@ -346,16 +395,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T12:02:23Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317639",
-   "title": "Three UK councils suffer disruption amid suspected NemesIIS fallout",
-   "link": "https://www.theregister.com/security/2026/12/18/three-uk-councils-suffer-disruption-amid-suspected-nemesiis-fallout/5317639",
-   "summary": "South Cambridgeshire restores services while Cambridge and Huntingdonshire work through remaining outages",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T11:45:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
@@ -408,16 +447,6 @@
    "published": "2026-12-18T11:08:25Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317213",
-   "title": "Enterprises eye PostgreSQL escape route from Oracle",
-   "link": "https://www.theregister.com/databases/2026/12/18/enterprises-eye-postgresql-escape-route-from-oracle/5317213",
-   "summary": "Survey finds strong interest in open source database, but skills gaps and application compatibility complicate the move",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T11:00:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
    "title": "Deloitte data breach exposed info of nearly 390,000 employees",
    "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
@@ -446,16 +475,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T08:56:08Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-   "title": "1Password links November security breach to fake job interview",
-   "link": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-   "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T08:13:51Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
@@ -496,16 +515,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-17T23:34:10Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-   "title": "Booking.com warns of third-party breach exposing ID verification data",
-   "link": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-   "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-17T20:19:23Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43396",
@@ -666,16 +675,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-12T20:01:37Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43383",
-   "title": "Sortie du noyau Linux 7.3",
-   "link": "https://linuxfr.org/news/sortie-du-noyau-linux-7-3",
-   "summary": "Linus Torvalds a annoncé la sortie de Linux 7.3 le 18 octobre 2026, après sept versions candidates. Un programme qui fabrique des miniatures peut désormais renoncer à parcourir le disque et travailler avec les seuls fichiers qu’on lui a…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-12T09:57:40Z"
   },
   {
    "id": "https://github.blog/update-on-the-may-2026-github-security-incident",
