@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:10:56Z",
+ "updated": "2026-12-19T21:27:43Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -80,7 +80,7 @@
    "id": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
    "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
    "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-   "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style.",
+   "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style.",
    "source": "BleepingComputer",
    "category": "Cybersécurité",
    "lang": "en",
@@ -110,7 +110,7 @@
    "id": "tag:linuxfr.org,2005:News/43362",
    "title": "FADAcore, Local First Software",
    "link": "https://linuxfr.org/news/fadacore-local-first-software",
-   "summary": "Je voudrais vous présenter le logiciel FADAcore et les raisons politiques qui ont motivé son développement. FADAcore est unenvironnement de dév SQL et un runtime pour créer et utiliser des applications de gestion de données. FADAcore essai…",
+   "summary": "Je voudrais vous présenter le logiciel FADAcore et les raisons politiques qui ont motivé son développement. FADAcore est un environnement de dév SQL et un runtime pour créer et utiliser des applications de gestion de données. FADAcore…",
    "source": "LinuxFr.org",
    "category": "Développement",
    "lang": "fr",
