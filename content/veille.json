@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:34:20Z",
+ "updated": "2026-12-20T19:23:33Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -37,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://droit.developpez.com/actu/390316/TikTok-s-est-vu-infliger-une-amende-de-1-9-milliard-par-la-Commission-europeenne-pour-des-fonctionnalites-creant-une-dependance-enfreignant-la-DSA-et-doit-modifier-son-application/",
+   "title": "TikTok s'est vu infliger une amende de 1,9 milliard Euro par la Commission européenne pour des fonctionnalités « créant une dépendance », enfreignant la DSA, et doit modifier son application",
+   "link": "https://droit.developpez.com/actu/390316/TikTok-s-est-vu-infliger-une-amende-de-1-9-milliard-par-la-Commission-europeenne-pour-des-fonctionnalites-creant-une-dependance-enfreignant-la-DSA-et-doit-modifier-son-application/",
+   "summary": "TikTok s'est vu infliger une amende de 1,9 milliard € par la Commission européenne pour des fonctionnalités « créant une dépendance » enfreignant la DSA, et doit modifier son application La Commission européenne a infligé une amende de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-20T18:05:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+   "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+   "link": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+   "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-20T15:26:44Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317840",
+   "title": "Go vs. Rust: PlanetScale programmer helps you pick your poison",
+   "link": "https://www.theregister.com/devops/2026/12/20/go-vs-rust-planetscale-programmer-helps-you-pick-your-poison/5317840",
+   "summary": "Sluggish builds or garbage-collected chaos",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-20T13:30:00Z"
+  },
   {
    "id": "tag:linuxfr.org,2005:News/43410",
    "title": "Agenda du Libre pour la semaine 52 de l'année 2026",
@@ -368,16 +397,6 @@
    "published": "2026-12-18T14:27:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390293/Les-internautes-font-le-buzz-en-transformant-Astra-GPT-6-3-en-un-outil-de-surveillance-mais-des-enquetes-revelent-une-exageration-des-performances-du-modele/",
-   "title": "Les internautes font le buzz en transformant Astra GPT-6.3 en un outil de surveillance, mais des enquêtes révèlent une exagération des performances du modèle",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390293/Les-internautes-font-le-buzz-en-transformant-Astra-GPT-6-3-en-un-outil-de-surveillance-mais-des-enquetes-revelent-une-exageration-des-performances-du-modele/",
-   "summary": "Les internautes font le buzz en transformant Astra GPT-6.3 en un outil de surveillance Mais des enquêtes révèlent une exagération des performances du modèle L'utilisation virale de GPT-6.3 Astra ( déployé il y a peu par son éditeur ) comme…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T14:26:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317696",
    "title": "Qualcomm puts Alphawave jobs on the chopping block a year after $2.4B takeover",
    "link": "https://www.theregister.com/systems/2026/12/18/qualcomm-puts-alphawave-jobs-on-the-chopping-block-a-year-after-24b-takeover/5317696",
@@ -386,16 +405,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-18T13:29:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317619",
-   "title": "'Techflation' will swallow much of next year's IT budget increases",
-   "link": "https://www.theregister.com/on-prem/2026/12/18/techflation-will-swallow-much-of-next-years-it-budget-increases/5317619",
-   "summary": "IDC reckons higher prices will absorb 40% of extra spending among firms planning significant rises",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T12:29:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
@@ -466,16 +475,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T10:20:40Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-   "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-   "summary": "SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T09:16:32Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
