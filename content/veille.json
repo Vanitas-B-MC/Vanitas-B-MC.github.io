@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:27:43Z",
+ "updated": "2026-12-20T12:34:20Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "HTTP Error 403: Forbidden"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,16 @@
   }
  },
  "items": [
+  {
+   "id": "tag:linuxfr.org,2005:News/43410",
+   "title": "Agenda du Libre pour la semaine 52 de l'année 2026",
+   "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-52-de-l-annee-2026-308fec10-ec81-4c2f-b5f6-4f4eeaefa3e0",
+   "summary": "Calendrier Web, regroupant des événements liés au Libre (logiciel, salon, atelier, install party , conférence), annoncés par leurs organisateurs. Voici un récapitulatif de la semaine à venir. Le détail de chacun de ces 22 événements…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-20T11:01:46Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
    "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
@@ -665,16 +676,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-13T10:19:06Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43384",
-   "title": "Je soutiens l'April, j'adopte un lama !",
-   "link": "https://linuxfr.org/news/je-soutiens-l-april-j-adopte-un-lama",
-   "summary": "2026 marque les 30 ans de promotion et de défense du logiciel libre pour l'April. Alors même si, comme d'autres associations, nous (NdM: l'April donc) traversons depuis trois ans une situation financière tendue, on ne se laisse pas abattre…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-12T20:01:37Z"
   },
   {
    "id": "https://github.blog/update-on-the-may-2026-github-security-incident",
