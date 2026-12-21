@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:23:33Z",
+ "updated": "2026-12-21T10:49:22Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,106 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.theregister.com/a/5317407",
+   "title": "Santa has a database... But how does it work?",
+   "link": "https://www.theregister.com/databases/2026/12/21/santa-has-a-database-but-how-does-it-work/5317407",
+   "summary": "El Reg recruits experts to answer every year's thorniest computer challenge: making the naughty-vs-nice list and getting presents under the right trees. For 2 billion children. In 1 day",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T10:34:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317615",
+   "title": "Hey, AI labs. We have something you need and this time you can't steal it",
+   "link": "https://www.theregister.com/columnists/2026/12/21/hey-ai-labs-we-have-something-you-need-and-this-time-you-cant-steal-it/5317615",
+   "summary": "Make us an offer. It's payback time",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T09:30:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390330/L-IA-peut-elle-creer-un-jeu-comme-GTA-6-en-quelques-mois-comme-suggere-par-les-responsables-d-Epic-Games-L-experience-ArtCraft-offre-un-contre-exemple-concret-a-ces-affirmations/",
+   "title": "L'IA peut-elle créer un jeu comme GTA 6 en quelques mois comme suggéré par les responsables d'Epic Games ? L'expérience ArtCraft offre un contre-exemple concret à ces affirmations",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390330/L-IA-peut-elle-creer-un-jeu-comme-GTA-6-en-quelques-mois-comme-suggere-par-les-responsables-d-Epic-Games-L-experience-ArtCraft-offre-un-contre-exemple-concret-a-ces-affirmations/",
+   "summary": "L'IA peut-elle créer un jeu comme GTA 6 en quelques mois comme suggéré par les responsables d'Epic Games ? L'expérience ArtCraft offre un contre-exemple concret à ces affirmations Le projet ArtCraft se trouve toujours en phase alpha…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T09:28:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390327/Des-chercheurs-creent-un-LLM-qui-consomme-96-pourcent-d-energie-en-moins-soit-2-5-W-pour-100-mots-s-Ces-perfs-obtenues-via-une-approche-sans-multiplication-matricielle-dependent-d-une-architecture-materielle/",
+   "title": "Des chercheurs créent un LLM qui consomme 96 % d'énergie en moins, soit 2,5 W pour 100 mots / s. Ces perfs. obtenues via une approche sans multiplication matricielle dépendent d'une architecture matérielle",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390327/Des-chercheurs-creent-un-LLM-qui-consomme-96-pourcent-d-energie-en-moins-soit-2-5-W-pour-100-mots-s-Ces-perfs-obtenues-via-une-approche-sans-multiplication-matricielle-dependent-d-une-architecture-materielle/",
+   "summary": "Des chercheurs créent un LLM qui consomme 96 % d'énergie en moins, soit 2,5 W pour 100 mots / s. Ces perfs. obtenues via une approche sans multiplication matricielle dépendent d'une architecture matérielle Lesdits travaux sont ceux de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T09:07:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390326/Un-cofondateur-milliardaire-d-Anthropic-conseille-a-chacun-de-bien-dormir-pendant-les-fetes-de-Noel-car-2027-sera-dix-fois-plus-difficile-et-plus-intense-a-cause-des-progres-fulgurants-de-l-IA/",
+   "title": "Un cofondateur milliardaire d'Anthropic conseille à chacun de « bien dormir pendant les fêtes de Noël », car 2027 sera dix fois plus difficile et plus intense à cause des progrès fulgurants de l'IA",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390326/Un-cofondateur-milliardaire-d-Anthropic-conseille-a-chacun-de-bien-dormir-pendant-les-fetes-de-Noel-car-2027-sera-dix-fois-plus-difficile-et-plus-intense-a-cause-des-progres-fulgurants-de-l-IA/",
+   "summary": "Un cofondateur milliardaire d'Anthropic conseille à chacun de « bien dormir pendant les fêtes de Noël », car 2027 sera dix fois plus difficile à cause des progrès fulgurants de l'IA Le milliardaire Jack Clark exhorte le public à se reposer…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T09:06:00Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390322/Une-mere-americaine-depose-une-plainte-federale-contre-Google-dont-elle-accuse-l-agent-conversationnel-Gemini-d-avoir-isole-sa-fille-adolescente-neurodivergente/",
+   "title": "Une mère américaine dépose une plainte fédérale contre Google dont elle accuse l'agent conversationnel Gemini d'avoir isolé sa fille adolescente neurodivergente",
+   "link": "https://droit.developpez.com/actu/390322/Une-mere-americaine-depose-une-plainte-federale-contre-Google-dont-elle-accuse-l-agent-conversationnel-Gemini-d-avoir-isole-sa-fille-adolescente-neurodivergente/",
+   "summary": "Une mère américaine dépose une plainte fédérale contre Google dont elle accuse l'agent conversationnel Gemini d'avoir isolé sa fille adolescente neurodivergente Une mère américaine dénommée Kim Dean a déposé une plainte fédérale en…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T08:42:00Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390320/1Password-va-se-debarrasser-de-ses-appareils-Linux-d-entreprise-apres-la-fuite-de-donnees-occasionnee-par-un-faux-entretien-d-embauche/",
+   "title": "1Password va se débarrasser de ses appareils Linux d'entreprise après la fuite de données occasionnée par un faux entretien d'embauche",
+   "link": "https://securite.developpez.com/actu/390320/1Password-va-se-debarrasser-de-ses-appareils-Linux-d-entreprise-apres-la-fuite-de-donnees-occasionnee-par-un-faux-entretien-d-embauche/",
+   "summary": "1Password va se débarrasser de ses appareils Linux d'entreprise après la fuite de données occasionnée par un faux entretien d'embauche L'entreprise canadienne 1Password a officiellement annoncé l'abandon progressif de ses ordinateurs Linux…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T08:37:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317193",
+   "title": "Tech support chap built The Great Wall of Floppy Disks to hide his boss",
+   "link": "https://www.theregister.com/storage/2026/12/21/tech-support-chap-built-the-great-wall-of-floppy-disks-to-hide-his-boss/5317193",
+   "summary": "Another reader played God with floppies",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T08:35:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+   "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+   "link": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+   "summary": "The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T07:27:23Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+   "link": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T03:53:54Z"
+  },
   {
    "id": "https://droit.developpez.com/actu/390316/TikTok-s-est-vu-infliger-une-amende-de-1-9-milliard-par-la-Commission-europeenne-pour-des-fonctionnalites-creant-une-dependance-enfreignant-la-DSA-et-doit-modifier-son-application/",
    "title": "TikTok s'est vu infliger une amende de 1,9 milliard Euro par la Commission européenne pour des fonctionnalités « créant une dépendance », enfreignant la DSA, et doit modifier son application",
@@ -207,26 +307,6 @@
    "published": "2026-12-19T06:49:06Z"
   },
   {
-   "id": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
-   "title": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live",
-   "link": "https://linux.developpez.com/actu/390303/La-distribution-Linux-Mint-27-basee-sur-Ubuntu-26-04-LTS-et-integrant-le-noyau-Linux-7-0-est-disponible-avec-Cinnamon-sous-Wayland-et-un-programme-d-installation-en-mode-Live/",
-   "summary": "La distribution Linux Mint 27, basée sur Ubuntu 26.04 LTS et intégrant intègre le noyau Linux 7.0, est disponible avec Cinnamon sous Wayland et un programme d'installation en mode Live Linux Mint 27 « Adrien » est désormais disponible…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T00:44:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390295/Anthropic-offre-100-millions-pour-tester-des-centaines-d-idees-en-biologie-decouvertes-par-des-agents-IA-Claude-le-catalogue-Claude-Conjectures-repose-sur-des-preuves-mais-n-a-pas-encore-ete-teste/",
-   "title": "Anthropic offre 100 millions $ pour tester des centaines d'idées en biologie découvertes par des agents IA Claude, le catalogue \"Claude Conjectures\" repose sur des preuves, mais n'a pas encore été testé",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390295/Anthropic-offre-100-millions-pour-tester-des-centaines-d-idees-en-biologie-decouvertes-par-des-agents-IA-Claude-le-catalogue-Claude-Conjectures-repose-sur-des-preuves-mais-n-a-pas-encore-ete-teste/",
-   "summary": "Anthropic offre 100 millions $ pour tester des centaines d'idées en biologie découvertes par l'IA Claude, le catalogue \"Claude Conjectures\" repose sur des preuves, mais n'a pas encore été testé Anthropic a publié « Claude Conjectures », un…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T00:43:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
    "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
    "link": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
@@ -287,16 +367,6 @@
    "published": "2026-12-18T19:54:51Z"
   },
   {
-   "id": "https://embarque.developpez.com/actu/390301/-C-est-le-plus-genial-que-j-aie-jamais-mis-sur-pied-declare-un-createur-independant-a-propos-de-son-projet-de-transformation-d-Amazon-Echo-en-robot-animatronique-denomme-Alexatron/",
-   "title": "« C'est le plus génial que j'aie jamais mis sur pied », déclare un créateur indépendant à propos de son projet de transformation d'Amazon Echo en robot animatronique dénommé Alexatron",
-   "link": "https://embarque.developpez.com/actu/390301/-C-est-le-plus-genial-que-j-aie-jamais-mis-sur-pied-declare-un-createur-independant-a-propos-de-son-projet-de-transformation-d-Amazon-Echo-en-robot-animatronique-denomme-Alexatron/",
-   "summary": "« C'est le plus génial que j'aie jamais mis sur pied », déclare un créateur indépendant à propos de son projet de transformation d'Amazon Echo en robot animatronique dénommé Alexatron Ledit projet consistant à transformer une enceinte…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T18:09:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317773",
    "title": "Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop",
    "link": "https://www.theregister.com/security/2026/12/18/five-charged-with-selling-us-security-clearances-to-fed-jobseekers-for-as-much-as-3500-a-pop/5317773",
@@ -337,36 +407,6 @@
    "published": "2026-12-18T16:55:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317779",
-   "title": "Anthropic offers scientists $100 million to find out whether its AI is talking nonsense",
-   "link": "https://www.theregister.com/science/2026/12/18/anthropic-offers-scientists-100-million-to-find-out-whether-its-ai-is-talking-nonsense/5317779",
-   "summary": "AI biz enlists scientists to test hundreds of unproven theories about the natural world",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T16:23:46Z"
-  },
-  {
-   "id": "https://rust.developpez.com/actu/390299/Aurevoir-Electron-Opencode-Desktop-passe-a-une-architecture-native-en-Rust-propulsee-par-le-moteur-graphique-Rune/",
-   "title": "Aurevoir Electron : Opencode Desktop passe à une architecture native en Rust propulsée par le moteur graphique Rune",
-   "link": "https://rust.developpez.com/actu/390299/Aurevoir-Electron-Opencode-Desktop-passe-a-une-architecture-native-en-Rust-propulsee-par-le-moteur-graphique-Rune/",
-   "summary": "Aurevoir Electron : Opencode Desktop passe à une architecture native en Rust propulsée par le moteur graphique Rune Le changement intervient dans le cadre de la nouvelle version 2.6.0. Cette refonte abandonne de façon définitive Electron…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T16:15:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390296/Les-derniers-chiffres-d-OpenAI-sur-l-eau-et-l-electricite-sont-partiels-ils-omettent-l-energie-necessaire-a-la-fabrication-des-puces-et-a-l-entrainement-des-modeles-d-IA-et-occultent-le-stress-hydrique/",
-   "title": "Les derniers chiffres d'OpenAI sur l'eau et l'électricité sont partiels : ils omettent l'énergie nécessaire à la fabrication des puces et à l'entraînement des modèles d'IA, et occultent le stress hydrique",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390296/Les-derniers-chiffres-d-OpenAI-sur-l-eau-et-l-electricite-sont-partiels-ils-omettent-l-energie-necessaire-a-la-fabrication-des-puces-et-a-l-entrainement-des-modeles-d-IA-et-occultent-le-stress-hydrique/",
-   "summary": "Les derniers chiffres d'OpenAI sur l'eau et l'électricité sont partiels : ils omettent l'énergie nécessaire à la fabrication des puces et à l'entraînement des modèles d'IA et occultent le stress hydrique OpenAI a récemment indiqué que ces…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-18T16:03:00Z"
-  },
-  {
    "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
    "title": "Adding custom CodeQL queries to Code Scanning",
    "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
@@ -385,26 +425,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-18T15:00:10Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317662",
-   "title": "1Password to ditch corporate Linux devices after bogus job interview led to breach",
-   "link": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
-   "summary": "Password manager's postmortem reveals holes in endpoint security and software release controls",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T14:27:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317696",
-   "title": "Qualcomm puts Alphawave jobs on the chopping block a year after $2.4B takeover",
-   "link": "https://www.theregister.com/systems/2026/12/18/qualcomm-puts-alphawave-jobs-on-the-chopping-block-a-year-after-24b-takeover/5317696",
-   "summary": "Not much Christmas cheer for staff at chipmaker's datacenter business",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T13:29:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
@@ -465,26 +485,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-18T11:08:25Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-   "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-   "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-   "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T10:20:40Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-   "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-   "link": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T08:56:08Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
