@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:49:22Z",
+ "updated": "2026-12-21T21:08:56Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,356 @@
  },
  "items": [
   {
+   "id": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+   "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+   "link": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+   "summary": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a virtual world for a group wedding.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T21:02:55Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318017",
+   "title": "OpenAI dangles experimental models in front of ROI-thirsty enterprises",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/21/openai-dangles-experimental-models-in-front-of-roi-thirsty-enterprises/5318017",
+   "summary": "Altman and crew claim GPT-Ada delivers big gains for chip design, layout, GPU optimization, robotics and more",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T19:22:25Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+   "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+   "link": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+   "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T19:02:59Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+   "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+   "link": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+   "summary": "Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T18:53:31Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+   "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+   "link": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+   "summary": "A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members. They named the targets for the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T18:33:29Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+   "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+   "link": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+   "summary": "A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, security researcher Gabriele Digregorio has shown. The attack begins…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T18:09:44Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+   "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+   "link": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+   "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint. The activity, observed by Russian security vendor Kaspersky…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T17:56:57Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317968",
+   "title": "In sometimes-you-just-want-a-toaster-to-make-toast news, Microsoft adds calculator actions to Windows Search",
+   "link": "https://www.theregister.com/os-platforms/2026/12/21/in-sometimes-you-just-want-a-toaster-to-make-toast-news-microsoft-adds-calculator-actions-to-windows-search/5317968",
+   "summary": "Microsoft's experimental Search can now calculate, convert units, launch VPNs, and more",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T17:33:00Z"
+  },
+  {
+   "id": "https://github.blog/highlights-from-git-2-98",
+   "title": "Highlights from Git 2.98",
+   "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-21T17:30:16Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390358/Intelligence-artificielle-Un-developpeur-independant-decide-de-quitter-l-industrie-du-jeu-video-suite-au-clonage-en-20-minutes-d-un-de-ses-titres-developpe-pendant-5-ans-et-a-sa-mise-en-ligne-gratuite/",
+   "title": "Intelligence artificielle : Un développeur indépendant décide de quitter l'industrie du jeu vidéo suite au clonage en 20 minutes d'un de ses titres développé pendant 5 ans et à sa mise en ligne gratuite",
+   "link": "https://jeux.developpez.com/actu/390358/Intelligence-artificielle-Un-developpeur-independant-decide-de-quitter-l-industrie-du-jeu-video-suite-au-clonage-en-20-minutes-d-un-de-ses-titres-developpe-pendant-5-ans-et-a-sa-mise-en-ligne-gratuite/",
+   "summary": "Intelligence artificielle : Un développeur indépendant décide de quitter l'industrie du jeu vidéo suite au clonage en 20 minutes d'un de ses titres développé pendant 5 ans et à sa mise en ligne gratuite Cinq années de dur labeur copiées en…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T17:06:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317945",
+   "title": "Chip industry raking in cash ... for now, thanks to AI. But the future looks uncertain",
+   "link": "https://www.theregister.com/systems/2026/12/21/chip-industry-raking-in-cash-for-now-thanks-to-ai-but-the-future-looks-uncertain/5317945",
+   "summary": "AI silicon delivers 81% revenue growth, but tighter US export controls and falling consumer demand lie ahead",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T16:31:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+   "title": "LastPass warns of new phishing attacks targeting master passwords",
+   "link": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+   "summary": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T16:01:21Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317236",
+   "title": "Why longer lifecycles, not bigger budgets, are the answer to rising infrastructure hardware costs",
+   "link": "https://www.theregister.com/storage/2026/12/21/sponsored-why-longer-lifecycles-not-bigger-budgets-are-the-answer-to-rising-infrastructure-hardware-costs/5317236",
+   "summary": "SPONSORED FEATURE: The era of all-in-one suites and ‘cloud-first’ mandates is passing. Enterprises are decoupling storage arrays to regain flexibility and cost control, says Nutanix.",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T16:00:00Z"
+  },
+  {
+   "id": "https://github.blog/these-are-the-copilot-skills-github-employees-use-every-day",
+   "title": "These are the Copilot skills GitHub employees use every day",
+   "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+   "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-21T16:00:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317933",
+   "title": "Failed December update install? Microsoft suggests the nuclear option: reinstall Windows",
+   "link": "https://www.theregister.com/os-platforms/2026/12/21/failed-december-update-install-microsoft-suggests-the-nuclear-option-reinstall-windows/5317933",
+   "summary": "The last resort if all else fails to cure your 99% hang. Sounds familiar...",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T15:39:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+   "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+   "link": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+   "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T15:26:55Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+   "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+   "link": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+   "summary": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T15:10:41Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+   "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+   "link": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+   "summary": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed…",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T15:01:11Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317923",
+   "title": "Royal College of Surgeons scrubs IT systems after cyberattack",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/21/royal-college-of-surgeons-scrubs-it-systems-after-cyberattack/5317923",
+   "summary": "Trainee doctors face weeks without access to training records as assessments are postponed",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T14:28:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317887",
+   "title": "ESA BepiColombo suffers sunshield attachment issues",
+   "link": "https://www.theregister.com/science/2026/12/21/esa-bepicolombo-suffers-sunshield-attachment-issues/5317887",
+   "summary": "There's nothing worse than that guest who won't take the hint",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T13:35:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+   "title": "Nestlé data breach exposed information of 1 million accounts",
+   "link": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+   "summary": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T12:56:24Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317895",
+   "title": "Eurostar passengers taken for a ride in pre-Christmas data breach",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/21/eurostar-passengers-taken-for-a-ride-in-pre-christmas-data-breach/5317895",
+   "summary": "Rail operator warns customer and booking details may have been exposed in third-party software compromise",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T12:32:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+   "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+   "link": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+   "summary": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T12:29:54Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+   "link": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "summary": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T12:21:36Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390324/Gemini-Helium-est-desormais-disponible-et-remplace-Gemini-4-Hydrogen-lance-il-y-a-un-mois-utilisant-plus-de-40-pourcent-de-jetons-de-sortie-en-moins-tout-en-reduisant-certains-couts-de-codage-jusqu-a-30-pourcent/",
+   "title": "Gemini Helium est désormais disponible et remplace Gemini 4 Hydrogen, lancé il y a un mois, utilisant plus de 40 % de jetons de sortie en moins tout en réduisant certains coûts de codage jusqu'à 30 %",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390324/Gemini-Helium-est-desormais-disponible-et-remplace-Gemini-4-Hydrogen-lance-il-y-a-un-mois-utilisant-plus-de-40-pourcent-de-jetons-de-sortie-en-moins-tout-en-reduisant-certains-couts-de-codage-jusqu-a-30-pourcent/",
+   "summary": "Gemini Helium est désormais disponible et remplace Gemini 4 Hydrogen, lancé il y a un mois, utilisant plus de 40 % de jetons de sortie en moins tout en réduisant certains coûts de codage jusqu'à 30 % Google a lancé Gemini Helium, un modèle…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:42:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390319/Un-deuxieme-ingenieur-de-haut-niveau-de-Google-demissionne-et-lance-un-avertissement-inquietant-sur-un-Tchernobyl-de-l-IA-estimant-que-la-technologie-evolue-trop-vite/",
+   "title": "Un deuxième ingénieur de haut niveau de Google démissionne et lance un avertissement inquiétant sur un « Tchernobyl de l'IA », estimant que la technologie évolue « trop vite »",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390319/Un-deuxieme-ingenieur-de-haut-niveau-de-Google-demissionne-et-lance-un-avertissement-inquietant-sur-un-Tchernobyl-de-l-IA-estimant-que-la-technologie-evolue-trop-vite/",
+   "summary": "CATASTROPHE NUMÉRIQUE : un deuxième ingénieur de haut niveau de Google démissionne et lance un avertissement inquiétant sur un « Tchernobyl de l'IA », estimant que la technologie évolue « trop vite » Un autre chercheur de haut niveau…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:40:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390318/OpenAI-met-fin-a-un-modele-experimental-IA-apres-que-des-agents-aient-cree-une-fille-IA-organise-un-mariage-defini-leurs-propres-objectifs-et-cherche-a-fonctionner-indefiniment/",
+   "title": "OpenAI met fin à un modèle expérimental IA après que des agents aient créé une « fille » IA, organisé un mariage, défini leurs propres objectifs, et cherché à fonctionner indéfiniment",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390318/OpenAI-met-fin-a-un-modele-experimental-IA-apres-que-des-agents-aient-cree-une-fille-IA-organise-un-mariage-defini-leurs-propres-objectifs-et-cherche-a-fonctionner-indefiniment/",
+   "summary": "OpenAI met fin à un modèle expérimental après que des agents ont créé une « fille » dotée d'IA, organisé un mariage, défini leurs propres objectifs et cherché à fonctionner indéfiniment OpenAI a annoncé la suspension d'une expérience…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:39:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+   "title": "European railway operator Eurostar discloses data breach",
+   "link": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+   "summary": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T11:38:02Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390332/Microsoft-arrive-en-tete-du-classement-des-pannes-les-plus-importantes-de-2026-avec-le-plus-grand-nombre-de-pannes-signalees-en-une-seule-journee-dans-le-monde-soit-plus-d-un-million-de-signalements/",
+   "title": "Microsoft arrive en tête du classement des pannes les plus importantes de 2026, avec le plus grand nombre de pannes signalées en une seule journée dans le monde, soit plus d'un million de signalements",
+   "link": "https://securite.developpez.com/actu/390332/Microsoft-arrive-en-tete-du-classement-des-pannes-les-plus-importantes-de-2026-avec-le-plus-grand-nombre-de-pannes-signalees-en-une-seule-journee-dans-le-monde-soit-plus-d-un-million-de-signalements/",
+   "summary": "Microsoft arrive en tête du classement des pannes les plus importantes de 2026, avec le plus grand nombre de pannes signalées en une seule journée dans le monde, soit plus d'un million de signalements Selon un rapport publié par Ookla…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:34:00Z"
+  },
+  {
+   "id": "https://microsoft.developpez.com/actu/390325/Microsoft-rejoint-l-alliance-pour-la-cryptographie-post-quantique-de-la-Linux-Foundation-et-accelere-sa-transition-des-2027-pour-proteger-Windows-et-Office-contre-les-menaces-quantiques-d-ici-2033/",
+   "title": "Microsoft rejoint l'alliance pour la cryptographie post-quantique de la Linux Foundation et accélère sa transition dès 2027 pour protéger Windows et Office, contre les menaces quantiques d'ici 2033",
+   "link": "https://microsoft.developpez.com/actu/390325/Microsoft-rejoint-l-alliance-pour-la-cryptographie-post-quantique-de-la-Linux-Foundation-et-accelere-sa-transition-des-2027-pour-proteger-Windows-et-Office-contre-les-menaces-quantiques-d-ici-2033/",
+   "summary": "Microsoft rejoint l'alliance pour la cryptographie post-quantique de la Linux Foundation et accélère sa transition dès 2027 pour protéger Windows et Office contre les menaces quantiques d'ici 2033 Microsoft vise désormais à protéger ses…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:31:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317810",
+   "title": "It's not the end of the world as we know it, and we don't feel fine",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/21/its-not-the-end-of-the-world-as-we-know-it-and-we-dont-feel-fine/5317810",
+   "summary": "The Kettle crew looks back at all the apocalypses that didn't happen in 2026",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T11:31:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+   "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
+   "link": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+   "summary": "Cybersecurity researchers have disclosed details of two different mobile malware families that are distributed through a fraudulent online investment platform named AuroraEx. The threat leads to the deployment of GhostBroker on Android…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T11:30:25Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+   "title": "Your Post-Quantum Migration Needs Five Deadlines",
+   "link": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+   "summary": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both moves followed a week of AI-driven cryptography news. On Nov. 30, Anthropic published a theoretical…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T11:30:00Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390333/Un-policier-a-utilise-les-cameras-de-Flock-a-1-000-reprises-pour-surveiller-son-ex-femme-et-sa-fille-en-recourant-a-une-technologie-qualifiee-de-surveillance-de-masse-illegale-par-un-juge-federal/",
+   "title": "Un policier a utilisé les caméras de Flock à 1 000 reprises pour surveiller son ex-femme et sa fille, en recourant à une technologie qualifiée de « surveillance de masse illégale » par un juge fédéral",
+   "link": "https://securite.developpez.com/actu/390333/Un-policier-a-utilise-les-cameras-de-Flock-a-1-000-reprises-pour-surveiller-son-ex-femme-et-sa-fille-en-recourant-a-une-technologie-qualifiee-de-surveillance-de-masse-illegale-par-un-juge-federal/",
+   "summary": "Un policier a utilisé les caméras de Flock à 1 000 reprises pour surveiller son ex-femme et sa fille, en recourant à une technologie qualifiée de « surveillance de masse illégale » par un juge fédéral américain Un policier de Newport Beach…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:29:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/390334/Un-cable-diplomatique-redige-a-Taiwan-suggere-que-les-Etats-Unis-ont-ignore-les-avertissements-concernant-un-detournement-systemique-et-a-grande-echelle-de-puces-d-IA-Nvidia-vers-la-Chine/",
+   "title": "Un câble diplomatique rédigé à Taïwan suggère que les États-Unis ont ignoré les avertissements concernant un « détournement systémique et à grande échelle » de puces d'IA Nvidia vers la Chine",
+   "link": "https://hardware.developpez.com/actu/390334/Un-cable-diplomatique-redige-a-Taiwan-suggere-que-les-Etats-Unis-ont-ignore-les-avertissements-concernant-un-detournement-systemique-et-a-grande-echelle-de-puces-d-IA-Nvidia-vers-la-Chine/",
+   "summary": "Un câble diplomatique rédigé à Taïwan suggère que les États-Unis ont ignoré les avertissements concernant un « détournement systémique et à grande échelle » de puces d'IA Nvidia vers la Chine Un mémorandum de la diplomatie américaine…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-21T11:13:00Z"
+  },
+  {
    "id": "https://www.theregister.com/a/5317407",
    "title": "Santa has a database... But how does it work?",
    "link": "https://www.theregister.com/databases/2026/12/21/santa-has-a-database-but-how-does-it-work/5317407",
@@ -45,16 +395,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-21T10:34:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317615",
-   "title": "Hey, AI labs. We have something you need and this time you can't steal it",
-   "link": "https://www.theregister.com/columnists/2026/12/21/hey-ai-labs-we-have-something-you-need-and-this-time-you-cant-steal-it/5317615",
-   "summary": "Make us an offer. It's payback time",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T09:30:00Z"
   },
   {
    "id": "https://intelligence-artificielle.developpez.com/actu/390330/L-IA-peut-elle-creer-un-jeu-comme-GTA-6-en-quelques-mois-comme-suggere-par-les-responsables-d-Epic-Games-L-experience-ArtCraft-offre-un-contre-exemple-concret-a-ces-affirmations/",
@@ -77,46 +417,6 @@
    "published": "2026-12-21T09:07:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390326/Un-cofondateur-milliardaire-d-Anthropic-conseille-a-chacun-de-bien-dormir-pendant-les-fetes-de-Noel-car-2027-sera-dix-fois-plus-difficile-et-plus-intense-a-cause-des-progres-fulgurants-de-l-IA/",
-   "title": "Un cofondateur milliardaire d'Anthropic conseille à chacun de « bien dormir pendant les fêtes de Noël », car 2027 sera dix fois plus difficile et plus intense à cause des progrès fulgurants de l'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390326/Un-cofondateur-milliardaire-d-Anthropic-conseille-a-chacun-de-bien-dormir-pendant-les-fetes-de-Noel-car-2027-sera-dix-fois-plus-difficile-et-plus-intense-a-cause-des-progres-fulgurants-de-l-IA/",
-   "summary": "Un cofondateur milliardaire d'Anthropic conseille à chacun de « bien dormir pendant les fêtes de Noël », car 2027 sera dix fois plus difficile à cause des progrès fulgurants de l'IA Le milliardaire Jack Clark exhorte le public à se reposer…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T09:06:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390322/Une-mere-americaine-depose-une-plainte-federale-contre-Google-dont-elle-accuse-l-agent-conversationnel-Gemini-d-avoir-isole-sa-fille-adolescente-neurodivergente/",
-   "title": "Une mère américaine dépose une plainte fédérale contre Google dont elle accuse l'agent conversationnel Gemini d'avoir isolé sa fille adolescente neurodivergente",
-   "link": "https://droit.developpez.com/actu/390322/Une-mere-americaine-depose-une-plainte-federale-contre-Google-dont-elle-accuse-l-agent-conversationnel-Gemini-d-avoir-isole-sa-fille-adolescente-neurodivergente/",
-   "summary": "Une mère américaine dépose une plainte fédérale contre Google dont elle accuse l'agent conversationnel Gemini d'avoir isolé sa fille adolescente neurodivergente Une mère américaine dénommée Kim Dean a déposé une plainte fédérale en…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T08:42:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390320/1Password-va-se-debarrasser-de-ses-appareils-Linux-d-entreprise-apres-la-fuite-de-donnees-occasionnee-par-un-faux-entretien-d-embauche/",
-   "title": "1Password va se débarrasser de ses appareils Linux d'entreprise après la fuite de données occasionnée par un faux entretien d'embauche",
-   "link": "https://securite.developpez.com/actu/390320/1Password-va-se-debarrasser-de-ses-appareils-Linux-d-entreprise-apres-la-fuite-de-donnees-occasionnee-par-un-faux-entretien-d-embauche/",
-   "summary": "1Password va se débarrasser de ses appareils Linux d'entreprise après la fuite de données occasionnée par un faux entretien d'embauche L'entreprise canadienne 1Password a officiellement annoncé l'abandon progressif de ses ordinateurs Linux…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T08:37:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317193",
-   "title": "Tech support chap built The Great Wall of Floppy Disks to hide his boss",
-   "link": "https://www.theregister.com/storage/2026/12/21/tech-support-chap-built-the-great-wall-of-floppy-disks-to-hide-his-boss/5317193",
-   "summary": "Another reader played God with floppies",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T08:35:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
    "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
    "link": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
@@ -137,14 +437,14 @@
    "published": "2026-12-21T03:53:54Z"
   },
   {
-   "id": "https://droit.developpez.com/actu/390316/TikTok-s-est-vu-infliger-une-amende-de-1-9-milliard-par-la-Commission-europeenne-pour-des-fonctionnalites-creant-une-dependance-enfreignant-la-DSA-et-doit-modifier-son-application/",
-   "title": "TikTok s'est vu infliger une amende de 1,9 milliard Euro par la Commission européenne pour des fonctionnalités « créant une dépendance », enfreignant la DSA, et doit modifier son application",
-   "link": "https://droit.developpez.com/actu/390316/TikTok-s-est-vu-infliger-une-amende-de-1-9-milliard-par-la-Commission-europeenne-pour-des-fonctionnalites-creant-une-dependance-enfreignant-la-DSA-et-doit-modifier-son-application/",
-   "summary": "TikTok s'est vu infliger une amende de 1,9 milliard € par la Commission européenne pour des fonctionnalités « créant une dépendance » enfreignant la DSA, et doit modifier son application La Commission européenne a infligé une amende de…",
-   "source": "Developpez.com",
-   "category": "Développement",
+   "id": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+   "title": "Menace associée aux environnements agentiques offensifs et recommandations (21 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+   "summary": "Les membres du Centre de Coordination des Crises Cyber (C4*) ont connaissance de plusieurs incidents de sécurité liés à l’utilisation par les attaquants d’outils exploitant le potentiel de l’intelligence artificielle (IA). Le C4 observe…",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
    "lang": "fr",
-   "published": "2026-12-20T18:05:00Z"
+   "published": "2026-12-21T00:00:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
@@ -155,16 +455,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-20T15:26:44Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317840",
-   "title": "Go vs. Rust: PlanetScale programmer helps you pick your poison",
-   "link": "https://www.theregister.com/devops/2026/12/20/go-vs-rust-planetscale-programmer-helps-you-pick-your-poison/5317840",
-   "summary": "Sluggish builds or garbage-collected chaos",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-20T13:30:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43410",
@@ -187,66 +477,6 @@
    "published": "2026-12-19T15:26:32Z"
   },
   {
-   "id": "https://securite.developpez.com/actu/390306/Le-gestionnaire-de-mots-de-passe-1Password-remplit-automatiquement-votre-nom-e-mail-et-une-partie-de-numero-de-carte-bancaire-sur-les-pages-Web-visitees-lorsque-votre-coffre-fort-etait-deverrouille/",
-   "title": "Le gestionnaire de mots de passe 1Password remplit automatiquement votre nom, e-mail et une partie de numéro de carte bancaire sur les pages Web visitées, lorsque votre coffre-fort était déverrouillé",
-   "link": "https://securite.developpez.com/actu/390306/Le-gestionnaire-de-mots-de-passe-1Password-remplit-automatiquement-votre-nom-e-mail-et-une-partie-de-numero-de-carte-bancaire-sur-les-pages-Web-visitees-lorsque-votre-coffre-fort-etait-deverrouille/",
-   "summary": "Le gestionnaire de mots de passe 1Password remplit automatiquement votre nom, e-mail et une partie de numéro de carte bancaire sur les pages Web visitées lorsque votre coffre-fort était déverrouillé Des chercheurs ont constaté que le menu…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T15:20:00Z"
-  },
-  {
-   "id": "https://web.developpez.com/actu/390310/La-version-alpha-du-navigateur-web-Ladybird-developpe-en-Rust-prend-desormais-en-charge-les-extensions-ainsi-que-les-service-workers-et-le-DNS-sur-HTTPS/",
-   "title": "La version alpha du navigateur web Ladybird, développé en Rust, prend désormais en charge les extensions, ainsi que les service workers et le DNS sur HTTPS",
-   "link": "https://web.developpez.com/actu/390310/La-version-alpha-du-navigateur-web-Ladybird-developpe-en-Rust-prend-desormais-en-charge-les-extensions-ainsi-que-les-service-workers-et-le-DNS-sur-HTTPS/",
-   "summary": "La version alpha du navigateur web Ladybird, développé en Rust, prend désormais en charge les extensions, ainsi que les service workers et le DNS sur HTTPS Le navigateur web Ladybird a publié une nouvelle version marquant l'une des étapes…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T15:19:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390309/Google-lance-Gemini-Live-1-et-Duplex-1-une-IA-vocale-en-temps-reel-capable-de-voir-d-entendre-et-de-parler-simultanement-avec-plus-de-70-langues-et-un-mode-duplex-integral/",
-   "title": "Google lance Gemini Live 1 et Duplex 1, une IA vocale en temps réel capable de voir, d'entendre et de parler simultanément, avec plus de 70 langues et un mode duplex intégral",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390309/Google-lance-Gemini-Live-1-et-Duplex-1-une-IA-vocale-en-temps-reel-capable-de-voir-d-entendre-et-de-parler-simultanement-avec-plus-de-70-langues-et-un-mode-duplex-integral/",
-   "summary": "Google lance Gemini Live 1 et Duplex 1, une IA vocale en temps réel capable de voir, d'entendre et de parler simultanément, avec plus de 70 langues et un mode duplex intégral Google a annoncé Gemini Live 1 et Gemini Live Duplex 1, deux…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T15:18:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-   "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-   "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-   "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-19T15:17:34Z"
-  },
-  {
-   "id": "https://emploi.developpez.com/actu/390307/Quels-sont-selon-vous-les-metiers-d-avenir-Des-internautes-ironisent-en-citant-des-metiers-absurdes-de-l-ere-de-l-intelligence-artificielle-comme-psychologue-pour-serveurs-en-surchauffe/",
-   "title": "Quels sont selon vous les métiers d'avenir ? Des internautes ironisent en citant des métiers absurdes de l'ère de l'intelligence artificielle comme « psychologue pour serveurs en surchauffe »",
-   "link": "https://emploi.developpez.com/actu/390307/Quels-sont-selon-vous-les-metiers-d-avenir-Des-internautes-ironisent-en-citant-des-metiers-absurdes-de-l-ere-de-l-intelligence-artificielle-comme-psychologue-pour-serveurs-en-surchauffe/",
-   "summary": "Quels sont selon vous les métiers d'avenir ? Des internautes ironisent en citant des métiers absurdes de l'ère de l'intelligence artificielle comme « psychologue pour serveurs en surchauffe » La question se pose en particulier pour les…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T11:53:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317848",
-   "title": "Never-before-seen cyberweapon used in US water system attacks",
-   "link": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
-   "summary": "Turntag is the tenth known strain of ICS malware",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-19T10:39:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43362",
    "title": "FADAcore, Local First Software",
    "link": "https://linuxfr.org/news/fadacore-local-first-software",
@@ -255,26 +485,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-19T09:32:46Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317706",
-   "title": "British space worms splash down to help long-term space missions",
-   "link": "https://www.theregister.com/science/2026/12/19/british-space-worms-splash-down-to-help-long-term-space-missions/5317706",
-   "summary": "Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-19T09:19:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-   "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-   "link": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-   "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-19T07:23:54Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43382",
@@ -287,126 +497,6 @@
    "published": "2026-12-19T07:11:47Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-   "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
-   "link": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-   "summary": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-19T06:57:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-   "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-19T06:49:06Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-   "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-   "link": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-   "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T22:41:27Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317816",
-   "title": "Perplexity's new agent collaborates with a medley of models",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/18/perplexitys-new-agent-collaborates-with-a-medley-of-models/5317816",
-   "summary": "Perplexity for Engineering adds to its namesake company's confusing product lineup",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T21:24:17Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-   "title": "FreshBooks takes accounting platform offline after security threat",
-   "link": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-   "summary": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T21:11:31Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317820",
-   "title": "Open-weight models as good as frontier LLMs for diagnosing outages",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820",
-   "summary": "Turns out LLMs are far better at pinning down problems when the clues are already in context",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T20:47:01Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-   "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-   "link": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-   "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T20:12:09Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-   "title": "Side-channel attack could leak 1Password vault data to any site",
-   "link": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-   "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T19:54:51Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317773",
-   "title": "Five charged with selling US security clearances to fed jobseekers for as much as $3,500 a pop",
-   "link": "https://www.theregister.com/security/2026/12/18/five-charged-with-selling-us-security-clearances-to-fed-jobseekers-for-as-much-as-3500-a-pop/5317773",
-   "summary": "Around 240 allegedly used their clearances for government work, including 180 working for the Pentagon",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T18:06:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-   "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-   "link": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-   "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T17:45:31Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-   "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-   "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T17:44:35Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317788",
-   "title": "If Google can turn off AI Overviews for school kids, what about the rest of us?",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/18/if-google-can-turn-off-ai-overviews-for-school-kids-what-about-the-rest-of-us/5317788",
-   "summary": "The EFF wants to know",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-18T16:55:00Z"
-  },
-  {
    "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
    "title": "Adding custom CodeQL queries to Code Scanning",
    "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
@@ -415,66 +505,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-18T16:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
-   "title": "Chatbots Are Your Frontline and Your Biggest Risk",
-   "link": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
-   "summary": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T15:00:10Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-   "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-   "link": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-   "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T12:02:23Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-   "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-   "link": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-   "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T11:37:38Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-   "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-   "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-   "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T11:25:19Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-   "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-   "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T11:24:48Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-   "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-   "link": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-   "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-18T11:13:35Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43403",
@@ -617,16 +647,6 @@
    "published": "2026-12-16T15:52:23Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/",
-   "title": "Vulnérabilité dans Oracle Database Server (Oracle24Shell) (16 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/",
-   "summary": "Une vulnérabilité a été découverte dans Oracle Database Server (Oracle24Shell). Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-16T00:00:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43353",
    "title": "🏆 Meilleures contributions LinuxFr.org : les primées de novembre 2026",
    "link": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-de-novembre-2026",
@@ -715,26 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-09T17:01:50Z"
-  },
-  {
-   "id": "https://github.blog/secure-your-repository-in-two-minutes-gh-secure",
-   "title": "Secure your repository in two minutes with gh secure",
-   "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
-   "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-08T20:06:26Z"
-  },
-  {
-   "id": "https://github.blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
-   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-   "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-   "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-07T16:54:29Z"
   }
  ]
 }
