@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:08:56Z",
+ "updated": "2026-12-22T02:43:24Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,8 +37,88 @@
  },
  "items": [
   {
+   "id": "https://typescript.developpez.com/actu/390357/Microsoft-annonce-la-disponibilite-de-TypeScript-7-1-avec-un-certain-nombre-d-ajouts-de-raffinements-et-d-ameliorations-de-performance-notamment-l-amelioration-des-fonctionnalites-de-l-API/",
+   "title": "Microsoft annonce la disponibilité de TypeScript 7.1, avec un certain nombre d'ajouts, de raffinements et d'améliorations de performance, notamment l'amélioration des fonctionnalités de l'API",
+   "link": "https://typescript.developpez.com/actu/390357/Microsoft-annonce-la-disponibilite-de-TypeScript-7-1-avec-un-certain-nombre-d-ajouts-de-raffinements-et-d-ameliorations-de-performance-notamment-l-amelioration-des-fonctionnalites-de-l-API/",
+   "summary": "Microsoft annonce la disponibilité de TypeScript 7.1, avec un certain nombre d'ajouts, de raffinements et d'améliorations de performance, notamment l'amélioration des fonctionnalités de l'API Microsoft annonce la disponibilité de la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T02:19:00Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390360/Le-Senat-americain-adopte-des-mesures-de-controle-des-exportations-de-puces-dans-le-sillage-du-scandale-Nvidia-ces-projets-de-loi-confereraient-le-pouvoir-de-reguler-les-exportations-de-puces-de-pointe/",
+   "title": "Le Sénat américain adopte des mesures de contrôle des exportations de puces dans le sillage du scandale Nvidia, ces projets de loi conféreraient le pouvoir de réguler les exportations de puces de pointe",
+   "link": "https://droit.developpez.com/actu/390360/Le-Senat-americain-adopte-des-mesures-de-controle-des-exportations-de-puces-dans-le-sillage-du-scandale-Nvidia-ces-projets-de-loi-confereraient-le-pouvoir-de-reguler-les-exportations-de-puces-de-pointe/",
+   "summary": "Le Sénat américain adopte des mesures de contrôle des exportations de puces dans le sillage du scandale Nvidia, ces projets de loi conféreraient le pouvoir de réguler les exportations de puces de pointe Le Sénat américain a approuvé une…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T02:09:00Z"
+  },
+  {
+   "id": "https://web.developpez.com/actu/390361/Google-Search-exige-desormais-une-connexion-pour-l-acces-aux-resultats-au-dela-de-la-page-3-sur-PC-limitant-les-utilisateurs-a-environ-30-resultats-par-requete-pour-lutter-contre-le-scraping-automatise/",
+   "title": "Google Search exige désormais une connexion pour l'accès aux résultats au-delà de la page 3 sur PC, limitant les utilisateurs à environ 30 résultats par requête, pour lutter contre le scraping automatisé",
+   "link": "https://web.developpez.com/actu/390361/Google-Search-exige-desormais-une-connexion-pour-l-acces-aux-resultats-au-dela-de-la-page-3-sur-PC-limitant-les-utilisateurs-a-environ-30-resultats-par-requete-pour-lutter-contre-le-scraping-automatise/",
+   "summary": "Google Search exige désormais une connexion pour l'accès aux résultats au-delà de la page 3 sur ordinateur, limitant les utilisateurs à environ 30 résultats par requête, pour lutter contre le scraping automatisé Google exige désormais que…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T02:08:00Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390362/Le-moteur-de-jeux-video-Unity-est-disponible-en-version-6-7-et-prepare-l-arrivee-de-Unity-7/",
+   "title": "Le moteur de jeux vidéo Unity est disponible en version 6.7 et prépare l'arrivée de Unity 7",
+   "link": "https://jeux.developpez.com/actu/390362/Le-moteur-de-jeux-video-Unity-est-disponible-en-version-6-7-et-prepare-l-arrivee-de-Unity-7/",
+   "summary": "Le moteur de jeux vidéo Unity est disponible en version 6.7 Le moteur de jeux vidéo Unity est maintenant disponible en version 6.7. C'est une version disposant d'un support étendu (Long Term Support : deux ans de correction de bogues) et…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T01:03:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318089",
+   "title": "Two more alleged ShinyHunters named while accusations fly of murder-for-hire plot against ex-Google threat hunter",
+   "link": "https://www.theregister.com/security/2026/12/22/two-more-alleged-shinyhunters-named-while-accusations-fly-of-murder-for-hire-plot-against-ex-google-threat-hunter/5318089",
+   "summary": "All of those 'we don't hurt people' claims seem a little suspect",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T00:02:45Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+   "title": "Yazio data breach exposes personal data of 26.5 million users",
+   "link": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+   "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-21T23:00:16Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318058",
+   "title": "Anthropic's AI-first language rattles suspicious programmers",
+   "link": "https://www.theregister.com/devops/2026/12/21/anthropics-ai-first-language-rattles-suspicious-programmers/5318058",
+   "summary": "Rattle aims to cut down on bugs with contracts, but haters gonna hate",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T22:07:38Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318047",
+   "title": "GPT-6.2 Cyber is really good at make-me-root exploit chains",
+   "link": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047",
+   "summary": "The model is the problem and the solution",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-21T21:18:51Z"
+  },
+  {
    "id": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-   "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+   "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
    "link": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
    "summary": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a virtual world for a group wedding.",
    "source": "BleepingComputer",
@@ -247,16 +327,6 @@
    "published": "2026-12-21T12:56:24Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317895",
-   "title": "Eurostar passengers taken for a ride in pre-Christmas data breach",
-   "link": "https://www.theregister.com/cyber-crime/2026/12/21/eurostar-passengers-taken-for-a-ride-in-pre-christmas-data-breach/5317895",
-   "summary": "Rail operator warns customer and booking details may have been exposed in third-party software compromise",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T12:32:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
    "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
    "link": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
@@ -337,16 +407,6 @@
    "published": "2026-12-21T11:31:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317810",
-   "title": "It's not the end of the world as we know it, and we don't feel fine",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/21/its-not-the-end-of-the-world-as-we-know-it-and-we-dont-feel-fine/5317810",
-   "summary": "The Kettle crew looks back at all the apocalypses that didn't happen in 2026",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T11:31:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
    "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
    "link": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
@@ -365,56 +425,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-21T11:30:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390333/Un-policier-a-utilise-les-cameras-de-Flock-a-1-000-reprises-pour-surveiller-son-ex-femme-et-sa-fille-en-recourant-a-une-technologie-qualifiee-de-surveillance-de-masse-illegale-par-un-juge-federal/",
-   "title": "Un policier a utilisé les caméras de Flock à 1 000 reprises pour surveiller son ex-femme et sa fille, en recourant à une technologie qualifiée de « surveillance de masse illégale » par un juge fédéral",
-   "link": "https://securite.developpez.com/actu/390333/Un-policier-a-utilise-les-cameras-de-Flock-a-1-000-reprises-pour-surveiller-son-ex-femme-et-sa-fille-en-recourant-a-une-technologie-qualifiee-de-surveillance-de-masse-illegale-par-un-juge-federal/",
-   "summary": "Un policier a utilisé les caméras de Flock à 1 000 reprises pour surveiller son ex-femme et sa fille, en recourant à une technologie qualifiée de « surveillance de masse illégale » par un juge fédéral américain Un policier de Newport Beach…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T11:29:00Z"
-  },
-  {
-   "id": "https://hardware.developpez.com/actu/390334/Un-cable-diplomatique-redige-a-Taiwan-suggere-que-les-Etats-Unis-ont-ignore-les-avertissements-concernant-un-detournement-systemique-et-a-grande-echelle-de-puces-d-IA-Nvidia-vers-la-Chine/",
-   "title": "Un câble diplomatique rédigé à Taïwan suggère que les États-Unis ont ignoré les avertissements concernant un « détournement systémique et à grande échelle » de puces d'IA Nvidia vers la Chine",
-   "link": "https://hardware.developpez.com/actu/390334/Un-cable-diplomatique-redige-a-Taiwan-suggere-que-les-Etats-Unis-ont-ignore-les-avertissements-concernant-un-detournement-systemique-et-a-grande-echelle-de-puces-d-IA-Nvidia-vers-la-Chine/",
-   "summary": "Un câble diplomatique rédigé à Taïwan suggère que les États-Unis ont ignoré les avertissements concernant un « détournement systémique et à grande échelle » de puces d'IA Nvidia vers la Chine Un mémorandum de la diplomatie américaine…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T11:13:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317407",
-   "title": "Santa has a database... But how does it work?",
-   "link": "https://www.theregister.com/databases/2026/12/21/santa-has-a-database-but-how-does-it-work/5317407",
-   "summary": "El Reg recruits experts to answer every year's thorniest computer challenge: making the naughty-vs-nice list and getting presents under the right trees. For 2 billion children. In 1 day",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T10:34:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390330/L-IA-peut-elle-creer-un-jeu-comme-GTA-6-en-quelques-mois-comme-suggere-par-les-responsables-d-Epic-Games-L-experience-ArtCraft-offre-un-contre-exemple-concret-a-ces-affirmations/",
-   "title": "L'IA peut-elle créer un jeu comme GTA 6 en quelques mois comme suggéré par les responsables d'Epic Games ? L'expérience ArtCraft offre un contre-exemple concret à ces affirmations",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390330/L-IA-peut-elle-creer-un-jeu-comme-GTA-6-en-quelques-mois-comme-suggere-par-les-responsables-d-Epic-Games-L-experience-ArtCraft-offre-un-contre-exemple-concret-a-ces-affirmations/",
-   "summary": "L'IA peut-elle créer un jeu comme GTA 6 en quelques mois comme suggéré par les responsables d'Epic Games ? L'expérience ArtCraft offre un contre-exemple concret à ces affirmations Le projet ArtCraft se trouve toujours en phase alpha…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T09:28:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390327/Des-chercheurs-creent-un-LLM-qui-consomme-96-pourcent-d-energie-en-moins-soit-2-5-W-pour-100-mots-s-Ces-perfs-obtenues-via-une-approche-sans-multiplication-matricielle-dependent-d-une-architecture-materielle/",
-   "title": "Des chercheurs créent un LLM qui consomme 96 % d'énergie en moins, soit 2,5 W pour 100 mots / s. Ces perfs. obtenues via une approche sans multiplication matricielle dépendent d'une architecture matérielle",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390327/Des-chercheurs-creent-un-LLM-qui-consomme-96-pourcent-d-energie-en-moins-soit-2-5-W-pour-100-mots-s-Ces-perfs-obtenues-via-une-approche-sans-multiplication-matricielle-dependent-d-une-architecture-materielle/",
-   "summary": "Des chercheurs créent un LLM qui consomme 96 % d'énergie en moins, soit 2,5 W pour 100 mots / s. Ces perfs. obtenues via une approche sans multiplication matricielle dépendent d'une architecture matérielle Lesdits travaux sont ceux de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T09:07:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
@@ -465,16 +475,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-20T11:01:46Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-   "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-   "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-   "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-19T15:26:32Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43362",
