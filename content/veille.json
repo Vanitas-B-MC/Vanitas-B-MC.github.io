@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:26:37Z",
+ "updated": "2026-12-22T19:25:57Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "not well-formed (invalid token): line 7, column 22"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,226 @@
   }
  },
  "items": [
+  {
+   "id": "https://cloud-computing.developpez.com/actu/390420/-Si-une-communaute-dit-non-la-reponse-est-non-les-democrates-veulent-donner-aux-habitants-le-pouvoir-d-autoriser-ou-de-refuser-l-implantation-de-centres-de-donnees-d-IA-dans-leur-localite/",
+   "title": "« Si une communauté dit non, la réponse est non » : les démocrates veulent donner aux habitants le pouvoir d'autoriser ou de refuser l'implantation de centres de données d'IA dans leur localité",
+   "link": "https://cloud-computing.developpez.com/actu/390420/-Si-une-communaute-dit-non-la-reponse-est-non-les-democrates-veulent-donner-aux-habitants-le-pouvoir-d-autoriser-ou-de-refuser-l-implantation-de-centres-de-donnees-d-IA-dans-leur-localite/",
+   "summary": "« Si une communauté dit non, la réponse est non » : les démocrates veulent donner aux habitants le pouvoir d'autoriser ou de refuser l'implantation de centres de données d'IA dans leur localité L'essor rapide des centres de données…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T19:05:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+   "title": "German police investigate teen behind AI-built Prime Market drug platform",
+   "link": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+   "summary": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T18:50:58Z"
+  },
+  {
+   "id": "https://onlyoffice.developpez.com/actu/390410/ONLYOFFICE-presente-les-evolutions-des-API-et-la-mise-a-jour-de-l-application-Android-pour-la-suite-bureautique-en-ligne-ONLYOFFICE-Docs-10-0-5/",
+   "title": "ONLYOFFICE présente les évolutions des API et la mise à jour de l'application Android pour la suite bureautique en ligne ONLYOFFICE Docs 10.0.5",
+   "link": "https://onlyoffice.developpez.com/actu/390410/ONLYOFFICE-presente-les-evolutions-des-API-et-la-mise-a-jour-de-l-application-Android-pour-la-suite-bureautique-en-ligne-ONLYOFFICE-Docs-10-0-5/",
+   "summary": "ONLYOFFICE présente les évolutions des API et la mise à jour de l'application Android pour la suite bureautique en ligne ONLYOFFICE Docs 10.0.5 OnlyOffice Docs est une suite bureautique en ligne et un écosystème d'applications…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T17:49:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+   "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+   "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+   "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T17:42:41Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+   "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+   "link": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+   "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts even with multi-factor authentication (MFA)…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T17:31:20Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390411/Le-modele-multimodal-de-Meta-Muse-Glimmer-1-5-rivalise-avec-Qwen-et-execute-des-agents-de-programmation-IA-hors-ligne-sur-PC-Windows-et-MacBook-Pro-avec-un-simple-GPU-grand-public/",
+   "title": "Le modèle multimodal de Meta, Muse Glimmer 1.5, rivalise avec Qwen et exécute des agents de programmation IA hors ligne sur PC Windows et MacBook Pro avec un simple GPU grand public",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390411/Le-modele-multimodal-de-Meta-Muse-Glimmer-1-5-rivalise-avec-Qwen-et-execute-des-agents-de-programmation-IA-hors-ligne-sur-PC-Windows-et-MacBook-Pro-avec-un-simple-GPU-grand-public/",
+   "summary": "Le modèle multimodal de Meta, Muse Glimmer 1.5, rivalise avec Qwen et exécute des agents de programmation IA hors ligne sur PC Windows et MacBook Pro avec un simple GPU grand public Meta a lancé Muse Glimmer 1.5, un modèle d'IA de 30…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T17:15:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+   "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+   "link": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+   "summary": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T16:32:08Z"
+  },
+  {
+   "id": "https://github.blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+   "title": "What if your data analytics agent can learn in between requests?",
+   "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+   "summary": "This is a first step toward a self-improving analytics agent.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-22T16:00:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+   "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+   "link": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+   "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T15:36:47Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+   "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+   "link": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+   "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database. According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T14:53:38Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390405/La-version-25-4-de-MX-Linux-la-distribution-Linux-basee-sur-Debian-est-disponible-avec-des-noyaux-et-des-images-ISO-mis-a-jour-ainsi-que-des-ameliorations-apportees-au-programme-d-installation/",
+   "title": "La version 25.4 de MX Linux, la distribution Linux basée sur Debian, est disponible avec des noyaux et des images ISO mis à jour, ainsi que des améliorations apportées au programme d'installation",
+   "link": "https://linux.developpez.com/actu/390405/La-version-25-4-de-MX-Linux-la-distribution-Linux-basee-sur-Debian-est-disponible-avec-des-noyaux-et-des-images-ISO-mis-a-jour-ainsi-que-des-ameliorations-apportees-au-programme-d-installation/",
+   "summary": "La version 25.4 de MX Linux, la distribution Linux basée sur Debian, est disponible avec des noyaux et des images ISO mis à jour, ainsi que des améliorations apportées au programme d'installation Le projet MX Linux a annoncé la sortie MX…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:54:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/390404/Les-controles-a-l-exportation-americains-sont-ils-voues-a-l-echec-Le-temoignage-du-secretaire-au-Commerce-Howard-Lutnick-revele-comment-cette-strategie-s-est-effondree-sur-fond-de-scandale-Nvidia/",
+   "title": "Les contrôles à l'exportation américains sont-ils voués à l'échec ? Le témoignage du secrétaire au Commerce Howard Lutnick révèle comment cette stratégie s'est effondrée, sur fond de scandale Nvidia",
+   "link": "https://hardware.developpez.com/actu/390404/Les-controles-a-l-exportation-americains-sont-ils-voues-a-l-echec-Le-temoignage-du-secretaire-au-Commerce-Howard-Lutnick-revele-comment-cette-strategie-s-est-effondree-sur-fond-de-scandale-Nvidia/",
+   "summary": "Les contrôles à l'exportation américains sont-ils voués à l'échec ? Le témoignage du secrétaire au Commerce Howard Lutnick révèle comment cette stratégie s'est effondrée, sur fond de scandale Nvidia Les puces Nvidia sont considérées comme…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:39:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390378/Anthropic-lance-Claude-Opus-5-6-et-Sonnet-5-6-les-decrivant-comme-des-modeles-plus-performants-pour-le-codage-au-quotidien-et-le-travail-professionnel-mais-avec-l-introduction-de-nouvelles-restrictions/",
+   "title": "Anthropic lance Claude Opus 5.6 et Sonnet 5.6, les décrivant comme « des modèles plus performants pour le codage au quotidien et le travail professionnel », mais avec l'introduction de nouvelles restrictions",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390378/Anthropic-lance-Claude-Opus-5-6-et-Sonnet-5-6-les-decrivant-comme-des-modeles-plus-performants-pour-le-codage-au-quotidien-et-le-travail-professionnel-mais-avec-l-introduction-de-nouvelles-restrictions/",
+   "summary": "Anthropic a lancé Claude Opus 5.6 et Sonnet 5.6, les décrivant comme « des modèles plus performants pour le codage au quotidien et le travail professionnel », mais avec l'introduction de nouvelles restrictions Anthropic lance Claude Opus…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:22:00Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390377/Linux-7-4-est-disponible-avec-la-prise-en-charge-de-HDMI-2-1-pour-les-cartes-graphiques-AMD-et-certains-ordinateurs-portables-equipes-du-processeur-Snapdragon-X2-Elite/",
+   "title": "Linux 7.4 est disponible avec la prise en charge de HDMI 2.1 pour les cartes graphiques AMD et certains ordinateurs portables équipés du processeur Snapdragon X2 Elite",
+   "link": "https://linux.developpez.com/actu/390377/Linux-7-4-est-disponible-avec-la-prise-en-charge-de-HDMI-2-1-pour-les-cartes-graphiques-AMD-et-certains-ordinateurs-portables-equipes-du-processeur-Snapdragon-X2-Elite/",
+   "summary": "Linux 7.4 est disponible avec la prise en charge de HDMI 2.1 pour les cartes graphiques AMD et certains ordinateurs portables équipés du processeur Snapdragon X2 Elite Linus Torvalds a officiellement publié le noyau Linux 7.4, une mise à…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:20:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390380/Le-PDG-de-Microsoft-met-en-garde-contre-le-risque-que-l-IA-ne-devienne-un-fardeau-permanent-pour-les-entreprises-qui-se-defendent-contre-les-cyberattaques-en-les-obligeant-a-depenser-davantage/",
+   "title": "Le PDG de Microsoft met en garde contre le risque que l'IA ne devienne un « fardeau permanent » pour les entreprises qui se défendent contre les cyberattaques, en les obligeant à dépenser davantage",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390380/Le-PDG-de-Microsoft-met-en-garde-contre-le-risque-que-l-IA-ne-devienne-un-fardeau-permanent-pour-les-entreprises-qui-se-defendent-contre-les-cyberattaques-en-les-obligeant-a-depenser-davantage/",
+   "summary": "Le PDG de Microsoft met en garde contre le risque que l'IA ne devienne un « fardeau permanent » pour les entreprises qui se défendent contre les cyberattaques, en les obligeant à dépenser davantage Satya Nadella, PDG de Microsoft, qui a…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:19:00Z"
+  },
+  {
+   "id": "https://visualstudio.developpez.com/actu/390387/Microsoft-annonce-Visual-Studio-Code-1-151-avec-la-disponibilite-generale-des-environnements-GitHub-des-automatisations-en-arriere-plan-pour-les-agents-IA-et-la-prise-en-charge-d-Apple-Container/",
+   "title": "Microsoft annonce Visual Studio Code 1.151 avec la disponibilité générale des environnements GitHub, des automatisations en arrière-plan pour les agents IA et la prise en charge d'Apple Container",
+   "link": "https://visualstudio.developpez.com/actu/390387/Microsoft-annonce-Visual-Studio-Code-1-151-avec-la-disponibilite-generale-des-environnements-GitHub-des-automatisations-en-arriere-plan-pour-les-agents-IA-et-la-prise-en-charge-d-Apple-Container/",
+   "summary": "Microsoft annonce Visual Studio Code 1.151 avec la disponibilité générale des environnements GitHub, des automatisations en arrière-plan pour les agents IA et la prise en charge d'Apple Container Microsoft a publié Visual Studio Code…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:17:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390375/Les-cyberattaques-pourraient-paralyser-des-villes-entieres-met-en-garde-le-Premier-ministre-canadien-Mark-Carney-qui-exhorte-les-Canadiens-a-garder-sur-eux-de-l-argent-liquide-en-cas-d-urgence/",
+   "title": "Les cyberattaques pourraient paralyser des villes entières, met en garde le Premier ministre canadien Mark Carney, qui exhorte les Canadiens à garder sur eux de l'argent liquide en cas d'urgence",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390375/Les-cyberattaques-pourraient-paralyser-des-villes-entieres-met-en-garde-le-Premier-ministre-canadien-Mark-Carney-qui-exhorte-les-Canadiens-a-garder-sur-eux-de-l-argent-liquide-en-cas-d-urgence/",
+   "summary": "Les cyberattaques pourraient paralyser des villes entières, met en garde le Premier ministre canadien Mark Carney, qui exhorte les Canadiens à garder sur eux de l'argent liquide en cas d'urgence Les cyberattaques pourraient paralyser des…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T13:16:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+   "title": "Archetyp dark web marketplace admin gets nine years in prison",
+   "link": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+   "summary": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T12:17:34Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+   "link": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "summary": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T12:01:04Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+   "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+   "link": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+   "summary": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T12:00:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43411",
+   "title": "La genèse du 64 bits et de la chaîne de compilation moderne au sein de SliTaz",
+   "link": "https://linuxfr.org/news/la-genese-du-64-bits-et-de-la-chaine-de-compilation-moderne-au-sein-de-slitaz",
+   "summary": "Alors que SliTaz (NdM : une distribution linux ultralégère fournissant un environnement graphique) vient de sortir de sa version 5.1 après des années en rolling release (développement en continu), cette dépêche présente un retour sur…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T11:20:17Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+   "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+   "link": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+   "summary": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T11:11:31Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
    "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
@@ -57,18 +278,8 @@
    "published": "2026-12-22T09:30:00Z"
   },
   {
-   "id": "https://securite.developpez.com/actu/390379/Une-cyberattaque-devastatrice-a-permis-aux-pirates-de-derober-plus-de-100-millions-d-euros-a-la-banque-francaise-Credit-Mutuel-Arkea-le-parquet-de-Paris-juge-incertain-un-prejudice-initial-de-220-millions/",
-   "title": "Une cyberattaque dévastatrice a permis aux pirates de dérober plus de 100 millions d'euros à la banque française Crédit Mutuel Arkéa, le parquet de Paris juge incertain un préjudice initial de 220 millions",
-   "link": "https://securite.developpez.com/actu/390379/Une-cyberattaque-devastatrice-a-permis-aux-pirates-de-derober-plus-de-100-millions-d-euros-a-la-banque-francaise-Credit-Mutuel-Arkea-le-parquet-de-Paris-juge-incertain-un-prejudice-initial-de-220-millions/",
-   "summary": "Une cyberattaque dévastatrice a permis aux pirates de dérober plus de 100 millions d'euros à la banque française Crédit Mutuel Arkéa le parquet de Paris juge incertain un préjudice initial de 220 millions La banque française Crédit Mutuel…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T09:09:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
-   "title": "US charges ShinyHunters members of operating BreachForums hacker forum",
+   "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
    "link": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
    "summary": "The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum.",
    "source": "BleepingComputer",
@@ -117,26 +328,6 @@
    "published": "2026-12-22T07:33:08Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390373/L-IA-peut-eroder-la-capacite-de-reflexion-des-travailleurs-et-ecoliers-selon-une-mise-en-garde-d-Anthropic-basee-sur-une-evaluation-d-une-cinquantaine-de-developpeurs-soumis-a-des-tests-de-programmation/",
-   "title": "L'IA peut éroder la capacité de réflexion des travailleurs et écoliers, selon une mise en garde d'Anthropic basée sur une évaluation d'une cinquantaine de développeurs soumis à des tests de programmation",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390373/L-IA-peut-eroder-la-capacite-de-reflexion-des-travailleurs-et-ecoliers-selon-une-mise-en-garde-d-Anthropic-basee-sur-une-evaluation-d-une-cinquantaine-de-developpeurs-soumis-a-des-tests-de-programmation/",
-   "summary": "L'IA peut éroder la capacité de réflexion des travailleurs et écoliers, selon une mise en garde d'Anthropic Basée sur une évaluation d'une cinquantaine de développeurs soumis à des tests de programmation Ladite mise en garde est tirée…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T06:18:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390370/Mustafa-Suleyman-patron-de-Microsoft-AI-estime-que-les-suppressions-d-emplois-liees-a-l-IA-necessiteront-une-hausse-des-impots-et-une-redistribution-des-richesses-pour-eviter-de-creuser-les-inegalites/",
-   "title": "Mustafa Suleyman, patron de Microsoft AI, estime que les suppressions d'emplois liées à l'IA nécessiteront une hausse des impôts et une redistribution des richesses, pour éviter de creuser les inégalités",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390370/Mustafa-Suleyman-patron-de-Microsoft-AI-estime-que-les-suppressions-d-emplois-liees-a-l-IA-necessiteront-une-hausse-des-impots-et-une-redistribution-des-richesses-pour-eviter-de-creuser-les-inegalites/",
-   "summary": "Mustafa Suleyman, patron de Microsoft AI, estime que les suppressions d'emplois liées à l'IA nécessiteront une hausse des impôts et une redistribution des richesses pour éviter de creuser les inégalités Mustafa Suleyman, PDG de Microsoft…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T05:52:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
    "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
    "link": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
@@ -167,46 +358,6 @@
    "published": "2026-12-22T02:26:28Z"
   },
   {
-   "id": "https://typescript.developpez.com/actu/390357/Microsoft-annonce-la-disponibilite-de-TypeScript-7-1-avec-un-certain-nombre-d-ajouts-de-raffinements-et-d-ameliorations-de-performance-notamment-l-amelioration-des-fonctionnalites-de-l-API/",
-   "title": "Microsoft annonce la disponibilité de TypeScript 7.1, avec un certain nombre d'ajouts, de raffinements et d'améliorations de performance, notamment l'amélioration des fonctionnalités de l'API",
-   "link": "https://typescript.developpez.com/actu/390357/Microsoft-annonce-la-disponibilite-de-TypeScript-7-1-avec-un-certain-nombre-d-ajouts-de-raffinements-et-d-ameliorations-de-performance-notamment-l-amelioration-des-fonctionnalites-de-l-API/",
-   "summary": "Microsoft annonce la disponibilité de TypeScript 7.1, avec un certain nombre d'ajouts, de raffinements et d'améliorations de performance, notamment l'amélioration des fonctionnalités de l'API Microsoft annonce la disponibilité de la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T02:19:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390360/Le-Senat-americain-adopte-des-mesures-de-controle-des-exportations-de-puces-dans-le-sillage-du-scandale-Nvidia-ces-projets-de-loi-confereraient-le-pouvoir-de-reguler-les-exportations-de-puces-de-pointe/",
-   "title": "Le Sénat américain adopte des mesures de contrôle des exportations de puces dans le sillage du scandale Nvidia, ces projets de loi conféreraient le pouvoir de réguler les exportations de puces de pointe",
-   "link": "https://droit.developpez.com/actu/390360/Le-Senat-americain-adopte-des-mesures-de-controle-des-exportations-de-puces-dans-le-sillage-du-scandale-Nvidia-ces-projets-de-loi-confereraient-le-pouvoir-de-reguler-les-exportations-de-puces-de-pointe/",
-   "summary": "Le Sénat américain adopte des mesures de contrôle des exportations de puces dans le sillage du scandale Nvidia, ces projets de loi conféreraient le pouvoir de réguler les exportations de puces de pointe Le Sénat américain a approuvé une…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T02:09:00Z"
-  },
-  {
-   "id": "https://web.developpez.com/actu/390361/Google-Search-exige-desormais-une-connexion-pour-l-acces-aux-resultats-au-dela-de-la-page-3-sur-PC-limitant-les-utilisateurs-a-environ-30-resultats-par-requete-pour-lutter-contre-le-scraping-automatise/",
-   "title": "Google Search exige désormais une connexion pour l'accès aux résultats au-delà de la page 3 sur PC, limitant les utilisateurs à environ 30 résultats par requête, pour lutter contre le scraping automatisé",
-   "link": "https://web.developpez.com/actu/390361/Google-Search-exige-desormais-une-connexion-pour-l-acces-aux-resultats-au-dela-de-la-page-3-sur-PC-limitant-les-utilisateurs-a-environ-30-resultats-par-requete-pour-lutter-contre-le-scraping-automatise/",
-   "summary": "Google Search exige désormais une connexion pour l'accès aux résultats au-delà de la page 3 sur ordinateur, limitant les utilisateurs à environ 30 résultats par requête, pour lutter contre le scraping automatisé Google exige désormais que…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T02:08:00Z"
-  },
-  {
-   "id": "https://jeux.developpez.com/actu/390362/Le-moteur-de-jeux-video-Unity-est-disponible-en-version-6-7-et-prepare-l-arrivee-de-Unity-7/",
-   "title": "Le moteur de jeux vidéo Unity est disponible en version 6.7 et prépare l'arrivée de Unity 7",
-   "link": "https://jeux.developpez.com/actu/390362/Le-moteur-de-jeux-video-Unity-est-disponible-en-version-6-7-et-prepare-l-arrivee-de-Unity-7/",
-   "summary": "Le moteur de jeux vidéo Unity est disponible en version 6.7 Le moteur de jeux vidéo Unity est maintenant disponible en version 6.7. C'est une version disposant d'un support étendu (Long Term Support : deux ans de correction de bogues) et…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T01:03:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318089",
    "title": "Two more alleged ShinyHunters named while accusations fly of murder-for-hire plot against ex-Google threat hunter",
    "link": "https://www.theregister.com/security/2026/12/22/two-more-alleged-shinyhunters-named-while-accusations-fly-of-murder-for-hire-plot-against-ex-google-threat-hunter/5318089",
@@ -215,6 +366,46 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-22T00:02:45Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
+   "title": "Multiples vulnérabilités dans les produits Apple (22 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
+   "summary": "De multiples vulnérabilités ont été découvertes dans les produits Apple. Elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance et une atteinte à la confidentialité des données.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/",
+   "title": "Vulnérabilité dans les produits Carel (22 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/",
+   "summary": "Une vulnérabilité a été découverte dans les produits Carel. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1747/",
+   "title": "Vulnérabilité dans PingIdentity PingAM (22 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1747/",
+   "summary": "Une vulnérabilité a été découverte dans PingIdentity PingAM. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1749/",
+   "title": "Vulnérabilité dans les produits Vitejs (22 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1749/",
+   "summary": "Une vulnérabilité a été découverte dans les produits Vitejs. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
+   "lang": "fr",
+   "published": "2026-12-22T00:00:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
@@ -277,46 +468,6 @@
    "published": "2026-12-21T19:02:59Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-   "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
-   "link": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-   "summary": "Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T18:53:31Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
-   "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
-   "link": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
-   "summary": "A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members. They named the targets for the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T18:33:29Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
-   "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
-   "link": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
-   "summary": "A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, security researcher Gabriele Digregorio has shown. The attack begins…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T18:09:44Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-   "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
-   "link": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-   "summary": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint. The activity, observed by Russian security vendor Kaspersky…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T17:56:57Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317968",
    "title": "In sometimes-you-just-want-a-toaster-to-make-toast news, Microsoft adds calculator actions to Windows Search",
    "link": "https://www.theregister.com/os-platforms/2026/12/21/in-sometimes-you-just-want-a-toaster-to-make-toast-news-microsoft-adds-calculator-actions-to-windows-search/5317968",
@@ -337,16 +488,6 @@
    "published": "2026-12-21T17:30:16Z"
   },
   {
-   "id": "https://jeux.developpez.com/actu/390358/Intelligence-artificielle-Un-developpeur-independant-decide-de-quitter-l-industrie-du-jeu-video-suite-au-clonage-en-20-minutes-d-un-de-ses-titres-developpe-pendant-5-ans-et-a-sa-mise-en-ligne-gratuite/",
-   "title": "Intelligence artificielle : Un développeur indépendant décide de quitter l'industrie du jeu vidéo suite au clonage en 20 minutes d'un de ses titres développé pendant 5 ans et à sa mise en ligne gratuite",
-   "link": "https://jeux.developpez.com/actu/390358/Intelligence-artificielle-Un-developpeur-independant-decide-de-quitter-l-industrie-du-jeu-video-suite-au-clonage-en-20-minutes-d-un-de-ses-titres-developpe-pendant-5-ans-et-a-sa-mise-en-ligne-gratuite/",
-   "summary": "Intelligence artificielle : Un développeur indépendant décide de quitter l'industrie du jeu vidéo suite au clonage en 20 minutes d'un de ses titres développé pendant 5 ans et à sa mise en ligne gratuite Cinq années de dur labeur copiées en…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T17:06:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5317945",
    "title": "Chip industry raking in cash ... for now, thanks to AI. But the future looks uncertain",
    "link": "https://www.theregister.com/systems/2026/12/21/chip-industry-raking-in-cash-for-now-thanks-to-ai-but-the-future-looks-uncertain/5317945",
@@ -355,16 +496,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-21T16:31:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-   "title": "LastPass warns of new phishing attacks targeting master passwords",
-   "link": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
-   "summary": "LastPass is warning users about a phishing campaign that targets master passwords and multi-factor authentication (MFA) codes through messages posing as security notifications.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T16:01:21Z"
   },
   {
    "id": "https://www.theregister.com/a/5317236",
@@ -395,76 +526,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-21T15:39:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
-   "title": "Coinbase discloses vendor data breach exposing KYC verification info",
-   "link": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
-   "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T15:26:55Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
-   "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
-   "link": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
-   "summary": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T15:10:41Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
-   "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
-   "link": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
-   "summary": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose a lasting threat and how organizations can detect exposed…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T15:01:11Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-   "title": "Nestlé data breach exposed information of 1 million accounts",
-   "link": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-   "summary": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal information of more than 1 million accounts.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T12:56:24Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390324/Gemini-Helium-est-desormais-disponible-et-remplace-Gemini-4-Hydrogen-lance-il-y-a-un-mois-utilisant-plus-de-40-pourcent-de-jetons-de-sortie-en-moins-tout-en-reduisant-certains-couts-de-codage-jusqu-a-30-pourcent/",
-   "title": "Gemini Helium est désormais disponible et remplace Gemini 4 Hydrogen, lancé il y a un mois, utilisant plus de 40 % de jetons de sortie en moins tout en réduisant certains coûts de codage jusqu'à 30 %",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390324/Gemini-Helium-est-desormais-disponible-et-remplace-Gemini-4-Hydrogen-lance-il-y-a-un-mois-utilisant-plus-de-40-pourcent-de-jetons-de-sortie-en-moins-tout-en-reduisant-certains-couts-de-codage-jusqu-a-30-pourcent/",
-   "summary": "Gemini Helium est désormais disponible et remplace Gemini 4 Hydrogen, lancé il y a un mois, utilisant plus de 40 % de jetons de sortie en moins tout en réduisant certains coûts de codage jusqu'à 30 % Google a lancé Gemini Helium, un modèle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T11:42:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390319/Un-deuxieme-ingenieur-de-haut-niveau-de-Google-demissionne-et-lance-un-avertissement-inquietant-sur-un-Tchernobyl-de-l-IA-estimant-que-la-technologie-evolue-trop-vite/",
-   "title": "Un deuxième ingénieur de haut niveau de Google démissionne et lance un avertissement inquiétant sur un « Tchernobyl de l'IA », estimant que la technologie évolue « trop vite »",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390319/Un-deuxieme-ingenieur-de-haut-niveau-de-Google-demissionne-et-lance-un-avertissement-inquietant-sur-un-Tchernobyl-de-l-IA-estimant-que-la-technologie-evolue-trop-vite/",
-   "summary": "CATASTROPHE NUMÉRIQUE : un deuxième ingénieur de haut niveau de Google démissionne et lance un avertissement inquiétant sur un « Tchernobyl de l'IA », estimant que la technologie évolue « trop vite » Un autre chercheur de haut niveau…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-21T11:40:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-   "title": "European railway operator Eurostar discloses data breach",
-   "link": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-   "summary": "Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T11:38:02Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
@@ -597,46 +658,6 @@
    "published": "2026-12-17T00:00:00Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1744/",
-   "title": "Vulnérabilité dans Keycloak (17 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1744/",
-   "summary": "Une vulnérabilité a été découverte dans Keycloak. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-17T00:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1742/",
-   "title": "Multiples vulnérabilités dans les produits Cisco (17 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1742/",
-   "summary": "De multiples vulnérabilités ont été découvertes dans les produits Cisco. Elles permettent à un attaquant de provoquer un déni de service à distance et un contournement de la politique de sécurité.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-17T00:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1743/",
-   "title": "Multiples vulnérabilités dans PHP (17 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1743/",
-   "summary": "De multiples vulnérabilités ont été découvertes dans PHP. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, un déni de service à distance et une atteinte à la confidentialité des…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-17T00:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/",
-   "title": "Vulnérabilité dans Cisco ASA et FTD (17 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/",
-   "summary": "Le 16 décembre 2026, Cisco a publié un avis de sécurité concernant la vulnérabilité CVE-2026-131524. Celle-ci se trouve dans le serveur Web du VPN de Secure Firewall Adaptive Security Appliance (ASA) et de Secure Firewall Threat Defense…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-17T00:00:00Z"
-  },
-  {
    "id": "https://github.blog/how-to-use-evals-to-make-github-copilot-more-effective",
    "title": "How to use evals to make GitHub Copilot more effective",
    "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
@@ -687,16 +708,6 @@
    "published": "2026-12-15T10:34:54Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43389",
-   "title": "Réensauvager internet avec Framasoft - Podcasts Projets Libres",
-   "link": "https://linuxfr.org/news/reensauvager-internet-avec-framasoft-podcasts-projets-libres",
-   "summary": "Vous rêvez d'un autre internet, qui remette l'humain au cœur et loin des Big Tech ? Vous êtes prêts pour la nouvelle campagne de Framasoft, nommée Réensauvager internet ! Comment se sont passées les réflexions autour de cette campagne ?…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-14T12:02:22Z"
-  },
-  {
    "id": "https://github.blog/update-on-the-may-2026-github-security-incident",
    "title": "Update on the May 2026 GitHub security incident",
    "link": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
@@ -725,16 +736,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-09T18:29:37Z"
-  },
-  {
-   "id": "https://github.blog/2026-12-10-12-years-of-the-github-security-bug-bounty-program",
-   "title": "12 years of the GitHub Security Bug Bounty program",
-   "link": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
-   "summary": "2026 was a year of change for our bug bounty program. From our highest bounty ever to a restructured program built around the researchers we work with most, here's a look back at what we accomplished together.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-09T17:01:50Z"
   }
  ]
 }
