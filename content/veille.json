@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:25:57Z",
+ "updated": "2026-12-23T01:27:49Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "not well-formed (invalid token): line 7, column 22"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -37,6 +36,56 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.theregister.com/a/5318208",
+   "title": "If someone you love is freaking out about AI, have them read this article",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/22/if-someone-you-love-is-freaking-out-about-ai-have-them-read-this-article/5318208",
+   "summary": "Before you believe the most outlandish claims about AI, consider who's making them and why",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T22:48:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+   "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+   "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+   "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T22:32:06Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+   "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+   "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+   "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-22T21:25:12Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390422/La-societe-chinoise-Moonshot-AI-menace-les-geants-americains-de-l-IA-en-devoilant-un-nouveau-modele-d-IA-Kimi-K3-2-Flash-qui-allie-rapidite-et-cout-reduit/",
+   "title": "La société chinoise Moonshot AI menace les géants américains de l'IA en dévoilant un nouveau modèle d'IA, Kimi K3.2 Flash, qui allie rapidité et coût réduit",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390422/La-societe-chinoise-Moonshot-AI-menace-les-geants-americains-de-l-IA-en-devoilant-un-nouveau-modele-d-IA-Kimi-K3-2-Flash-qui-allie-rapidite-et-cout-reduit/",
+   "summary": "La société chinoise Moonshot AI menace les géants américains de l'IA en dévoilant un nouveau modèle d'IA abordable, le Kimi K3.2 Flash, qui allie rapidité et coût réduit Moonshot AI a récemment dévoilé Kimi K3.2 Flash, un nouveau modèle…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-22T19:44:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318211",
+   "title": "Congressional Christmas crackdown on Chinese chip sales may as well have been an empty box",
+   "link": "https://www.theregister.com/public-sector/2026/12/22/congressional-christmas-crackdown-on-chinese-chip-sales-may-as-well-have-been-an-empty-box/5318211",
+   "summary": "Most of the restrictions were already in force, and what remained were threats of action to be determined at a later date",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T19:20:23Z"
+  },
   {
    "id": "https://cloud-computing.developpez.com/actu/390420/-Si-une-communaute-dit-non-la-reponse-est-non-les-democrates-veulent-donner-aux-habitants-le-pouvoir-d-autoriser-ou-de-refuser-l-implantation-de-centres-de-donnees-d-IA-dans-leur-localite/",
    "title": "« Si une communauté dit non, la réponse est non » : les démocrates veulent donner aux habitants le pouvoir d'autoriser ou de refuser l'implantation de centres de données d'IA dans leur localité",
@@ -108,6 +157,26 @@
    "published": "2026-12-22T16:32:08Z"
   },
   {
+   "id": "https://www.theregister.com/a/5318157",
+   "title": "Microsoft summons the ghost of Windows XP to close out 2026",
+   "link": "https://www.theregister.com/os-platforms/2026/12/22/microsoft-summons-the-ghost-of-windows-xp-to-close-out-2026/5318157",
+   "summary": "Bliss, bloom ... or just boom, as far as Windows is concerned",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T16:05:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317244",
+   "title": "Memory-centric design helps AI data centers work smarter, not harder",
+   "link": "https://www.theregister.com/storage/2026/12/22/partner-content-memory-centric-design-helps-ai-data-centers-work-smarter-not-harder/5317244",
+   "summary": "PARTNER CONTENT: A new center of gravity",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T16:00:00Z"
+  },
+  {
    "id": "https://github.blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
    "title": "What if your data analytics agent can learn in between requests?",
    "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
@@ -128,6 +197,16 @@
    "published": "2026-12-22T15:36:47Z"
   },
   {
+   "id": "https://www.theregister.com/a/5318029",
+   "title": "Why and how The Register created new hardware benchmarks to test CPUs, laptops, and workstations for the AI age",
+   "link": "https://www.theregister.com/systems/2026/12/22/why-and-how-the-register-created-new-hardware-benchmarks-to-test-cpus-laptops-and-workstations-for-the-ai-age/5318029",
+   "summary": "Meet Rambler Bench",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T15:00:00Z"
+  },
+  {
    "id": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
    "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
    "link": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
@@ -136,6 +215,16 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-22T14:53:38Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318161",
+   "title": "Italy probes Google and Microsoft over moving subscription goalposts",
+   "link": "https://www.theregister.com/saas/2026/12/22/italy-probes-google-and-microsoft-over-moving-subscription-goalposts/5318161",
+   "summary": "Watchdog wonders whether punters are getting the AI and gaming goodies they paid for",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T14:16:13Z"
   },
   {
    "id": "https://linux.developpez.com/actu/390405/La-version-25-4-de-MX-Linux-la-distribution-Linux-basee-sur-Debian-est-disponible-avec-des-noyaux-et-des-images-ISO-mis-a-jour-ainsi-que-des-ameliorations-apportees-au-programme-d-installation/",
@@ -158,6 +247,16 @@
    "published": "2026-12-22T13:39:00Z"
   },
   {
+   "id": "https://www.theregister.com/a/5317982",
+   "title": "AI layoffs could deprive the UK of enough tax to pay all the bills",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/22/ai-layoffs-could-deprive-the-uk-of-enough-tax-to-pay-all-the-bills/5317982",
+   "summary": "Britain's reliance on taxing wages for revenue could backfire if enough workers get replaced by AI in future",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T13:30:00Z"
+  },
+  {
    "id": "https://intelligence-artificielle.developpez.com/actu/390378/Anthropic-lance-Claude-Opus-5-6-et-Sonnet-5-6-les-decrivant-comme-des-modeles-plus-performants-pour-le-codage-au-quotidien-et-le-travail-professionnel-mais-avec-l-introduction-de-nouvelles-restrictions/",
    "title": "Anthropic lance Claude Opus 5.6 et Sonnet 5.6, les décrivant comme « des modèles plus performants pour le codage au quotidien et le travail professionnel », mais avec l'introduction de nouvelles restrictions",
    "link": "https://intelligence-artificielle.developpez.com/actu/390378/Anthropic-lance-Claude-Opus-5-6-et-Sonnet-5-6-les-decrivant-comme-des-modeles-plus-performants-pour-le-codage-au-quotidien-et-le-travail-professionnel-mais-avec-l-introduction-de-nouvelles-restrictions/",
@@ -166,6 +265,16 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-22T13:22:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318141",
+   "title": "ISS has cooling loop issues, 'nauts reconfigure jumper cables to shift thermal load",
+   "link": "https://www.theregister.com/science/2026/12/22/iss-has-cooling-loop-issues-nauts-reconfigure-jumper-cables-to-shift-thermal-load/5318141",
+   "summary": "The space station might get extended to 2032, and, oh dear, the cooling system has broken down again",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T13:21:56Z"
   },
   {
    "id": "https://linux.developpez.com/actu/390377/Linux-7-4-est-disponible-avec-la-prise-en-charge-de-HDMI-2-1-pour-les-cartes-graphiques-AMD-et-certains-ordinateurs-portables-equipes-du-processeur-Snapdragon-X2-Elite/",
@@ -198,14 +307,24 @@
    "published": "2026-12-22T13:17:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390375/Les-cyberattaques-pourraient-paralyser-des-villes-entieres-met-en-garde-le-Premier-ministre-canadien-Mark-Carney-qui-exhorte-les-Canadiens-a-garder-sur-eux-de-l-argent-liquide-en-cas-d-urgence/",
-   "title": "Les cyberattaques pourraient paralyser des villes entières, met en garde le Premier ministre canadien Mark Carney, qui exhorte les Canadiens à garder sur eux de l'argent liquide en cas d'urgence",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390375/Les-cyberattaques-pourraient-paralyser-des-villes-entieres-met-en-garde-le-Premier-ministre-canadien-Mark-Carney-qui-exhorte-les-Canadiens-a-garder-sur-eux-de-l-argent-liquide-en-cas-d-urgence/",
-   "summary": "Les cyberattaques pourraient paralyser des villes entières, met en garde le Premier ministre canadien Mark Carney, qui exhorte les Canadiens à garder sur eux de l'argent liquide en cas d'urgence Les cyberattaques pourraient paralyser des…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T13:16:00Z"
+   "id": "https://www.theregister.com/a/5317960",
+   "title": "UK tax collector gambled on delaying 6-year-old patch – and lost 8.5M customer records",
+   "link": "https://www.theregister.com/public-sector/2026/12/22/uk-tax-collector-gambled-on-delaying-6-year-old-patch-and-lost-85m-customer-records/5317960",
+   "summary": "Why? Warning: You'll groan. Department was mid-migration so it thought it should JUST WAIT FOR THE NEW SYSTEM",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T12:32:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318126",
+   "title": "Apple wraps up another iPhone zero-day just in time for Christmas",
+   "link": "https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126",
+   "summary": "OpenAI and Citizen Lab credited with uncovering suspected in-the-wild exploit, but no sign of a fix for publicly disclosed sandbox escape",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-22T12:18:08Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
@@ -268,16 +387,6 @@
    "published": "2026-12-22T10:05:05Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317636",
-   "title": "Zero coal in prod: Nine nines SLA uptime for Santa",
-   "link": "https://www.theregister.com/databases/2026/12/22/zero-coal-in-prod-nine-nines-sla-uptime-for-santa/5317636",
-   "summary": "The next in our series of festive database solutions for Christmas present delivery",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T09:30:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
    "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
    "link": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
@@ -286,16 +395,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-22T09:01:11Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317749",
-   "title": "The missing middle of AI infrastructure",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/22/partner-content-the-missing-middle-of-ai-infrastructure/5317749",
-   "summary": "PARTNER CONTENT: Enterprises have reasons to bring inference in-house. Finding somewhere to run it - and someone to look after it - is another matter.",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T09:00:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
@@ -358,16 +457,6 @@
    "published": "2026-12-22T02:26:28Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318089",
-   "title": "Two more alleged ShinyHunters named while accusations fly of murder-for-hire plot against ex-Google threat hunter",
-   "link": "https://www.theregister.com/security/2026/12/22/two-more-alleged-shinyhunters-named-while-accusations-fly-of-murder-for-hire-plot-against-ex-google-threat-hunter/5318089",
-   "summary": "All of those 'we don't hurt people' claims seem a little suspect",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T00:02:45Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
    "title": "Multiples vulnérabilités dans les produits Apple (22 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
@@ -418,66 +507,6 @@
    "published": "2026-12-21T23:00:16Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318058",
-   "title": "Anthropic's AI-first language rattles suspicious programmers",
-   "link": "https://www.theregister.com/devops/2026/12/21/anthropics-ai-first-language-rattles-suspicious-programmers/5318058",
-   "summary": "Rattle aims to cut down on bugs with contracts, but haters gonna hate",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T22:07:38Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318047",
-   "title": "GPT-6.2 Cyber is really good at make-me-root exploit chains",
-   "link": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047",
-   "summary": "The model is the problem and the solution",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T21:18:51Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-   "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-   "link": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-   "summary": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a virtual world for a group wedding.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T21:02:55Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318017",
-   "title": "OpenAI dangles experimental models in front of ROI-thirsty enterprises",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/21/openai-dangles-experimental-models-in-front-of-roi-thirsty-enterprises/5318017",
-   "summary": "Altman and crew claim GPT-Ada delivers big gains for chip design, layout, GPU optimization, robotics and more",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T19:22:25Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-   "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-   "link": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-   "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-21T19:02:59Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317968",
-   "title": "In sometimes-you-just-want-a-toaster-to-make-toast news, Microsoft adds calculator actions to Windows Search",
-   "link": "https://www.theregister.com/os-platforms/2026/12/21/in-sometimes-you-just-want-a-toaster-to-make-toast-news-microsoft-adds-calculator-actions-to-windows-search/5317968",
-   "summary": "Microsoft's experimental Search can now calculate, convert units, launch VPNs, and more",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T17:33:00Z"
-  },
-  {
    "id": "https://github.blog/highlights-from-git-2-98",
    "title": "Highlights from Git 2.98",
    "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
@@ -488,26 +517,6 @@
    "published": "2026-12-21T17:30:16Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317945",
-   "title": "Chip industry raking in cash ... for now, thanks to AI. But the future looks uncertain",
-   "link": "https://www.theregister.com/systems/2026/12/21/chip-industry-raking-in-cash-for-now-thanks-to-ai-but-the-future-looks-uncertain/5317945",
-   "summary": "AI silicon delivers 81% revenue growth, but tighter US export controls and falling consumer demand lie ahead",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T16:31:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317236",
-   "title": "Why longer lifecycles, not bigger budgets, are the answer to rising infrastructure hardware costs",
-   "link": "https://www.theregister.com/storage/2026/12/21/sponsored-why-longer-lifecycles-not-bigger-budgets-are-the-answer-to-rising-infrastructure-hardware-costs/5317236",
-   "summary": "SPONSORED FEATURE: The era of all-in-one suites and ‘cloud-first’ mandates is passing. Enterprises are decoupling storage arrays to regain flexibility and cost control, says Nutanix.",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T16:00:00Z"
-  },
-  {
    "id": "https://github.blog/these-are-the-copilot-skills-github-employees-use-every-day",
    "title": "These are the Copilot skills GitHub employees use every day",
    "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
@@ -516,16 +525,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-21T16:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317933",
-   "title": "Failed December update install? Microsoft suggests the nuclear option: reinstall Windows",
-   "link": "https://www.theregister.com/os-platforms/2026/12/21/failed-december-update-install-microsoft-suggests-the-nuclear-option-reinstall-windows/5317933",
-   "summary": "The last resort if all else fails to cure your 99% hang. Sounds familiar...",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-21T15:39:00Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
