@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:32:53Z",
+ "updated": "2026-12-24T10:37:22Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,9 +37,129 @@
  },
  "items": [
   {
-   "id": "https://jetbrains.developpez.com/actu/390461/JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
-   "title": "JetBrains annonce un nouveau plugin Neovim qui offre une prise en charge de Java et Kotlin, notamment les fonctionnalités intelligentes de l'EDI JetBrains IntelliJ IDEA",
-   "link": "https://jetbrains.developpez.com/actu/390461/JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
+   "id": "https://www.theregister.com/a/5317675",
+   "title": "Exponential Moving Average: Naughty-or-nice behavioral smoothing for optimizing sleigh deliveries",
+   "link": "https://www.theregister.com/databases/2026/12/24/exponential-moving-average-naughty-or-nice-behavioral-smoothing-for-optimizing-sleigh-deliveries/5317675",
+   "summary": "The next in our series of festive database solutions for Christmas present delivery",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T10:28:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317844",
+   "title": "The AI-pilled are freaking out about recursive self-improvement, but you shouldn't",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/24/what-is-recursive-self-improvement-rsi/5317844",
+   "summary": "Is RSI 'recursive self-improvement' or 'repeated self-serving incitement'?",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T10:03:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43416",
+   "title": "Au cœur de l'April - « Libre à vous ! » du 15 décembre 2026 - Podcasts et références",
+   "link": "https://linuxfr.org/news/au-coeur-de-l-april-libre-a-vous-du-15-decembre-2026-podcasts-et-references",
+   "summary": "293ème émission Libre à vous ! de l’April. Podcast et programme : sujet principal : Au cœur de l’April : des personnes actives au sein de l’association présentent leurs actions et font découvrir l’envers du décor. Avec Antoine Bardelli…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T09:55:11Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+   "title": "MongoDB warns of critical flaw enabling admin password resets",
+   "link": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+   "summary": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T09:49:51Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317345",
+   "title": "HPE digs not-so-secret escape tunnel for VMware inmates",
+   "link": "https://www.theregister.com/virtualization/2026/12/24/hpe-digs-not-so-secret-escape-tunnel-for-vmware-inmates/5317345",
+   "summary": "Once a side project for peripheral workloads, VME now has 1.8 million cores and a taste for the main course",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T09:30:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+   "link": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "summary": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T09:24:19Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+   "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+   "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+   "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T09:24:16Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390484/Sam-Altman-amenage-une-immense-propriete-d-environ-30-millions-de-dollars-incluant-un-possible-bunker-apocalyptique-ce-qui-souleve-des-questions-inquietantes-sur-les-risques-lies-a-l-IA/",
+   "title": "Sam Altman aménage une immense propriété d'environ 30 millions de dollars incluant un possible bunker apocalyptique, ce qui soulève des questions inquiétantes sur les risques liés à l'IA",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390484/Sam-Altman-amenage-une-immense-propriete-d-environ-30-millions-de-dollars-incluant-un-possible-bunker-apocalyptique-ce-qui-souleve-des-questions-inquietantes-sur-les-risques-lies-a-l-IA/",
+   "summary": "Sam Altman aménage une immense propriété d'environ 30 millions de dollars incluant un possible bunker apocalyptique, ce qui soulève des questions inquiétantes sur les risques liés à l'IA Des travaux de construction en cours sur la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T08:55:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390481/Sans-aucune-intervention-humaine-Alpha-School-promet-de-dynamiser-l-education-des-enfants-grace-a-l-IA-Mais-certains-observateurs-expriment-des-craintes-de-voir-les-apprenants-plonges-dans-un-cercle-vicieux/",
+   "title": "Sans aucune intervention humaine, Alpha School promet de dynamiser l'éducation des enfants grâce à l'IA. Mais certains observateurs expriment des craintes de voir les apprenants plongés dans un cercle vicieux",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390481/Sans-aucune-intervention-humaine-Alpha-School-promet-de-dynamiser-l-education-des-enfants-grace-a-l-IA-Mais-certains-observateurs-expriment-des-craintes-de-voir-les-apprenants-plonges-dans-un-cercle-vicieux/",
+   "summary": "Sans aucune intervention humaine, Alpha School promet de dynamiser l'éducation des enfants grâce à l'IA. Mais certains observateurs expriment des craintes de voir les apprenants plongés dans un cercle vicieux Le projet se nomme Alpha…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T07:06:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+   "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+   "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+   "summary": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T06:32:03Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+   "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T05:48:28Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390476/Les-tarifs-abordables-de-DeepSeek-poussent-Anthropic-a-intensifier-son-lobbying-pour-une-reglementation-stricte-des-modeles-d-IA-a-poids-ouverts-afin-de-consolider-sa-position-et-proteger-ses-revenus/",
+   "title": "Les tarifs abordables de DeepSeek poussent Anthropic à intensifier son lobbying pour une réglementation stricte des modèles d'IA à poids ouverts, afin de consolider sa position et protéger ses revenus",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390476/Les-tarifs-abordables-de-DeepSeek-poussent-Anthropic-a-intensifier-son-lobbying-pour-une-reglementation-stricte-des-modeles-d-IA-a-poids-ouverts-afin-de-consolider-sa-position-et-proteger-ses-revenus/",
+   "summary": "Les tarifs abordables de DeepSeek poussent Anthropic à intensifier son lobbying pour une réglementation stricte des modèles d'IA à poids ouverts afin de consolider sa position et protéger ses revenus Face à la concurrence des modèles…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T01:41:00Z"
+  },
+  {
+   "id": "https://jetbrains.developpez.com/actu/390461/Un-cadeau-de-Noel-avant-l-heure-JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
+   "title": "Un cadeau de Noël avant l'heure : JetBrains annonce un nouveau plugin Neovim qui offre une prise en charge de Java et Kotlin, notamment les fonctionnalités intelligentes de l'EDI JetBrains IntelliJ IDEA",
+   "link": "https://jetbrains.developpez.com/actu/390461/Un-cadeau-de-Noel-avant-l-heure-JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
    "summary": "JetBrains annonce un nouveau plugin Neovim qui offre une prise en charge de Java et Kotlin, notamment les fonctionnalités intelligentes de l'EDI JetBrains IntelliJ IDEA JetBrains est une société internationale spécialisée dans le…",
    "source": "Developpez.com",
    "category": "Développement",
@@ -237,16 +357,6 @@
    "published": "2026-12-23T13:54:39Z"
   },
   {
-   "id": "https://onlyoffice.developpez.com/actu/390414/ONLYOFFICE-annonce-un-nouveau-plugin-Refine-pour-verifier-la-grammaire-dans-la-suite-bureautique-ONLYOFFICE-Desktop-Editors/",
-   "title": "ONLYOFFICE annonce un nouveau plugin Refine pour vérifier la grammaire dans la suite bureautique ONLYOFFICE Desktop Editors",
-   "link": "https://onlyoffice.developpez.com/actu/390414/ONLYOFFICE-annonce-un-nouveau-plugin-Refine-pour-verifier-la-grammaire-dans-la-suite-bureautique-ONLYOFFICE-Desktop-Editors/",
-   "summary": "ONLYOFFICE annonce un nouveau plugin Refine pour vérifier la grammaire dans la suite bureautique ONLYOFFICE Desktop Editors ONLYOFFICE est une suite bureautique open source conçue pour les développeurs qui ont besoin de fonctionnalités…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:30:00Z"
-  },
-  {
    "id": "https://web.developpez.com/actu/390430/La-nouvelle-extension-de-navigateur-de-l-EFF-Just-the-Links-reduit-Google-et-Bing-a-uniquement-les-liens-une-astuce-qui-supprime-les-resumes-generes-par-l-IA-tout-en-conservant-les-outils-utiles/",
    "title": "La nouvelle extension de navigateur de l'EFF, « Just the Links », réduit Google et Bing à uniquement les liens : une astuce qui supprime les résumés générés par l'IA tout en conservant les outils utiles",
    "link": "https://web.developpez.com/actu/390430/La-nouvelle-extension-de-navigateur-de-l-EFF-Just-the-Links-reduit-Google-et-Bing-a-uniquement-les-liens-une-astuce-qui-supprime-les-resumes-generes-par-l-IA-tout-en-conservant-les-outils-utiles/",
@@ -277,26 +387,6 @@
    "published": "2026-12-23T13:22:00Z"
   },
   {
-   "id": "https://alm.developpez.com/actu/390428/Git-2-98-ameliore-les-operations-de-push-et-de-fetch-pour-les-depots-volumineux-grace-a-une-verification-incrementielle-de-la-connectivite-facultative-en-amont-de-Git-3-0/",
-   "title": "Git 2.98 améliore les opérations de push et de fetch pour les dépôts volumineux grâce à une vérification incrémentielle de la connectivité facultative, en amont de Git 3.0",
-   "link": "https://alm.developpez.com/actu/390428/Git-2-98-ameliore-les-operations-de-push-et-de-fetch-pour-les-depots-volumineux-grace-a-une-verification-incrementielle-de-la-connectivite-facultative-en-amont-de-Git-3-0/",
-   "summary": "Git 2.98 améliore les opérations de push et de fetch pour les dépôts volumineux grâce à une vérification incrémentielle de la connectivité facultative, en amont de Git 3.0 Git 2.98 ajoute une vérification incrémentielle de la connectivité…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:20:00Z"
-  },
-  {
-   "id": "https://linux.developpez.com/actu/390438/Mozilla-lance-un-script-universel-permettant-d-installer-le-navigateur-web-Firefox-sur-n-importe-quelle-distribution-Linux/",
-   "title": "Mozilla lance un script universel permettant d'installer le navigateur web Firefox sur n'importe quelle distribution Linux",
-   "link": "https://linux.developpez.com/actu/390438/Mozilla-lance-un-script-universel-permettant-d-installer-le-navigateur-web-Firefox-sur-n-importe-quelle-distribution-Linux/",
-   "summary": "Mozilla lance un script universel permettant d'installer le navigateur web Firefox sur n'importe quelle distribution Linux Mozilla a lancé un programme d'installation d'une seule ligne destiné à simplifier l'installation de Firefox sur les…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:19:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5311224",
    "title": "Former Acorn bigwig on taking the BBC Micro to market",
    "link": "https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224",
@@ -315,46 +405,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T12:56:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
-   "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
-   "link": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
-   "summary": "The Linux kernel project announced 548 CVEs in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a 14-year-old flaw in the TUN network driver that allows an unprivileged local user to read kernel…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T12:16:48Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
-   "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
-   "link": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
-   "summary": "Credentials exposed in last week's breach of Redis's development systems have been used to gain unauthorized access, the company said yesterday. It has restricted the access it found, is still seeing attempts to use the exposed…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T12:09:21Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html",
-   "title": "Why Helpdesk Verification Has to Work Both Ways",
-   "link": "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html",
-   "summary": "A Teams message arrives from \"IT Service Desk.\" Teams marks the sender as external, but the request sounds routine. There's a problem with the employee's mailbox, and IT needs a quick remote session to fix it. Could they open Quick Assist…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T11:43:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
-   "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
-   "link": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
-   "summary": "A cluster of nine news sites in the U.A.E., Turkey, Argentina, Venezuela, Nigeria, and Georgia has been observed serving the Coruna and DarkSword exploit chains. This includes the website of Khaleej Times (\"khaleejtimes[.]com\"), one of the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T11:41:17Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
@@ -425,46 +475,6 @@
    "category": "Cybersécurité",
    "lang": "fr",
    "published": "2026-12-23T00:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318208",
-   "title": "If someone you love is freaking out about AI, have them read this article",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/22/if-someone-you-love-is-freaking-out-about-ai-have-them-read-this-article/5318208",
-   "summary": "Before you believe the most outlandish claims about AI, consider who's making them and why",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T22:48:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-   "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-   "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-   "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-22T22:32:06Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318211",
-   "title": "Congressional Christmas crackdown on Chinese chip sales may as well have been an empty box",
-   "link": "https://www.theregister.com/public-sector/2026/12/22/congressional-christmas-crackdown-on-chinese-chip-sales-may-as-well-have-been-an-empty-box/5318211",
-   "summary": "Most of the restrictions were already in force, and what remained were threats of action to be determined at a later date",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T19:20:23Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318157",
-   "title": "Microsoft summons the ghost of Windows XP to close out 2026",
-   "link": "https://www.theregister.com/os-platforms/2026/12/22/microsoft-summons-the-ghost-of-windows-xp-to-close-out-2026/5318157",
-   "summary": "Bliss, bloom ... or just boom, as far as Windows is concerned",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T16:05:00Z"
   },
   {
    "id": "https://github.blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
@@ -685,16 +695,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-16T15:52:23Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43353",
-   "title": "🏆 Meilleures contributions LinuxFr.org : les primées de novembre 2026",
-   "link": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-de-novembre-2026",
-   "summary": "Nous continuons sur notre lancée de récompenser celles et ceux qui chaque mois contribuent au site LinuxFr.org (dépêches, commentaires, logo, journaux, correctifs, etc.). Vous n’êtes pas sans risquer de gagner un livre des éditions…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T17:52:38Z"
   },
   {
    "id": "https://github.blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
