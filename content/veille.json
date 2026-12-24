@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:06:04Z",
+ "updated": "2026-12-24T01:32:53Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,96 @@
  },
  "items": [
   {
+   "id": "https://jetbrains.developpez.com/actu/390461/JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
+   "title": "JetBrains annonce un nouveau plugin Neovim qui offre une prise en charge de Java et Kotlin, notamment les fonctionnalités intelligentes de l'EDI JetBrains IntelliJ IDEA",
+   "link": "https://jetbrains.developpez.com/actu/390461/JetBrains-annonce-un-nouveau-plugin-Neovim-qui-offre-une-prise-en-charge-de-Java-et-Kotlin-notamment-les-fonctionnalites-intelligentes-de-l-EDI-JetBrains-IntelliJ-IDEA/",
+   "summary": "JetBrains annonce un nouveau plugin Neovim qui offre une prise en charge de Java et Kotlin, notamment les fonctionnalités intelligentes de l'EDI JetBrains IntelliJ IDEA JetBrains est une société internationale spécialisée dans le…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T00:47:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390462/L-EFF-demande-a-Google-de-permettre-a-tous-les-utilisateurs-de-desactiver-l-IA-dans-son-moteur-de-recherche-Google-ne-vous-limitez-pas-aux-etablissements-scolaires-Donnez-a-chacun-le-choix/",
+   "title": "L'EFF demande à Google de permettre à tous les utilisateurs de désactiver l'IA dans son moteur de recherche : « Google, ne vous limitez pas aux établissements scolaires. Donnez à chacun le choix »",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390462/L-EFF-demande-a-Google-de-permettre-a-tous-les-utilisateurs-de-desactiver-l-IA-dans-son-moteur-de-recherche-Google-ne-vous-limitez-pas-aux-etablissements-scolaires-Donnez-a-chacun-le-choix/",
+   "summary": "L'EFF demande à Google de permettre à tous les utilisateurs de désactiver l'IA dans son moteur de recherche : « Google, ne vous limitez pas aux établissements scolaires. Donnez à chacun le choix » L'Electronic Frontier Foundation (EFF)…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-24T00:43:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318331",
+   "title": "Developers share 3 ways to keep your AI agents from going rogue",
+   "link": "https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331",
+   "summary": "QCon AI New York: Engineers from LinkedIn, DoorDash, and Honeycomb.io share their playbooks for keeping bots on target. Perhaps OpenAI should have taken notes",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-23T22:18:13Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+   "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+   "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+   "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-23T20:56:29Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390464/Une-faille-vieille-de-8-ans-dans-le-noyau-Linux-permet-aux-pirates-d-obtenir-un-acces-root-La-vulnerabilite-d-elevation-locale-de-privileges-remonte-a-2018-et-affecte-la-plupart-des-distributions-majeures/",
+   "title": "Une faille vieille de 8 ans dans le noyau Linux permet aux pirates d'obtenir un accès root. La vulnérabilité d'élévation locale de privilèges remonte à 2018 et affecte la plupart des distributions majeures",
+   "link": "https://linux.developpez.com/actu/390464/Une-faille-vieille-de-8-ans-dans-le-noyau-Linux-permet-aux-pirates-d-obtenir-un-acces-root-La-vulnerabilite-d-elevation-locale-de-privileges-remonte-a-2018-et-affecte-la-plupart-des-distributions-majeures/",
+   "summary": "Une faille vieille de 8 ans dans le noyau Linux permet aux pirates d'obtenir un accès root. La vulnérabilité d'élévation locale de privilèges remonte à 2018 et affecte la plupart des distributions majeures Cette faille Linux vieille de 8…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-23T20:36:00Z"
+  },
+  {
+   "id": "https://crypto.developpez.com/actu/390463/Une-enquete-a-utilise-l-IA-pour-identifier-des-portefeuilles-de-cryptomonnaies-suspects-ayant-transfere-des-centaines-de-millions-a-Trump-et-a-ses-fils-revelant-de-potentiels-conflits-d-interets-majeurs/",
+   "title": "Une enquête a utilisé l'IA pour identifier des portefeuilles de cryptomonnaies suspects ayant transféré des centaines de millions à Trump et à ses fils, révélant de potentiels conflits d'intérêts majeurs",
+   "link": "https://crypto.developpez.com/actu/390463/Une-enquete-a-utilise-l-IA-pour-identifier-des-portefeuilles-de-cryptomonnaies-suspects-ayant-transfere-des-centaines-de-millions-a-Trump-et-a-ses-fils-revelant-de-potentiels-conflits-d-interets-majeurs/",
+   "summary": "Une enquête a utilisé l'IA pour identifier des portefeuilles de cryptomonnaies suspects ayant transféré des centaines de millions à Trump et à ses fils révélant de potentiels conflits d'intérêts majeurs Une enquête a révélé que les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-23T20:34:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+   "title": "Australian agencies pause online services over holidays to thwart hackers",
+   "link": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+   "summary": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-23T20:19:22Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+   "link": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-23T19:36:16Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43414",
+   "title": "SliTaz 5.1 : le retour d'une version stable, bureau complet en moins de 100 Mo",
+   "link": "https://linuxfr.org/news/slitaz-5-1-le-retour-d-une-version-stable-bureau-complet-en-moins-de-100-mo",
+   "summary": "SliTaz GNU/Linux, la petite distribution qui tourne entièrement en RAM, publie SliTaz 5.1, sa première version stable depuis des années, en x86_64 et en i486. L'ISO de bureau pèse 88,7 Mo en x86_64 (BIOS et UEFI) et 62,3 Mo en i486. Au…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-23T19:20:05Z"
+  },
+  {
    "id": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
    "title": "W3C resets all account passwords after hackers breach its systems",
    "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
@@ -45,6 +135,16 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T18:33:14Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318310",
+   "title": "Nvidia appoints interim crisis team for the next time something goes Huang",
+   "link": "https://www.theregister.com/systems/2026/12/23/nvidia-appoints-interim-crisis-team-for-the-next-time-something-goes-huang/5318310",
+   "summary": "If he is ever 'hit by a bus' or perhaps finds himself in hot water with Congress, the aim is to keep the chipmaker running",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-23T18:29:19Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
@@ -197,36 +297,6 @@
    "published": "2026-12-23T13:19:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390445/L-IA-a-t-elle-un-impact-sur-le-marche-du-travail-De-plus-en-plus-d-elements-tendent-a-le-confirmer-pour-ce-qui-est-du-developpement-de-logiciels-ou-l-on-migre-vers-la-delegation-d-execution-a-des-agents-d-IA/",
-   "title": "L'IA a-t-elle un impact sur le marché du travail ? De plus en plus d'éléments tendent à le confirmer pour ce qui est du développement de logiciels où l'on migre vers la délégation d'exécution à des agents d'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390445/L-IA-a-t-elle-un-impact-sur-le-marche-du-travail-De-plus-en-plus-d-elements-tendent-a-le-confirmer-pour-ce-qui-est-du-developpement-de-logiciels-ou-l-on-migre-vers-la-delegation-d-execution-a-des-agents-d-IA/",
-   "summary": "L'IA a-t-elle un impact sur le marché du travail ? De plus en plus d'éléments tendent à le confirmer pour ce qui est du développement de logiciels où l'on migre vers la délégation d'exécution à des agents d'IA C'est l'une des questions en…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:18:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390427/Amazon-met-fin-a-l-interdiction-des-agents-d-achat-bases-sur-l-IA-tiers-grace-a-un-accord-avec-Instinct-renversant-sa-politique-de-longue-date-qui-leur-interdisait-l-acces-a-son-site/",
-   "title": "Amazon met fin à l'interdiction des agents d'achat basés sur l'IA tiers grâce à un accord avec Instinct, renversant sa politique de longue date qui leur interdisait l'accès à son site",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390427/Amazon-met-fin-a-l-interdiction-des-agents-d-achat-bases-sur-l-IA-tiers-grace-a-un-accord-avec-Instinct-renversant-sa-politique-de-longue-date-qui-leur-interdisait-l-acces-a-son-site/",
-   "summary": "Amazon met fin à l'interdiction des agents d'achat basés sur l'IA tiers grâce à un accord avec Instinct, renversant sa politique de longue date qui leur interdisait l'accès à son site Amazon a ouvert sa boutique à l'assistant IA d'Instinct…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:18:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390435/25-000-infirmieres-de-Californie-sont-en-greve-pour-protester-contre-l-utilisation-de-l-IA-reclamant-des-garanties-contractuelles-contre-ce-que-leur-syndicat-qualifie-d-utilisation-dangereuse-de-l-IA/",
-   "title": "25 000 infirmières de Californie sont en grève pour protester contre l'utilisation de l'IA, réclamant des garanties contractuelles contre ce que leur syndicat qualifie d'« utilisation dangereuse de l'IA »",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390435/25-000-infirmieres-de-Californie-sont-en-greve-pour-protester-contre-l-utilisation-de-l-IA-reclamant-des-garanties-contractuelles-contre-ce-que-leur-syndicat-qualifie-d-utilisation-dangereuse-de-l-IA/",
-   "summary": "25 000 infirmières de Californie sont en grève pour protester contre l'utilisation de l'IA, réclamant des garanties contractuelles contre ce que leur syndicat qualifie d'« utilisation dangereuse de l'IA » Environ 25 000 infirmières de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T13:17:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5311224",
    "title": "Former Acorn bigwig on taking the BBC Micro to market",
    "link": "https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224",
@@ -245,16 +315,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T12:56:04Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390439/La-Chine-denonce-l-emergence-d-un-rideau-de-silicium-alors-que-le-Congres-americain-a-durci-les-controles-sur-l-exportation-de-puces-d-IA-qui-pourraient-etre-soumises-a-une-geolocalisation-obligatoire/",
-   "title": "La Chine dénonce l'émergence d'un « rideau de silicium » alors que le Congrès américain a durci les contrôles sur l'exportation de puces d'IA, qui pourraient être soumises à une géolocalisation obligatoire",
-   "link": "https://droit.developpez.com/actu/390439/La-Chine-denonce-l-emergence-d-un-rideau-de-silicium-alors-que-le-Congres-americain-a-durci-les-controles-sur-l-exportation-de-puces-d-IA-qui-pourraient-etre-soumises-a-une-geolocalisation-obligatoire/",
-   "summary": "La Chine dénonce l'émergence d'un « rideau de silicium » alors que le Congrès américain a durci les contrôles sur l'exportation de puces d'IA qui pourraient être soumises à une géolocalisation obligatoire Le Congrès américain a adopté à…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T12:38:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
@@ -315,16 +375,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-23T10:35:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
-   "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
-   "link": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
-   "summary": "The attacker who broke into Scylla Cloud last week got back in on Saturday, using stolen credentials that ScyllaDB had already deleted from its Jenkins build server, according to NebuSec, the incident response firm the database company…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T10:00:46Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
@@ -397,16 +447,6 @@
    "published": "2026-12-22T22:32:06Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-   "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-   "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-22T21:25:12Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318211",
    "title": "Congressional Christmas crackdown on Chinese chip sales may as well have been an empty box",
    "link": "https://www.theregister.com/public-sector/2026/12/22/congressional-christmas-crackdown-on-chinese-chip-sales-may-as-well-have-been-an-empty-box/5318211",
@@ -415,16 +455,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-22T19:20:23Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-   "title": "German police investigate teen behind AI-built Prime Market drug platform",
-   "link": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-   "summary": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-22T18:50:58Z"
   },
   {
    "id": "https://www.theregister.com/a/5318157",
@@ -437,16 +467,6 @@
    "published": "2026-12-22T16:05:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317244",
-   "title": "Memory-centric design helps AI data centers work smarter, not harder",
-   "link": "https://www.theregister.com/storage/2026/12/22/partner-content-memory-centric-design-helps-ai-data-centers-work-smarter-not-harder/5317244",
-   "summary": "PARTNER CONTENT: A new center of gravity",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T16:00:00Z"
-  },
-  {
    "id": "https://github.blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
    "title": "What if your data analytics agent can learn in between requests?",
    "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
@@ -455,16 +475,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-22T16:00:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318029",
-   "title": "Why and how The Register created new hardware benchmarks to test CPUs, laptops, and workstations for the AI age",
-   "link": "https://www.theregister.com/systems/2026/12/22/why-and-how-the-register-created-new-hardware-benchmarks-to-test-cpus-laptops-and-workstations-for-the-ai-age/5318029",
-   "summary": "Meet Rambler Bench",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-22T15:00:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43411",
@@ -695,16 +705,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-15T16:00:00Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43390",
-   "title": "Au café libre - « Libre à vous ! » du 1er décembre 2026 - Podcasts et références",
-   "link": "https://linuxfr.org/news/au-cafe-libre-libre-a-vous-du-1er-decembre-2026-podcasts-et-references",
-   "summary": "291e émission « Libre à vous ! » de l’April. Podcast et programme : Au café libre : rendez-vous mensuel pour discuter des actualités autour du logiciel libre et des libertés informatiques La chronique Le truc que (presque) personne n’a…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-15T10:34:54Z"
   },
   {
    "id": "https://github.blog/update-on-the-may-2026-github-security-incident",
