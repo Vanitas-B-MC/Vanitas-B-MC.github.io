@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:54:10Z",
+ "updated": "2026-12-25T01:25:42Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,46 @@
  },
  "items": [
   {
+   "id": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+   "title": "Singapore healthcare data breach impacts 1.1 million people",
+   "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+   "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-24T20:35:45Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318437",
+   "title": "Dutch court bans Meta 'pervert glasses'",
+   "link": "https://www.theregister.com/personal-tech/2026/12/24/dutch-court-bans-meta-pervert-glasses/5318437",
+   "summary": "He sees you when you're sleeping. He knows when you're awake. But, at least in the Netherlands, Santa's elves won't be using Meta Ray-Bans to do it",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T19:46:48Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318429",
+   "title": "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
+   "link": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
+   "summary": "AI tools followed penetration-testing safety protocols while targeting organizations that never authorized the tests",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T19:24:22Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318424",
+   "title": "South Korean memory giant SK Hynix earmarks $10B for AI expansion",
+   "link": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+   "summary": "Oh, you thought this was good news for memory pricing? Check back in three to five years",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-24T18:28:16Z"
+  },
+  {
    "id": "https://www.theregister.com/a/5318418",
    "title": "Apply mitigations now for this unpatched Windows SMB bug",
    "link": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
@@ -48,9 +88,9 @@
   },
   {
    "id": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-   "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+   "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
    "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-   "summary": "PaperCut has issued an advance warning that threat actors are using artificial intelligence (AI) tools to devise sophisticated attacks against internet-exposed PaperCut NG/MF servers. The software company said it has been made aware of…",
+   "summary": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated…",
    "source": "The Hacker News",
    "category": "Cybersécurité",
    "lang": "en",
@@ -287,26 +327,6 @@
    "published": "2026-12-24T10:50:25Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317675",
-   "title": "Exponential Moving Average: Naughty-or-nice behavioral smoothing for optimizing sleigh deliveries",
-   "link": "https://www.theregister.com/databases/2026/12/24/exponential-moving-average-naughty-or-nice-behavioral-smoothing-for-optimizing-sleigh-deliveries/5317675",
-   "summary": "The next in our series of festive database solutions for Christmas present delivery",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T10:28:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317844",
-   "title": "The AI-pilled are freaking out about recursive self-improvement, but you shouldn't",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/24/what-is-recursive-self-improvement-rsi/5317844",
-   "summary": "Is RSI 'recursive self-improvement' or 'repeated self-serving incitement'?",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T10:03:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43416",
    "title": "Au cœur de l'April - « Libre à vous ! » du 15 décembre 2026 - Podcasts et références",
    "link": "https://linuxfr.org/news/au-coeur-de-l-april-libre-a-vous-du-15-decembre-2026-podcasts-et-references",
@@ -325,16 +345,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-24T09:49:51Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317345",
-   "title": "HPE digs not-so-secret escape tunnel for VMware inmates",
-   "link": "https://www.theregister.com/virtualization/2026/12/24/hpe-digs-not-so-secret-escape-tunnel-for-vmware-inmates/5317345",
-   "summary": "Once a side project for peripheral workloads, VME now has 1.8 million cores and a taste for the main course",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T09:30:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
@@ -495,16 +505,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T15:00:10Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
-   "title": "Game marketplace itch.io discloses data breach affecting early users",
-   "link": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
-   "summary": "Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T13:54:39Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/",
