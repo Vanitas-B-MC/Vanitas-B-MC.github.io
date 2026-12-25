@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:25:42Z",
+ "updated": "2026-12-25T10:45:17Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,86 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "summary": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T10:01:01Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "link": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T09:15:38Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316958",
+   "title": "BOFH: O Christmas tree, O Christmas tree, how lethal are your branches",
+   "link": "https://www.theregister.com/bofh/2026/12/25/bofh-o-christmas-tree-o-christmas-tree-how-lethal-are-your-branches/5316958",
+   "summary": "God rest ye merry gentlemen. Until 3am",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-25T08:31:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390512/-L-IA-est-aux-jeux-video-ce-qu-Ozempic-est-aux-stars-d-Hollywood-Tous-les-studios-s-en-servent-en-coulisses-mais-le-nient-en-public-selon-Cliff-Bleszinski-le-createur-de-Gears-of-War/",
+   "title": "« L'IA est aux jeux vidéo ce qu'Ozempic est aux stars d'Hollywood. Tous les studios s'en servent en coulisses, mais le nient en public », selon Cliff Bleszinski, le créateur de Gears of War",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390512/-L-IA-est-aux-jeux-video-ce-qu-Ozempic-est-aux-stars-d-Hollywood-Tous-les-studios-s-en-servent-en-coulisses-mais-le-nient-en-public-selon-Cliff-Bleszinski-le-createur-de-Gears-of-War/",
+   "summary": "« L'IA est aux jeux vidéo ce qu'Ozempic est aux stars d'Hollywood. Tous les studios s'en servent en coulisses, mais le nient en public », selon Cliff Bleszinski, le créateur de Gears of War Cliff Bleszinski dénonce ainsi l'hypocrisie qu'il…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T07:31:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T06:53:34Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "link": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T06:09:38Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+   "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+   "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T05:46:28Z"
+  },
+  {
+   "id": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
+   "title": "Microsoft annonce l'ensemble d'utilitaires système PowerToys 0.103, apportant une amélioration de la fiabilité, un menu de la barre d'état de la palette de commandes et la fonction « Coller au format JPG »",
+   "link": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
+   "summary": "Microsoft annonce l'ensemble d'utilitaires système PowerToys 0.103, apportant une amélioration de la fiabilité, un menu de la barre d'état de la palette de commandes et la fonction « Coller au format JPG » Microsoft a annoncé une nouvelle…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T01:40:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
    "title": "Singapore healthcare data breach impacts 1.1 million people",
@@ -297,26 +377,6 @@
    "published": "2026-12-24T12:13:48Z"
   },
   {
-   "id": "https://emploi.developpez.com/actu/390488/Oracle-envisagerait-de-supprimer-plus-de-41-000-emplois-supplementaires-afin-de-ramener-ses-effectifs-sous-la-barre-des-100-000-dans-le-cadre-d-un-pari-de-95-milliards-de-dollars-sur-l-IA/",
-   "title": "Oracle envisagerait de supprimer plus de 41 000 emplois supplémentaires afin de ramener ses effectifs sous la barre des 100 000, dans le cadre d'un pari de 95 milliards de dollars sur l'IA",
-   "link": "https://emploi.developpez.com/actu/390488/Oracle-envisagerait-de-supprimer-plus-de-41-000-emplois-supplementaires-afin-de-ramener-ses-effectifs-sous-la-barre-des-100-000-dans-le-cadre-d-un-pari-de-95-milliards-de-dollars-sur-l-IA/",
-   "summary": "Oracle envisagerait de supprimer plus de 41 000 emplois supplémentaires afin de ramener ses effectifs sous la barre des 100 000, dans le cadre d'un pari de 95 milliards de dollars sur l'IA Oracle envisagerait de supprimer plus de 41 000…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T12:01:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317200",
-   "title": "The rules of the internet are made by people who show up. You should show up",
-   "link": "https://www.theregister.com/networks/2026/12/24/the-rules-of-the-internet-are-made-by-people-who-show-up-you-should-show-up/5317200",
-   "summary": "The governance community is welcoming, engaging, and wants your help",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T11:18:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
    "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
    "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
@@ -367,36 +427,6 @@
    "published": "2026-12-24T09:24:16Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390484/Sam-Altman-amenage-une-immense-propriete-d-environ-30-millions-de-dollars-incluant-un-possible-bunker-apocalyptique-ce-qui-souleve-des-questions-inquietantes-sur-les-risques-lies-a-l-IA/",
-   "title": "Sam Altman aménage une immense propriété d'environ 30 millions de dollars incluant un possible bunker apocalyptique, ce qui soulève des questions inquiétantes sur les risques liés à l'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390484/Sam-Altman-amenage-une-immense-propriete-d-environ-30-millions-de-dollars-incluant-un-possible-bunker-apocalyptique-ce-qui-souleve-des-questions-inquietantes-sur-les-risques-lies-a-l-IA/",
-   "summary": "Sam Altman aménage une immense propriété d'environ 30 millions de dollars incluant un possible bunker apocalyptique, ce qui soulève des questions inquiétantes sur les risques liés à l'IA Des travaux de construction en cours sur la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T08:55:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-   "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "summary": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T06:32:03Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-   "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T05:48:28Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
    "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
@@ -437,16 +467,6 @@
    "published": "2026-12-23T20:19:22Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-   "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-   "link": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-   "summary": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T19:36:16Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43414",
    "title": "SliTaz 5.1 : le retour d'une version stable, bureau complet en moins de 100 Mo",
    "link": "https://linuxfr.org/news/slitaz-5-1-le-retour-d-une-version-stable-bureau-complet-en-moins-de-100-mo",
@@ -475,26 +495,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T17:40:49Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-   "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-   "link": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
-   "summary": "Cybersecurity researchers have disclosed details of a large WhatsApp account-theft operation targeting small and medium businesses in the Asia-Pacific region, particularly in Southeast Asia. \"Via a single corrupted agent, a single or small…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T16:50:51Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-   "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
-   "link": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-   "summary": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T16:09:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
