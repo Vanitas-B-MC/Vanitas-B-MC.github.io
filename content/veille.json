@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:45:17Z",
+ "updated": "2026-12-25T18:48:27Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,106 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+   "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+   "link": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+   "summary": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T18:28:52Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390528/Un-etre-humain-a-t-il-seulement-jete-un-oeil-a-votre-curriculum-vitae-Les-syndicats-et-les-etudiants-reclament-une-reglementation-sur-le-tri-par-IA-des-candidatures/",
+   "title": "Un être humain a-t-il seulement jeté un il à votre curriculum vitae ? Les syndicats et les étudiants réclament une réglementation sur le tri par IA des candidatures",
+   "link": "https://droit.developpez.com/actu/390528/Un-etre-humain-a-t-il-seulement-jete-un-oeil-a-votre-curriculum-vitae-Les-syndicats-et-les-etudiants-reclament-une-reglementation-sur-le-tri-par-IA-des-candidatures/",
+   "summary": "Un être humain a-t-il seulement jeté un oeil à votre curriculum vitae ? Les syndicats et les étudiants réclament une réglementation sur le tri par IA des candidatures Des organisations syndicales majeures, des représentants étudiants et…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T18:11:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+   "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+   "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T17:19:21Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "link": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T15:53:47Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390525/Jensen-Huang-affirme-que-Nvidia-va-desormais-devenir-une-entreprise-pionniere-dans-le-domaine-des-modeles-d-IA-et-mise-sur-une-approche-ouverte-Nvidia-renforce-aussi-sa-gouvernance-interne/",
+   "title": "Jensen Huang affirme que Nvidia va désormais devenir une entreprise pionnière dans le domaine des modèles d'IA et mise sur une approche ouverte, Nvidia renforce aussi sa gouvernance interne",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390525/Jensen-Huang-affirme-que-Nvidia-va-desormais-devenir-une-entreprise-pionniere-dans-le-domaine-des-modeles-d-IA-et-mise-sur-une-approche-ouverte-Nvidia-renforce-aussi-sa-gouvernance-interne/",
+   "summary": "Jensen Huang affirme que Nvidia va désormais devenir une entreprise pionnière dans le domaine des modèles d'IA et mise sur une approche ouverte Nvidia renforce aussi sa gouvernance interne Jensen Huang a annoncé que Nvidia allait devenir…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T15:36:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+   "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+   "link": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+   "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T15:21:32Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390514/Boris-Cherny-createur-de-Claude-Code-affirme-que-nous-entrons-dans-la-singularite-logicielle-un-stade-ou-il-devient-plus-rapide-de-developper-un-logiciel-que-de-le-planifier/",
+   "title": "Boris Cherny, créateur de Claude Code, affirme que nous entrons dans la « singularité logicielle », un stade où « il devient plus rapide de développer un logiciel que de le planifier »",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390514/Boris-Cherny-createur-de-Claude-Code-affirme-que-nous-entrons-dans-la-singularite-logicielle-un-stade-ou-il-devient-plus-rapide-de-developper-un-logiciel-que-de-le-planifier/",
+   "summary": "Boris Cherny, créateur de Claude Code, affirme que nous entrons dans la « singularité logicielle », un stade où « il devient plus rapide de développer un logiciel que de le planifier » Les équipes de développement pourraient bientôt passer…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T13:16:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390519/-L-intelligence-artificielle-n-est-pas-humaine-Un-projet-de-loi-texan-vise-a-priver-les-chatbots-de-droits-juridiques-et-de-la-qualite-de-personne-morale/",
+   "title": "« L'intelligence artificielle n'est pas humaine » : Un projet de loi texan vise à priver les chatbots de droits juridiques et de la qualité de personne morale",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390519/-L-intelligence-artificielle-n-est-pas-humaine-Un-projet-de-loi-texan-vise-a-priver-les-chatbots-de-droits-juridiques-et-de-la-qualite-de-personne-morale/",
+   "summary": "« L'intelligence artificielle n'est pas humaine » : Un projet de loi texan vise à priver les chatbots de droits juridiques et de la qualité de personne morale Ledit projet de loi (SB 594) a fait l'objet de dépôt par la sénatrice…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T12:55:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390517/L-IA-Claude-refuse-desormais-de-nombreux-calculs-Des-mathematiciens-rapportent-que-les-nouveaux-garde-fous-d-Anthropic-rendent-Opus-5-6-et-Sonnet-5-6-inutilisables-pour-certaines-recherches-legitimes/",
+   "title": "L'IA Claude refuse désormais de nombreux calculs. Des mathématiciens rapportent que les nouveaux garde-fous d'Anthropic rendent Opus 5.6 et Sonnet 5.6 inutilisables pour certaines recherches légitimes",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390517/L-IA-Claude-refuse-desormais-de-nombreux-calculs-Des-mathematiciens-rapportent-que-les-nouveaux-garde-fous-d-Anthropic-rendent-Opus-5-6-et-Sonnet-5-6-inutilisables-pour-certaines-recherches-legitimes/",
+   "summary": "L'IA Claude refuse désormais de nombreux calculs. Des mathématiciens rapportent que les nouveaux garde-fous d'Anthropic rendent Opus 5.6 et Sonnet 5.6 inutilisables pour certaines recherches légitimes Anthropic a introduit des « mesures de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T12:31:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390515/Sam-Altman-d-OpenAI-met-en-garde-contre-le-fait-que-les-developpements-en-matiere-d-intelligence-artificielle-ont-atteint-un-tournant-critique-et-appelle-a-un-renforcement-en-matiere-de-regulation/",
+   "title": "Sam Altman d'OpenAI met en garde contre le fait que les développements en matière d'intelligence artificielle ont atteint un tournant critique et appelle à un renforcement en matière de régulation",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390515/Sam-Altman-d-OpenAI-met-en-garde-contre-le-fait-que-les-developpements-en-matiere-d-intelligence-artificielle-ont-atteint-un-tournant-critique-et-appelle-a-un-renforcement-en-matiere-de-regulation/",
+   "summary": "Sam Altman d'OpenAI met en garde contre le fait que les développements en matière d'intelligence artificielle ont atteint un tournant critique et appelle à un renforcement en matière de régulation C'est une sorte de redite de sa sortie en…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T10:25:00Z"
+  },
   {
    "id": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
    "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
@@ -217,16 +317,6 @@
    "published": "2026-12-24T14:09:37Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-   "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-   "link": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-   "summary": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T14:06:20Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
    "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
    "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
@@ -287,56 +377,6 @@
    "published": "2026-12-24T13:15:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390483/OpenAI-presente-GPT-Ada-un-nouveau-modele-puissant-du-programme-restreint-Voyager-offrant-un-acces-anticipe-a-des-modeles-de-pointe-a-des-entreprises-et-organismes-de-recherche-selectionnes/",
-   "title": "OpenAI présente GPT-Ada, un nouveau modèle puissant du programme restreint Voyager, offrant un accès anticipé à des modèles de pointe à des entreprises et organismes de recherche sélectionnés",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390483/OpenAI-presente-GPT-Ada-un-nouveau-modele-puissant-du-programme-restreint-Voyager-offrant-un-acces-anticipe-a-des-modeles-de-pointe-a-des-entreprises-et-organismes-de-recherche-selectionnes/",
-   "summary": "OpenAI présente GPT-Ada, un nouveau modèle puissant du programme restreint Voyager, offrant un accès anticipé à des modèles de pointe à des entreprises et organismes de recherche sélectionnés OpenAI a présenté GPT-Ada, le premier modèle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:14:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390486/Donald-Trump-avertit-que-la-loi-adoptee-par-le-Congres-pour-renforcer-les-controles-a-l-exportation-des-puces-IA-avancees-pourrait-declencher-une-guerre-commerciale-a-grande-echelle-voire-pire/",
-   "title": "Donald Trump avertit que la loi adoptée par le Congrès pour renforcer les contrôles à l'exportation des puces IA avancées pourrait « déclencher une guerre commerciale à grande échelle, voire pire »",
-   "link": "https://droit.developpez.com/actu/390486/Donald-Trump-avertit-que-la-loi-adoptee-par-le-Congres-pour-renforcer-les-controles-a-l-exportation-des-puces-IA-avancees-pourrait-declencher-une-guerre-commerciale-a-grande-echelle-voire-pire/",
-   "summary": "Donald Trump avertit que la loi adoptée par le Congrès pour renforcer les contrôles à l'exportation des puces IA avancées pourrait « déclencher une guerre commerciale à grande échelle, voire pire » Le président Donald Trump a averti que la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:12:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390479/OpenAI-lance-GPT-6-2-Cyber-un-modele-d-IA-specialise-et-restreint-concu-pour-detecter-et-corriger-des-vulnerabilites-destine-aux-chercheurs-en-cybersecurite-pour-des-tests-offensifs-autorises/",
-   "title": "OpenAI lance GPT 6.2 Cyber, un modèle d'IA spécialisé et restreint conçu pour détecter et corriger des vulnérabilités, destiné aux chercheurs en cybersécurité, pour des tests offensifs autorisés",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390479/OpenAI-lance-GPT-6-2-Cyber-un-modele-d-IA-specialise-et-restreint-concu-pour-detecter-et-corriger-des-vulnerabilites-destine-aux-chercheurs-en-cybersecurite-pour-des-tests-offensifs-autorises/",
-   "summary": "OpenAI lance GPT 6.2 Cyber, un modèle d'IA spécialisé et restreint conçu pour détecter et corriger des vulnérabilités, destiné aux chercheurs en cybersécurité pour des tests offensifs autorisés OpenAI a présenté GPT-6.2 Cyber, un modèle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:10:00Z"
-  },
-  {
-   "id": "https://reseau.developpez.com/actu/390478/SpaceX-reconnait-pour-la-premiere-fois-avoir-restreint-l-utilisation-de-Starlink-dans-la-guerre-des-drones-en-Ukraine-la-societe-d-Elon-Musk-affirme-que-l-Ukraine-a-enfreint-les-clauses-du-contrat/",
-   "title": "SpaceX reconnaît pour la première fois avoir restreint l'utilisation de Starlink dans la guerre des drones en Ukraine, la société d'Elon Musk affirme que l'Ukraine a enfreint les clauses du contrat",
-   "link": "https://reseau.developpez.com/actu/390478/SpaceX-reconnait-pour-la-premiere-fois-avoir-restreint-l-utilisation-de-Starlink-dans-la-guerre-des-drones-en-Ukraine-la-societe-d-Elon-Musk-affirme-que-l-Ukraine-a-enfreint-les-clauses-du-contrat/",
-   "summary": "SpaceX reconnaît pour la première fois avoir restreint l'utilisation de Starlink dans la guerre des drones en Ukraine, la société d'Elon Musk affirme que l'Ukraine a enfreint les clauses du contrat SpaceX, l'entreprise aérospatiale…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:09:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390492/Anthropic-critique-apres-avoir-annonce-que-son-prochain-modele-Claude-Opus-bloquera-les-travaux-lies-au-pre-entrainement-des-LLM-y-compris-donnees-tokeniseurs-architectures-et-mise-a-l-echelle/",
-   "title": "Anthropic critiqué après avoir annoncé que son prochain modèle Claude Opus bloquera les travaux liés au pré-entraînement des LLM, y compris données, tokeniseurs, architectures et mise à l'échelle",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390492/Anthropic-critique-apres-avoir-annonce-que-son-prochain-modele-Claude-Opus-bloquera-les-travaux-lies-au-pre-entrainement-des-LLM-y-compris-donnees-tokeniseurs-architectures-et-mise-a-l-echelle/",
-   "summary": "Anthropic critiqué après avoir annoncé que son prochain modèle Claude Opus bloquera les travaux liés au pré-entraînement des LLM, y compris données, tokeniseurs, architectures et mise à l'échelle Anthropic empêchera son prochain modèle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:07:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
    "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
    "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
@@ -355,16 +395,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T12:39:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390493/Des-cyberattaques-a-base-d-IA-sont-a-l-origine-de-la-panne-massive-subie-par-Allstate-Elles-font-suite-a-la-suppression-de-centaines-de-postes-dont-ceux-de-membres-de-ses-equipes-de-support-IT/",
-   "title": "Des cyberattaques à base d'IA sont à l'origine de la panne massive subie par Allstate. Elles font suite à la suppression de centaines de postes dont ceux de membres de ses équipes de support IT",
-   "link": "https://securite.developpez.com/actu/390493/Des-cyberattaques-a-base-d-IA-sont-a-l-origine-de-la-panne-massive-subie-par-Allstate-Elles-font-suite-a-la-suppression-de-centaines-de-postes-dont-ceux-de-membres-de-ses-equipes-de-support-IT/",
-   "summary": "Des cyberattaques à base d'IA sont à l'origine de la panne massive subie par Allstate. Elles font suite à la suppression de centaines de postes dont ceux de membres de ses équipes de support IT Les suppressions de postes ont touché plus de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T12:28:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43408",
@@ -405,26 +435,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-24T09:49:51Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-   "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
-   "link": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-   "summary": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T09:24:19Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-   "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-   "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-   "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T09:24:16Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
@@ -495,16 +505,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-23T17:40:49Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-   "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-   "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T15:00:10Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/",
