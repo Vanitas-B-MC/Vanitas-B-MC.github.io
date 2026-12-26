@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:17:41Z",
+ "updated": "2026-12-26T10:15:01Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+   "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+   "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+   "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-26T08:47:44Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5308528",
+   "title": "If you must vibe code, here are some projects we'd like to see",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/26/an-amiga-workbench-like-desktop-for-linux-would-be-great-fun-and-other-cool-llm-ideas/5308528",
+   "summary": "Put the bots to work reviving neglected software and tackling the unglamorous graft programmers leave behind",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-26T08:32:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+   "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+   "link": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+   "summary": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-26T06:46:11Z"
+  },
   {
    "id": "https://windows.developpez.com/actu/390531/Microsoft-va-integrer-un-pilote-NVMe-natif-a-Windows-11-ce-qui-ameliorera-nettement-les-performances-des-SSD-et-reduira-l-utilisation-du-processeur-l-entreprise-daigne-enfin-repondre-a-un-vrai-besoin/",
    "title": "Microsoft va intégrer un pilote NVMe natif à Windows 11, ce qui améliorera nettement les performances des SSD et réduira l'utilisation du processeur, l'entreprise daigne enfin répondre à un vrai besoin",
@@ -217,16 +247,6 @@
    "published": "2026-12-25T06:09:38Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-   "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-   "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-   "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T05:46:28Z"
-  },
-  {
    "id": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
    "title": "Microsoft annonce l'ensemble d'utilitaires système PowerToys 0.103, apportant une amélioration de la fiabilité, un menu de la barre d'état de la palette de commandes et la fonction « Coller au format JPG »",
    "link": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
@@ -285,16 +305,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T16:48:25Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-   "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-   "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-   "summary": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T16:02:30Z"
   },
   {
    "id": "https://www.theregister.com/a/5318410",
@@ -385,16 +395,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-24T13:02:50Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316873",
-   "title": "Solaris gets closer to a final sunset as Oracle ends support for all but one version",
-   "link": "https://www.theregister.com/os-platforms/2026/12/24/solaris-gets-closer-to-a-final-sunset-as-oracle-ends-support-for-all-but-one-version/5316873",
-   "summary": "Version 11.4 will become the only one to get updates as of January, but Big Red is close to delivering a 100th set of fixes",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T12:39:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43408",
