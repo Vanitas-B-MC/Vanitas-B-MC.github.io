@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:15:01Z",
+ "updated": "2026-12-26T17:44:27Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "HTTP Error 403: Forbidden"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,66 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-26T16:49:38Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390527/Fermion-Research-lance-Neutrino-2-un-modele-de-raisonnement-de-26-4-milliards-de-parametres-reduit-a-4-8-Go-soit-11-fois-plus-petit-que-ses-poids-en-16-bits/",
+   "title": "Fermion Research lance Neutrino-2, un modèle de raisonnement de 26,4 milliards de paramètres réduit à 4,8 Go, soit 11 fois plus petit que ses poids en 16 bits",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390527/Fermion-Research-lance-Neutrino-2-un-modele-de-raisonnement-de-26-4-milliards-de-parametres-reduit-a-4-8-Go-soit-11-fois-plus-petit-que-ses-poids-en-16-bits/",
+   "summary": "Fermion Research lance Neutrino-2, un modèle de raisonnement de 26,4 milliards de paramètres réduit à 4,8 Go, soit 11 fois plus petit que ses poids en 16 bits Fermion Research annonce Neutrino-2 : un modèle de raisonnement de 26,4…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-26T16:40:00Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390530/Un-tribunal-neerlandais-a-ordonne-l-interdiction-immediate-de-la-vente-des-lunettes-Meta-aux-Pays-Bas-invoquant-des-preoccupations-liees-a-la-vie-privee/",
+   "title": "Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes Meta aux Pays-Bas, invoquant des préoccupations liées à la vie privée",
+   "link": "https://droit.developpez.com/actu/390530/Un-tribunal-neerlandais-a-ordonne-l-interdiction-immediate-de-la-vente-des-lunettes-Meta-aux-Pays-Bas-invoquant-des-preoccupations-liees-a-la-vie-privee/",
+   "summary": "Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes Meta aux Pays-Bas, invoquant des préoccupations liées à la vie privée Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-26T16:39:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+   "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+   "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-26T15:32:34Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+   "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+   "link": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+   "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-26T14:31:40Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390536/ChatGPT-et-Codex-refusent-de-composer-de-la-musique-sous-forme-de-code-Python-de-fichiers-MIDI-ou-de-partition-depuis-l-ajout-de-l-outil-Sound-suscitant-la-colere-des-developpeurs-et-des-createurs/",
+   "title": "ChatGPT et Codex refusent de composer de la musique sous forme de code Python, de fichiers MIDI ou de partition depuis l'ajout de l'outil « Sound », suscitant la colère des développeurs et des créateurs",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390536/ChatGPT-et-Codex-refusent-de-composer-de-la-musique-sous-forme-de-code-Python-de-fichiers-MIDI-ou-de-partition-depuis-l-ajout-de-l-outil-Sound-suscitant-la-colere-des-developpeurs-et-des-createurs/",
+   "summary": "ChatGPT et Codex refusent de composer de la musique sous forme de code Python, de fichiers MIDI ou de partition depuis l'ajout de l'outil « Sound » suscitant la colère des développeurs et des créateurs Les utilisateurs de Codex et de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-26T14:22:00Z"
+  },
   {
    "id": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
    "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
@@ -217,16 +278,6 @@
    "published": "2026-12-25T08:31:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390512/-L-IA-est-aux-jeux-video-ce-qu-Ozempic-est-aux-stars-d-Hollywood-Tous-les-studios-s-en-servent-en-coulisses-mais-le-nient-en-public-selon-Cliff-Bleszinski-le-createur-de-Gears-of-War/",
-   "title": "« L'IA est aux jeux vidéo ce qu'Ozempic est aux stars d'Hollywood. Tous les studios s'en servent en coulisses, mais le nient en public », selon Cliff Bleszinski, le créateur de Gears of War",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390512/-L-IA-est-aux-jeux-video-ce-qu-Ozempic-est-aux-stars-d-Hollywood-Tous-les-studios-s-en-servent-en-coulisses-mais-le-nient-en-public-selon-Cliff-Bleszinski-le-createur-de-Gears-of-War/",
-   "summary": "« L'IA est aux jeux vidéo ce qu'Ozempic est aux stars d'Hollywood. Tous les studios s'en servent en coulisses, mais le nient en public », selon Cliff Bleszinski, le créateur de Gears of War Cliff Bleszinski dénonce ainsi l'hypocrisie qu'il…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T07:31:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
    "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
    "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
@@ -245,16 +296,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-25T06:09:38Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
-   "title": "Microsoft annonce l'ensemble d'utilitaires système PowerToys 0.103, apportant une amélioration de la fiabilité, un menu de la barre d'état de la palette de commandes et la fonction « Coller au format JPG »",
-   "link": "https://windows.developpez.com/actu/390509/Microsoft-annonce-l-ensemble-d-utilitaires-systeme-PowerToys-0-103-apportant-une-amelioration-de-la-fiabilite-un-menu-de-la-barre-d-etat-de-la-palette-de-commandes-et-la-fonction-Coller-au-format-JPG/",
-   "summary": "Microsoft annonce l'ensemble d'utilitaires système PowerToys 0.103, apportant une amélioration de la fiabilité, un menu de la barre d'état de la palette de commandes et la fonction « Coller au format JPG » Microsoft a annoncé une nouvelle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T01:40:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
@@ -325,16 +366,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T14:39:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390507/Mistral-AI-lance-Mistral-Discovery-une-equipe-de-recherche-dont-l-objectif-est-d-utiliser-l-IA-pour-faire-progresser-la-recherche-scientifique-notamment-des-simulations-en-physique-quantique/",
-   "title": "Mistral AI lance Mistral Discovery, une équipe de recherche dont l'objectif est d'utiliser l'IA pour faire progresser la recherche scientifique, notamment des simulations en physique quantique",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390507/Mistral-AI-lance-Mistral-Discovery-une-equipe-de-recherche-dont-l-objectif-est-d-utiliser-l-IA-pour-faire-progresser-la-recherche-scientifique-notamment-des-simulations-en-physique-quantique/",
-   "summary": "Mistral AI lance Mistral Discovery, une équipe de recherche dont l'objectif est d'utiliser l'IA pour faire progresser la découverte scientifique, notamment des simulations en physique quantique Mistral AI réunira des scientifiques…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T14:21:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
@@ -467,16 +498,6 @@
    "published": "2026-12-23T20:56:29Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-   "title": "Australian agencies pause online services over holidays to thwart hackers",
-   "link": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-   "summary": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T20:19:22Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43414",
    "title": "SliTaz 5.1 : le retour d'une version stable, bureau complet en moins de 100 Mo",
    "link": "https://linuxfr.org/news/slitaz-5-1-le-retour-d-une-version-stable-bureau-complet-en-moins-de-100-mo",
@@ -485,26 +506,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-23T19:20:05Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-   "title": "W3C resets all account passwords after hackers breach its systems",
-   "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-   "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T18:33:14Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-   "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-   "link": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-   "summary": "Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T17:40:49Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/",
