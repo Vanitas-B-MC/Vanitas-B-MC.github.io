@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:48:27Z",
+ "updated": "2026-12-26T01:17:41Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,26 @@
   }
  },
  "items": [
+  {
+   "id": "https://windows.developpez.com/actu/390531/Microsoft-va-integrer-un-pilote-NVMe-natif-a-Windows-11-ce-qui-ameliorera-nettement-les-performances-des-SSD-et-reduira-l-utilisation-du-processeur-l-entreprise-daigne-enfin-repondre-a-un-vrai-besoin/",
+   "title": "Microsoft va intégrer un pilote NVMe natif à Windows 11, ce qui améliorera nettement les performances des SSD et réduira l'utilisation du processeur, l'entreprise daigne enfin répondre à un vrai besoin",
+   "link": "https://windows.developpez.com/actu/390531/Microsoft-va-integrer-un-pilote-NVMe-natif-a-Windows-11-ce-qui-ameliorera-nettement-les-performances-des-SSD-et-reduira-l-utilisation-du-processeur-l-entreprise-daigne-enfin-repondre-a-un-vrai-besoin/",
+   "summary": "Microsoft va intégrer un pilote NVMe natif à Windows 11, ce qui améliorera nettement les performances des SSD et réduira l'utilisation du processeur l'entreprise daigne enfin répondre à un vrai besoin Microsoft prévoit d'introduire un…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-25T23:13:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+   "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+   "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+   "summary": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-25T22:10:54Z"
+  },
   {
    "id": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
    "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
@@ -307,16 +327,6 @@
    "published": "2026-12-24T14:21:00Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-   "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-   "link": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-   "summary": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T14:09:37Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
    "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
    "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
@@ -365,16 +375,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T13:18:16Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390487/Le-fournisseur-d-infrastructures-Internet-Cloudflare-a-enregistre-une-hausse-de-3-000-pourcent-des-appels-lies-a-des-cyberattaques-en-decembre-2026-alors-que-le-piratage-assiste-par-IA-prend-le-dessus/",
-   "title": "Le fournisseur d'infrastructures Internet Cloudflare a enregistré une hausse de 3 000 % des appels liés à des cyberattaques en décembre 2026, alors que le piratage assisté par IA prend le dessus",
-   "link": "https://securite.developpez.com/actu/390487/Le-fournisseur-d-infrastructures-Internet-Cloudflare-a-enregistre-une-hausse-de-3-000-pourcent-des-appels-lies-a-des-cyberattaques-en-decembre-2026-alors-que-le-piratage-assiste-par-IA-prend-le-dessus/",
-   "summary": "Le fournisseur d'infrastructures Internet Cloudflare a enregistré une hausse de 3 000 % des signalements de cyberattaques en décembre 2026, alors que le piratage assisté par IA prend le dessus Cloudflare a indiqué que les demandes…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:15:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
