@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:34:13Z",
+ "updated": "2026-12-27T19:51:42Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,46 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "title": "Vodafone data breach exposes banking details of some UK customers",
+   "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-27T16:40:59Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43422",
+   "title": "Agenda du Libre pour la semaine 53 de l'année 2026",
+   "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-53-de-l-annee-2026",
+   "summary": "Calendrier Web, regroupant des événements liés au Libre (logiciel, salon, atelier, install party , conférence), annoncés par leurs organisateurs. Voici un récapitulatif de la semaine à venir. Le détail de chacun de ces 26 événements…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-27T15:58:07Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+   "title": "Rogers warns of data breach impacting internet and TV customers",
+   "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+   "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-27T15:37:46Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5309834",
+   "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
+   "link": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
+   "summary": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-27T14:28:00Z"
+  },
   {
    "id": "https://www.theregister.com/a/5313276",
    "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
@@ -407,16 +447,6 @@
    "published": "2026-12-24T13:31:11Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318323",
-   "title": "Hacker couple stole CEO's business phone number by sweet-talking the carrier's customer service agent",
-   "link": "https://www.theregister.com/security/2026/12/24/hacker-couple-stole-ceos-business-phone-number-by-sweet-talking-the-carriers-customer-service-agent/5318323",
-   "summary": "The carrier didn’t ask for a PIN",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T13:30:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
    "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
    "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
@@ -457,16 +487,6 @@
    "published": "2026-12-24T09:55:11Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-   "title": "MongoDB warns of critical flaw enabling admin password resets",
-   "link": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-   "summary": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T09:49:51Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
    "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
@@ -485,16 +505,6 @@
    "category": "Cybersécurité",
    "lang": "fr",
    "published": "2026-12-24T00:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-   "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-   "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-   "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-23T20:56:29Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43414",
@@ -645,16 +655,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-19T09:32:46Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43382",
-   "title": "MEM Courrier 26.10 : double authentification, module RGPD et IA sur site",
-   "link": "https://linuxfr.org/news/mem-courrier-26-10-double-authentification-module-rgpd-et-ia-sur-site",
-   "summary": "Nous, Edissyum Consulting, publions la version 26.10 de MEM Courrier, notre logiciel libre de gestion électronique du courrier (GEC). Cette version ajoute l'authentification multifacteur, un module de gestion des traitements RGPD, une…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T07:11:47Z"
   },
   {
    "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
