@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:44:27Z",
+ "updated": "2026-12-27T13:34:13Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -37,6 +36,16 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.theregister.com/a/5313276",
+   "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
+   "link": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276",
+   "summary": "Cluster around ceepie-geepie wizards and hear our tales of rack-breaking efforts to make the grid cry",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-27T11:41:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
    "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
@@ -406,16 +415,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T13:30:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318379",
-   "title": "Microsoft gives admins some festive cheer with a long-awaited Office sign-in fix",
-   "link": "https://www.theregister.com/os-platforms/2026/12/24/microsoft-gives-admins-some-festive-cheer-with-a-long-awaited-office-sign-in-fix/5318379",
-   "summary": "New Year's Resolution: I will test more stuff before deploying to production",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T13:18:16Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
