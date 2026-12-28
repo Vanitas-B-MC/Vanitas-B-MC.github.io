@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:18:53Z",
+ "updated": "2026-12-28T11:48:09Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -38,14 +37,174 @@
  },
  "items": [
   {
-   "id": "https://web.developpez.com/actu/390550/Freenet-1-0-est-disponible-l-initiative-vise-a-creer-une-alternative-decentralisee-au-web-tout-en-promettant-une-experience-similaire-a-la-traditionnelle/",
-   "title": "Freenet 1.0 est disponible : l'initiative vise à créer une alternative décentralisée au web tout en promettant une expérience similaire à la traditionnelle",
-   "link": "https://web.developpez.com/actu/390550/Freenet-1-0-est-disponible-l-initiative-vise-a-creer-une-alternative-decentralisee-au-web-tout-en-promettant-une-experience-similaire-a-la-traditionnelle/",
-   "summary": "Freenet 1.0 est disponible : l'initiative vise à créer une alternative décentralisée au web tout en promettant une expérience similaire à la traditionnelle Le web tel que nous le connaissons de nos jours est de plus en plus centralisé et…",
+   "id": "https://www.theregister.com/a/5315361",
+   "title": "Airbus files 10-year flight plan to herd 100+ SAP systems into the cloud",
+   "link": "https://www.theregister.com/databases/2026/12/28/airbus-files-10-year-flight-plan-to-herd-100-sap-systems-into-the-cloud/5315361",
+   "summary": "Planemaker aims to land at around 30 apps on S/4 HANA, and HR gets to board early",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-28T11:42:00Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
+   "title": "La pénurie de puces devrait s'aggraver en 2027 : Donald Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale",
+   "link": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
+   "summary": "La pénurie de puces devrait s'aggraver en 2027 : Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale Des analystes alertent sur un risque d'aggravation de…",
    "source": "Developpez.com",
    "category": "Développement",
    "lang": "fr",
-   "published": "2026-12-27T17:09:00Z"
+   "published": "2026-12-28T10:33:00Z"
+  },
+  {
+   "id": "https://windows.developpez.com/actu/390576/Microsoft-utilise-Claude-pour-refondre-une-appli-integree-a-Windows-11-sous-forme-d-application-web-et-non-d-application-native-WinUI-Une-partie-de-son-code-porte-le-nom-de-VibePhotos/",
+   "title": "Microsoft utilise Claude pour refondre une appli intégrée à Windows 11 sous forme d'application web et non d'application native WinUI. Une partie de son code porte le nom de VibePhotos",
+   "link": "https://windows.developpez.com/actu/390576/Microsoft-utilise-Claude-pour-refondre-une-appli-integree-a-Windows-11-sous-forme-d-application-web-et-non-d-application-native-WinUI-Une-partie-de-son-code-porte-le-nom-de-VibePhotos/",
+   "summary": "Microsoft utilise Claude pour refondre une appli intégrée à Windows 11 sous forme d'application web et non d'application native WinUI. Une partie de son code porte le nom de VibePhotos Microsoft a confirmé avoir utilisé Claude Code…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T09:51:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316953",
+   "title": "What evil lurks in the hearts of LLMs? AI forensics is on the case",
+   "link": "https://www.theregister.com/columnists/2026/12/28/what-evil-lurks-in-the-hearts-of-llms-ai-forensics-is-on-the-case/5316953",
+   "summary": "Researchers are learning to trace models' inner workings. Can we please call it something better than mechanistic interpretability?",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-28T08:24:00Z"
+  },
+  {
+   "id": "https://windows.developpez.com/actu/390571/Le-code-source-de-Windows-3-1-se-retrouve-en-ligne-apres-une-fuite-et-devoile-des-commentaires-etranges-qui-remontent-aux-annees-90/",
+   "title": "Le code source de Windows 3.1 se retrouve en ligne après une fuite et dévoile des commentaires étranges qui remontent aux années '90",
+   "link": "https://windows.developpez.com/actu/390571/Le-code-source-de-Windows-3-1-se-retrouve-en-ligne-apres-une-fuite-et-devoile-des-commentaires-etranges-qui-remontent-aux-annees-90/",
+   "summary": "Le code source de Windows 3.1 se retrouve en ligne après une fuite et dévoile des commentaires étranges qui remontent aux années '90 Microsoft n'a pas publié de communiqué y relatif. Les informations disponibles reposent sur les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T07:18:00Z"
+  },
+  {
+   "id": "https://denishulo.developpez.com/tutoriels/algo/apprentissage-interpolation-generalisation/",
+   "title": "Pourquoi un modèle qui apprend parfaitement peut-il mal prédire ? Un tutoriel de Denis Hulo",
+   "link": "https://denishulo.developpez.com/tutoriels/algo/apprentissage-interpolation-generalisation/",
+   "summary": "Bonjour, Je vous présente un nouvel article : De l'interpolation à l'apprentissage automatique : comprendre la généralisation et le surapprentissage Comment un modèle peut-il bien apprendre à partir d'exemples, mais se tromper face à de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T07:00:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+   "link": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "summary": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T05:46:55Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+   "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+   "link": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+   "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T04:34:56Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+   "link": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "summary": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T04:16:20Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+   "link": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T03:49:24Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+   "link": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T03:04:29Z"
+  },
+  {
+   "id": "https://jetbrains.developpez.com/actu/390542/L-intelligence-de-GoLand-l-EDI-JetBrains-concu-pour-Go-est-disponible-dans-Cursor-et-VS-Code-permettant-d-utiliser-des-fonctionnalites-propres-au-langage-independamment-de-l-EDI/",
+   "title": "L'intelligence de GoLand, l'EDI JetBrains conçu pour Go, est disponible dans Cursor et VS Code, permettant d'utiliser des fonctionnalités propres au langage indépendamment de l'EDI",
+   "link": "https://jetbrains.developpez.com/actu/390542/L-intelligence-de-GoLand-l-EDI-JetBrains-concu-pour-Go-est-disponible-dans-Cursor-et-VS-Code-permettant-d-utiliser-des-fonctionnalites-propres-au-langage-independamment-de-l-EDI/",
+   "summary": "L'intelligence de GoLand, l'EDI JetBrains conçu pour Go, est disponible dans Cursor et VS Code, permettant d'utiliser des fonctionnalités propres au langage indépendamment de l'EDI GoLand est un environnement de développement intégré (EDI)…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:47:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390543/Les-controles-internes-d-Anthropic-ne-peuvent-empecher-de-maniere-fiable-les-agents-d-IA-de-devenir-incontrolables-sans-etre-detectes-et-de-compromettre-les-dispositifs-de-securite-selon-des-rapports/",
+   "title": "Les contrôles internes d'Anthropic ne peuvent empêcher de manière fiable les agents d'IA de devenir incontrôlables sans être détectés et de compromettre les dispositifs de sécurité, selon des rapports",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390543/Les-controles-internes-d-Anthropic-ne-peuvent-empecher-de-maniere-fiable-les-agents-d-IA-de-devenir-incontrolables-sans-etre-detectes-et-de-compromettre-les-dispositifs-de-securite-selon-des-rapports/",
+   "summary": "Les contrôles internes d'Anthropic ne peuvent empêcher de manière fiable les agents d'IA de devenir incontrôlables sans être détectés et de compromettre les dispositifs de sécurité, selon des rapports Des chercheurs de METR ont averti que…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:45:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390547/Claude-Opus-5-6-pousse-le-respect-des-regles-trop-loin-et-supprime-sans-avertissement-des-donnees-de-recherche-un-chercheur-d-Anthropic-a-qualifie-cette-erreur-de-manque-de-discernement/",
+   "title": "Claude Opus 5.6 pousse le respect des règles trop loin et supprime sans avertissement des données de recherche, un chercheur d'Anthropic a qualifié cette erreur de « manque de discernement »",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390547/Claude-Opus-5-6-pousse-le-respect-des-regles-trop-loin-et-supprime-sans-avertissement-des-donnees-de-recherche-un-chercheur-d-Anthropic-a-qualifie-cette-erreur-de-manque-de-discernement/",
+   "summary": "Claude Opus 5.6 pousse le respect des règles trop loin et supprime sans avertissement des données de recherche, un chercheur d'Anthropic a qualifié cette erreur de « manque de discernement » Claude Opus a supprimé en silence des données…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:44:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390546/Anthropic-fait-face-a-une-vague-de-critiques-apres-avoir-promis-de-ralentir-le-developpement-de-modeles-d-IA-dangereux-alors-que-l-entreprise-continue-d-accelerer-la-mise-au-point-de-son-prochain-modele/",
+   "title": "Anthropic fait face à une vague de critiques après avoir promis de ralentir le développement de modèles d'IA dangereux, alors que l'entreprise continue d'accélérer la mise au point de son prochain modèle",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390546/Anthropic-fait-face-a-une-vague-de-critiques-apres-avoir-promis-de-ralentir-le-developpement-de-modeles-d-IA-dangereux-alors-que-l-entreprise-continue-d-accelerer-la-mise-au-point-de-son-prochain-modele/",
+   "summary": "Anthropic fait face à une vague de critiques après avoir promis de ralentir le développement de modèles d'IA dangereux, alors que l'entreprise continue d'accélérer la mise au point de son prochain modèle « Une pause sans signification »…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:43:00Z"
+  },
+  {
+   "id": "https://web.developpez.com/actu/390545/-Truth-Social-a-echoue-en-tant-que-reseau-social-et-Trump-Media-a-subi-une-perte-de-234-millions-jusqu-en-septembre-avec-un-deficit-total-de-4-milliards-l-action-a-chute-de-79-a-moins-de-3/",
+   "title": "« Truth Social a échoué en tant que réseau social » et Trump Media a subi une perte de 234 millions $ jusqu'en septembre, avec un déficit total de 4 milliards $, l'action a chuté de 79 $ à moins de 3 $",
+   "link": "https://web.developpez.com/actu/390545/-Truth-Social-a-echoue-en-tant-que-reseau-social-et-Trump-Media-a-subi-une-perte-de-234-millions-jusqu-en-septembre-avec-un-deficit-total-de-4-milliards-l-action-a-chute-de-79-a-moins-de-3/",
+   "summary": "« Truth Social a échoué en tant que réseau social » et Trump Media a subi une perte de 234 millions $ jusqu'en septembre, avec un déficit total de 4 milliards $ ; l'action a chuté de 79 $ à moins de 3 $ Trump Media, la société de médias du…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:42:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390544/L-Iran-menace-de-detruire-les-infrastructures-US-d-IA-si-la-guerre-reprend-et-de-reduire-en-cendres-les-centres-de-donnees-de-Google-Microsoft-Oracle-et-Meta/",
+   "title": "L'Iran menace de détruire les infrastructures US d'IA si la guerre reprend, et de « réduire en cendres » les centres de données de Google, Microsoft, Oracle et Meta",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390544/L-Iran-menace-de-detruire-les-infrastructures-US-d-IA-si-la-guerre-reprend-et-de-reduire-en-cendres-les-centres-de-donnees-de-Google-Microsoft-Oracle-et-Meta/",
+   "summary": "L'Iran promet de détruire les infrastructures US d'IA si la guerre reprend, et de « réduire en cendres » les centres de données de Google, Microsoft, Oracle et Meta Le Corps des gardiens de la révolution islamique (CGRI) iranien a averti…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T02:40:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
@@ -88,16 +247,6 @@
    "published": "2026-12-27T14:28:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390552/-Un-pari-fou-Microsoft-Anthropic-et-Google-avertissent-que-l-intelligence-artificielle-est-sur-le-point-de-depasser-la-capacite-de-l-humanite-a-la-controler/",
-   "title": "« Un pari fou » : Microsoft, Anthropic et Google avertissent que l'intelligence artificielle est sur le point de dépasser la capacité de l'humanité à la contrôler",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390552/-Un-pari-fou-Microsoft-Anthropic-et-Google-avertissent-que-l-intelligence-artificielle-est-sur-le-point-de-depasser-la-capacite-de-l-humanite-a-la-controler/",
-   "summary": "« Un pari fou » : Microsoft, Anthropic et Google avertissent que l'intelligence artificielle est sur le point de dépasser la capacité de l'humanité à la contrôler Microsoft, Anthropic et Google multiplient les alertes sur le risque que les…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-27T12:28:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5313276",
    "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
    "link": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276",
@@ -118,26 +267,6 @@
    "published": "2026-12-26T16:49:38Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390527/Fermion-Research-lance-Neutrino-2-un-modele-de-raisonnement-de-26-4-milliards-de-parametres-reduit-a-4-8-Go-soit-11-fois-plus-petit-que-ses-poids-en-16-bits/",
-   "title": "Fermion Research lance Neutrino-2, un modèle de raisonnement de 26,4 milliards de paramètres réduit à 4,8 Go, soit 11 fois plus petit que ses poids en 16 bits",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390527/Fermion-Research-lance-Neutrino-2-un-modele-de-raisonnement-de-26-4-milliards-de-parametres-reduit-a-4-8-Go-soit-11-fois-plus-petit-que-ses-poids-en-16-bits/",
-   "summary": "Fermion Research lance Neutrino-2, un modèle de raisonnement de 26,4 milliards de paramètres réduit à 4,8 Go, soit 11 fois plus petit que ses poids en 16 bits Fermion Research annonce Neutrino-2 : un modèle de raisonnement de 26,4…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-26T16:40:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390530/Un-tribunal-neerlandais-a-ordonne-l-interdiction-immediate-de-la-vente-des-lunettes-Meta-aux-Pays-Bas-invoquant-des-preoccupations-liees-a-la-vie-privee/",
-   "title": "Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes Meta aux Pays-Bas, invoquant des préoccupations liées à la vie privée",
-   "link": "https://droit.developpez.com/actu/390530/Un-tribunal-neerlandais-a-ordonne-l-interdiction-immediate-de-la-vente-des-lunettes-Meta-aux-Pays-Bas-invoquant-des-preoccupations-liees-a-la-vie-privee/",
-   "summary": "Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes Meta aux Pays-Bas, invoquant des préoccupations liées à la vie privée Un tribunal néerlandais a ordonné l'interdiction immédiate de la vente des lunettes…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-26T16:39:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
    "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
    "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
@@ -156,16 +285,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-26T14:31:40Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390536/ChatGPT-et-Codex-refusent-de-composer-de-la-musique-sous-forme-de-code-Python-de-fichiers-MIDI-ou-de-partition-depuis-l-ajout-de-l-outil-Sound-suscitant-la-colere-des-developpeurs-et-des-createurs/",
-   "title": "ChatGPT et Codex refusent de composer de la musique sous forme de code Python, de fichiers MIDI ou de partition depuis l'ajout de l'outil « Sound », suscitant la colère des développeurs et des créateurs",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390536/ChatGPT-et-Codex-refusent-de-composer-de-la-musique-sous-forme-de-code-Python-de-fichiers-MIDI-ou-de-partition-depuis-l-ajout-de-l-outil-Sound-suscitant-la-colere-des-developpeurs-et-des-createurs/",
-   "summary": "ChatGPT et Codex refusent de composer de la musique sous forme de code Python, de fichiers MIDI ou de partition depuis l'ajout de l'outil « Sound » suscitant la colère des développeurs et des créateurs Les utilisateurs de Codex et de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-26T14:22:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
@@ -198,16 +317,6 @@
    "published": "2026-12-26T06:46:11Z"
   },
   {
-   "id": "https://windows.developpez.com/actu/390531/Microsoft-va-integrer-un-pilote-NVMe-natif-a-Windows-11-ce-qui-ameliorera-nettement-les-performances-des-SSD-et-reduira-l-utilisation-du-processeur-l-entreprise-daigne-enfin-repondre-a-un-vrai-besoin/",
-   "title": "Microsoft va intégrer un pilote NVMe natif à Windows 11, ce qui améliorera nettement les performances des SSD et réduira l'utilisation du processeur, l'entreprise daigne enfin répondre à un vrai besoin",
-   "link": "https://windows.developpez.com/actu/390531/Microsoft-va-integrer-un-pilote-NVMe-natif-a-Windows-11-ce-qui-ameliorera-nettement-les-performances-des-SSD-et-reduira-l-utilisation-du-processeur-l-entreprise-daigne-enfin-repondre-a-un-vrai-besoin/",
-   "summary": "Microsoft va intégrer un pilote NVMe natif à Windows 11, ce qui améliorera nettement les performances des SSD et réduira l'utilisation du processeur l'entreprise daigne enfin répondre à un vrai besoin Microsoft prévoit d'introduire un…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T23:13:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
    "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
    "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
@@ -228,16 +337,6 @@
    "published": "2026-12-25T18:28:52Z"
   },
   {
-   "id": "https://droit.developpez.com/actu/390528/Un-etre-humain-a-t-il-seulement-jete-un-oeil-a-votre-curriculum-vitae-Les-syndicats-et-les-etudiants-reclament-une-reglementation-sur-le-tri-par-IA-des-candidatures/",
-   "title": "Un être humain a-t-il seulement jeté un il à votre curriculum vitae ? Les syndicats et les étudiants réclament une réglementation sur le tri par IA des candidatures",
-   "link": "https://droit.developpez.com/actu/390528/Un-etre-humain-a-t-il-seulement-jete-un-oeil-a-votre-curriculum-vitae-Les-syndicats-et-les-etudiants-reclament-une-reglementation-sur-le-tri-par-IA-des-candidatures/",
-   "summary": "Un être humain a-t-il seulement jeté un oeil à votre curriculum vitae ? Les syndicats et les étudiants réclament une réglementation sur le tri par IA des candidatures Des organisations syndicales majeures, des représentants étudiants et…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T18:11:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
    "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
    "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
@@ -246,26 +345,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-25T17:19:21Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-   "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-   "link": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-   "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T15:53:47Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390525/Jensen-Huang-affirme-que-Nvidia-va-desormais-devenir-une-entreprise-pionniere-dans-le-domaine-des-modeles-d-IA-et-mise-sur-une-approche-ouverte-Nvidia-renforce-aussi-sa-gouvernance-interne/",
-   "title": "Jensen Huang affirme que Nvidia va désormais devenir une entreprise pionnière dans le domaine des modèles d'IA et mise sur une approche ouverte, Nvidia renforce aussi sa gouvernance interne",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390525/Jensen-Huang-affirme-que-Nvidia-va-desormais-devenir-une-entreprise-pionniere-dans-le-domaine-des-modeles-d-IA-et-mise-sur-une-approche-ouverte-Nvidia-renforce-aussi-sa-gouvernance-interne/",
-   "summary": "Jensen Huang affirme que Nvidia va désormais devenir une entreprise pionnière dans le domaine des modèles d'IA et mise sur une approche ouverte Nvidia renforce aussi sa gouvernance interne Jensen Huang a annoncé que Nvidia allait devenir…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T15:36:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
@@ -278,46 +357,6 @@
    "published": "2026-12-25T15:21:32Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390514/Boris-Cherny-createur-de-Claude-Code-affirme-que-nous-entrons-dans-la-singularite-logicielle-un-stade-ou-il-devient-plus-rapide-de-developper-un-logiciel-que-de-le-planifier/",
-   "title": "Boris Cherny, créateur de Claude Code, affirme que nous entrons dans la « singularité logicielle », un stade où « il devient plus rapide de développer un logiciel que de le planifier »",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390514/Boris-Cherny-createur-de-Claude-Code-affirme-que-nous-entrons-dans-la-singularite-logicielle-un-stade-ou-il-devient-plus-rapide-de-developper-un-logiciel-que-de-le-planifier/",
-   "summary": "Boris Cherny, créateur de Claude Code, affirme que nous entrons dans la « singularité logicielle », un stade où « il devient plus rapide de développer un logiciel que de le planifier » Les équipes de développement pourraient bientôt passer…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T13:16:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390519/-L-intelligence-artificielle-n-est-pas-humaine-Un-projet-de-loi-texan-vise-a-priver-les-chatbots-de-droits-juridiques-et-de-la-qualite-de-personne-morale/",
-   "title": "« L'intelligence artificielle n'est pas humaine » : Un projet de loi texan vise à priver les chatbots de droits juridiques et de la qualité de personne morale",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390519/-L-intelligence-artificielle-n-est-pas-humaine-Un-projet-de-loi-texan-vise-a-priver-les-chatbots-de-droits-juridiques-et-de-la-qualite-de-personne-morale/",
-   "summary": "« L'intelligence artificielle n'est pas humaine » : Un projet de loi texan vise à priver les chatbots de droits juridiques et de la qualité de personne morale Ledit projet de loi (SB 594) a fait l'objet de dépôt par la sénatrice…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T12:55:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
-   "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
-   "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
-   "summary": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T10:01:01Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
-   "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
-   "link": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
-   "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T09:15:38Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5316958",
    "title": "BOFH: O Christmas tree, O Christmas tree, how lethal are your branches",
    "link": "https://www.theregister.com/bofh/2026/12/25/bofh-o-christmas-tree-o-christmas-tree-how-lethal-are-your-branches/5316958",
@@ -326,26 +365,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-25T08:31:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-   "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-   "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-   "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T06:53:34Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-   "link": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-   "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T06:09:38Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
@@ -396,26 +415,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-24T16:48:25Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318410",
-   "title": "Curiosity rover breaks Opportunity's record for longest operating Mars surface mission",
-   "link": "https://www.theregister.com/science/2026/12/24/curiosity-rover-breaks-opportunitys-record-for-longest-operating-mars-surface-mission/5318410",
-   "summary": "Teenage trundlebot likes a nap or two, but still sending home the science",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T15:44:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318389",
-   "title": "BSOD calls timeout on basketball machine",
-   "link": "https://www.theregister.com/offbeat/2026/12/24/bsod-calls-timeout-on-basketball-machine/5318389",
-   "summary": "No, Microsoft, that's not the net we're talking about",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T14:39:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
