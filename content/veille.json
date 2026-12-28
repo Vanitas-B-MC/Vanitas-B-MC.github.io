@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:51:42Z",
+ "updated": "2026-12-28T01:18:53Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "HTTP Error 403: Forbidden"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,16 @@
   }
  },
  "items": [
+  {
+   "id": "https://web.developpez.com/actu/390550/Freenet-1-0-est-disponible-l-initiative-vise-a-creer-une-alternative-decentralisee-au-web-tout-en-promettant-une-experience-similaire-a-la-traditionnelle/",
+   "title": "Freenet 1.0 est disponible : l'initiative vise à créer une alternative décentralisée au web tout en promettant une expérience similaire à la traditionnelle",
+   "link": "https://web.developpez.com/actu/390550/Freenet-1-0-est-disponible-l-initiative-vise-a-creer-une-alternative-decentralisee-au-web-tout-en-promettant-une-experience-similaire-a-la-traditionnelle/",
+   "summary": "Freenet 1.0 est disponible : l'initiative vise à créer une alternative décentralisée au web tout en promettant une expérience similaire à la traditionnelle Le web tel que nous le connaissons de nos jours est de plus en plus centralisé et…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-27T17:09:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
    "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -75,6 +86,16 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-27T14:28:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390552/-Un-pari-fou-Microsoft-Anthropic-et-Google-avertissent-que-l-intelligence-artificielle-est-sur-le-point-de-depasser-la-capacite-de-l-humanite-a-la-controler/",
+   "title": "« Un pari fou » : Microsoft, Anthropic et Google avertissent que l'intelligence artificielle est sur le point de dépasser la capacité de l'humanité à la contrôler",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390552/-Un-pari-fou-Microsoft-Anthropic-et-Google-avertissent-que-l-intelligence-artificielle-est-sur-le-point-de-depasser-la-capacite-de-l-humanite-a-la-controler/",
+   "summary": "« Un pari fou » : Microsoft, Anthropic et Google avertissent que l'intelligence artificielle est sur le point de dépasser la capacité de l'humanité à la contrôler Microsoft, Anthropic et Google multiplient les alertes sur le risque que les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-27T12:28:00Z"
   },
   {
    "id": "https://www.theregister.com/a/5313276",
@@ -275,26 +296,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-25T12:55:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390517/L-IA-Claude-refuse-desormais-de-nombreux-calculs-Des-mathematiciens-rapportent-que-les-nouveaux-garde-fous-d-Anthropic-rendent-Opus-5-6-et-Sonnet-5-6-inutilisables-pour-certaines-recherches-legitimes/",
-   "title": "L'IA Claude refuse désormais de nombreux calculs. Des mathématiciens rapportent que les nouveaux garde-fous d'Anthropic rendent Opus 5.6 et Sonnet 5.6 inutilisables pour certaines recherches légitimes",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390517/L-IA-Claude-refuse-desormais-de-nombreux-calculs-Des-mathematiciens-rapportent-que-les-nouveaux-garde-fous-d-Anthropic-rendent-Opus-5-6-et-Sonnet-5-6-inutilisables-pour-certaines-recherches-legitimes/",
-   "summary": "L'IA Claude refuse désormais de nombreux calculs. Des mathématiciens rapportent que les nouveaux garde-fous d'Anthropic rendent Opus 5.6 et Sonnet 5.6 inutilisables pour certaines recherches légitimes Anthropic a introduit des « mesures de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T12:31:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390515/Sam-Altman-d-OpenAI-met-en-garde-contre-le-fait-que-les-developpements-en-matiere-d-intelligence-artificielle-ont-atteint-un-tournant-critique-et-appelle-a-un-renforcement-en-matiere-de-regulation/",
-   "title": "Sam Altman d'OpenAI met en garde contre le fait que les développements en matière d'intelligence artificielle ont atteint un tournant critique et appelle à un renforcement en matière de régulation",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390515/Sam-Altman-d-OpenAI-met-en-garde-contre-le-fait-que-les-developpements-en-matiere-d-intelligence-artificielle-ont-atteint-un-tournant-critique-et-appelle-a-un-renforcement-en-matiere-de-regulation/",
-   "summary": "Sam Altman d'OpenAI met en garde contre le fait que les développements en matière d'intelligence artificielle ont atteint un tournant critique et appelle à un renforcement en matière de régulation C'est une sorte de redite de sa sortie en…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-25T10:25:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
