@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:48:09Z",
+ "updated": "2026-12-28T22:38:38Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,246 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+   "title": "Blackboard confirms security breach behind global LMS outage",
+   "link": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+   "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T21:37:41Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318495",
+   "title": "Starlink praised for quick patch of RCE vuln in Dishy terminal",
+   "link": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495",
+   "summary": "Researchers gained full control of the device without needing physical access",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-28T20:40:38Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+   "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+   "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T19:59:35Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390605/La-politique-de-confidentialite-de-PlayStation-precise-desormais-que-Sony-s-autorise-a-utiliser-vos-donnees-personnelles-pour-entrainer-des-modeles-d-IA-et-d-apprentissage-automatique-sans-option-de-refus/",
+   "title": "La politique de confidentialité de PlayStation précise désormais que Sony s'autorise à utiliser vos données personnelles pour entraîner des modèles d'IA et d'apprentissage automatique, sans option de refus",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390605/La-politique-de-confidentialite-de-PlayStation-precise-desormais-que-Sony-s-autorise-a-utiliser-vos-donnees-personnelles-pour-entrainer-des-modeles-d-IA-et-d-apprentissage-automatique-sans-option-de-refus/",
+   "summary": "La politique de confidentialité de PlayStation précise désormais que Sony s'autorise à utiliser vos données personnelles pour entraîner des modèles d'IA et d'apprentissage automatique, sans option de refus La nouvelle politique de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T18:41:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+   "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+   "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages?…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T17:00:39Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+   "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+   "link": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+   "summary": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T16:27:40Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+   "link": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "summary": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T16:09:24Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+   "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+   "link": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+   "summary": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T16:04:50Z"
+  },
+  {
+   "id": "https://github.blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
+   "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+   "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+   "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro…",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-28T16:00:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+   "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+   "link": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+   "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T15:47:05Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "link": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T15:45:22Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+   "title": "Anthropic removes Claude app system scanner after privacy backlash",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+   "summary": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T15:23:54Z"
+  },
+  {
+   "id": "https://windows.developpez.com/actu/390603/Microsoft-rend-payants-les-sept-outils-d-IA-de-Notepad-et-celui-de-creation-d-images-de-Paint-sous-Windows-11-Les-abonnements-commencent-a-9-99-par-mois/",
+   "title": "Microsoft rend payants les sept outils d'IA de Notepad et celui de création d'images de Paint sous Windows 11. Les abonnements commencent à 9,99 $ par mois",
+   "link": "https://windows.developpez.com/actu/390603/Microsoft-rend-payants-les-sept-outils-d-IA-de-Notepad-et-celui-de-creation-d-images-de-Paint-sous-Windows-11-Les-abonnements-commencent-a-9-99-par-mois/",
+   "summary": "Microsoft rend payants les sept outils d'IA de Notepad et celui de création d'images de Paint sous Windows 11. Les abonnements commencent à 9,99 $ par mois Microsoft n'a publié aucun communiqué officiel annonçant ce basculement payant…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T15:08:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+   "title": "Microsoft to disable Exchange Online basic auth by default in January",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+   "summary": "Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T14:39:18Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318335",
+   "title": "Hollywood-style cyberattacks became a reality in 2026, thanks to AI",
+   "link": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335",
+   "summary": "'Patching becomes an overnight emergency,' former FBI cyber official tells El Reg",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-28T14:01:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+   "title": "Microsoft Teams now lets admins block custom file extensions",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+   "summary": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T13:28:56Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43447",
+   "title": "April, mots croisés, prairie de lamas et soutien financier",
+   "link": "https://linuxfr.org/news/april-mots-croises-prairie-de-lamas-et-soutien-financier",
+   "summary": "Pour les dernières campagnes de soutien financier de l’April (rappelez-vous les gazettes du Lama déchaîné) je vous envoyais des messages chaque semaine, à chaque nouveau numéro… Cette année, un seul article a été posté et même pas par moi…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:41:57Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390575/Le-cout-de-l-assurance-de-la-dette-par-le-biais-de-swaps-sur-defaillance-de-credit-a-atteint-des-niveaux-records-en-decembre-2026-pour-les-principaux-emprunteurs-du-secteur-de-l-IA-tels-qu-Oracle-et-Nvidia/",
+   "title": "Le coût de l'assurance de la dette par le biais de swaps sur défaillance de crédit a atteint des niveaux records en décembre 2026 pour les principaux emprunteurs du secteur de l'IA, tels qu'Oracle et Nvidia",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390575/Le-cout-de-l-assurance-de-la-dette-par-le-biais-de-swaps-sur-defaillance-de-credit-a-atteint-des-niveaux-records-en-decembre-2026-pour-les-principaux-emprunteurs-du-secteur-de-l-IA-tels-qu-Oracle-et-Nvidia/",
+   "summary": "Le coût de l'assurance de la dette par le biais de swaps sur défaillance de crédit a atteint des niveaux records en décembre 2026 pour les principaux emprunteurs du secteur de l'IA, tels qu'Oracle et Nvidia Le coût de l'assurance de la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:24:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+   "title": "Academic publishing giant Springer Nature hit by cyberattack",
+   "link": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+   "summary": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T12:23:41Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390582/Google-affirme-mettre-en-place-des-garde-fous-pour-empecher-l-IA-Gemini-d-affaiblir-la-cryptographie-a-la-suite-de-longues-discussions-avec-des-experts-en-securite-et-d-un-dialogue-avec-le-gouvernement-US/",
+   "title": "Google affirme mettre en place des garde-fous pour empêcher l'IA Gemini d'affaiblir la cryptographie, à la suite de longues discussions avec des experts en sécurité et d'un dialogue avec le gouvernement US",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390582/Google-affirme-mettre-en-place-des-garde-fous-pour-empecher-l-IA-Gemini-d-affaiblir-la-cryptographie-a-la-suite-de-longues-discussions-avec-des-experts-en-securite-et-d-un-dialogue-avec-le-gouvernement-US/",
+   "summary": "Google affirme mettre en place des garde-fous pour empêcher l'IA Gemini d'affaiblir la cryptographie, à la suite de longues discussions avec des experts en sécurité et d'un dialogue avec le gouvernement US Google DeepMind a annoncé avoir…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:22:00Z"
+  },
+  {
+   "id": "https://emploi.developpez.com/actu/390583/Le-mot-de-l-annee-au-Japon-est-gyurareru-un-terme-qui-designe-la-peur-de-perdre-son-emploi-au-profit-de-l-IA-en-reference-a-la-singularite-moment-ou-l-IA-depassera-l-intelligence-humaine/",
+   "title": "Le mot de l'année au Japon est « gyurareru », un terme qui désigne la peur de perdre son emploi au profit de l'IA, en référence à la « singularité », moment où l'IA dépassera l'intelligence humaine",
+   "link": "https://emploi.developpez.com/actu/390583/Le-mot-de-l-annee-au-Japon-est-gyurareru-un-terme-qui-designe-la-peur-de-perdre-son-emploi-au-profit-de-l-IA-en-reference-a-la-singularite-moment-ou-l-IA-depassera-l-intelligence-humaine/",
+   "summary": "Le mot de l'année au Japon est « gyurareru », un terme qui désigne la peur de perdre son emploi au profit de l'IA, en référence à la « singularité », moment où l'IA dépassera l'intelligence humaine Le Japon dispose désormais d'un nouveau…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:21:00Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390573/Les-actions-de-Xerox-s-envolent-de-110-pourcent-alors-que-les-investisseurs-considerent-les-documents-papier-comme-une-protection-contre-les-cyberattaques-basees-sur-l-IA/",
+   "title": "Les actions de Xerox s'envolent de 110 % alors que les investisseurs considèrent les documents papier comme une protection contre les cyberattaques basées sur l'IA",
+   "link": "https://securite.developpez.com/actu/390573/Les-actions-de-Xerox-s-envolent-de-110-pourcent-alors-que-les-investisseurs-considerent-les-documents-papier-comme-une-protection-contre-les-cyberattaques-basees-sur-l-IA/",
+   "summary": "Les actions de Xerox s'envolent de 110 % alors que les investisseurs considèrent les documents papier comme une protection contre les cyberattaques basées sur l'IA Le cours de l'action Xerox a progressé d'environ 110 % en cinq jours, les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:20:00Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390574/Les-anciens-processeurs-AMD-Zen-1-a-Zen-4-gagneront-en-performances-grace-a-la-suppression-de-67-lignes-de-code-Linux-avec-des-operations-memoire-jusqu-a-8-pourcent-plus-rapides-sans-code-supplementaire/",
+   "title": "Les anciens processeurs AMD Zen 1 à Zen 4 gagneront en performances grâce à la suppression de 67 lignes de code Linux, avec des opérations mémoire jusqu'à 8 % plus rapides sans code supplémentaire",
+   "link": "https://linux.developpez.com/actu/390574/Les-anciens-processeurs-AMD-Zen-1-a-Zen-4-gagneront-en-performances-grace-a-la-suppression-de-67-lignes-de-code-Linux-avec-des-operations-memoire-jusqu-a-8-pourcent-plus-rapides-sans-code-supplementaire/",
+   "summary": "Les anciens processeurs AMD Zen 1 à Zen 4 gagneront en performances grâce à la suppression de 67 lignes de code Linux, avec des opérations mémoire jusqu'à 8 % plus rapides sans code supplémentaire Le prochain noyau Linux libère la mémoire…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:19:00Z"
+  },
+  {
+   "id": "https://linux.developpez.com/actu/390570/Des-chercheurs-en-securite-de-Google-ont-decouvert-une-porte-derobee-dans-les-paquets-Anacron-de-Debian-permettant-a-un-attaquant-disposant-d-un-acces-limite-d-elever-ses-privileges-au-niveau-root/",
+   "title": "Des chercheurs en sécurité de Google ont découvert une porte dérobée dans les paquets Anacron de Debian, permettant à un attaquant disposant d'un accès limité d'élever ses privilèges au niveau root",
+   "link": "https://linux.developpez.com/actu/390570/Des-chercheurs-en-securite-de-Google-ont-decouvert-une-porte-derobee-dans-les-paquets-Anacron-de-Debian-permettant-a-un-attaquant-disposant-d-un-acces-limite-d-elever-ses-privileges-au-niveau-root/",
+   "summary": "Des chercheurs en sécurité de Google ont découvert une porte dérobée dans les paquets Anacron de Debian permettant à un attaquant disposant d'un accès limité d'élever ses privilèges au niveau root L'équipe de sécurité de Google a découvert…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T12:17:00Z"
+  },
   {
    "id": "https://www.theregister.com/a/5315361",
    "title": "Airbus files 10-year flight plan to herd 100+ SAP systems into the cloud",
@@ -75,26 +315,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-28T08:24:00Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390571/Le-code-source-de-Windows-3-1-se-retrouve-en-ligne-apres-une-fuite-et-devoile-des-commentaires-etranges-qui-remontent-aux-annees-90/",
-   "title": "Le code source de Windows 3.1 se retrouve en ligne après une fuite et dévoile des commentaires étranges qui remontent aux années '90",
-   "link": "https://windows.developpez.com/actu/390571/Le-code-source-de-Windows-3-1-se-retrouve-en-ligne-apres-une-fuite-et-devoile-des-commentaires-etranges-qui-remontent-aux-annees-90/",
-   "summary": "Le code source de Windows 3.1 se retrouve en ligne après une fuite et dévoile des commentaires étranges qui remontent aux années '90 Microsoft n'a pas publié de communiqué y relatif. Les informations disponibles reposent sur les…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T07:18:00Z"
-  },
-  {
-   "id": "https://denishulo.developpez.com/tutoriels/algo/apprentissage-interpolation-generalisation/",
-   "title": "Pourquoi un modèle qui apprend parfaitement peut-il mal prédire ? Un tutoriel de Denis Hulo",
-   "link": "https://denishulo.developpez.com/tutoriels/algo/apprentissage-interpolation-generalisation/",
-   "summary": "Bonjour, Je vous présente un nouvel article : De l'interpolation à l'apprentissage automatique : comprendre la généralisation et le surapprentissage Comment un modèle peut-il bien apprendre à partir d'exemples, mais se tromper face à de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T07:00:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
@@ -147,64 +367,34 @@
    "published": "2026-12-28T03:04:29Z"
   },
   {
-   "id": "https://jetbrains.developpez.com/actu/390542/L-intelligence-de-GoLand-l-EDI-JetBrains-concu-pour-Go-est-disponible-dans-Cursor-et-VS-Code-permettant-d-utiliser-des-fonctionnalites-propres-au-langage-independamment-de-l-EDI/",
-   "title": "L'intelligence de GoLand, l'EDI JetBrains conçu pour Go, est disponible dans Cursor et VS Code, permettant d'utiliser des fonctionnalités propres au langage indépendamment de l'EDI",
-   "link": "https://jetbrains.developpez.com/actu/390542/L-intelligence-de-GoLand-l-EDI-JetBrains-concu-pour-Go-est-disponible-dans-Cursor-et-VS-Code-permettant-d-utiliser-des-fonctionnalites-propres-au-langage-independamment-de-l-EDI/",
-   "summary": "L'intelligence de GoLand, l'EDI JetBrains conçu pour Go, est disponible dans Cursor et VS Code, permettant d'utiliser des fonctionnalités propres au langage indépendamment de l'EDI GoLand est un environnement de développement intégré (EDI)…",
-   "source": "Developpez.com",
-   "category": "Développement",
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
+   "title": "Vulnérabilité dans Forgejo (28 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
+   "summary": "Une vulnérabilité a été découverte dans Forgejo. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
    "lang": "fr",
-   "published": "2026-12-28T02:47:00Z"
+   "published": "2026-12-28T00:00:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390543/Les-controles-internes-d-Anthropic-ne-peuvent-empecher-de-maniere-fiable-les-agents-d-IA-de-devenir-incontrolables-sans-etre-detectes-et-de-compromettre-les-dispositifs-de-securite-selon-des-rapports/",
-   "title": "Les contrôles internes d'Anthropic ne peuvent empêcher de manière fiable les agents d'IA de devenir incontrôlables sans être détectés et de compromettre les dispositifs de sécurité, selon des rapports",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390543/Les-controles-internes-d-Anthropic-ne-peuvent-empecher-de-maniere-fiable-les-agents-d-IA-de-devenir-incontrolables-sans-etre-detectes-et-de-compromettre-les-dispositifs-de-securite-selon-des-rapports/",
-   "summary": "Les contrôles internes d'Anthropic ne peuvent empêcher de manière fiable les agents d'IA de devenir incontrôlables sans être détectés et de compromettre les dispositifs de sécurité, selon des rapports Des chercheurs de METR ont averti que…",
-   "source": "Developpez.com",
-   "category": "Développement",
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/",
+   "title": "Vulnérabilité dans HestiaCP (28 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/",
+   "summary": "Une vulnérabilité a été découverte dans HestiaCP. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
    "lang": "fr",
-   "published": "2026-12-28T02:45:00Z"
+   "published": "2026-12-28T00:00:00Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390547/Claude-Opus-5-6-pousse-le-respect-des-regles-trop-loin-et-supprime-sans-avertissement-des-donnees-de-recherche-un-chercheur-d-Anthropic-a-qualifie-cette-erreur-de-manque-de-discernement/",
-   "title": "Claude Opus 5.6 pousse le respect des règles trop loin et supprime sans avertissement des données de recherche, un chercheur d'Anthropic a qualifié cette erreur de « manque de discernement »",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390547/Claude-Opus-5-6-pousse-le-respect-des-regles-trop-loin-et-supprime-sans-avertissement-des-donnees-de-recherche-un-chercheur-d-Anthropic-a-qualifie-cette-erreur-de-manque-de-discernement/",
-   "summary": "Claude Opus 5.6 pousse le respect des règles trop loin et supprime sans avertissement des données de recherche, un chercheur d'Anthropic a qualifié cette erreur de « manque de discernement » Claude Opus a supprimé en silence des données…",
-   "source": "Developpez.com",
-   "category": "Développement",
+   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/",
+   "title": "Multiples vulnérabilités dans easypanel (28 décembre 2026)",
+   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/",
+   "summary": "De multiples vulnérabilités ont été découvertes dans easypanel. Elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance et un contournement de la politique de sécurité.",
+   "source": "CERT-FR",
+   "category": "Cybersécurité",
    "lang": "fr",
-   "published": "2026-12-28T02:44:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390546/Anthropic-fait-face-a-une-vague-de-critiques-apres-avoir-promis-de-ralentir-le-developpement-de-modeles-d-IA-dangereux-alors-que-l-entreprise-continue-d-accelerer-la-mise-au-point-de-son-prochain-modele/",
-   "title": "Anthropic fait face à une vague de critiques après avoir promis de ralentir le développement de modèles d'IA dangereux, alors que l'entreprise continue d'accélérer la mise au point de son prochain modèle",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390546/Anthropic-fait-face-a-une-vague-de-critiques-apres-avoir-promis-de-ralentir-le-developpement-de-modeles-d-IA-dangereux-alors-que-l-entreprise-continue-d-accelerer-la-mise-au-point-de-son-prochain-modele/",
-   "summary": "Anthropic fait face à une vague de critiques après avoir promis de ralentir le développement de modèles d'IA dangereux, alors que l'entreprise continue d'accélérer la mise au point de son prochain modèle « Une pause sans signification »…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T02:43:00Z"
-  },
-  {
-   "id": "https://web.developpez.com/actu/390545/-Truth-Social-a-echoue-en-tant-que-reseau-social-et-Trump-Media-a-subi-une-perte-de-234-millions-jusqu-en-septembre-avec-un-deficit-total-de-4-milliards-l-action-a-chute-de-79-a-moins-de-3/",
-   "title": "« Truth Social a échoué en tant que réseau social » et Trump Media a subi une perte de 234 millions $ jusqu'en septembre, avec un déficit total de 4 milliards $, l'action a chuté de 79 $ à moins de 3 $",
-   "link": "https://web.developpez.com/actu/390545/-Truth-Social-a-echoue-en-tant-que-reseau-social-et-Trump-Media-a-subi-une-perte-de-234-millions-jusqu-en-septembre-avec-un-deficit-total-de-4-milliards-l-action-a-chute-de-79-a-moins-de-3/",
-   "summary": "« Truth Social a échoué en tant que réseau social » et Trump Media a subi une perte de 234 millions $ jusqu'en septembre, avec un déficit total de 4 milliards $ ; l'action a chuté de 79 $ à moins de 3 $ Trump Media, la société de médias du…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T02:42:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390544/L-Iran-menace-de-detruire-les-infrastructures-US-d-IA-si-la-guerre-reprend-et-de-reduire-en-cendres-les-centres-de-donnees-de-Google-Microsoft-Oracle-et-Meta/",
-   "title": "L'Iran menace de détruire les infrastructures US d'IA si la guerre reprend, et de « réduire en cendres » les centres de données de Google, Microsoft, Oracle et Meta",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390544/L-Iran-menace-de-detruire-les-infrastructures-US-d-IA-si-la-guerre-reprend-et-de-reduire-en-cendres-les-centres-de-donnees-de-Google-Microsoft-Oracle-et-Meta/",
-   "summary": "L'Iran promet de détruire les infrastructures US d'IA si la guerre reprend, et de « réduire en cendres » les centres de données de Google, Microsoft, Oracle et Meta Le Corps des gardiens de la révolution islamique (CGRI) iranien a averti…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T02:40:00Z"
+   "published": "2026-12-28T00:00:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
@@ -267,36 +457,6 @@
    "published": "2026-12-26T16:49:38Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-   "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-   "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-26T15:32:34Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-   "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-   "link": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-   "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-26T14:31:40Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-   "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
-   "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-   "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-26T08:47:44Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5308528",
    "title": "If you must vibe code, here are some projects we'd like to see",
    "link": "https://www.theregister.com/ai-and-ml/2026/12/26/an-amiga-workbench-like-desktop-for-linux-would-be-great-fun-and-other-cool-llm-ideas/5308528",
@@ -307,56 +467,6 @@
    "published": "2026-12-26T08:32:00Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-   "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-   "link": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-   "summary": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-26T06:46:11Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-   "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-   "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-   "summary": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T22:10:54Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-   "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
-   "link": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-   "summary": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T18:28:52Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-   "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-   "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-   "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T17:19:21Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-   "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-   "link": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-   "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-25T15:21:32Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5316958",
    "title": "BOFH: O Christmas tree, O Christmas tree, how lethal are your branches",
    "link": "https://www.theregister.com/bofh/2026/12/25/bofh-o-christmas-tree-o-christmas-tree-how-lethal-are-your-branches/5316958",
@@ -365,16 +475,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-25T08:31:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-   "title": "Singapore healthcare data breach impacts 1.1 million people",
-   "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-   "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T20:35:45Z"
   },
   {
    "id": "https://www.theregister.com/a/5318437",
@@ -397,36 +497,6 @@
    "published": "2026-12-24T19:24:22Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318424",
-   "title": "South Korean memory giant SK Hynix earmarks $10B for AI expansion",
-   "link": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
-   "summary": "Oh, you thought this was good news for memory pricing? Check back in three to five years",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T18:28:16Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318418",
-   "title": "Apply mitigations now for this unpatched Windows SMB bug",
-   "link": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
-   "summary": "Publicly disclosed, but no known exploitation - yet",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T16:48:25Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-   "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-   "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-   "summary": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T14:00:43Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43404",
    "title": "Mitoyen, un logiciel libre pour les syndics bénévoles de petites copropriétés",
    "link": "https://linuxfr.org/news/mitoyen-un-logiciel-libre-pour-les-syndics-benevoles-de-petites-coproprietes",
@@ -447,16 +517,6 @@
    "published": "2026-12-24T13:31:11Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-   "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-   "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T13:02:50Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43408",
    "title": "BiblioGenius : cataloguez et faites circuler vos livres librement",
    "link": "https://linuxfr.org/news/bibliogenius-cataloguez-et-faites-circuler-vos-livres-librement",
@@ -465,16 +525,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-24T12:13:48Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-   "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-   "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-   "summary": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-24T10:50:25Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43416",
@@ -597,16 +647,6 @@
    "published": "2026-12-22T00:00:00Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1749/",
-   "title": "Vulnérabilité dans les produits Vitejs (22 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1749/",
-   "summary": "Une vulnérabilité a été découverte dans les produits Vitejs. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-22T00:00:00Z"
-  },
-  {
    "id": "https://github.blog/highlights-from-git-2-98",
    "title": "Highlights from Git 2.98",
    "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
@@ -627,16 +667,6 @@
    "published": "2026-12-21T16:00:00Z"
   },
   {
-   "id": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
-   "title": "Menace associée aux environnements agentiques offensifs et recommandations (21 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
-   "summary": "Les membres du Centre de Coordination des Crises Cyber (C4*) ont connaissance de plusieurs incidents de sécurité liés à l’utilisation par les attaquants d’outils exploitant le potentiel de l’intelligence artificielle (IA). Le C4 observe…",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-21T00:00:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43410",
    "title": "Agenda du Libre pour la semaine 52 de l'année 2026",
    "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-52-de-l-annee-2026-308fec10-ec81-4c2f-b5f6-4f4eeaefa3e0",
@@ -647,16 +677,6 @@
    "published": "2026-12-20T11:01:46Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43362",
-   "title": "FADAcore, Local First Software",
-   "link": "https://linuxfr.org/news/fadacore-local-first-software",
-   "summary": "Je voudrais vous présenter le logiciel FADAcore et les raisons politiques qui ont motivé son développement. FADAcore est un environnement de dév SQL et un runtime pour créer et utiliser des applications de gestion de données. FADAcore…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-19T09:32:46Z"
-  },
-  {
    "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
    "title": "Adding custom CodeQL queries to Code Scanning",
    "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
@@ -665,16 +685,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-18T16:00:00Z"
-  },
-  {
-   "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
-   "title": "Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026)",
-   "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
-   "summary": "Une vulnérabilité a été découverte dans le noyau Linux (DirtyWrap). Elle permet à un attaquant de provoquer une élévation de privilèges.",
-   "source": "CERT-FR",
-   "category": "Cybersécurité",
-   "lang": "fr",
-   "published": "2026-12-18T00:00:00Z"
   },
   {
    "id": "https://github.blog/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day",
@@ -725,16 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-10T01:36:41Z"
-  },
-  {
-   "id": "https://github.blog/podcast-from-algoraves-to-quantum-computing",
-   "title": "Creative coding from algoraves to quantum computing",
-   "link": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
-   "summary": "We sat down with computational artist and developer Char Stiles to discuss what it means to keep learning without limiting yourself.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-09T18:29:37Z"
   }
  ]
 }
