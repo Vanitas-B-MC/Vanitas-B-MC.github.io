@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:21:24Z",
+ "updated": "2026-12-29T17:22:54Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,316 @@
  },
  "items": [
   {
+   "id": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+   "title": "Wyoming declares state of emergency after flood of cyberattacks",
+   "link": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+   "summary": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T16:32:43Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+   "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "summary": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T16:11:48Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+   "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+   "link": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+   "summary": "Anthropic on Tuesday said it has removed an \"intrusive module\" that was quietly slipped into the Claude Desktop app, and that it plans to remove similar code from its Android and iOS apps. In a statement posted today, the artificial…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T16:11:45Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+   "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+   "link": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+   "summary": "Customers of the German hosting provider netcup must switch their virtual servers off and back on to apply a fix for a high-severity flaw in QEMU, the virtualization software running underneath them. The flaw can allow an attacker with…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T16:07:53Z"
+  },
+  {
+   "id": "https://github.blog/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+   "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+   "source": "GitHub Blog",
+   "category": "Développement",
+   "lang": "en",
+   "published": "2026-12-29T16:00:00Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43449",
+   "title": "Naissance de WLBR: l'association de GIMP!… en France!",
+   "link": "https://linuxfr.org/news/naissance-de-wlbr-l-association-de-gimp-en-france",
+   "summary": "L'équipe de GIMP est heureuse d'annoncer la naissance de son organisme à but non-lucratif: WLBR . Indice: vous pouvez le prononcer comme \"Wilber\", la mascotte du projet; bien que certains d'entre nous aimons l'idée d'essayer de prononcer…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T15:16:55Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+   "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+   "link": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+   "summary": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T15:00:16Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5317461",
+   "title": "HPE boss says there's no AI bubble, just a possible shortage of bottomless money",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461",
+   "summary": "CEO Antonio Neri sees strong demand through 2030, provided someone keeps paying for it",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T14:47:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+   "title": "Hidden Claude Code data collector used on less than 10% of users",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+   "summary": "Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T14:43:10Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390632/-DeClaude-Yann-LeCun-et-d-autres-figures-de-l-IA-appellent-a-boycotter-Claude-et-a-transferer-les-charges-de-travail-ailleurs-apres-l-ajout-des-nouvelles-restrictions-strictes-par-Anthropic/",
+   "title": "« DeClaude » : Yann LeCun et d'autres figures de l'IA appellent à boycotter Claude et à transférer les charges de travail ailleurs, après l'ajout des nouvelles restrictions strictes par Anthropic",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390632/-DeClaude-Yann-LeCun-et-d-autres-figures-de-l-IA-appellent-a-boycotter-Claude-et-a-transferer-les-charges-de-travail-ailleurs-apres-l-ajout-des-nouvelles-restrictions-strictes-par-Anthropic/",
+   "summary": "« DeClaude » : Yann LeCun et d'autres figures de l'IA appellent à boycotter Claude et à transférer les charges de travail ailleurs après l'ajout des nouvelles restrictions strictes par Anthropic Anthropic fait face à une importante levée…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T14:43:00Z"
+  },
+  {
+   "id": "https://rust.developpez.com/actu/390629/La-version-1-101-du-langage-de-programmation-Rust-est-disponible-avec-un-nouveau-wrapper-SyncView-des-controles-de-compilation-plus-precis-et-le-masquage-des-chemins-d-acces-absolus-dans-Cargo/",
+   "title": "La version 1.101 du langage de programmation Rust est disponible avec un nouveau wrapper SyncView, des contrôles de compilation plus précis et le masquage des chemins d'accès absolus dans Cargo",
+   "link": "https://rust.developpez.com/actu/390629/La-version-1-101-du-langage-de-programmation-Rust-est-disponible-avec-un-nouveau-wrapper-SyncView-des-controles-de-compilation-plus-precis-et-le-masquage-des-chemins-d-acces-absolus-dans-Cargo/",
+   "summary": "La version 1.101 du langage de programmation Rust est disponible avec un nouveau wrapper SyncView, des contrôles de compilation plus précis et le masquage des chemins d'accès absolus dans Cargo Le projet Rust a publié la version 1.101 du…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T14:38:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390626/Si-vous-craignez-que-l-IA-ne-sonne-le-glas-des-filieres-artistiques-vous-allez-detester-ce-qui-se-passe-en-Chine-plus-de-12-000-cursus-universitaires-ont-ete-supprime-en-cinq-ans-au-profit-de-l-IA/",
+   "title": "Si vous craignez que l'IA ne sonne le glas des filières artistiques, vous allez détester ce qui se passe en Chine : plus de 12 000 cursus universitaires ont été supprimé en cinq ans au profit de l'IA",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390626/Si-vous-craignez-que-l-IA-ne-sonne-le-glas-des-filieres-artistiques-vous-allez-detester-ce-qui-se-passe-en-Chine-plus-de-12-000-cursus-universitaires-ont-ete-supprime-en-cinq-ans-au-profit-de-l-IA/",
+   "summary": "Si vous craignez que l'IA ne sonne le glas des filières artistiques, vous allez détester ce qui se passe en Chine : plus de 12 000 cursus universitaires ont été supprimé en cinq ans au profit de l'IA Les universités chinoises ont supprimé…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T12:58:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+   "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+   "link": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+   "summary": "A flaw in the Linux kernel can let traffic from the public IPv6 internet reach an SSH service that the server's own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday. The flaw, called…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T12:46:39Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390608/Le-PDG-de-Microsoft-Satya-Nadella-doute-que-l-IA-ameliore-la-vie-des-gens-et-exhorte-les-entreprises-a-privilegier-un-impact-concret-plutot-que-des-modeles-toujours-plus-puissants/",
+   "title": "Le PDG de Microsoft, Satya Nadella, doute que l'IA améliore la vie des gens et exhorte les entreprises à privilégier un impact concret plutôt que des modèles toujours plus puissants",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390608/Le-PDG-de-Microsoft-Satya-Nadella-doute-que-l-IA-ameliore-la-vie-des-gens-et-exhorte-les-entreprises-a-privilegier-un-impact-concret-plutot-que-des-modeles-toujours-plus-puissants/",
+   "summary": "Le PDG de Microsoft, Satya Nadella, doute que l'IA améliore la vie des gens et exhorte les entreprises à privilégier un impact concret plutôt que des modèles toujours plus puissants Dans un article philosophique publié sur X, Satya…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T12:41:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+   "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+   "link": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+   "summary": "Livewire, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in remote code execution. The vulnerability, which does not have a CVE identifier, is tracked by…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T12:31:15Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390609/Craignant-la-colere-de-la-Chine-Donald-Trump-refuse-de-signer-le-projet-de-loi-AI-Chip-Export-Controls-Modernization-Act-mais-le-laissera-entrer-en-vigueur-puisqu-il-n-y-opposera-pas-non-plus-son-veto/",
+   "title": "Craignant la colère de la Chine, Donald Trump refuse de signer le projet de loi « AI Chip Export Controls Modernization Act », mais le laissera entrer en vigueur puisqu'il n'y opposera pas non plus son veto",
+   "link": "https://droit.developpez.com/actu/390609/Craignant-la-colere-de-la-Chine-Donald-Trump-refuse-de-signer-le-projet-de-loi-AI-Chip-Export-Controls-Modernization-Act-mais-le-laissera-entrer-en-vigueur-puisqu-il-n-y-opposera-pas-non-plus-son-veto/",
+   "summary": "Craignant la colère de la Chine, Donald Trump refuse de signer le projet de loi « AI Chip Export Controls Modernization Act », mais le laissera entrer en vigueur puisqu'il n'y opposera pas non plus son veto Récemment, le président…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T12:29:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+   "title": "Red Hat takes Ansible Galaxy offline following security breach",
+   "link": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+   "summary": "Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T12:28:42Z"
+  },
+  {
+   "id": "https://embarque.developpez.com/actu/390610/Des-le-29-decembre-la-Chine-restreint-l-exportation-de-robots-dotes-de-jambes-et-de-technologies-associees-ces-machines-ayant-des-usages-militaires-manifestes-de-la-reconnaissance-au-deminage/",
+   "title": "Dès le 29 décembre, la Chine restreint l'exportation de « robots dotés de jambes » et de technologies associées, ces machines ayant des usages militaires manifestes, de la reconnaissance au déminage",
+   "link": "https://embarque.developpez.com/actu/390610/Des-le-29-decembre-la-Chine-restreint-l-exportation-de-robots-dotes-de-jambes-et-de-technologies-associees-ces-machines-ayant-des-usages-militaires-manifestes-de-la-reconnaissance-au-deminage/",
+   "summary": "Dès le 29 décembre, la Chine restreint l'exportation de « robots dotés de jambes » et de technologies associées, ces machines ayant des usages militaires manifestes, de la reconnaissance au déminage À compter du 29 décembre 2026, la Chine…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T12:24:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316195",
+   "title": "How I vibe-coded local replacements to several important work apps to save hundreds of dollars a year",
+   "link": "https://www.theregister.com/ai-and-ml/2026/12/29/how-i-vibe-coded-local-replacements-to-several-important-work-apps-to-save-hundreds-of-dollars-a-year/5316195",
+   "summary": "Don't think SaaSpocalypse. Think Excel macros, on steroids, for every conceivable workflow",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T12:24:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+   "title": "A Defensive Framework to Mitigate Agentic Attacks",
+   "link": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+   "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T12:15:11Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390613/Singapour-a-mis-en-examen-la-societe-de-cloud-computing-Megaspeed-International-pour-avoir-transfere-illegalement-576-serveurs-equipes-de-puces-IA-de-pointe-Nvidia-a-une-autre-societe-singapourienne/",
+   "title": "Singapour a mis en examen la société de cloud computing Megaspeed International pour avoir transféré illégalement 576 serveurs équipés de puces IA de pointe Nvidia à une autre société singapourienne",
+   "link": "https://droit.developpez.com/actu/390613/Singapour-a-mis-en-examen-la-societe-de-cloud-computing-Megaspeed-International-pour-avoir-transfere-illegalement-576-serveurs-equipes-de-puces-IA-de-pointe-Nvidia-a-une-autre-societe-singapourienne/",
+   "summary": "Singapour a mis en examen la société de cloud computing Megaspeed International pour avoir transféré illégalement 576 serveurs équipés de puces IA de pointe Nvidia à une autre société singapourienne Megaspeed International a été mise en…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T12:12:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+   "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+   "link": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket Software Rocket Terminal…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T12:03:05Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390614/Un-ingenieur-d-Anthropic-estime-que-Claude-devrait-etre-autorise-a-tuer-dans-certains-cas-et-compare-l-autonomie-letale-de-l-IA-aux-interventions-des-forces-de-l-ordre-et-aux-actes-de-guerre-autorises/",
+   "title": "Un ingénieur d'Anthropic estime que Claude devrait être autorisé à tuer dans certains cas et compare l'autonomie létale de l'IA aux interventions des forces de l'ordre et aux actes de guerre autorisés",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390614/Un-ingenieur-d-Anthropic-estime-que-Claude-devrait-etre-autorise-a-tuer-dans-certains-cas-et-compare-l-autonomie-letale-de-l-IA-aux-interventions-des-forces-de-l-ordre-et-aux-actes-de-guerre-autorises/",
+   "summary": "Un ingénieur d'Anthropic estime que Claude devrait être autorisé à tuer dans certains cas et compare l'autonomie létale de l'IA aux interventions des forces de l'ordre et aux actes de guerre autorisés Cette publication de Michael Graczyk a…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T11:25:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390611/Anthropic-volerait-il-les-travaux-des-chercheurs-et-bloquerait-il-leurs-comptes-Des-utilisateurs-rapportent-que-leurs-idees-inedites-partagees-avec-l-IA-Claude-ont-ete-exploitees-par-le-laboratoire-d-IA/",
+   "title": "Anthropic volerait-il les travaux des chercheurs et bloquerait-il leurs comptes ? Des utilisateurs rapportent que leurs idées inédites partagées avec l'IA Claude ont été exploitées par le laboratoire d'IA",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390611/Anthropic-volerait-il-les-travaux-des-chercheurs-et-bloquerait-il-leurs-comptes-Des-utilisateurs-rapportent-que-leurs-idees-inedites-partagees-avec-l-IA-Claude-ont-ete-exploitees-par-le-laboratoire-d-IA/",
+   "summary": "Anthropic volerait-il les travaux des chercheurs et bloquerait-il leurs comptes ? Des utilisateurs rapportent que leurs idées inédites partagées avec l'IA Claude ont été exploitées par le laboratoire d'IA Anthropic fait face à des…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T11:00:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+   "title": "Microsoft Defender fails to block malicious sites on iPhones",
+   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+   "summary": "Microsoft says iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T10:56:50Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5312472",
+   "title": "Efficiency, economics, and physics: 3 reasons for the mini-boom in HPC cooling systems",
+   "link": "https://www.theregister.com/hpc/2026/12/29/efficiency-economics-and-physics-3-reasons-for-the-mini-boom-in-hpc-cooling-systems/5312472",
+   "summary": "Supply chains and vendors need plentiful standards and flexible access to several technologies",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T09:28:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+   "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+   "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T09:16:32Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43445",
+   "title": "Revue de presse de l’April pour la semaine 52 de l’année 2026",
+   "link": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-52-de-l-annee-2026",
+   "summary": "Cette revue de presse sur Internet fait partie du travail de veille mené par l’April dans le cadre de son action de défense et de promotion du logiciel libre. Les positions exposées dans les articles sont celles de leurs auteurs et ne…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T08:54:09Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43443",
+   "title": "pyinfra : votre infrastructure mérite du vrai code Python, pas de la soupe YAML",
+   "link": "https://linuxfr.org/news/pyinfra-votre-infrastructure-merite-du-vrai-code-python-pas-de-la-soupe-yaml",
+   "summary": "Le YAML devait être un format simple, lisible et reposant. Il est devenu la deuxième plaie de l'informatique, juste derrière Kubernetes, qui a d'ailleurs l'élégance de se configurer en YAML, pour que les victimes n'aient qu'un seul dossier…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T08:48:55Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+   "title": "Citrix discloses breach, urges customers to rotate credentials",
+   "link": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+   "summary": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T08:14:58Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+   "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "summary": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T07:50:25Z"
+  },
+  {
    "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
    "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
    "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
@@ -57,56 +367,6 @@
    "published": "2026-12-29T04:07:44Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-   "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
-   "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-   "summary": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T03:48:40Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
-   "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
-   "link": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
-   "summary": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T03:36:54Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
-   "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
-   "link": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
-   "summary": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T03:18:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-   "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
-   "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-   "summary": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T03:17:05Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-   "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
-   "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-   "summary": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks. The bug lets anyone read files…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T03:01:25Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318535",
    "title": "AWS has a new way to hike prices, and GPUs may just be the beginning",
    "link": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
@@ -115,6 +375,16 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-29T01:28:51Z"
+  },
+  {
+   "id": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
+   "title": "La pénurie de puces devrait s'aggraver en 2027 : Donald Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale",
+   "link": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
+   "summary": "La pénurie de puces devrait s'aggraver en 2027 : Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale Des analystes alertent sur un risque d'aggravation de…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-28T23:33:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
@@ -167,46 +437,6 @@
    "published": "2026-12-28T19:59:35Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390605/La-politique-de-confidentialite-de-PlayStation-precise-desormais-que-Sony-s-autorise-a-utiliser-vos-donnees-personnelles-pour-entrainer-des-modeles-d-IA-et-d-apprentissage-automatique-sans-option-de-refus/",
-   "title": "La politique de confidentialité de PlayStation précise désormais que Sony s'autorise à utiliser vos données personnelles pour entraîner des modèles d'IA et d'apprentissage automatique, sans option de refus",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390605/La-politique-de-confidentialite-de-PlayStation-precise-desormais-que-Sony-s-autorise-a-utiliser-vos-donnees-personnelles-pour-entrainer-des-modeles-d-IA-et-d-apprentissage-automatique-sans-option-de-refus/",
-   "summary": "La politique de confidentialité de PlayStation précise désormais que Sony s'autorise à utiliser vos données personnelles pour entraîner des modèles d'IA et d'apprentissage automatique, sans option de refus La nouvelle politique de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T18:41:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-   "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-   "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages?…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T17:00:39Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
-   "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
-   "link": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
-   "summary": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T16:27:40Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
-   "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
-   "link": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
-   "summary": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T16:09:24Z"
-  },
-  {
    "id": "https://github.blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
    "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
@@ -215,46 +445,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-28T16:00:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-   "title": "Mistral AI discloses breach, asks users to rotate credentials",
-   "link": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-   "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T15:45:22Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-   "title": "Anthropic removes Claude app system scanner after privacy backlash",
-   "link": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-   "summary": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T15:23:54Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390603/Microsoft-rend-payants-les-sept-outils-d-IA-de-Notepad-et-celui-de-creation-d-images-de-Paint-sous-Windows-11-Les-abonnements-commencent-a-9-99-par-mois/",
-   "title": "Microsoft rend payants les sept outils d'IA de Notepad et celui de création d'images de Paint sous Windows 11. Les abonnements commencent à 9,99 $ par mois",
-   "link": "https://windows.developpez.com/actu/390603/Microsoft-rend-payants-les-sept-outils-d-IA-de-Notepad-et-celui-de-creation-d-images-de-Paint-sous-Windows-11-Les-abonnements-commencent-a-9-99-par-mois/",
-   "summary": "Microsoft rend payants les sept outils d'IA de Notepad et celui de création d'images de Paint sous Windows 11. Les abonnements commencent à 9,99 $ par mois Microsoft n'a publié aucun communiqué officiel annonçant ce basculement payant…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T15:08:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
-   "title": "Microsoft to disable Exchange Online basic auth by default in January",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
-   "summary": "Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T14:39:18Z"
   },
   {
    "id": "https://www.theregister.com/a/5318335",
@@ -267,16 +457,6 @@
    "published": "2026-12-28T14:01:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
-   "title": "Microsoft Teams now lets admins block custom file extensions",
-   "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
-   "summary": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T13:28:56Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43447",
    "title": "April, mots croisés, prairie de lamas et soutien financier",
    "link": "https://linuxfr.org/news/april-mots-croises-prairie-de-lamas-et-soutien-financier",
@@ -287,76 +467,6 @@
    "published": "2026-12-28T12:41:57Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390575/Le-cout-de-l-assurance-de-la-dette-par-le-biais-de-swaps-sur-defaillance-de-credit-a-atteint-des-niveaux-records-en-decembre-2026-pour-les-principaux-emprunteurs-du-secteur-de-l-IA-tels-qu-Oracle-et-Nvidia/",
-   "title": "Le coût de l'assurance de la dette par le biais de swaps sur défaillance de crédit a atteint des niveaux records en décembre 2026 pour les principaux emprunteurs du secteur de l'IA, tels qu'Oracle et Nvidia",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390575/Le-cout-de-l-assurance-de-la-dette-par-le-biais-de-swaps-sur-defaillance-de-credit-a-atteint-des-niveaux-records-en-decembre-2026-pour-les-principaux-emprunteurs-du-secteur-de-l-IA-tels-qu-Oracle-et-Nvidia/",
-   "summary": "Le coût de l'assurance de la dette par le biais de swaps sur défaillance de crédit a atteint des niveaux records en décembre 2026 pour les principaux emprunteurs du secteur de l'IA, tels qu'Oracle et Nvidia Le coût de l'assurance de la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:24:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
-   "title": "Academic publishing giant Springer Nature hit by cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
-   "summary": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T12:23:41Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390582/Google-affirme-mettre-en-place-des-garde-fous-pour-empecher-l-IA-Gemini-d-affaiblir-la-cryptographie-a-la-suite-de-longues-discussions-avec-des-experts-en-securite-et-d-un-dialogue-avec-le-gouvernement-US/",
-   "title": "Google affirme mettre en place des garde-fous pour empêcher l'IA Gemini d'affaiblir la cryptographie, à la suite de longues discussions avec des experts en sécurité et d'un dialogue avec le gouvernement US",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390582/Google-affirme-mettre-en-place-des-garde-fous-pour-empecher-l-IA-Gemini-d-affaiblir-la-cryptographie-a-la-suite-de-longues-discussions-avec-des-experts-en-securite-et-d-un-dialogue-avec-le-gouvernement-US/",
-   "summary": "Google affirme mettre en place des garde-fous pour empêcher l'IA Gemini d'affaiblir la cryptographie, à la suite de longues discussions avec des experts en sécurité et d'un dialogue avec le gouvernement US Google DeepMind a annoncé avoir…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:22:00Z"
-  },
-  {
-   "id": "https://emploi.developpez.com/actu/390583/Le-mot-de-l-annee-au-Japon-est-gyurareru-un-terme-qui-designe-la-peur-de-perdre-son-emploi-au-profit-de-l-IA-en-reference-a-la-singularite-moment-ou-l-IA-depassera-l-intelligence-humaine/",
-   "title": "Le mot de l'année au Japon est « gyurareru », un terme qui désigne la peur de perdre son emploi au profit de l'IA, en référence à la « singularité », moment où l'IA dépassera l'intelligence humaine",
-   "link": "https://emploi.developpez.com/actu/390583/Le-mot-de-l-annee-au-Japon-est-gyurareru-un-terme-qui-designe-la-peur-de-perdre-son-emploi-au-profit-de-l-IA-en-reference-a-la-singularite-moment-ou-l-IA-depassera-l-intelligence-humaine/",
-   "summary": "Le mot de l'année au Japon est « gyurareru », un terme qui désigne la peur de perdre son emploi au profit de l'IA, en référence à la « singularité », moment où l'IA dépassera l'intelligence humaine Le Japon dispose désormais d'un nouveau…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:21:00Z"
-  },
-  {
-   "id": "https://securite.developpez.com/actu/390573/Les-actions-de-Xerox-s-envolent-de-110-pourcent-alors-que-les-investisseurs-considerent-les-documents-papier-comme-une-protection-contre-les-cyberattaques-basees-sur-l-IA/",
-   "title": "Les actions de Xerox s'envolent de 110 % alors que les investisseurs considèrent les documents papier comme une protection contre les cyberattaques basées sur l'IA",
-   "link": "https://securite.developpez.com/actu/390573/Les-actions-de-Xerox-s-envolent-de-110-pourcent-alors-que-les-investisseurs-considerent-les-documents-papier-comme-une-protection-contre-les-cyberattaques-basees-sur-l-IA/",
-   "summary": "Les actions de Xerox s'envolent de 110 % alors que les investisseurs considèrent les documents papier comme une protection contre les cyberattaques basées sur l'IA Le cours de l'action Xerox a progressé d'environ 110 % en cinq jours, les…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:20:00Z"
-  },
-  {
-   "id": "https://linux.developpez.com/actu/390574/Les-anciens-processeurs-AMD-Zen-1-a-Zen-4-gagneront-en-performances-grace-a-la-suppression-de-67-lignes-de-code-Linux-avec-des-operations-memoire-jusqu-a-8-pourcent-plus-rapides-sans-code-supplementaire/",
-   "title": "Les anciens processeurs AMD Zen 1 à Zen 4 gagneront en performances grâce à la suppression de 67 lignes de code Linux, avec des opérations mémoire jusqu'à 8 % plus rapides sans code supplémentaire",
-   "link": "https://linux.developpez.com/actu/390574/Les-anciens-processeurs-AMD-Zen-1-a-Zen-4-gagneront-en-performances-grace-a-la-suppression-de-67-lignes-de-code-Linux-avec-des-operations-memoire-jusqu-a-8-pourcent-plus-rapides-sans-code-supplementaire/",
-   "summary": "Les anciens processeurs AMD Zen 1 à Zen 4 gagneront en performances grâce à la suppression de 67 lignes de code Linux, avec des opérations mémoire jusqu'à 8 % plus rapides sans code supplémentaire Le prochain noyau Linux libère la mémoire…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:19:00Z"
-  },
-  {
-   "id": "https://linux.developpez.com/actu/390570/Des-chercheurs-en-securite-de-Google-ont-decouvert-une-porte-derobee-dans-les-paquets-Anacron-de-Debian-permettant-a-un-attaquant-disposant-d-un-acces-limite-d-elever-ses-privileges-au-niveau-root/",
-   "title": "Des chercheurs en sécurité de Google ont découvert une porte dérobée dans les paquets Anacron de Debian, permettant à un attaquant disposant d'un accès limité d'élever ses privilèges au niveau root",
-   "link": "https://linux.developpez.com/actu/390570/Des-chercheurs-en-securite-de-Google-ont-decouvert-une-porte-derobee-dans-les-paquets-Anacron-de-Debian-permettant-a-un-attaquant-disposant-d-un-acces-limite-d-elever-ses-privileges-au-niveau-root/",
-   "summary": "Des chercheurs en sécurité de Google ont découvert une porte dérobée dans les paquets Anacron de Debian permettant à un attaquant disposant d'un accès limité d'élever ses privilèges au niveau root L'équipe de sécurité de Google a découvert…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T12:17:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5315361",
    "title": "Airbus files 10-year flight plan to herd 100+ SAP systems into the cloud",
    "link": "https://www.theregister.com/databases/2026/12/28/airbus-files-10-year-flight-plan-to-herd-100-sap-systems-into-the-cloud/5315361",
@@ -365,26 +475,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-28T11:42:00Z"
-  },
-  {
-   "id": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
-   "title": "La pénurie de puces devrait s'aggraver en 2027 : Donald Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale",
-   "link": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
-   "summary": "La pénurie de puces devrait s'aggraver en 2027 : Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale Des analystes alertent sur un risque d'aggravation de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T10:33:00Z"
-  },
-  {
-   "id": "https://windows.developpez.com/actu/390576/Microsoft-utilise-Claude-pour-refondre-une-appli-integree-a-Windows-11-sous-forme-d-application-web-et-non-d-application-native-WinUI-Une-partie-de-son-code-porte-le-nom-de-VibePhotos/",
-   "title": "Microsoft utilise Claude pour refondre une appli intégrée à Windows 11 sous forme d'application web et non d'application native WinUI. Une partie de son code porte le nom de VibePhotos",
-   "link": "https://windows.developpez.com/actu/390576/Microsoft-utilise-Claude-pour-refondre-une-appli-integree-a-Windows-11-sous-forme-d-application-web-et-non-d-application-native-WinUI-Une-partie-de-son-code-porte-le-nom-de-VibePhotos/",
-   "summary": "Microsoft utilise Claude pour refondre une appli intégrée à Windows 11 sous forme d'application web et non d'application native WinUI. Une partie de son code porte le nom de VibePhotos Microsoft a confirmé avoir utilisé Claude Code…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T09:51:00Z"
   },
   {
    "id": "https://www.theregister.com/a/5316953",
@@ -427,16 +517,6 @@
    "published": "2026-12-28T00:00:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-   "title": "Vodafone data breach exposes banking details of some UK customers",
-   "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-   "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-27T16:40:59Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43422",
    "title": "Agenda du Libre pour la semaine 53 de l'année 2026",
    "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-53-de-l-annee-2026",
@@ -447,16 +527,6 @@
    "published": "2026-12-27T15:58:07Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-   "title": "Rogers warns of data breach impacting internet and TV customers",
-   "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-   "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-27T15:37:46Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5309834",
    "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
    "link": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
@@ -465,36 +535,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-27T14:28:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5313276",
-   "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
-   "link": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276",
-   "summary": "Cluster around ceepie-geepie wizards and hear our tales of rack-breaking efforts to make the grid cry",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-27T11:41:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5308528",
-   "title": "If you must vibe code, here are some projects we'd like to see",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/26/an-amiga-workbench-like-desktop-for-linux-would-be-great-fun-and-other-cool-llm-ideas/5308528",
-   "summary": "Put the bots to work reviving neglected software and tackling the unglamorous graft programmers leave behind",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-26T08:32:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316958",
-   "title": "BOFH: O Christmas tree, O Christmas tree, how lethal are your branches",
-   "link": "https://www.theregister.com/bofh/2026/12/25/bofh-o-christmas-tree-o-christmas-tree-how-lethal-are-your-branches/5316958",
-   "summary": "God rest ye merry gentlemen. Until 3am",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-25T08:31:00Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43404",
@@ -548,9 +588,9 @@
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
-   "title": "Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
+   "title": "[Màj] Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
-   "summary": "Le 24 décembre 2026, l'éditeur PaperCut a publié une annonce anticipée d'une mise à jour de sécurité importante des produits PaperCut NG et MF, planifiée le 29 décembre 2026. Les identifiants CVE ainsi que les détails techniques des…",
+   "summary": "**[Mise à jour du 29 décembre 2026]** Le 29 décembre 2026, PaperCut a annoncé la disponibilité des versions correctives. L'éditeur a publié un bulletin de sécurité dans lequel il mentionne les étapes pour effectuer la mise à jour, les…",
    "source": "CERT-FR",
    "category": "Cybersécurité",
    "lang": "fr",
@@ -595,26 +635,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-22T16:00:00Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43411",
-   "title": "La genèse du 64 bits et de la chaîne de compilation moderne au sein de SliTaz",
-   "link": "https://linuxfr.org/news/la-genese-du-64-bits-et-de-la-chaine-de-compilation-moderne-au-sein-de-slitaz",
-   "summary": "Alors que SliTaz (NdM : une distribution linux ultralégère fournissant un environnement graphique) vient de sortir de sa version 5.1 après des années en rolling release (développement en continu), cette dépêche présente un retour sur…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T11:20:17Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43413",
-   "title": "Passer de Windows à Linux Mint : ce que la version 27 change quand on accompagne des débutants",
-   "link": "https://linuxfr.org/news/passer-de-windows-a-linux-mint-ce-que-la-version-27-change-quand-on-accompagne-des-debutants",
-   "summary": "Linux Mint 27 « Adrien » est sortie le 18 décembre 2026. Son nouvel installateur est plus simple pour remplacer Windows, mais il ne propose plus de s’installer automatiquement à côté de Windows. Pour les personnes qui débutent, et pour…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-22T08:36:22Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/",
@@ -667,16 +687,6 @@
    "published": "2026-12-21T16:00:00Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43410",
-   "title": "Agenda du Libre pour la semaine 52 de l'année 2026",
-   "link": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-52-de-l-annee-2026-308fec10-ec81-4c2f-b5f6-4f4eeaefa3e0",
-   "summary": "Calendrier Web, regroupant des événements liés au Libre (logiciel, salon, atelier, install party , conférence), annoncés par leurs organisateurs. Voici un récapitulatif de la semaine à venir. Le détail de chacun de ces 22 événements…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-20T11:01:46Z"
-  },
-  {
    "id": "https://github.blog/adding-custom-codeql-queries-to-code-scanning",
    "title": "Adding custom CodeQL queries to Code Scanning",
    "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
@@ -725,16 +735,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-10T22:01:44Z"
-  },
-  {
-   "id": "https://github.blog/github-availability-report-november-2026",
-   "title": "GitHub availability report: November 2026",
-   "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
-   "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services.",
-   "source": "GitHub Blog",
-   "category": "Développement",
-   "lang": "en",
-   "published": "2026-12-10T01:36:41Z"
   }
  ]
 }
