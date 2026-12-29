@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:38:38Z",
+ "updated": "2026-12-29T07:21:24Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,106 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+   "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+   "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+   "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T04:18:04Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+   "link": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T04:07:44Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+   "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+   "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+   "summary": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T03:48:40Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+   "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+   "link": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+   "summary": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers, the company said. The updates, versions 26.0.8 and…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T03:36:54Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+   "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+   "link": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+   "summary": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T03:18:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+   "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+   "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+   "summary": "Attackers compromised Ansible Galaxy, the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T03:17:05Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+   "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+   "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+   "summary": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks. The bug lets anyone read files…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T03:01:25Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318535",
+   "title": "AWS has a new way to hike prices, and GPUs may just be the beginning",
+   "link": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
+   "summary": "How many ineligible services fit on the head of a pin?",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T01:28:51Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+   "title": "Japan suspends some online services after My Number Portal breach",
+   "link": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+   "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-28T22:51:08Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318502",
+   "title": "Anthropic under fire for hoovering up metadata on Claude users",
+   "link": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+   "summary": "The Claudefather is watching",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-28T22:03:09Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
    "title": "Blackboard confirms security breach behind global LMS outage",
@@ -107,16 +207,6 @@
    "published": "2026-12-28T16:09:24Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
-   "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
-   "link": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
-   "summary": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T16:04:50Z"
-  },
-  {
    "id": "https://github.blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
    "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
@@ -125,16 +215,6 @@
    "category": "Développement",
    "lang": "en",
    "published": "2026-12-28T16:00:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
-   "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
-   "link": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
-   "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T15:47:05Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
@@ -317,56 +397,6 @@
    "published": "2026-12-28T08:24:00Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
-   "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
-   "link": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
-   "summary": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T05:46:55Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-   "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
-   "link": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-   "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T04:34:56Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-   "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-   "link": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-   "summary": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T04:16:20Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-   "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-   "link": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-   "summary": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T03:49:24Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-   "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-   "link": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-   "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T03:04:29Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
    "title": "Vulnérabilité dans Forgejo (28 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
@@ -447,16 +477,6 @@
    "published": "2026-12-27T11:41:00Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-   "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-   "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-   "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-26T16:49:38Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5308528",
    "title": "If you must vibe code, here are some projects we'd like to see",
    "link": "https://www.theregister.com/ai-and-ml/2026/12/26/an-amiga-workbench-like-desktop-for-linux-would-be-great-fun-and-other-cool-llm-ideas/5308528",
@@ -475,26 +495,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-25T08:31:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318437",
-   "title": "Dutch court bans Meta 'pervert glasses'",
-   "link": "https://www.theregister.com/personal-tech/2026/12/24/dutch-court-bans-meta-pervert-glasses/5318437",
-   "summary": "He sees you when you're sleeping. He knows when you're awake. But, at least in the Netherlands, Santa's elves won't be using Meta Ray-Bans to do it",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T19:46:48Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318429",
-   "title": "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
-   "link": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
-   "summary": "AI tools followed penetration-testing safety protocols while targeting organizations that never authorized the tests",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-24T19:24:22Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43404",
