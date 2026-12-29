@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:22:54Z",
+ "updated": "2026-12-29T23:45:23Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,86 @@
   }
  },
  "items": [
+  {
+   "id": "tag:linuxfr.org,2005:News/43450",
+   "title": "Association LinuxFr et site LinuxFr.org en 2025/2026",
+   "link": "https://linuxfr.org/news/association-linuxfr-et-site-linuxfr-org-en-2025-2026",
+   "summary": "Le 17 décembre 2026 a eu lieu une assemblée générale (couvrant statutairement la période du 1ᵉʳ octobre 2025 au 30 septembre 2026). Récemment, le 24 août 2026, avaient eu lieu des assemblées générales extraordinaire pour modification des…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T22:58:28Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43452",
+   "title": "Rétrospective 2026 du site LinuxFr et du podcast Projets Libres",
+   "link": "https://linuxfr.org/news/retrospective-2026-du-site-linuxfr-et-du-podcast-projets-libres",
+   "summary": "L’équipe de Projets Libres vous propose une retrospective de l’année 2026, sur le site LinuxFr et le podcast. De l’impact de l’IA à nos actions et souhaits pour 2027, on vous fait un panorama ! lien nᵒ 1 : Épisode du podcast à propos de la…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T22:57:44Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+   "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T20:36:45Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318553",
+   "title": "AI-free Haiku OS seeing lots of AI-related activity",
+   "link": "https://www.theregister.com/os-platforms/2026/12/29/ai-free-haiku-os-seeing-lots-of-ai-related-activity/5318553",
+   "summary": "Plus it has a whole new family of LLM-assisted forks",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T19:58:57Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+   "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-29T19:17:32Z"
+  },
+  {
+   "id": "https://droit.developpez.com/actu/390645/Un-nouveau-projet-de-loi-oblige-les-Americains-a-communiquer-leur-nom-leur-numero-de-telephone-et-leur-adresse-IP-pour-telecharger-une-intelligence-artificielle-chinoise/",
+   "title": "Un nouveau projet de loi oblige les Américains à communiquer leur nom, leur numéro de téléphone et leur adresse IP pour télécharger une intelligence artificielle chinoise",
+   "link": "https://droit.developpez.com/actu/390645/Un-nouveau-projet-de-loi-oblige-les-Americains-a-communiquer-leur-nom-leur-numero-de-telephone-et-leur-adresse-IP-pour-telecharger-une-intelligence-artificielle-chinoise/",
+   "summary": "Un nouveau projet de loi oblige les Américains à communiquer leur nom, leur numéro de téléphone et leur adresse IP pour télécharger une intelligence artificielle chinoise Le projet de loi en question est le TRACE Act (H.R. 11301). C'est…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T17:43:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390637/Google-affirme-qu-un-pirate-a-derobe-les-modeles-d-IA-Gemini-4-Hydrogen-et-Carbon-apres-s-etre-introduit-dans-un-environnement-de-test-cloud-en-exploitant-une-faille-liee-aux-identifiants-d-un-employe/",
+   "title": "Google affirme qu'un pirate a dérobé les modèles d'IA Gemini 4 Hydrogen et Carbon après s'être introduit dans un environnement de test cloud, en exploitant une faille liée aux identifiants d'un employé",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390637/Google-affirme-qu-un-pirate-a-derobe-les-modeles-d-IA-Gemini-4-Hydrogen-et-Carbon-apres-s-etre-introduit-dans-un-environnement-de-test-cloud-en-exploitant-une-faille-liee-aux-identifiants-d-un-employe/",
+   "summary": "Google affirme qu'un pirate a dérobé les modèles d'IA Gemini 4 Hydrogen et Carbon après s'être introduit dans un environnement de test cloud en exploitant une faille liée aux identifiants d'un employé Google a annoncé qu'un pirate…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T17:39:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390638/Anthropic-supprime-une-fonctionnalite-de-Claude-qui-analysait-vos-appareils-a-votre-insu-le-module-non-documente-Umber-Finch-collectait-secretement-des-informations-sur-votre-ordinateur/",
+   "title": "Anthropic supprime une fonctionnalité de Claude qui analysait vos appareils à votre insu : le module non documenté « Umber Finch » collectait secrètement des informations sur votre ordinateur",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390638/Anthropic-supprime-une-fonctionnalite-de-Claude-qui-analysait-vos-appareils-a-votre-insu-le-module-non-documente-Umber-Finch-collectait-secretement-des-informations-sur-votre-ordinateur/",
+   "summary": "Anthropic supprime une fonctionnalité de Claude qui analysait vos appareils à votre insu : le module non documenté « Umber Finch » collectait secrètement des informations sur votre ordinateur Anthropic a retiré un test de prévention de la…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T17:37:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
    "title": "Wyoming declares state of emergency after flood of cyberattacks",
@@ -257,26 +337,6 @@
    "published": "2026-12-29T12:03:05Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390614/Un-ingenieur-d-Anthropic-estime-que-Claude-devrait-etre-autorise-a-tuer-dans-certains-cas-et-compare-l-autonomie-letale-de-l-IA-aux-interventions-des-forces-de-l-ordre-et-aux-actes-de-guerre-autorises/",
-   "title": "Un ingénieur d'Anthropic estime que Claude devrait être autorisé à tuer dans certains cas et compare l'autonomie létale de l'IA aux interventions des forces de l'ordre et aux actes de guerre autorisés",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390614/Un-ingenieur-d-Anthropic-estime-que-Claude-devrait-etre-autorise-a-tuer-dans-certains-cas-et-compare-l-autonomie-letale-de-l-IA-aux-interventions-des-forces-de-l-ordre-et-aux-actes-de-guerre-autorises/",
-   "summary": "Un ingénieur d'Anthropic estime que Claude devrait être autorisé à tuer dans certains cas et compare l'autonomie létale de l'IA aux interventions des forces de l'ordre et aux actes de guerre autorisés Cette publication de Michael Graczyk a…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-29T11:25:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390611/Anthropic-volerait-il-les-travaux-des-chercheurs-et-bloquerait-il-leurs-comptes-Des-utilisateurs-rapportent-que-leurs-idees-inedites-partagees-avec-l-IA-Claude-ont-ete-exploitees-par-le-laboratoire-d-IA/",
-   "title": "Anthropic volerait-il les travaux des chercheurs et bloquerait-il leurs comptes ? Des utilisateurs rapportent que leurs idées inédites partagées avec l'IA Claude ont été exploitées par le laboratoire d'IA",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390611/Anthropic-volerait-il-les-travaux-des-chercheurs-et-bloquerait-il-leurs-comptes-Des-utilisateurs-rapportent-que-leurs-idees-inedites-partagees-avec-l-IA-Claude-ont-ete-exploitees-par-le-laboratoire-d-IA/",
-   "summary": "Anthropic volerait-il les travaux des chercheurs et bloquerait-il leurs comptes ? Des utilisateurs rapportent que leurs idées inédites partagées avec l'IA Claude ont été exploitées par le laboratoire d'IA Anthropic fait face à des…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-29T11:00:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
    "title": "Microsoft Defender fails to block malicious sites on iPhones",
    "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
@@ -377,16 +437,6 @@
    "published": "2026-12-29T01:28:51Z"
   },
   {
-   "id": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
-   "title": "La pénurie de puces devrait s'aggraver en 2027 : Donald Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale",
-   "link": "https://hardware.developpez.com/actu/390580/La-penurie-de-puces-devrait-s-aggraver-en-2027-Donald-Trump-redoute-une-guerre-commerciale-a-grande-echelle-et-l-etau-chinois-sur-les-terres-rares-pourrait-freiner-la-production-mondiale/",
-   "summary": "La pénurie de puces devrait s'aggraver en 2027 : Trump redoute une « guerre commerciale à grande échelle » et l'étau chinois sur les terres rares pourrait freiner la production mondiale Des analystes alertent sur un risque d'aggravation de…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-28T23:33:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
    "title": "Japan suspends some online services after My Number Portal breach",
    "link": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
@@ -407,16 +457,6 @@
    "published": "2026-12-28T22:03:09Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-   "title": "Blackboard confirms security breach behind global LMS outage",
-   "link": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-   "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T21:37:41Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318495",
    "title": "Starlink praised for quick patch of RCE vuln in Dishy terminal",
    "link": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495",
@@ -425,16 +465,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-28T20:40:38Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-   "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-   "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-28T19:59:35Z"
   },
   {
    "id": "https://github.blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
@@ -527,16 +557,6 @@
    "published": "2026-12-27T15:58:07Z"
   },
   {
-   "id": "https://www.theregister.com/a/5309834",
-   "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
-   "link": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
-   "summary": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-27T14:28:00Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43404",
    "title": "Mitoyen, un logiciel libre pour les syndics bénévoles de petites copropriétés",
    "link": "https://linuxfr.org/news/mitoyen-un-logiciel-libre-pour-les-syndics-benevoles-de-petites-coproprietes",
@@ -567,16 +587,6 @@
    "published": "2026-12-24T12:13:48Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43416",
-   "title": "Au cœur de l'April - « Libre à vous ! » du 15 décembre 2026 - Podcasts et références",
-   "link": "https://linuxfr.org/news/au-coeur-de-l-april-libre-a-vous-du-15-decembre-2026-podcasts-et-references",
-   "summary": "293ème émission Libre à vous ! de l’April. Podcast et programme : sujet principal : Au cœur de l’April : des personnes actives au sein de l’association présentent leurs actions et font découvrir l’envers du décor. Avec Antoine Bardelli…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T09:55:11Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
    "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
@@ -595,16 +605,6 @@
    "category": "Cybersécurité",
    "lang": "fr",
    "published": "2026-12-24T00:00:00Z"
-  },
-  {
-   "id": "tag:linuxfr.org,2005:News/43414",
-   "title": "SliTaz 5.1 : le retour d'une version stable, bureau complet en moins de 100 Mo",
-   "link": "https://linuxfr.org/news/slitaz-5-1-le-retour-d-une-version-stable-bureau-complet-en-moins-de-100-mo",
-   "summary": "SliTaz GNU/Linux, la petite distribution qui tourne entièrement en RAM, publie SliTaz 5.1, sa première version stable depuis des années, en x86_64 et en i486. L'ISO de bureau pèse 88,7 Mo en x86_64 (BIOS et UEFI) et 62,3 Mo en i486. Au…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-23T19:20:05Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/",
