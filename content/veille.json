@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:45:23Z",
+ "updated": "2026-12-30T06:46:00Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,46 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+   "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+   "link": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-30T05:18:45Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+   "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+   "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+   "summary": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-30T02:38:42Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390650/-Ils-pourraient-debrancher-la-prise-De-plus-en-plus-d-entreprises-et-institutions-de-l-UE-abandonnent-les-solutions-d-IA-americaines-au-profit-d-alternatives-locales-ou-ouvertes/",
+   "title": "« Ils pourraient débrancher la prise » : De plus en plus d'entreprises et institutions de l'UE abandonnent les solutions d'IA américaines au profit d'alternatives locales ou ouvertes",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390650/-Ils-pourraient-debrancher-la-prise-De-plus-en-plus-d-entreprises-et-institutions-de-l-UE-abandonnent-les-solutions-d-IA-americaines-au-profit-d-alternatives-locales-ou-ouvertes/",
+   "summary": "« Ils pourraient débrancher la prise » : De plus en plus d'entreprises et institutions de l'UE abandonnent les solutions d'IA américaines au profit d'alternatives locales ou ouvertes Le mouvement est motivé par le durcissement des…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-29T23:45:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318581",
+   "title": "Google cries thief as attacker steals code from two AI models",
+   "link": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+   "summary": "The FBI is reportedly on the case",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-29T23:24:30Z"
+  },
   {
    "id": "tag:linuxfr.org,2005:News/43450",
    "title": "Association LinuxFr et site LinuxFr.org en 2025/2026",
@@ -317,16 +357,6 @@
    "published": "2026-12-29T12:15:11Z"
   },
   {
-   "id": "https://droit.developpez.com/actu/390613/Singapour-a-mis-en-examen-la-societe-de-cloud-computing-Megaspeed-International-pour-avoir-transfere-illegalement-576-serveurs-equipes-de-puces-IA-de-pointe-Nvidia-a-une-autre-societe-singapourienne/",
-   "title": "Singapour a mis en examen la société de cloud computing Megaspeed International pour avoir transféré illégalement 576 serveurs équipés de puces IA de pointe Nvidia à une autre société singapourienne",
-   "link": "https://droit.developpez.com/actu/390613/Singapour-a-mis-en-examen-la-societe-de-cloud-computing-Megaspeed-International-pour-avoir-transfere-illegalement-576-serveurs-equipes-de-puces-IA-de-pointe-Nvidia-a-une-autre-societe-singapourienne/",
-   "summary": "Singapour a mis en examen la société de cloud computing Megaspeed International pour avoir transféré illégalement 576 serveurs équipés de puces IA de pointe Nvidia à une autre société singapourienne Megaspeed International a été mise en…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-29T12:12:00Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
    "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
    "link": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
@@ -407,26 +437,6 @@
    "published": "2026-12-29T07:50:25Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-   "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-   "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-   "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform. \"Exploitation of the zero-day vulnerability published…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T04:18:04Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-   "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-   "link": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-   "summary": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T04:07:44Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318535",
    "title": "AWS has a new way to hike prices, and GPUs may just be the beginning",
    "link": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
@@ -505,16 +515,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-28T11:42:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5316953",
-   "title": "What evil lurks in the hearts of LLMs? AI forensics is on the case",
-   "link": "https://www.theregister.com/columnists/2026/12/28/what-evil-lurks-in-the-hearts-of-llms-ai-forensics-is-on-the-case/5316953",
-   "summary": "Researchers are learning to trace models' inner workings. Can we please call it something better than mechanistic interpretability?",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-28T08:24:00Z"
   },
   {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
