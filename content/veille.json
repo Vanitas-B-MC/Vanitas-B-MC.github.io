@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:07:08Z",
+ "updated": "2026-12-30T23:44:24Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -36,6 +36,36 @@
   }
  },
  "items": [
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+   "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+   "link": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+   "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-30T22:47:28Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318633",
+   "title": "Bringing old OSes back to life on modern hardware",
+   "link": "https://www.theregister.com/on-prem/2026/12/30/bringing-old-oses-back-to-life-on-modern-hardware/5318633",
+   "summary": "Mac OS 9 in the browser or Windows 98 on Apple silicon or Linux – why not?",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-30T20:01:59Z"
+  },
+  {
+   "id": "https://reseau.developpez.com/actu/390685/SpaceX-sollicite-l-autorisation-de-deployer-une-constellation-de-605-satellites-baptisee-Lunarlink-qui-assurerait-une-connectivite-a-la-surface-de-la-Lune-et-dans-l-espace-situe-entre-la-Terre-et-la-Lune/",
+   "title": "SpaceX sollicite l'autorisation de déployer une constellation de 605 satellites baptisée « Lunarlink », qui assurerait une connectivité à la surface de la Lune et dans l'espace situé entre la Terre et la Lune",
+   "link": "https://reseau.developpez.com/actu/390685/SpaceX-sollicite-l-autorisation-de-deployer-une-constellation-de-605-satellites-baptisee-Lunarlink-qui-assurerait-une-connectivite-a-la-surface-de-la-Lune-et-dans-l-espace-situe-entre-la-Terre-et-la-Lune/",
+   "summary": "SpaceX sollicite l'autorisation de déployer une constellation de 605 satellites baptisée « Lunarlink », qui assurerait une connectivité à la surface de la Lune et dans l'espace situé entre la Terre et la Lune Elon Musk souhaite étendre…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-30T18:14:00Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
    "title": "Princess Cruises phishing emails use real customer booking data",
@@ -277,16 +307,6 @@
    "published": "2026-12-30T11:42:48Z"
   },
   {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390659/Preparez-vous-a-l-arrivee-de-l-IA-dans-votre-cerveau-le-secteur-des-interfaces-cerveau-machine-est-passe-des-prototypes-experimentaux-aux-essais-cliniques-pivots-et-aux-premieres-autorisations-commerciales/",
-   "title": "Préparez-vous à l'arrivée de l'IA dans votre cerveau : le secteur des interfaces cerveau-machine est passé des prototypes expérimentaux aux essais cliniques pivots et aux premières autorisations commerciales",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390659/Preparez-vous-a-l-arrivee-de-l-IA-dans-votre-cerveau-le-secteur-des-interfaces-cerveau-machine-est-passe-des-prototypes-experimentaux-aux-essais-cliniques-pivots-et-aux-premieres-autorisations-commerciales/",
-   "summary": "Préparez-vous à l'arrivée de l'IA dans votre cerveau : le secteur des interfaces cerveau-machine est passé des prototypes expérimentaux aux essais cliniques pivots et aux premières autorisations commerciales Une intelligence artificielle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T10:52:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318588",
    "title": "Freenet, a decentralized web alternative, goes 1.0 without flagship privacy guarantee",
    "link": "https://www.theregister.com/networks/2026/12/30/freenet-a-decentralized-web-alternative-goes-10-without-flagship-privacy-guarantee/5318588",
@@ -447,16 +467,6 @@
    "published": "2026-12-29T19:17:32Z"
   },
   {
-   "id": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-   "title": "Wyoming declares state of emergency after flood of cyberattacks",
-   "link": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-   "summary": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T16:32:43Z"
-  },
-  {
    "id": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
    "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
    "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
@@ -505,16 +515,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-29T15:16:55Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5317461",
-   "title": "HPE boss says there's no AI bubble, just a possible shortage of bottomless money",
-   "link": "https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461",
-   "summary": "CEO Antonio Neri sees strong demand through 2030, provided someone keeps paying for it",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-29T14:47:00Z"
   },
   {
    "id": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
