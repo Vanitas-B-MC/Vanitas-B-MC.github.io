@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:44:01Z",
+ "updated": "2026-12-31T17:18:53Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -37,6 +37,286 @@
  },
  "items": [
   {
+   "id": "https://www.theregister.com/a/5318738",
+   "title": "ManxOS steps onto the stage to honor the Isle of Man",
+   "link": "https://www.theregister.com/os-platforms/2026/12/31/manxos-steps-onto-the-stage-to-honor-the-isle-of-man/5318738",
+   "summary": "Whole new digital sovereignty-focused remix of Kubuntu with added AI",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T16:30:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T16:14:11Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390718/La-Silicon-Valley-se-demande-si-l-IA-devrait-nous-gouverner-le-secteur-technologique-semble-convaincu-qu-un-passage-de-relais-entre-humain-et-IA-est-imminent/",
+   "title": "La Silicon Valley se demande si l'IA devrait nous gouverner : le secteur technologique semble convaincu qu'un « passage de relais » entre humain et IA est imminent",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390718/La-Silicon-Valley-se-demande-si-l-IA-devrait-nous-gouverner-le-secteur-technologique-semble-convaincu-qu-un-passage-de-relais-entre-humain-et-IA-est-imminent/",
+   "summary": "La Silicon Valley se demande si l'IA devrait nous gouverner : le secteur technologique semble convaincu qu'un « passage de relais » entre humain et IA est imminent Dean Ball, un dirigeant d'OpenAI, a publié un essai inspiré d'une…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T16:01:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "link": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T15:49:47Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T15:17:26Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "title": "Zoho confirms data breach after hackers compromise employee accounts",
+   "link": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "summary": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T14:45:30Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318719",
+   "title": "Ladybird browser flies onto Windows",
+   "link": "https://www.theregister.com/software/2026/12/31/ladybird-browser-flies-onto-windows/5318719",
+   "summary": "Indie browser hits alpha status and is an alternative to the status quo",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T14:09:47Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390692/Le-modele-d-IA-Marlin-4B-un-petit-modele-open-source-gratuit-ne-necessitant-que-2-6-Go-atteint-une-performance-de-115-teraflops-par-seconde-surpassant-ainsi-les-modeles-Mistral-24B-et-Gemma-12B/",
+   "title": "Le modèle d'IA Marlin-4B, un petit modèle open source gratuit ne nécessitant que 2,6 Go, atteint une performance de 115 téraflops par seconde, surpassant ainsi les modèles Mistral 24B et Gemma 12B",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390692/Le-modele-d-IA-Marlin-4B-un-petit-modele-open-source-gratuit-ne-necessitant-que-2-6-Go-atteint-une-performance-de-115-teraflops-par-seconde-surpassant-ainsi-les-modeles-Mistral-24B-et-Gemma-12B/",
+   "summary": "Le modèle d'IA Marlin-4B, un petit modèle open source gratuit ne nécessitant que 2,6 Go, atteint une performance de 115 téraflops par seconde, surpassant ainsi les modèles Mistral 24B et Gemma 12B Marlin-4B (2,6 Go en Q4_K_M 4 bits…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T14:04:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318713",
+   "title": "Pushing 50, Voyager 1 returns to science operations",
+   "link": "https://www.theregister.com/science/2026/12/31/pushing-50-voyager-1-returns-to-science-operations/5318713",
+   "summary": "Veteran probes get ready for a half century since launch",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T14:02:31Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390695/Mustafa-Suleyman-PDG-de-Microsoft-AI-met-en-garde-contre-une-IA-autosuffisante-capable-de-generer-des-revenus-et-predit-que-l-IA-finira-par-payer-les-frais-de-serveur-et-echappera-au-controle-humain/",
+   "title": "Mustafa Suleyman, PDG de Microsoft AI, met en garde contre une IA autosuffisante capable de générer des revenus, et prédit que l'IA finira par payer les frais de serveur et échappera au contrôle humain",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390695/Mustafa-Suleyman-PDG-de-Microsoft-AI-met-en-garde-contre-une-IA-autosuffisante-capable-de-generer-des-revenus-et-predit-que-l-IA-finira-par-payer-les-frais-de-serveur-et-echappera-au-controle-humain/",
+   "summary": "Mustafa Suleyman, PDG de Microsoft AI, met en garde contre une IA autosuffisante capable de générer des revenus, et prédit que l'IA finira par payer les frais de serveur et échappera au contrôle humain Mustafa Suleyman, PDG de Microsoft…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T14:02:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390702/Le-deploiement-d-outils-d-IA-sans-repenser-les-flux-de-travail-et-les-structures-des-effectifs-s-avere-insuffisant-pour-generer-des-gains-de-productivite-significatifs-selon-un-rapport-de-McKinsey/",
+   "title": "Le déploiement d'outils d'IA sans repenser les flux de travail et les structures des effectifs s'avère insuffisant pour générer des gains de productivité significatifs, selon un rapport de McKinsey",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390702/Le-deploiement-d-outils-d-IA-sans-repenser-les-flux-de-travail-et-les-structures-des-effectifs-s-avere-insuffisant-pour-generer-des-gains-de-productivite-significatifs-selon-un-rapport-de-McKinsey/",
+   "summary": "Le déploiement d'outils d'IA sans repenser les flux de travail et les structures des effectifs s'avère insuffisant pour générer des gains de productivité significatifs, selon un rapport de McKinsey Un rapport de McKinsey affirme que les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T14:00:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390699/Meredith-Whittaker-de-Signal-previent-que-l-IA-pourrait-mettre-fin-a-la-confidentialite-de-la-messagerie-privee-d-ici-2-ans-si-les-entreprises-tech-continuent-d-integrer-des-agents-IA-dans-les-OS/",
+   "title": "Meredith Whittaker, de Signal, prévient que l'IA pourrait mettre fin à la confidentialité de la messagerie privée d'ici 2 ans si les entreprises tech continuent d'intégrer des agents IA dans les OS",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390699/Meredith-Whittaker-de-Signal-previent-que-l-IA-pourrait-mettre-fin-a-la-confidentialite-de-la-messagerie-privee-d-ici-2-ans-si-les-entreprises-tech-continuent-d-integrer-des-agents-IA-dans-les-OS/",
+   "summary": "Meredith Whittaker, de Signal, prévient que l'IA pourrait mettre fin à la confidentialité de la messagerie privée d'ici 2 ans si les entreprises tech continuent d'intégrer des agents IA dans les systèmes d'exploitation Meredith Whittaker…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T13:59:00Z"
+  },
+  {
+   "id": "https://web.developpez.com/actu/390698/La-derniere-version-alpha-de-Ladybird-ameliore-considerablement-les-capacites-d-extension-et-la-compatibilite-Web-Ladybird-est-desormais-disponible-sous-forme-de-version-native-Windows-pour-les-PC-x64/",
+   "title": "La dernière version alpha de Ladybird améliore considérablement les capacités d'extension et la compatibilité Web, Ladybird est désormais disponible sous forme de version native Windows pour les PC x64",
+   "link": "https://web.developpez.com/actu/390698/La-derniere-version-alpha-de-Ladybird-ameliore-considerablement-les-capacites-d-extension-et-la-compatibilite-Web-Ladybird-est-desormais-disponible-sous-forme-de-version-native-Windows-pour-les-PC-x64/",
+   "summary": "La dernière version alpha de Ladybird améliore considérablement les capacités d'extension et la compatibilité Web, Ladybird est désormais disponible sous forme de version native Windows pour les PC x64 Le projet de navigateur Web Ladybird…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T13:58:00Z"
+  },
+  {
+   "id": "https://securite.developpez.com/actu/390694/La-societe-francaise-Mistral-AI-confirme-une-intrusion-dans-les-environnements-de-test-cloud-de-Vibe-son-assistant-IA-de-programmation-et-de-bureautique-exposant-le-code-client-et-les-donnees-de-session/",
+   "title": "La société française Mistral AI confirme une intrusion dans les environnements de test cloud de Vibe, son assistant IA de programmation et de bureautique, exposant le code client et les données de session",
+   "link": "https://securite.developpez.com/actu/390694/La-societe-francaise-Mistral-AI-confirme-une-intrusion-dans-les-environnements-de-test-cloud-de-Vibe-son-assistant-IA-de-programmation-et-de-bureautique-exposant-le-code-client-et-les-donnees-de-session/",
+   "summary": "La société française Mistral AI confirme une intrusion dans les environnements de test cloud de Vibe, son assistant IA de programmation et de bureautique, exposant le code client et les données de session Mistral AI a confirmé qu'un intrus…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T13:56:00Z"
+  },
+  {
+   "id": "https://crypto.developpez.com/actu/390693/La-Chine-propose-d-etendre-les-restrictions-concernant-les-machines-de-minage-de-cryptomonnaies-et-s-apprete-a-interdire-leur-fabrication-leur-vente-et-meme-leur-stockage/",
+   "title": "La Chine propose d'étendre les restrictions concernant les machines de minage de cryptomonnaies et s'apprête à interdire leur fabrication, leur vente et même leur stockage",
+   "link": "https://crypto.developpez.com/actu/390693/La-Chine-propose-d-etendre-les-restrictions-concernant-les-machines-de-minage-de-cryptomonnaies-et-s-apprete-a-interdire-leur-fabrication-leur-vente-et-meme-leur-stockage/",
+   "summary": "La Chine propose d'étendre les restrictions concernant les machines de minage de cryptomonnaies et s'apprête à interdire leur fabrication, leur vente et même leur stockage La NDRC de Chine, en collaboration avec d'autres ministères, a…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T13:54:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318707",
+   "title": "Acorn A3000 finds new life in a modern desktop companion",
+   "link": "https://www.theregister.com/offbeat/2026/12/31/acorn-a3000-finds-new-life-in-a-modern-desktop-companion/5318707",
+   "summary": "\"There's something rather satisfying about a modern Arm microcontroller emulating its 1980s ancestor.\"",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T13:44:59Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390700/Pour-rattraper-ses-rivaux-Elon-Musk-aurait-entraine-son-chatbot-Grok-en-distillant-l-IA-Claude-poussant-Anthropic-a-revoquer-l-acces-de-SpaceXAI-et-de-Tesla-Elon-Musk-conteste-toutefois-ces-allegations/",
+   "title": "Pour rattraper ses rivaux, Elon Musk aurait entraîné son chatbot Grok en distillant l'IA Claude, poussant Anthropic à révoquer l'accès de SpaceXAI et de Tesla. Elon Musk conteste toutefois ces allégations",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390700/Pour-rattraper-ses-rivaux-Elon-Musk-aurait-entraine-son-chatbot-Grok-en-distillant-l-IA-Claude-poussant-Anthropic-a-revoquer-l-acces-de-SpaceXAI-et-de-Tesla-Elon-Musk-conteste-toutefois-ces-allegations/",
+   "summary": "Pour rattraper ses rivaux, Elon Musk aurait entraîné son chatbot Grok en distillant l'IA Claude, poussant Anthropic à révoquer l'accès de SpaceXAI et de Tesla. Elon Musk conteste toutefois ces allégations Elon Musk fait l'objet de critique…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T12:49:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318658",
+   "title": "Ruby 4.1.0 addresses the RAMpocalypse",
+   "link": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658",
+   "summary": "The latest release cuts memory usage by 16% on railsbench, adds per-Ractor garbage collection, readies ZJIT for production, and expands post-quantum crypto support",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T12:30:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+   "link": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "summary": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T11:54:01Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5313847",
+   "title": "Microsoft Windows woefully behind the times at keeping time",
+   "link": "https://www.theregister.com/offbeat/2026/12/31/microsoft-windows-woefully-behind-the-times-at-keeping-time/5313847",
+   "summary": "Microsoft serves single-source timekeeping to over a billion devices like it was 1992",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T11:33:00Z"
+  },
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390696/Google-avertit-que-ses-modeles-d-IA-Gemini-4-Hydrogen-et-Gemini-4-Carbon-sont-desormais-entre-les-mains-de-pirates-qui-peuvent-s-en-servir-pour-causer-des-scenarios-catastrophe-a-l-echelle-globale/",
+   "title": "Google avertit que ses modèles d'IA Gemini 4 Hydrogen et Gemini 4 Carbon sont désormais entre les mains de pirates qui peuvent s'en servir pour causer des scénarios catastrophe à l'échelle globale",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390696/Google-avertit-que-ses-modeles-d-IA-Gemini-4-Hydrogen-et-Gemini-4-Carbon-sont-desormais-entre-les-mains-de-pirates-qui-peuvent-s-en-servir-pour-causer-des-scenarios-catastrophe-a-l-echelle-globale/",
+   "summary": "Google avertit que ses modèles d'IA Gemini 4 Hydrogen et Gemini 4 Carbon sont désormais entre les mains de pirates qui peuvent s'en servir pour causer des scénarios catastrophe à l'échelle globale L'annonce de Google relative au piratage…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T10:33:00Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5316442",
+   "title": "Airbus wings it to French cloud, but leaves plenty of baggage at AWS",
+   "link": "https://www.theregister.com/paas-and-iaas/2026/12/31/airbus-wings-it-to-french-cloud-but-leaves-plenty-of-baggage-at-aws/5316442",
+   "summary": "Planemaker lays groundwork to shift sensitive workloads off US provider by end of 2028",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T09:15:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+   "link": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T08:51:31Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+   "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "link": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T08:48:35Z"
+  },
+  {
+   "id": "tag:linuxfr.org,2005:News/43246",
+   "title": "Aux origines du second GPU, une bande de fidèles collègues de la Silicon Valley",
+   "link": "https://linuxfr.org/news/aux-origines-du-second-gpu-une-bande-de-fideles-collegues-de-la-silicon-valley",
+   "summary": "Si vous pouvez lire ces lignes, c'est (probablement) grâce à un GPU . Cette puce a été initialement conçue pour délester le processeur central (le \"C\" dans CPU ) de tâches graphiques (le \"G\" dans GPU) pour lesquelles il n'était pas…",
+   "source": "LinuxFr.org",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2026-12-31T08:35:47Z"
+  },
+  {
+   "id": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+   "link": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T08:34:19Z"
+  },
+  {
+   "id": "https://www.theregister.com/a/5318643",
+   "title": "Phishers created fake video conference to fool CEO into giving up his password",
+   "link": "https://www.theregister.com/security/2026/12/31/phishers-created-fake-video-conference-to-fool-ceo-into-giving-up-his-password/5318643",
+   "summary": "Be wary when someone asks you to download an update over Telegram",
+   "source": "The Register",
+   "category": "Infrastructure",
+   "lang": "en",
+   "published": "2026-12-31T08:30:00Z"
+  },
+  {
+   "id": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+   "link": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files.",
+   "source": "BleepingComputer",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2026-12-31T08:15:23Z"
+  },
+  {
    "id": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
    "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
    "link": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
@@ -67,16 +347,6 @@
    "published": "2026-12-31T01:14:13Z"
   },
   {
-   "id": "https://web.developpez.com/actu/390688/Firefox-le-petit-navigateur-qui-a-su-s-imposer-fait-desormais-tourner-une-entreprise-de-800-millions-de-dollars-Sur-l-impulsion-de-la-legislation-DMA-le-navigateur-frole-5-pourcent-de-parts-de-marche-en-Europe/",
-   "title": "Firefox, le petit navigateur qui a su s'imposer, fait désormais tourner une entreprise de 800 millions de dollars. Sur l'impulsion de la législation DMA, le navigateur frôle 5 % de parts de marché en Europe",
-   "link": "https://web.developpez.com/actu/390688/Firefox-le-petit-navigateur-qui-a-su-s-imposer-fait-desormais-tourner-une-entreprise-de-800-millions-de-dollars-Sur-l-impulsion-de-la-legislation-DMA-le-navigateur-frole-5-pourcent-de-parts-de-marche-en-Europe/",
-   "summary": "Firefox, le petit navigateur qui a su s'imposer, fait désormais tourner une entreprise de 800 millions de dollars. Sur l'impulsion de la législation DMA, le navigateur frôle 5 % de parts de marché en Europe Google et Apple dominaient…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-31T01:01:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
    "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
    "link": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
@@ -97,16 +367,6 @@
    "published": "2026-12-30T20:01:59Z"
   },
   {
-   "id": "https://reseau.developpez.com/actu/390685/SpaceX-sollicite-l-autorisation-de-deployer-une-constellation-de-605-satellites-baptisee-Lunarlink-qui-assurerait-une-connectivite-a-la-surface-de-la-Lune-et-dans-l-espace-situe-entre-la-Terre-et-la-Lune/",
-   "title": "SpaceX sollicite l'autorisation de déployer une constellation de 605 satellites baptisée « Lunarlink », qui assurerait une connectivité à la surface de la Lune et dans l'espace situé entre la Terre et la Lune",
-   "link": "https://reseau.developpez.com/actu/390685/SpaceX-sollicite-l-autorisation-de-deployer-une-constellation-de-605-satellites-baptisee-Lunarlink-qui-assurerait-une-connectivite-a-la-surface-de-la-Lune-et-dans-l-espace-situe-entre-la-Terre-et-la-Lune/",
-   "summary": "SpaceX sollicite l'autorisation de déployer une constellation de 605 satellites baptisée « Lunarlink », qui assurerait une connectivité à la surface de la Lune et dans l'espace situé entre la Terre et la Lune Elon Musk souhaite étendre…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T18:14:00Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
    "title": "Princess Cruises phishing emails use real customer booking data",
    "link": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
@@ -115,26 +375,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-30T16:31:42Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390679/Alexandr-Wang-29-ans-responsable-de-l-IA-chez-Meta-a-qualifie-les-humains-de-stupides-et-a-predit-une-societe-post-IA-dans-laquelle-les-humains-ne-travailleraient-plus/",
-   "title": "Alexandr Wang, 29 ans, responsable de l'IA chez Meta, a qualifié les humains de « stupides » et a prédit une société post-IA dans laquelle les humains ne travailleraient plus",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390679/Alexandr-Wang-29-ans-responsable-de-l-IA-chez-Meta-a-qualifie-les-humains-de-stupides-et-a-predit-une-societe-post-IA-dans-laquelle-les-humains-ne-travailleraient-plus/",
-   "summary": "Alexandr Wang, 29 ans, responsable de l'IA chez Meta, a qualifié les humains de « stupides » et a prédit une société post-IA dans laquelle les humains ne travailleraient plus Au cours de son discours de 45 minutes, Alexandr Wang, 29 ans…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T16:27:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390680/Les-agents-IA-compliquent-la-vie-des-conseillers-du-service-client-Ils-doivent-adapter-leurs-mesures-de-securite-pour-dejouer-les-tentatives-d-hameconnage-et-de-contournement-des-obstacles-bureaucratiques/",
-   "title": "Les agents IA compliquent la vie des conseillers du service client. Ils doivent adapter leurs mesures de sécurité pour déjouer les tentatives d'hameçonnage et de contournement des obstacles bureaucratiques",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390680/Les-agents-IA-compliquent-la-vie-des-conseillers-du-service-client-Ils-doivent-adapter-leurs-mesures-de-securite-pour-dejouer-les-tentatives-d-hameconnage-et-de-contournement-des-obstacles-bureaucratiques/",
-   "summary": "Les agents IA compliquent la vie des conseillers du service client. Ils doivent adapter leurs mesures de sécurité pour déjouer les tentatives d'hameçonnage et de contournement des obstacles bureaucratiques De nombreuses entreprises se sont…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T16:21:00Z"
   },
   {
    "id": "https://github.blog/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026",
@@ -148,8 +388,8 @@
   },
   {
    "id": "https://www.theregister.com/a/5318627",
-   "title": "SpaceX unveils plans to sling satellites at the the Moon",
-   "link": "https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-the-moon/5318627",
+   "title": "SpaceX unveils plans to sling satellites at the Moon",
+   "link": "https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-moon/5318627",
    "summary": "Not content with filling Earth orbit with Starlinks, Musk's rocketeers want to have a go at the Moon",
    "source": "The Register",
    "category": "Infrastructure",
@@ -187,26 +427,6 @@
    "published": "2026-12-30T15:07:26Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318595",
-   "title": "Airport departure board has lost the GPS plot",
-   "link": "https://www.theregister.com/offbeat/2026/12/30/airport-departure-board-has-lost-the-gps-plot/5318595",
-   "summary": "Chrome wants Windows services while passengers just want to get away",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T14:40:59Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318603",
-   "title": "International Space Station chills out during the holidays",
-   "link": "https://www.theregister.com/science/2026/12/30/international-space-station-chills-out-during-the-holidays/5318603",
-   "summary": "Three spacewalks = one restored cooling loop",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T14:36:40Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
    "title": "Apache Software Foundation discloses breach, resets credentials",
    "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
@@ -215,76 +435,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-30T13:58:29Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390661/Claude-Opus-5-6-cree-ses-propres-regles-sans-en-informer-les-utilisateurs-Anthropic-reconnaissant-que-l-IA-Claude-a-tendance-a-imposer-des-restrictions-inutiles-et-a-modifier-les-donnees-sans-avertissement/",
-   "title": "Claude Opus 5.6 crée ses propres règles sans en informer les utilisateurs, Anthropic reconnaissant que l'IA Claude a tendance à imposer des restrictions inutiles et à modifier les données sans avertissement",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390661/Claude-Opus-5-6-cree-ses-propres-regles-sans-en-informer-les-utilisateurs-Anthropic-reconnaissant-que-l-IA-Claude-a-tendance-a-imposer-des-restrictions-inutiles-et-a-modifier-les-donnees-sans-avertissement/",
-   "summary": "Claude Opus 5.6 crée ses propres règles sans en informer les utilisateurs : Anthropic reconnaît que Claude a tendance à imposer des restrictions inutiles et à modifier les données sans avertissement Le modèle d'intelligence artificielle…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:23:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390653/Le-FBI-enquete-sur-la-cyberattaque-visant-Google-au-cours-de-laquelle-un-pirate-informatique-aurait-derobe-du-code-proprietaire-appartenant-a-deux-de-ses-modeles-d-IA-les-plus-avances/",
-   "title": "Le FBI enquête sur la cyberattaque visant Google, au cours de laquelle un pirate informatique aurait dérobé du code propriétaire, appartenant à deux de ses modèles d'IA les plus avancés",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390653/Le-FBI-enquete-sur-la-cyberattaque-visant-Google-au-cours-de-laquelle-un-pirate-informatique-aurait-derobe-du-code-proprietaire-appartenant-a-deux-de-ses-modeles-d-IA-les-plus-avances/",
-   "summary": "Le FBI enquête sur la cyberattaque visant Google, au cours de laquelle un pirate informatique aurait dérobé du code propriétaire appartenant à deux de ses modèles d'IA les plus avancés Le FBI mènerait actuellement une enquête sur la…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:20:00Z"
-  },
-  {
-   "id": "https://linux.developpez.com/actu/390654/Une-faille-vieille-de-26-ans-dans-la-bibliotheque-glibc-permet-aux-utilisateurs-locaux-d-obtenir-les-privileges-root-sur-la-plupart-des-distributions-Linux-via-des-programmes-setuid-comme-su-et-sudo/",
-   "title": "Une faille vieille de 26 ans dans la bibliothèque glibc permet aux utilisateurs locaux d'obtenir les privilèges root sur la plupart des distributions Linux, via des programmes setuid comme su et sudo",
-   "link": "https://linux.developpez.com/actu/390654/Une-faille-vieille-de-26-ans-dans-la-bibliotheque-glibc-permet-aux-utilisateurs-locaux-d-obtenir-les-privileges-root-sur-la-plupart-des-distributions-Linux-via-des-programmes-setuid-comme-su-et-sudo/",
-   "summary": "Une faille vieille de 26 ans dans la bibliothèque glibc permet aux utilisateurs locaux d'obtenir les privilèges root sur la plupart des distributions Linux via des programmes setuid comme su et sudo Des chercheurs de la start-up Wakefield…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:18:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390658/Elon-Musk-Sam-Altman-Mark-Zuckerberg-Sundar-Pichai-et-Dario-Amodei-ont-accepte-de-temoigner-devant-le-Congres-sur-la-securite-de-l-IA-apres-des-intrusions-de-modeles-d-IA-dans-d-autres-entreprises/",
-   "title": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai et Dario Amodei ont accepté de témoigner devant le Congrès sur la sécurité de l'IA, après des intrusions de modèles d'IA dans d'autres entreprises",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390658/Elon-Musk-Sam-Altman-Mark-Zuckerberg-Sundar-Pichai-et-Dario-Amodei-ont-accepte-de-temoigner-devant-le-Congres-sur-la-securite-de-l-IA-apres-des-intrusions-de-modeles-d-IA-dans-d-autres-entreprises/",
-   "summary": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai et Dario Amodei ont accepté de témoigner devant le Congrès sur la sécurité de l'IA, après des intrusions de modèles d'IA dans d'autres entreprises Les dirigeants de cinq grandes…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:16:00Z"
-  },
-  {
-   "id": "https://droit.developpez.com/actu/390652/Vladimir-Poutine-signe-une-loi-lui-donnant-le-pouvoir-de-restreindre-par-decret-presidentiel-l-acces-a-Internet-et-aux-telecommunications-en-Russie-sans-l-accord-du-Parlement/",
-   "title": "Vladimir Poutine signe une loi lui donnant le pouvoir de restreindre par décret présidentiel l'accès à Internet et aux télécommunications en Russie, sans l'accord du Parlement",
-   "link": "https://droit.developpez.com/actu/390652/Vladimir-Poutine-signe-une-loi-lui-donnant-le-pouvoir-de-restreindre-par-decret-presidentiel-l-acces-a-Internet-et-aux-telecommunications-en-Russie-sans-l-accord-du-Parlement/",
-   "summary": "Vladimir Poutine signe une loi lui donnant le pouvoir de restreindre par décret présidentiel l'accès à Internet et aux télécommunications en Russie, sans l'accord du Parlement Le dirigeant russe Vladimir Poutine a signé une loi lui…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:15:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390657/Le-roi-Charles-III-met-en-garde-contre-les-dangers-de-l-IA-et-des-technologies-en-pleine-evolution-en-s-interrogeant-sur-ce-qui-distingue-la-compassion-et-l-altruisme-humains-de-ceux-des-machines/",
-   "title": "Le roi Charles III met en garde contre les dangers de l'IA et des technologies en pleine évolution, en s'interrogeant sur ce qui distingue la compassion et l'altruisme humains de ceux des machines",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390657/Le-roi-Charles-III-met-en-garde-contre-les-dangers-de-l-IA-et-des-technologies-en-pleine-evolution-en-s-interrogeant-sur-ce-qui-distingue-la-compassion-et-l-altruisme-humains-de-ceux-des-machines/",
-   "summary": "Le roi Charles III met en garde contre les dangers de l'IA et des technologies en pleine évolution, en s'interrogeant sur ce qui distingue la compassion et l'altruisme humains de ceux des machines Le roi Charles III a profité de son…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-30T13:13:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318365",
-   "title": "Less power, less complexity, less latency: Lambda sings praise for CPO switching",
-   "link": "https://www.theregister.com/networks/2026/12/30/less-power-less-complexity-less-latency-lambda-sings-praise-for-cpo-switching/5318365",
-   "summary": "OG rent-a-GPU racket is one of the first neoclouds to embrace Nvidia's co-packaged optical switching tech",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T13:11:00Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
@@ -317,96 +467,6 @@
    "published": "2026-12-30T12:51:52Z"
   },
   {
-   "id": "https://www.theregister.com/a/5317036",
-   "title": "MariaDB welcomes AI-assisted contributions, but wants humans accountable",
-   "link": "https://www.theregister.com/databases/2026/12/30/mariadb-welcomes-ai-assisted-contributions-but-wants-humans-accountable/5317036",
-   "summary": "Open source database community takes cues from PostgreSQL as it courts developers",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T11:59:00Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-   "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
-   "link": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
-   "summary": "Cybersecurity researchers have disclosed a new macOS information stealer named RPG Stealer that masquerades as a Google Chrome updater and can harvest a wide range of data from compromised Macs. According to Jamf Threat Labs, the malware…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T11:42:48Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318588",
-   "title": "Freenet, a decentralized web alternative, goes 1.0 without flagship privacy guarantee",
-   "link": "https://www.theregister.com/networks/2026/12/30/freenet-a-decentralized-web-alternative-goes-10-without-flagship-privacy-guarantee/5318588",
-   "summary": "The vision has changed in the last 27 years",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T10:41:00Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5312374",
-   "title": "Many are queued, few are chosen in the scrap for public supercomputer time",
-   "link": "https://www.theregister.com/hpc/2026/12/30/many-are-queued-few-are-chosen-in-the-scrap-for-public-supercomputer-time/5312374",
-   "summary": "Take a number and put your name on the list – yes, it'll be a long wait",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-30T09:26:00Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-   "title": "Coinbase says Christmas Day hack didn't affect customer funds",
-   "link": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-   "summary": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T09:16:32Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-   "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-   "link": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-   "summary": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external…",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T08:14:11Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
-   "title": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
-   "link": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
-   "summary": "An active campaign has been observed using stolen images of well-known logos to conceal the command-and-control (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T07:57:59Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-   "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-   "link": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T05:18:45Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-   "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
-   "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-   "summary": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T02:38:42Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/",
    "title": "Multiples vulnérabilités dans les produits Systancia (30 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/",
@@ -437,16 +497,6 @@
    "published": "2026-12-30T00:00:00Z"
   },
   {
-   "id": "https://www.theregister.com/a/5318581",
-   "title": "Google cries thief as attacker steals code from two AI models",
-   "link": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
-   "summary": "The FBI is reportedly on the case",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-29T23:24:30Z"
-  },
-  {
    "id": "tag:linuxfr.org,2005:News/43450",
    "title": "Association LinuxFr et site LinuxFr.org en 2025/2026",
    "link": "https://linuxfr.org/news/association-linuxfr-et-site-linuxfr-org-en-2025-2026",
@@ -465,46 +515,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-29T22:57:44Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-   "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T20:36:45Z"
-  },
-  {
-   "id": "https://www.theregister.com/a/5318553",
-   "title": "AI-free Haiku OS seeing lots of AI-related activity",
-   "link": "https://www.theregister.com/os-platforms/2026/12/29/ai-free-haiku-os-seeing-lots-of-ai-related-activity/5318553",
-   "summary": "Plus it has a whole new family of LLM-assisted forks",
-   "source": "The Register",
-   "category": "Infrastructure",
-   "lang": "en",
-   "published": "2026-12-29T19:58:57Z"
-  },
-  {
-   "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-   "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication.",
-   "source": "BleepingComputer",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T19:17:32Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-   "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-   "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-   "summary": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-29T16:11:48Z"
   },
   {
    "id": "https://github.blog/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
@@ -617,16 +627,6 @@
    "published": "2026-12-24T13:43:40Z"
   },
   {
-   "id": "tag:linuxfr.org,2005:News/43386",
-   "title": "Sortie de Tryton 8.2",
-   "link": "https://linuxfr.org/news/sortie-de-tryton-8-2",
-   "summary": "Le 6 octobre 2026 est sortie la version 8.2 de Tryton , le progiciel de gestion intégré modulaire et multiplateforme. lien nᵒ 1 : Annonce lien nᵒ 2 : Dépêche de la sortie 8.0 lien nᵒ 3 : Démo lien nᵒ 4 : Documentation lien nᵒ 5 : Code…",
-   "source": "LinuxFr.org",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-24T13:31:11Z"
-  },
-  {
    "id": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
    "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
@@ -640,7 +640,7 @@
    "id": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
    "title": "[Màj] Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
    "link": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
-   "summary": "**[Mise à jour du 29 décembre 2026]** Le 29 décembre 2026, PaperCut a annoncé la disponibilité des versions correctives. L'éditeur a publié un bulletin de sécurité dans lequel il mentionne les étapes pour effectuer la mise à jour, les…",
+   "summary": "**[Mise à jour du 31 décembre 2026]** L'éditeur a effectué plusieurs mises à jour de son avis, notamment pour indiquer que : * la branche 24, pourtant encore activement maintenue, ne recevra pas de correctif pour les vulnérabilités citées…",
    "source": "CERT-FR",
    "category": "Cybersécurité",
    "lang": "fr",
