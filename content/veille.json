@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:34:25Z",
+ "updated": "2027-01-01T23:49:51Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "not well-formed (invalid token): line 7, column 22"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,16 @@
   }
  },
  "items": [
+  {
+   "id": "https://intelligence-artificielle.developpez.com/actu/390732/SpaceX-lance-le-modele-d-IA-Grok-5-en-version-beta-destine-a-la-resolution-de-problemes-de-programmation-d-ingenierie-de-mathematiques-et-de-sciences-avec-un-bond-en-avant-par-rapport-a-son-predecesseur/",
+   "title": "SpaceX lance le modèle d'IA Grok 5 en version bêta, destiné à la résolution de problèmes de programmation, d'ingénierie, de mathématiques et de sciences, avec un bond en avant par rapport à son prédécesseur",
+   "link": "https://intelligence-artificielle.developpez.com/actu/390732/SpaceX-lance-le-modele-d-IA-Grok-5-en-version-beta-destine-a-la-resolution-de-problemes-de-programmation-d-ingenierie-de-mathematiques-et-de-sciences-avec-un-bond-en-avant-par-rapport-a-son-predecesseur/",
+   "summary": "SpaceX lance le modèle d'IA Grok 5 en version bêta, destiné à la résolution de problèmes de programmation, d'ingénierie, de mathématiques et de sciences, avec un bond en avant par rapport à son prédécesseur SpaceX a lancé la version bêta…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2027-01-01T18:45:00Z"
+  },
   {
    "id": "https://www.theregister.com/a/5318776",
    "title": "Meet Blood, an agent-first programming language coders actually enjoy",
@@ -335,16 +346,6 @@
    "category": "Développement",
    "lang": "fr",
    "published": "2026-12-31T14:00:00Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390699/Meredith-Whittaker-de-Signal-previent-que-l-IA-pourrait-mettre-fin-a-la-confidentialite-de-la-messagerie-privee-d-ici-2-ans-si-les-entreprises-tech-continuent-d-integrer-des-agents-IA-dans-les-OS/",
-   "title": "Meredith Whittaker, de Signal, prévient que l'IA pourrait mettre fin à la confidentialité de la messagerie privée d'ici 2 ans si les entreprises tech continuent d'intégrer des agents IA dans les OS",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390699/Meredith-Whittaker-de-Signal-previent-que-l-IA-pourrait-mettre-fin-a-la-confidentialite-de-la-messagerie-privee-d-ici-2-ans-si-les-entreprises-tech-continuent-d-integrer-des-agents-IA-dans-les-OS/",
-   "summary": "Meredith Whittaker, de Signal, prévient que l'IA pourrait mettre fin à la confidentialité de la messagerie privée d'ici 2 ans si les entreprises tech continuent d'intégrer des agents IA dans les systèmes d'exploitation Meredith Whittaker…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-31T13:59:00Z"
   },
   {
    "id": "https://www.theregister.com/a/5318707",
