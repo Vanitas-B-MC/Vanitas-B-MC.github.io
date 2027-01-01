@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:42:27Z",
+ "updated": "2027-01-01T07:10:54Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,8 +19,9 @@
    "count": 10
   },
   "The Register": {
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "count": 10,
+   "error": "not well-formed (invalid token): line 7, column 22"
   },
   "The Hacker News": {
    "ok": true,
@@ -36,6 +37,66 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "link": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2027-01-01T07:02:29Z"
+  },
+  {
+   "id": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "summary": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2027-01-01T06:54:38Z"
+  },
+  {
+   "id": "https://alm.developpez.com/actu/390721/Gitea-la-forge-logicielle-de-gestion-de-projets-Git-sort-sa-version-majeure-29-avec-des-files-d-attente-de-fusion-des-suggestions-de-code-et-une-migration-simplifiee-depuis-GitHub-et-Bitbucket/",
+   "title": "Gitea, la forge logicielle de gestion de projets Git, sort sa version majeure 29 avec des files d'attente de fusion, des suggestions de code, et une migration simplifiée depuis GitHub et Bitbucket",
+   "link": "https://alm.developpez.com/actu/390721/Gitea-la-forge-logicielle-de-gestion-de-projets-Git-sort-sa-version-majeure-29-avec-des-files-d-attente-de-fusion-des-suggestions-de-code-et-une-migration-simplifiee-depuis-GitHub-et-Bitbucket/",
+   "summary": "Gitea, la forge logicielle de gestion de projets Git, sort sa version majeure 29 avec des files d'attente de fusion, des suggestions de code, et une migration simplifiée depuis GitHub et Bitbucket Gitea 29.0 est disponible, et les…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2027-01-01T06:35:00Z"
+  },
+  {
+   "id": "https://jeux.developpez.com/actu/390720/Le-jeu-Grand-Theft-Auto-VI-GTA-6-de-Rockstar-Games-cloture-l-annee-2026-avec-environ-65-millions-d-exemplaires-vendus-et-5-4-milliards-de-chiffre-d-affaires-en-moins-d-un-mois-apres-sa-sortie/",
+   "title": "Le jeu Grand Theft Auto VI (GTA 6) de Rockstar Games clôture l'année 2026 avec environ 65 millions d'exemplaires vendus et 5,4 milliards $ de chiffre d'affaires en moins d'un mois après sa sortie",
+   "link": "https://jeux.developpez.com/actu/390720/Le-jeu-Grand-Theft-Auto-VI-GTA-6-de-Rockstar-Games-cloture-l-annee-2026-avec-environ-65-millions-d-exemplaires-vendus-et-5-4-milliards-de-chiffre-d-affaires-en-moins-d-un-mois-apres-sa-sortie/",
+   "summary": "Le jeu Grand Theft Auto VI (GTA 6) de Rockstar Games clôture l'année 2026 avec environ 65 millions d'exemplaires vendus et 5,4 milliards $ de chiffre d'affaires, moins d'un mois après sa sortie Grand Theft Auto VI (GTA 6) aurait généré…",
+   "source": "Developpez.com",
+   "category": "Développement",
+   "lang": "fr",
+   "published": "2027-01-01T06:25:00Z"
+  },
+  {
+   "id": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+   "link": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2027-01-01T05:47:13Z"
+  },
+  {
+   "id": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "link": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2027-01-01T02:03:26Z"
+  },
   {
    "id": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
    "title": "Virginia declares state of emergency over escalating AI cyberattacks",
@@ -217,16 +278,6 @@
    "published": "2026-12-31T13:56:00Z"
   },
   {
-   "id": "https://crypto.developpez.com/actu/390693/La-Chine-propose-d-etendre-les-restrictions-concernant-les-machines-de-minage-de-cryptomonnaies-et-s-apprete-a-interdire-leur-fabrication-leur-vente-et-meme-leur-stockage/",
-   "title": "La Chine propose d'étendre les restrictions concernant les machines de minage de cryptomonnaies et s'apprête à interdire leur fabrication, leur vente et même leur stockage",
-   "link": "https://crypto.developpez.com/actu/390693/La-Chine-propose-d-etendre-les-restrictions-concernant-les-machines-de-minage-de-cryptomonnaies-et-s-apprete-a-interdire-leur-fabrication-leur-vente-et-meme-leur-stockage/",
-   "summary": "La Chine propose d'étendre les restrictions concernant les machines de minage de cryptomonnaies et s'apprête à interdire leur fabrication, leur vente et même leur stockage La NDRC de Chine, en collaboration avec d'autres ministères, a…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-31T13:54:00Z"
-  },
-  {
    "id": "https://www.theregister.com/a/5318707",
    "title": "Acorn A3000 finds new life in a modern desktop companion",
    "link": "https://www.theregister.com/offbeat/2026/12/31/acorn-a3000-finds-new-life-in-a-modern-desktop-companion/5318707",
@@ -235,16 +286,6 @@
    "category": "Infrastructure",
    "lang": "en",
    "published": "2026-12-31T13:44:59Z"
-  },
-  {
-   "id": "https://intelligence-artificielle.developpez.com/actu/390700/Pour-rattraper-ses-rivaux-Elon-Musk-aurait-entraine-son-chatbot-Grok-en-distillant-l-IA-Claude-poussant-Anthropic-a-revoquer-l-acces-de-SpaceXAI-et-de-Tesla-Elon-Musk-conteste-toutefois-ces-allegations/",
-   "title": "Pour rattraper ses rivaux, Elon Musk aurait entraîné son chatbot Grok en distillant l'IA Claude, poussant Anthropic à révoquer l'accès de SpaceXAI et de Tesla. Elon Musk conteste toutefois ces allégations",
-   "link": "https://intelligence-artificielle.developpez.com/actu/390700/Pour-rattraper-ses-rivaux-Elon-Musk-aurait-entraine-son-chatbot-Grok-en-distillant-l-IA-Claude-poussant-Anthropic-a-revoquer-l-acces-de-SpaceXAI-et-de-Tesla-Elon-Musk-conteste-toutefois-ces-allegations/",
-   "summary": "Pour rattraper ses rivaux, Elon Musk aurait entraîné son chatbot Grok en distillant l'IA Claude, poussant Anthropic à révoquer l'accès de SpaceXAI et de Tesla. Elon Musk conteste toutefois ces allégations Elon Musk fait l'objet de critique…",
-   "source": "Developpez.com",
-   "category": "Développement",
-   "lang": "fr",
-   "published": "2026-12-31T12:49:00Z"
   },
   {
    "id": "https://www.theregister.com/a/5318658",
@@ -357,26 +398,6 @@
    "published": "2026-12-31T02:17:50Z"
   },
   {
-   "id": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-   "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
-   "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-   "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-31T01:18:44Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
-   "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
-   "link": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
-   "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-31T01:14:13Z"
-  },
-  {
    "id": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
    "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
    "link": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
@@ -415,26 +436,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-30T15:26:18Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-   "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-   "link": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-   "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T15:18:58Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-   "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
-   "link": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-   "summary": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-30T15:07:26Z"
   },
   {
    "id": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
