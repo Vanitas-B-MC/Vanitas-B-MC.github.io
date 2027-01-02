@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:49:51Z",
+ "updated": "2027-01-02T06:41:49Z",
  "status": {
   "LinuxFr.org": {
    "ok": true,
@@ -19,9 +19,8 @@
    "count": 10
   },
   "The Register": {
-   "ok": false,
-   "count": 10,
-   "error": "not well-formed (invalid token): line 7, column 22"
+   "ok": true,
+   "count": 10
   },
   "The Hacker News": {
    "ok": true,
@@ -37,6 +36,16 @@
   }
  },
  "items": [
+  {
+   "id": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+   "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+   "link": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+   "summary": "The first known exploit chain targeting iOS 27 has emerged and threat actors are actively using it to infect targets via Apple's Safari web browser, according to new findings from iVerify and Report URI. The exploit code has been codenamed…",
+   "source": "The Hacker News",
+   "category": "Cybersécurité",
+   "lang": "en",
+   "published": "2027-01-02T01:52:58Z"
+  },
   {
    "id": "https://intelligence-artificielle.developpez.com/actu/390732/SpaceX-lance-le-modele-d-IA-Grok-5-en-version-beta-destine-a-la-resolution-de-problemes-de-programmation-d-ingenierie-de-mathematiques-et-de-sciences-avec-un-bond-en-avant-par-rapport-a-son-predecesseur/",
    "title": "SpaceX lance le modèle d'IA Grok 5 en version bêta, destiné à la résolution de problèmes de programmation, d'ingénierie, de mathématiques et de sciences, avec un bond en avant par rapport à son prédécesseur",
@@ -376,16 +385,6 @@
    "category": "Cybersécurité",
    "lang": "en",
    "published": "2026-12-31T11:54:01Z"
-  },
-  {
-   "id": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-   "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
-   "link": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-   "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems…",
-   "source": "The Hacker News",
-   "category": "Cybersécurité",
-   "lang": "en",
-   "published": "2026-12-31T08:51:31Z"
   },
   {
    "id": "tag:linuxfr.org,2005:News/43246",
